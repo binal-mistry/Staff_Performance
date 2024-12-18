@@ -1,0 +1,30 @@
+.bg-image {
+    background: url('../../../assets/background/login-bg.jpg') no-repeat center center;
+    background-size: cover;
+  }
+  
+  .login-form {
+    max-width: 90%;
+    height: 90%;
+  }
+  
+  .transparent-bg {
+    background-color: rgba(255, 255, 255, 0.8); 
+    border-radius: 10px;
+  }
+  
+  button.btn-success {
+    background-color: #056a38;
+    border: none;
+  }
+  
+  button.btn-success:hover {
+    background-color: #04552b;
+  }
+
+
+input.form-control {
+    padding: 0.75rem;
+  }
+  
+  

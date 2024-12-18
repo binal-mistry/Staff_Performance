@@ -1,0 +1,74 @@
+<div class="container-fluid min-vh-100 p-0">
+    <div class="row g-0 vh-100 bg-image">
+        <!-- Left Section with Image -->
+        <div class="col-lg-6 d-none d-lg-block position-relative ">
+            <div class="text-center position-absolute top-50 start-50 translate-middle">
+                <img src="../../../assets/logo/Seal_of_Maharashtra.svg.webp" width="150" height="150" alt="Logo"
+                    class="mb-4" />
+                <h3 class="text-white mb-0">महाराष्ट्र शासन</h3>
+                <p class="text-white fs-5">Staff Performance System</p>
+            </div>
+        </div>
+        <!-- Right Section with Form -->
+        <div class="col-lg-6 col-md-12 d-flex justify-content-center align-items-center">
+            <div class="position-relative p-4 p-md-5 rounded-lg shadow login-form w-100 transparent-bg">
+
+                <div class="position-absolute start-0 top-50  bg-warning"
+                    style="width: 25px; height: 60%; border-radius: 15px; transform: translate(-50%, -50%);">
+                </div>
+
+                <h2 class="text-center fw-bold text-success mb-4 fs-1">Welcome</h2>
+                <p class="text-center mb-4 text-muted fs-5">
+                    Enter the following details to login and keep connected
+                </p>
+                <form formGroup="loginForm" (ngSubmit)="onSubmit()">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">EMAIL</label>
+                        <input type="email" class="form-control" kendoTextBox id="email" formControlName="email"
+                            placeholder="username@example.com" />
+                        <!-- <kendo-textbox formControlName="email" style="padding: 0.75rem;" [clearButton]="true" #UserName required
+                            placeholder="username@example.com"></kendo-textbox> -->
+                        <div *ngIf="email.invalid && email.touched" class="text-danger">
+                            <small *ngIf="email.errors?.['required']">Email is required.</small>
+                            <small *ngIf="email.errors?.['email']">Please enter a valid email.</small>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label">PASSWORD</label>
+                        <!-- <input type="password" class="form-control" id="password" placeholder="Your Password" /> -->
+                        <div class="input-group">
+                            <input [type]="passwordVisible ? 'text' : 'password'" id="password"
+                                formControlName="password" class="form-control" placeholder="Enter your password" />
+                            <button class="btn btn-outline-success" type="button" (click)="togglePasswordVisibility()">
+                                <i class="bi" [ngClass]="passwordVisible ? 'bi-eye-slash' : 'bi-eye'"></i>
+                            </button>
+                        </div>
+                        <div *ngIf="password.invalid && password.touched" class="text-danger">
+                            <small *ngIf="password.errors?.['required']">Password is required.</small>
+                        </div>
+                    </div>
+
+
+                    <div class="text-start mb-3">
+                        <a class="text-success text-decoration-none">Forgot password?</a>
+                    </div>
+                    <div class="mt-5 mt-md-4 mt-xl-5 text-center">
+                        <button type="button" class="btn btn-success w-50 rounded-pill fw-bold py-3">LOG IN</button>
+                    </div>
+                </form>
+
+                <div class="position-absolute bottom-0 start-50 translate-middle-x mb-5">
+                    <button class="btn btn-outline-dark rounded-circle me-2">
+                        <i class="bi bi-google"></i>
+                    </button>
+                    <button class="btn btn-outline-dark rounded-circle me-2">
+                        <i class="bi bi-facebook"></i>
+                    </button>
+                    <button class="btn btn-outline-dark rounded-circle">
+                        <i class="bi bi-apple"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
