@@ -1,0 +1,25 @@
+$font-size: var(--font-size);
+
+::ng-deep {
+  --font-size: 1;
+
+  .smaller-ratio {
+    --font-size: 0.8
+  }
+
+  .small-ratio {
+    --font-size: 0.9
+  }
+
+  .normal-ratio {
+    --font-size: 1
+  }
+
+  .large-ratio {
+    --font-size: 1.1
+  }
+
+  .larger-ratio {
+    --font-size: 1.2
+  }
+}

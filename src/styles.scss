@@ -1,2 +1,591 @@
 /* You can add global styles to this file, and also import other style files */
 @import "https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css";
+
+/* You can add global styles to this file, and also import other style files */
+
+// Open SANS
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap");
+@import "/src/app/common/font/fontincdec.scss";
+@import "agrivariable.scss";
+// @import '~ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
+// @import '~ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
+@import 'https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css';
+
+html {
+    font-size: 16px;
+}
+
+@for $i from 1 through 100 {
+    .vh-#{$i+1} {
+        height: #{$i+1}vh !important;
+    }
+
+    .min-vh-#{$i+1} {
+        min-height: #{$i+1}vh !important;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: "Open Sans", sans-serif;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+// Scroll
+::-webkit-scrollbar {
+    background-color: $agri-colorwhite;
+    width: 6px;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+
+/* Track */
+
+::-webkit-scrollbar-track {
+    background: $agri-colorwhite;
+}
+
+
+/* Handle */
+
+::-webkit-scrollbar-thumb {
+    background: $agri-colordarkgrey;
+    border-radius: 10px;
+}
+
+
+/* Handle on hover */
+
+::-webkit-scrollbar-thumb:hover {
+    background: $agri-colordarkgrey;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+.bg-crayola{
+    background-color: #25C074;
+}
+.bg-yellow{
+    background-color: #FDB415;
+}
+.bg-sheen{
+    background-color: #66C2A5;
+}
+.bg-bubbles{
+    background-color: #e3f2ff;
+}
+.bg-seashell{
+    background-color: #fff4ef;
+}
+.bg-goldenrod-yellow{
+    background-color: #f0fccd;
+}
+.bg-cyan{
+    background-color: #dcf5ff;
+}
+.bg-lavender{
+    background-color: #E7ECFF;
+}
+.bg-diamond{
+    background-color: #C5F7FB;
+}
+.bg-magnolia{
+    background-color: #f9e7fe;
+}
+.bg-blush{
+    background-color: #FFF0F0;
+}
+.btn {
+    font-size: 0.813rem;
+    line-height: 1.125rem;
+    font-weight: normal;
+    padding: 0.563rem 2rem;
+
+    &.btn-green {
+        background: #056839;
+        color: #fff;
+    }
+
+    &.btn-dark {
+        background: #43454A;
+        color: #fff;
+    }
+
+    &.btn-water {
+        background-color: #D0EFF5;
+    }
+
+    &.btn-lime {
+        background-color: #ECF885;
+    }
+
+    &.btn-pale {
+        background-color: #FFDADA;
+    }
+}
+p{
+    &.h6{
+        font-size: 0.85rem;
+    }
+}
+// Kendo Custom
+.k-window-action {
+    opacity: 1;
+    background: $agri-coloryellow !important;
+    color: $agri-colorwhite;
+    position: absolute;
+    right: -39px;
+    top: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.k-dialog-wrapper {
+    z-index: 100002;
+}
+
+.agri-dialog .k-window {
+    border-top-right-radius: 0;
+    background: $agri-colotwhitelight;
+    font-family: "Open Sans";
+
+    .k-window-titlebar {
+        border: unset;
+
+        .k-window-title {
+            justify-content: center;
+            font-size: calc(#{$font-size}* 1.875rem);
+            padding: 0.25rem 0;
+            font-weight: 500;
+            color: $agri-colordarktext;
+        }
+    }
+
+    .k-window-content.k-dialog-content {
+        max-height: calc(100vh - 120px);
+    }
+}
+
+.k-window {
+    border-top-right-radius: 0;
+
+    .k-window-titlebar {
+        padding: 0.57rem 1rem;
+        background: $agri-colorlight;
+
+        .k-window-title {
+            font-size: calc(#{$font-size}* 0.875rem);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+    }
+}
+
+.k-form .k-label,
+.k-form kendo-label,
+.k-form .k-form-label {
+    font-size: calc(#{$font-size}* 0.813rem);
+    color: $agri-colorbluedark;
+}
+
+.k-input-solid:focus,
+.k-input-solid.k-focus {
+    border-color: $agri-colorgreen;
+    box-shadow: 0 0 0 0.25rem rgb(100 239 173 / 37%);
+}
+
+.k-checkbox {
+    border-color: $agri-colorgreen;
+    border-radius: 0;
+}
+
+.k-checkbox:checked,
+.k-checkbox.k-checked {
+    border-color: $agri-colorgreen;
+    background-color: $agri-colorgreen;
+}
+
+.k-checkbox:checked:focus,
+.k-checkbox.k-checked.k-focus,
+.k-checkbox:focus,
+.k-checkbox.k-focus {
+    border-color: $agri-colorgreen;
+    box-shadow: 0 0 0 0.25rem rgb(100 239 173 / 37%);
+}
+
+.k-input-md,
+.k-picker-md {
+    font-size: calc(#{$font-size}* 0.875rem);
+}
+
+.k-form .k-label,
+.k-form kendo-label,
+.k-form .k-form-label {
+    margin-bottom: 0.3rem;
+}
+
+.ngx-spinner-overlay {
+    background-color: #fdb41585 !important;
+}
+
+.la-ball-scale-multiple>div {
+    background-color: $agri-colorgreen;
+}
+
+sup {
+    top: 4px;
+}
+
+.k-picker-solid,
+.k-input-solid {
+    background: unset;
+    border-color: $agri-colorgrey;
+}
+
+.k-picker-solid:focus,
+.k-picker-solid.k-focus {
+    border-color: $agri-colorgreen;
+    background: unset;
+}
+
+.k-picker-solid:hover,
+.k-picker-solid.k-hover {
+    border-color: $agri-colorgrey;
+    background: unset;
+}
+
+span.k-button-icon.k-icon.k-i-eye {
+    color: $agri-colorgreen;
+}
+
+.k-button-solid-primary:active,
+.k-button-solid-primary.k-active,
+.k-button-solid-primary:hover,
+.k-button-solid-primary.k-hover {
+    border-color: $agri-colorgreen;
+    background-color: $agri-colorgreen;
+    font-size: calc(#{$font-size}* 0.875rem);
+}
+
+.k-button-solid-primary {
+    border-color: $agri-colorgreen;
+    background-color: $agri-colorgreen;
+    font-size: calc(#{$font-size}* 0.875rem);
+}
+
+.k-button-solid-primary:focus,
+.k-button-solid-primary.k-focus {
+    box-shadow: 0 0 0 0.25rem rgb(100 239 173 / 37%);
+    border-color: $agri-colorgreen;
+    background-color: $agri-colorgreen;
+    font-size: calc(#{$font-size}* 0.875rem);
+}
+
+.k-grid {
+    font-size: calc(#{$font-size}* 0.813rem);
+
+    .k-grid-header, .k-grid-footer{
+        color: #fff;
+        background-color: #25c074;
+    }
+}
+
+.k-grid tbody>tr:not(.k-detail-row):hover,
+.k-grid tbody>tr:not(.k-detail-row).k-hover,
+.k-grid .k-alt,tr:nth-child(even) {
+    background: #e8fbf1;
+}
+.k-grid-header tr:nth-child(even) {
+    background-color: #25c074;
+}
+
+.k-grid td {
+    border-width: 0 0 1px 1px;
+}
+
+.k-button-apply {
+    font-size: calc(#{$font-size}* 0.813rem);
+}
+
+.k-pager-numbers .k-link.k-selected {
+    background-color: #25c074;
+    border-color: #25c074;
+}
+
+.k-pager-nav.k-link,
+.k-pager-refresh {
+    color: $agri-colorgreen;
+}
+
+.k-switch-on .k-switch-label-off {
+    display: inline;
+    left: 5px;
+    font-size: 0.87rem;
+    color: inherit;
+}
+
+.k-switch-on .k-switch-track {
+    background-color: $agri-colorgreen;
+    border-color: $agri-colorgreen;
+    color: $agri-colorwhite;
+}
+
+.k-switch-off .k-switch-label-on {
+    display: inline;
+    right: 5px;
+    font-size: 0.87rem;
+    color: inherit;
+}
+
+kendo-label>.k-label {
+    margin: 0;
+    font-size: calc(#{$font-size}* 0.875rem);
+}
+
+.k-grid table {
+    font-size: calc(#{$font-size}* 0.875rem);
+}
+
+.k-tabstrip-left {
+
+    .k-tabstrip-items-wrapper .k-item:active,
+    .k-tabstrip-items-wrapper .k-item.k-active,
+    .k-tabstrip-items-wrapper .k-item.k-selected {
+        background-color: $agri-colorgreen;
+        border-color: $agri-colorgreen;
+        color: $agri-colorwhite !important;
+        border: unset;
+        border-radius: 10px;
+    }
+
+    .k-tabstrip-items-wrapper .k-item {
+        color: $agri-colordarktext;
+        border: unset;
+    }
+
+    .k-tabstrip-items-wrapper .k-item:hover,
+    .k-tabstrip-items-wrapper .k-item.k-hover {
+        border: unset;
+        color: $agri-colorgreen;
+    }
+
+    .k-tabstrip-content,
+    .k-content {
+        border-top: unset;
+        border-bottom: unset;
+        border-radius: unset;
+    }
+
+    .k-tabstrip-items-wrapper {
+        padding: 10px;
+    }
+
+    .k-content,
+    .k-tabstrip-content {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-left-width: 0;
+    }
+
+    .k-tabstrip-content:focus,
+    .k-tabstrip-content.k-focus,
+    .k-content:focus,
+    .k-content.k-focus {
+        outline-width: unset;
+        outline-style: unset;
+        outline-offset: unset;
+    }
+}
+
+.k-pager-wrap,
+.k-pager,
+.k-grid th,
+.k-grid td {
+    font-size: 0.813rem;
+}
+
+@media (min-width: 1400px) {
+
+    .container,
+    .container-lg,
+    .container-md,
+    .container-sm,
+    .container-xl,
+    .container-xxl {
+        max-width: calc(100% - 175px);
+    }
+}
+
+.control-field {
+    .btn-icon {
+        height: 1.875rem;
+        width: 1.875rem;
+        transition: all 0.25s;
+
+        &:hover {
+            filter: invert(1)
+        }
+    }
+
+    .btn-icon+.btn-icon {
+        margin-left: 0.5rem;
+    }
+}
+
+.k-pager-sizes .k-dropdownlist,
+.k-pager-sizes>select {
+    margin-right: 1ex;
+    width: 6em;
+}
+
+.k-grid .k-column-title {
+    white-space: normal;
+}
+
+.k-grid thead {
+    font-weight: bold;
+}
+
+.lg-backdrop {
+    background: rgba(31, 31, 31, 0.7490196078) !important;
+    opacity: 0.5;
+}
+
+.lg-components {
+    top: 0;
+    bottom: unset !important;
+    z-index: 2 !important;
+
+    .lg-sub-html {
+        background: $agri-coloryellow;
+    }
+}
+
+.lg-toolbar .lg-icon,
+.lg-counter {
+    color: $agri-colordarktext !important;
+}
+
+.lg-next,
+.lg-prev {
+    background-color: $agri-coloryellow !important;
+    border-radius: 50% !important;
+    color: $agri-colorwhite !important;
+}
+
+.lg-outer .lg-object {
+    max-height: calc(100% - 96px) !important;
+}
+
+// slider
+.owl-theme .owl-nav {
+    position: absolute;
+    right: 0;
+    bottom: 48px;
+    margin: auto;
+    left: 0;
+}
+
+.owl-theme .owl-nav [class*=owl-],
+.owl-theme .owl-nav [class*=owl-]:hover {
+    width: 30px;
+    height: 30px;
+    background: unset;
+}
+
+.owl-prev {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDMwIDMwIj4KICA8ZyBpZD0iUHJldmlvdXMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0wLjUpIj4KICAgIDxyZWN0IGlkPSJSZWN0YW5nbGVfMTI5NjAiIGRhdGEtbmFtZT0iUmVjdGFuZ2xlIDEyOTYwIiB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHJ4PSIxNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC41KSIgZmlsbD0iI2ZmZiIvPgogICAgPHBhdGggaWQ9IkFycm93IiBkPSJNNC45MS4wMDVBLjg4My44ODMsMCwwLDAsNC4zNzguMjhMLjM1OSw0LjQ0MkExLjI0LDEuMjQsMCwwLDAsMCw1LjIzNiwxLjMyMiwxLjMyMiwwLDAsMCwuMjMsNi4xLjkxLjkxLDAsMCwwLC45LDYuNWEuODY0Ljg2NCwwLDAsMCwuNy0uM0w1LDIuNjc4LDguNCw2LjJhLjg2NC44NjQsMCwwLDAsLjcuMy45MDkuOTA5LDAsMCwwLC42NjgtLjRBMS4zMjIsMS4zMjIsMCwwLDAsMTAsNS4yMzZhMS4yNCwxLjI0LDAsMCwwLS4zNTQtLjc5NEw1LjYyMi4yOEEuODU0Ljg1NCwwLDAsMCw0LjkxLDBaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMiAyMCkgcm90YXRlKC05MCkiIGZpbGw9IiMwNTY4MzkiLz4KICA8L2c+Cjwvc3ZnPgo=) !important;
+}
+
+.owl-next {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDMwIDMwIj4KICA8ZyBpZD0iTmV4dCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTAuNSkiPgogICAgPHJlY3QgaWQ9IlJlY3RhbmdsZV8xMjk2MCIgZGF0YS1uYW1lPSJSZWN0YW5nbGUgMTI5NjAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgcng9IjE1IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjUpIiBmaWxsPSIjZmZmIi8+CiAgICA8cGF0aCBpZD0iQXJyb3ciIGQ9Ik00LjkxLjAwNUEuODgzLjg4MywwLDAsMCw0LjM3OC4yOEwuMzU5LDQuNDQyQTEuMjQsMS4yNCwwLDAsMCwwLDUuMjM2LDEuMzIyLDEuMzIyLDAsMCwwLC4yMyw2LjEuOTEuOTEsMCwwLDAsLjksNi41YS44NjQuODY0LDAsMCwwLC43LS4zTDUsMi42NzgsOC40LDYuMmEuODY0Ljg2NCwwLDAsMCwuNy4zLjkwOS45MDksMCwwLDAsLjY2OC0uNEExLjMyMiwxLjMyMiwwLDAsMCwxMCw1LjIzNmExLjI0LDEuMjQsMCwwLDAtLjM1NC0uNzk0TDUuNjIyLjI4QS44NTQuODU0LDAsMCwwLDQuOTEsMFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4LjUgMTApIHJvdGF0ZSg5MCkiIGZpbGw9IiMwNTY4MzkiLz4KICA8L2c+Cjwvc3ZnPgo=) !important;
+}
+
+.k-grid-header .k-grid-filter,
+.k-grid-header .k-header-column-menu,
+.k-grid-header .k-grid-header-menu {
+    width: unset;
+    height: unset;
+    padding: 0;
+}
+
+.k-cell-inner .k-grid-filter,
+.k-cell-inner .k-header-column-menu,
+.k-cell-inner .k-grid-header-menu {
+    margin-inline-end: 0;
+}
+
+// Filter Section
+.filter-container {
+    position: relative;
+    overflow: visible;
+    z-index: 9;
+
+    form {
+        .btn {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        label {
+            margin-bottom: 0;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+    }
+
+    .form-title {
+        p {
+            border-bottom: 1px solid rgba(0, 0, 0, .125);
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            a {
+                font-weight: 400;
+                text-decoration: underline;
+                font-size: 12px;
+                color: #C00;
+            }
+        }
+    }
+
+    .btn {
+        outline: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .collapsing,
+    .collapse {
+        position: absolute;
+        top: calc(100% + 15px);
+        right: 0;
+        width: 320px;
+    }
+}
+
+.k-grid .k-grid-header-locked, .k-grid .k-grid-content-locked, .k-grid .k-grid-header-locked .k-header, .k-grid .k-grid-content-locked td {
+    border-color: #dee2e6;
+}
+
+.k-grid-header .k-grid-header-sticky, .k-grid-header .k-grid-header-sticky.k-sorted,.k-master-row .k-grid-content-sticky{
+    border-color: #dee2e6 !important;
+}
+kendo-grid .k-grid-content-sticky:hover, kendo-grid .k-grid-content-sticky.k-hover{background: unset;}
+.k-master-row:hover .k-grid-content-sticky, .k-master-row.k-hover .k-grid-content-sticky, .k-master-row:hover .k-grid-row-sticky, .k-master-row.k-hover .k-grid-row-sticky {
+    background-color: #fff;
+}
+.k-master-row.k-alt .k-grid-content-sticky, .k-master-row.k-alt .k-grid-row-sticky,kendo-grid tr:hover .k-grid-content-sticky,kendo-grid .k-alt:hover .k-grid-content-sticky{
+    background-color: #fff;
+}

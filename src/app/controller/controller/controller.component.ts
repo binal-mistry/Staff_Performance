@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { HeaderService } from '../../common/services/header.service';
 
 @Component({
   selector: 'app-controller',
@@ -7,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ControllerComponent implements OnInit {
 
-  constructor() { }
+  constructor(public header: HeaderService) { }
 
   ngOnInit(): void {
   }

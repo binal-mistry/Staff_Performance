@@ -1,11 +1,22 @@
+import { State } from '@progress/kendo-data-query';
 // This file can be replaced during build by using the `fileReplacements` array.
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+
+  
+  
+};
+export const PageState: State = {
+  skip: 0,
+  take: 50
 };
 
+export const PageSizes: any = [10, 20, 50, 100, 200, 500, 1000];
+
+export const pageSize = 100;
 /*
  * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.

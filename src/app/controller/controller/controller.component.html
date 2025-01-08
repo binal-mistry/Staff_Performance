@@ -1,1 +1,14 @@
-<p>controller works!</p>
+<main>
+    <app-controller-header></app-controller-header>
+    <div style="background: darkgoldenrod;height: 3px;"></div>
+    <div class="d-sm-none d-block search-box">
+        <div class="input-group rounded-0">
+            <input type="text" class="form-control" placeholder="Recipient's username" aria-label="Recipient's username" aria-describedby="basic-addon2">
+            <span class="input-group-text" id="basic-addon2"><i class="fa fa-search"></i></span>
+        </div>
+    </div>
+    <div class="main-container" >
+        <!-- <app-controller-sidebar [ngClass]="{'collapsed':!header.open}"></app-controller-sidebar> -->
+        <router-outlet style="display: flex;"></router-outlet>
+    </div>
+</main>

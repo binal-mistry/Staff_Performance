@@ -1,0 +1,44 @@
+<div class="main-title" >
+  <h2>Order Detail</h2>
+</div>
+<div class="content">
+  <div class="content-box bg-transparent">
+      <div class="detail-box">
+          <div class="detail main mt-0">
+            <div class="detail-box">
+              <kendo-grid [data]="gridData" class="h-100"
+                          [pageSize]="pageState.take" [skip]="pageState.skip" [pageable]="true" 
+                          [pageable]="{ pageSizes: pageSizes }" (dataStateChange)="dataStateChange($event)"
+                      >
+                          <kendo-grid-column title="Sr. No." [width]="70">
+                              <ng-template kendoGridCellTemplate let-dataItem>
+                                  1
+                              </ng-template>
+                          </kendo-grid-column>
+                          <kendo-grid-column field="financialyear" title="Name" [width]="200">
+                          </kendo-grid-column>
+                          <kendo-grid-column field="name" title="User ID" [width]="100">
+                          </kendo-grid-column>
+                          <kendo-grid-column field="code" title="Designation" [width]="100">
+                          </kendo-grid-column>
+                          <kendo-grid-column field="code" title="Mobile No" [width]="100">
+                          </kendo-grid-column>
+                          <kendo-grid-column field="code" title="Status" [width]="100">
+                          </kendo-grid-column>
+                          <kendo-grid-command-column title="Action" [width]="100">
+                            <ng-template kendoGridCellTemplate let-isNew="isNew">
+                                <!-- <button kendoGridRemoveCommand
+                                    (click)="OnDeleteClick(1)">Remove</button>
+                                <button kendoGridSaveCommand
+                                    [disabled]="ShareholdersDetailFormGroup?.invalid">
+                                    Add
+                                </button>
+                                <button kendoGridCancelCommand>Discard</button> -->
+                            </ng-template>
+                        </kendo-grid-command-column>
+                      </kendo-grid>
+          </div>
+          </div>
+      </div>
+  </div>
+</div>

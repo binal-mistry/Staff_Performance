@@ -1,0 +1,128 @@
+header {
+    background: #056839;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    .agri-logoh {
+        height: 70px;
+      }
+
+    .menu-button {
+        border: 0;
+        outline: 0;
+        background: #ffc600;
+        height: 3.75rem;
+        width: 3.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        svg {
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        &.open svg {
+            transform: rotate(0deg);
+            transition: all 0.5s;
+        }
+    }
+    .btn-logout {
+        height: 3.75rem;
+        width: 3.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-left: 1px solid#83AD99;
+        border-radius: 0;
+        
+        &.hw-remove{height: unset;width: unset;}
+    }
+    .nav {
+        display: flex;
+        align-items: center;
+        .nav-item {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            .nav-link {
+                border-right: 1px solid #83AD99;
+                min-height: 20px;
+                padding: 0rem 1rem;
+                &:last-child .nav-link {
+                    border-right: 0;
+                }
+            }
+            &.dropdown .dropdown-toggle {
+                display: flex;
+                align-items: center;
+                color: #fff;
+                outline: none;
+                border-radius: 0;
+                box-shadow: none;
+                .img-box {
+                    height: 2.5rem;
+                    width: 2.5rem;
+                    border-radius: 2.5rem;
+                    border: 0.313rem solid #056839;
+                    overflow: hidden;
+                    position: relative;
+                    outline: 1px solid #fff;
+                    margin-left: 0.625rem;
+                    margin-right: 0.625rem;
+                    img {
+                        max-width: 30px;
+                    }
+                }
+            }
+            .dropdown-menu {
+                border-radius: 0;
+                padding: 0;
+                .dropdown-item {
+                    padding: 0.5rem 0.75rem;
+                    &.active,
+                    &:active {
+                        background: #056839;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.search-box .input-group {
+    background: #065A32;
+    border-radius: 3px;
+    .input-group-text {
+        background: transparent;
+        color: #fff;
+        border: 0px;
+    }
+    input[type="text"] {
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+        border: 0;
+        color: #fff;
+        font-size: 0.875rem;
+        font-weight: 500;
+        &::-webkit-input-placeholder {
+            font-weight: 300;
+            color: #fff;
+        }
+        &:-ms-input-placeholder {
+            font-weight: 300;
+            color: #fff;
+        }
+        &::placeholder {
+            font-weight: 300;
+            color: #fff;
+        }
+    }
+}
+
+.bi {
+    fill: currentColor;
+}
+
