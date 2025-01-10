@@ -52,6 +52,7 @@
     "@progress/kendo-recurrence": "^1.0.0",
     "@progress/kendo-theme-bootstrap": "^5.11.0",
     "bootstrap": "^5.3.3",
+    "ngx-toastr": "^14.2.0",
     "rxjs": "~7.5.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.11.4"

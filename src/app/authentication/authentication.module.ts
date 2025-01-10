@@ -8,6 +8,8 @@ import { GridModule } from '@progress/kendo-angular-grid';
 import { InputsModule } from '@progress/kendo-angular-inputs';
 import { DialogModule } from '@progress/kendo-angular-dialog';
 import { DropDownsModule } from '@progress/kendo-angular-dropdowns';
+import { AllLibrariesModule } from '../shared/modules/all-libraries/all-libraries.module';
+import { HttpClientModule } from '@angular/common/http';
 
 
 
@@ -22,7 +24,8 @@ import { DropDownsModule } from '@progress/kendo-angular-dropdowns';
     GridModule,
     InputsModule,
     DialogModule,
-    DropDownsModule
+    DropDownsModule,
+    AllLibrariesModule
   ]
 })
 export class AuthenticationModule { }

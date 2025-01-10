@@ -6,6 +6,8 @@ import { State } from '@progress/kendo-data-query';
 export const environment = {
   production: false,
 
+
+  StaffPerformanceUrl: 'https://localhost:44396/api/',
   
   
 };
@@ -17,6 +19,7 @@ export const PageState: State = {
 export const PageSizes: any = [10, 20, 50, 100, 200, 500, 1000];
 
 export const pageSize = 100;
+
 /*
  * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.

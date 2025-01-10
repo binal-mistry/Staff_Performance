@@ -20,7 +20,7 @@ import { TooltipModule } from '@progress/kendo-angular-tooltip';
 import { TreeViewModule } from '@progress/kendo-angular-treeview';
 import { PopupModule } from '@progress/kendo-angular-popup';
 import { TreeListModule } from '@progress/kendo-angular-treelist';
-
+import { LoginService } from 'src/app/core/services/login.service';
 
 @NgModule({
   declarations: [],
@@ -87,6 +87,9 @@ import { TreeListModule } from '@progress/kendo-angular-treelist';
     FloatingLabelModule,
     TextBoxModule,
     TreeListModule
+  ],
+  providers: [
+    LoginService
   ]
 })
 export class AllLibrariesModule { }

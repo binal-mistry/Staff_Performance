@@ -56,11 +56,11 @@
 
                     <div class="mb-3">
                         <label for="mobile" class="form-label">Mobile</label>
-                        <input type="mobile" class="form-control position-relative" kendoTextBox id="mobile"
-                            formControlName="mobile" placeholder="username@example.com" />
+                        <input type="number" class="form-control position-relative" kendoTextBox id="mobile"
+                            formControlName="mobile" placeholder="Enter Mobile Number" />
 
                         <div *ngIf="mobile.invalid && mobile.touched" class="text-danger">
-                            <small *ngIf="mobile.errors?.['required']">Mobile is required.</small>
+                            <small *ngIf="mobile.errors?.['required']">Mobile number is required.</small>
                             <small *ngIf="mobile.errors?.['number']">Please enter a valid Mobile.</small>
                         </div>
                     </div>
