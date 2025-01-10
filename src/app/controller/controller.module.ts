@@ -5,18 +5,20 @@ import { ControllerRoutingModule } from './controller-routing.module';
 import { ControllerComponent } from './controller/controller.component';
 import { ControllerHeaderComponent } from './controller/controller-header/controller-header.component';
 import { OrderDetailComponent } from './controller/components/order-detail/order-detail.component';
-import { AlllibrariesModule } from '../../app/common/assests/alllibraries.module';
+import { AllLibrariesModule } from '../shared/modules/all-libraries/all-libraries.module';
+import { HeaderComponent } from '../layout/header/header.component';
 
 @NgModule({
   declarations: [
     ControllerComponent,
     ControllerHeaderComponent,
-    OrderDetailComponent
+    OrderDetailComponent,
+    HeaderComponent
   ],
   imports: [
     CommonModule,
     ControllerRoutingModule,
-    AlllibrariesModule
+    AllLibrariesModule
   ]
 })
 export class ControllerModule { }

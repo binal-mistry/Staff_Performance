@@ -24,7 +24,50 @@
 
 
 input.form-control {
+  // padding-top: 30px!important;
     padding: 0.75rem;
   }
   
   
+  /* Wrapper to control the position of label */
+.input-container {
+  position: relative;
+  width: 100%;
+  margin-top: 2rem; /* Optional margin for positioning */
+}
+
+/* Style for the input field */
+.input-field {
+  width: 100%;
+  padding: 1.5rem 1rem 0.5rem 1rem; /* Top padding for space for the label */
+  border-radius: 0.375rem; /* Rounded corners */
+  // border: 2px solid #ccc; /* Border color */
+  position: relative;
+  z-index: 1; /* Ensures that the input stays below the label */
+}
+
+/* Styling for the label positioned over the input */
+.label-over-input {
+  top: 0;
+  left: 10px; /* Space from the left edge of the input */
+  margin: 10px 0 0px 0; /* Padding to create space around the text */
+  padding:0 5px 5px 5px; /* Padding to create space around the text */
+  // background-color: rgba(255, 255, 255, 0.4); /* Background to cover the input */
+  color: #666; /* Label color */
+  font-size: 0.875rem; /* Adjust font size */
+  z-index: 2; /* Ensures the label is on top of the input */
+  transition: all 0.2s ease-in-out;
+}
+
+/* Optional: Make label smaller when input is focused or not empty */
+.input-field:focus + .label-over-input,
+.input-field:not(:placeholder-shown) + .label-over-input {
+  font-size: 0.75rem; /* Reduce font size */
+  top: -10px; /* Move the label slightly up */
+  left: 5px; /* Adjust left spacing */
+}
+
+/* Optional: Adjust input border radius for the effect */
+.input-field:focus {
+  border-color: #007bff;
+}

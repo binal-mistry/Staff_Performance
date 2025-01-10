@@ -21,21 +21,53 @@
                 <p class="text-center mb-4 text-muted fs-5">
                     Enter the following details to login and keep connected
                 </p>
-                <form formGroup="loginForm" (ngSubmit)="onSubmit()">
+                <!-- <div class="input-container position-relative">
+                    <label for="email" class="form-label position-absolute label-over-input">Email</label>
+                    <input
+                      type="email"
+                      class="form-control position-relative input-field"
+                      kendoTextBox
+                      id="email"
+                      formControlName="email"
+                      placeholder="username@example.com"
+                    />
+                  </div>
+                   -->
+                   
+                    <!-- <div class="input-container position-relative">
+
+                        <label for="password" class="form-label position-absolute label-over-input">Password</label>
+                        <div class="input-group">
+                            <input [type]="passwordVisible ? 'text' : 'password'" id="password"
+                                formControlName="password" class="form-control position-relative input-field"
+                                placeholder="Enter your password" />
+                        </div>
+                        <div *ngIf="password.invalid && password.touched" class="text-danger">
+                            <small *ngIf="password.errors?.['required']">Password is required.</small>
+                        </div>
+                    </div> -->
+                    <!-- <button class="btn btn-outline-success form-control position-relative input-field" type="button" (click)="togglePasswordVisibility()">
+                            <i class="bi" [ngClass]="passwordVisible ? 'bi-eye-slash' : 'bi-eye'"></i>
+                        </button> -->
+
+                    <!-- <input type="password" class="form-control" id="password" placeholder="Your Password" /> -->
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+
                     <div class="mb-3">
-                        <label for="email" class="form-label">EMAIL</label>
-                        <input type="email" class="form-control" kendoTextBox id="email" formControlName="email"
-                            placeholder="username@example.com" />
-                        <!-- <kendo-textbox formControlName="email" style="padding: 0.75rem;" [clearButton]="true" #UserName required
-                            placeholder="username@example.com"></kendo-textbox> -->
-                        <div *ngIf="email.invalid && email.touched" class="text-danger">
-                            <small *ngIf="email.errors?.['required']">Email is required.</small>
-                            <small *ngIf="email.errors?.['email']">Please enter a valid email.</small>
+                        <label for="mobile" class="form-label">Mobile</label>
+                        <input type="mobile" class="form-control position-relative" kendoTextBox id="mobile"
+                            formControlName="mobile" placeholder="username@example.com" />
+
+                        <div *ngIf="mobile.invalid && mobile.touched" class="text-danger">
+                            <small *ngIf="mobile.errors?.['required']">Mobile is required.</small>
+                            <small *ngIf="mobile.errors?.['number']">Please enter a valid Mobile.</small>
                         </div>
                     </div>
+
+                   
                     <div class="mb-4">
-                        <label for="password" class="form-label">PASSWORD</label>
-                        <!-- <input type="password" class="form-control" id="password" placeholder="Your Password" /> -->
+                        <label for="password" class="form-label">Password</label>
                         <div class="input-group">
                             <input [type]="passwordVisible ? 'text' : 'password'" id="password"
                                 formControlName="password" class="form-control" placeholder="Enter your password" />
@@ -53,7 +85,7 @@
                         <a class="text-success text-decoration-none">Forgot password?</a>
                     </div>
                     <div class="mt-5 mt-md-4 mt-xl-5 text-center">
-                        <button type="button" class="btn btn-success w-50 rounded-pill fw-bold py-3">LOG IN</button>
+                        <button type="submit" class="btn btn-success w-50 rounded-pill fw-bold py-3">LOG IN</button>
                     </div>
                 </form>
 
