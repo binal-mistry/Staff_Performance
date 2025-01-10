@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { process } from '@progress/kendo-data-query';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -9,18 +10,19 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 export class LoginComponent implements OnInit {
 
   loginForm: FormGroup;
-  constructor(private fb: FormBuilder) { 
+  constructor(private fb: FormBuilder,
+    private router: Router) { 
   }
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
+      mobile: ['', [Validators.required]],
       password: ['', Validators.required],
     });
   }
 
-  get email() {
-    return this.loginForm.get('email');
+  get mobile() {
+    return this.loginForm.get('mobile');
   }
 
   get password() {
@@ -31,6 +33,7 @@ export class LoginComponent implements OnInit {
     if (this.loginForm.valid) {
       console.log('Form Submitted', this.loginForm.value);
       // Perform the login action
+      this.router.navigate([`/controller/order-detail`]);
     }
   }
 

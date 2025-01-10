@@ -1,3 +1,37 @@
-<p>
-  header works!
-</p>
+<header>
+  <div class="container-fluid">
+    <div class="ms-4 d-flex align-items-center w-100 mob-resposnive">
+      <div class="d-flex align-items-center">
+        <div class="text-center my-1">
+          <!-- Logo -->
+          <img src="../../../assets/logo/Seal_of_Maharashtra.svg.webp" width="60" height="60" alt="Logo" class="mb-1" />
+          <!-- Text below logo -->
+          <p class="text-white mb-0" style="font-size: smaller;">महाराष्ट्र शासन</p>
+        </div>
+        <!-- Right text -->
+        <h6 style="color: white; font-weight: 500;" class="ms-4">Staff Performance System</h6>
+      </div>
+      
+    </div>
+  </div>
+  <ul class="nav ms-auto ms-sm-0">
+    <li class="nav-item dropdown">
+      <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
+        aria-haspopup="true" aria-expanded="false">
+        <span class="d-sm-block d-none">UserName</span>
+        <div class="img-box">
+          <img src="" alt="">
+        </div>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+        <li><a class="dropdown-item" href="index.html">Home</a></li>
+        <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+      </ul>
+    </li>
+  </ul>
+  <button class="btn btn-logout hw-remove me-3" data-bs-placement="left" title="Logout" (click)="logout()">
+    <svg class="bi" width="16" height="16">
+      <use xlink:href="#logout"></use>
+    </svg>
+  </button>
+</header>

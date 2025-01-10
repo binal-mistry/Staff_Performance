@@ -6,7 +6,7 @@ import { PageSizes, PageState } from 'src/environments/environment';
 @Component({
   selector: 'app-order-detail',
   templateUrl: './order-detail.component.html',
-  styleUrls: ['./order-detail.component.css']
+  styleUrls: ['./order-detail.component.scss']
 })
 export class OrderDetailComponent implements OnInit {
   OrderData: any = [];
