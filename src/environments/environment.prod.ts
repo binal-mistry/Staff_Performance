@@ -1,7 +1,8 @@
 import { State } from '@progress/kendo-data-query';
 
 export const environment = {
-  production: true
+  production: true,
+  StaffPerformanceUrl: 'https://localhost:44396/api/',
 };
 export const PageState: State = {
   skip: 0,
