@@ -1,3 +1,3 @@
 FROM nginx:1.18.0-alpine
 COPY nginx.conf /etc/nginx/nginx.conf
-COPY ./dist/* /usr/share/nginx/html
+COPY ./dist/staff-performance-frontend /usr/share/nginx/html
