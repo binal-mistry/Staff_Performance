@@ -1,3 +1,13 @@
+import { State } from '@progress/kendo-data-query';
+
 export const environment = {
   production: true
 };
+export const PageState: State = {
+  skip: 0,
+  take: 50
+};
+
+export const PageSizes: any = [10, 20, 50, 100, 200, 500, 1000];
+
+export const pageSize = 100;
