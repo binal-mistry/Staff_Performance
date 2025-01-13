@@ -2,6 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { GridDataResult, DataStateChangeEvent } from '@progress/kendo-angular-grid';
 import { State, process, AggregateDescriptor, aggregateBy, AggregateResult } from '@progress/kendo-data-query';
 import { PageSizes, PageState } from 'src/environments/environment';
+import { LoginService } from 'src/app/core/services/login.service';
+import { OrderDetailsService } from 'src/app/core/services/order-details.service';
+import { firstValueFrom } from 'rxjs';
+import { RoleLocationModel } from 'src/app/core/models/UserModels';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-order-detail',
@@ -25,9 +30,39 @@ export class OrderDetailComponent implements OnInit {
   }
 
 
-  constructor() { }
+  constructor(
+    private loginService: LoginService,
+    private router: Router,
+    private OrderDetailsService: OrderDetailsService
+  ) { }
 
   ngOnInit() {
+    this.InitializeComponent();
   }
 
+  async InitializeComponent(){
+    await this.GetDetailsOfOrder();
+  }
+
+  async GetDetailsOfOrder(){
+
+    const obj:RoleLocationModel = {
+      role_id: this.loginService.currentUserValue().role_id || null,
+      location_id: this.loginService.currentUserValue().work_location[0]?.work_location_id || null,
+    }
+    
+    const result: any = await firstValueFrom(this.OrderDetailsService.GetDetailsOfOrder(obj));
+      
+      if (result) {
+        this.OrderData = JSON.parse(result.Data);
+        this.gridData = process(this.OrderData, this.pageState);
+
+        console.log(this.OrderData);
+      }
+  }
+
+  ViewDetails(id:string){
+    console.log("UserId",id)
+    // this.router.navigate([`/controller/cbo-dashboard/report/project-implementation/${id}`]);
+  }
 }
