@@ -7,8 +7,8 @@ export const environment = {
   production: false,
 
 
-  StaffPerformanceUrl: 'https://localhost:44396/api/',
-  //StaffPerformanceUrl: 'https://10.195.202.119:5001/api/'
+  //StaffPerformanceUrl: 'https://localhost:44396/api/',
+  StaffPerformanceUrl: 'http://10.195.202.119:5002/api/'
   
 };
 export const PageState: State = {
