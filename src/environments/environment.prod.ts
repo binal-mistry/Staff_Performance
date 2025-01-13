@@ -2,7 +2,7 @@ import { State } from '@progress/kendo-data-query';
 
 export const environment = {
   production: true,
-  StaffPerformanceUrl: 'https://10.195.202.119:5001/api/',
+  StaffPerformanceUrl: 'http://10.195.202.119:5001/api/',
 };
 export const PageState: State = {
   skip: 0,
