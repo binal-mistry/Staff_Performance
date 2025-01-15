@@ -5,5 +5,11 @@ import { Injectable } from '@angular/core';
 })
 export class HeaderService {
 
+  public loggedInUserName = null;
   constructor() { }
+
+  
+  public setLoggedInUser(userName : any){
+    this.loggedInUserName = userName;
+  }
 }
