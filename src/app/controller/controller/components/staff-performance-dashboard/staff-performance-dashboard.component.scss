@@ -1,0 +1,20 @@
+.bg-tabstrip {
+    background-color: #ebebeb;
+}
+
+:host ::ng-deep {
+    .k-tabstrip-items .k-link {
+        padding: 0.5rem 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    .k-tabstrip-top > .k-tabstrip-items-wrapper .k-item{
+        color: #333333;
+    }
+    .k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active {
+        font-weight: 400;
+    }
+    .k-tabstrip-items-wrapper .k-item:focus, .k-tabstrip-items-wrapper .k-item.k-focus{
+        box-shadow: none;
+    }
+} 

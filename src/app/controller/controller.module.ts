@@ -7,6 +7,8 @@ import { ControllerHeaderComponent } from './controller/controller-header/contro
 import { OrderDetailComponent } from './controller/components/order-detail/order-detail.component';
 import { AllLibrariesModule } from '../shared/modules/all-libraries/all-libraries.module';
 import { HeaderComponent } from '../layout/header/header.component';
+import { RouterModule } from '@angular/router';
+import { GridModule } from '@progress/kendo-angular-grid';
 
 @NgModule({
   declarations: [
@@ -18,7 +20,13 @@ import { HeaderComponent } from '../layout/header/header.component';
   imports: [
     CommonModule,
     ControllerRoutingModule,
-    AllLibrariesModule
+    AllLibrariesModule,
+    RouterModule,
+    GridModule,
+  ],
+  exports: [
+    ControllerComponent,
+    ControllerHeaderComponent
   ]
 })
 export class ControllerModule { }

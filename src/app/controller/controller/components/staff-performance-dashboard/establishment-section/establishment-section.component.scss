@@ -1,0 +1,29 @@
+@import '../../../../common.scss';
+
+$color-greeen: #047704;
+$color-white: #fff;
+$color-black: #000;
+
+.default-btn, .default-btn:active, .default-btn:focus{
+    background-color: $color-greeen;
+    color: $color-white;
+    border-color: $color-greeen;
+}
+.white-btn, .white-btn:active, .white-btn:focus{
+    background-color: $color-white;
+    color: $color-black;
+    border-color: $color-black;
+}
+.grid-heightbox{height: calc(100vh - 230px);}
+:host::ng-deep{
+    .k-button-md.k-icon-button > .k-button-icon {
+        min-width: unset;
+        min-height: unset;
+        width: 0.7rem;
+        height: 0.7rem;
+    }
+    
+    .k-button-md{font-size: 0.85rem;}
+    .treelist-data.k-grid tr{cursor: move;}
+    .k-grid th{font-weight: 500;}
+}
