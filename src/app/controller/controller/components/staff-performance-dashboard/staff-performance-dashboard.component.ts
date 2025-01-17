@@ -9,11 +9,21 @@ import { Router } from '@angular/router';
 })
 export class StaffPerformanceDashboardComponent implements OnInit {
 
+  tabList: any[] = [
+    { name: "परिशिष्ठ-अ", id: 1 },
+    { name: "लक्षांक आणि साध्य", id: 2 },
+    { name: "परिशिष्ठ-ब", id: 3 },
+    { name: "परिशिष्ठ-क", id: 4 },
+    { name: "परिशिष्ठ-ड", id: 5 },
+  ];
+    activeChartTab: any = 1;
+
   constructor(private router: Router) { }
 
   ngOnInit() {
   }
   public onTabSelect(tabid: SelectEvent): void{
+    this.activeChartTab = tabid;
 
   }
 
