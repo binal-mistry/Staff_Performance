@@ -1,5 +1,378 @@
-<div class="w-100 p-2 border mt-2 grid-heightbox">
-  <form>
-   <label>test</label>
+<div class="w-100 p-2 mt-2 grid-heightbox">
+  <div class="text-center">परिशिष्ठ-अ</div>
+  <div class="text-center mt-2">प्रपत्र - २</div>
+  <div class="text-center mt-2" style="color: darkgreen;">गट- ब (अराजपत्रित) आणि गट-क ”मधील शासकीय अधिकारी / कर्मचारी यांच्यासाठी कार्यमूल्यमापन अहवाल</div>
+  <div class="text-center mt-2" style="color: darkgreen;">(Performance Appraisal Report for Group "Group B(Non Gazzeted) and group 'C' GovernmentOfficers/Employees) </div>
+  <div class="text-center mt-2">भाग -1 (Section-1)</div>
+  <div class="text-center mt-2"> आस्थापना शाखेने भरावयाची माहिती (To be filled in by establishment section)</div>
+  <form [formGroup]="establishmentSectionForm">
+  <div class="row">
+    <div class=" mb-3">
+      <div class="w-100 d-flex">
+        <kendo-label text="मूल्यमापन अहवालाचा कालावधी (Appraisal report for the period)" class="w-30 d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+        </kendo-label>
+        <div class="d-flex flex-column w-25 me-2">
+          <kendo-datepicker format="dd/MM/yyyy" formControlName="aprraisalfromdate">
+        </kendo-datepicker>
+        </div>
+        <div class="d-flex flex-column w-25">
+          <kendo-datepicker format="dd/MM/yyyy" formControlName="aprraisaltodate">
+        </kendo-datepicker>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="w-100">
+    <table class="w-100">
+      <tr>
+          <table class="w-75">
+            <tr>
+              <td>
+                <kendo-label text="1. प्रतिवेदन करावयाच्या शासकीय कर्मचाऱ्याचे नाव (Name of the Employee reported upon)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+                </kendo-label>
+              </td>
+              <td><input name="employeename" kendoTextBox formControlName="employeename"></td>
+            </tr>
+            <tr class="mt-2">
+              <td>
+                <kendo-label text="2. संवर्ग (Cadre)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+                </kendo-label>
+              </td>
+              <td><input name="cadre" kendoTextBox formControlName="cadre"></td>
+            </tr>
+            <tr class="mt-2">
+              <td>
+                <kendo-label text="3. जन्म दिनांक (Date of Birth)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+                </kendo-label>
+              </td>
+              <td><input name="birthdate" kendoTextBox formControlName="birthdate"></td>
+            </tr>
+            <tr class="mt-2">
+              <td>
+                <kendo-label text="4. सध्याचे पद (Present Post)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+                </kendo-label>
+              </td>
+              <td>
+                <kendo-datepicker format="dd/MM/yyyy" formControlName="presentpost">
+                </kendo-datepicker>
+              </td>
+            </tr>
+            <tr class="mt-2">
+              <td>
+                <kendo-label text="5. सध्याच्या पदावर नियुक्तीचा दिनांक (Date of appointment to present post)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+                </kendo-label>
+              </td>
+              <td>
+                <kendo-datepicker format="dd/MM/yyyy" formControlName="appointmentdate">
+                </kendo-datepicker>
+              </td>
+            </tr>
+            <tr class="mt-2">
+              <td>
+                <kendo-label text="6. प्रशासकीय विभाग / कार्यालय (Administrative Department / office)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+                </kendo-label>
+              </td>
+              <td><input name="administrativeoffice" kendoTextBox formControlName="administrativeoffice"></td>
+            </tr>
+            <tr class="mt-2">
+              <td>
+                <kendo-label text="7. प्रतिवेदन अधिकारी व पुनर्विलोकन अधिकारी यांचा तपशील (Details of Reporting and Reviewing officers)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+                </kendo-label>
+              </td>
+            </tr>
+          </table>       
+          <table>
+            <tr>
+              <td>
+                <table class="est-table">
+                  <tr>
+                    <td rowspan="2"></td>
+                    <td rowspan="2">नाव (Name)</td>
+                    <td rowspan="2">पदनाम (Designation)</td>
+                    <td colspan="2">कालावधी (Period)</td>
+                </tr>
+                <tr>
+                    <td>From</td>
+                    <td>To</td>
+                </tr>
+                <tr>
+                  <td>अ) प्रतिवेदन अधिकारी (Reporting officer)</td>
+                  <td><input name="reportingofficername" kendoTextBox formControlName="reportingofficername"></td>
+                  <td><input name="reportingofficerdesignation" kendoTextBox formControlName="reportingofficerdesignation"></td>
+                  <td><input name="reportingofficerfromate" kendoTextBox formControlName="reportingofficerfromate"></td>
+                  <td><input name="reportingofficerto" kendoTextBox formControlName="reportingofficerto"></td>
+                </tr>
+                <tr>
+                  <td>ब) पुनर्विलोकन अधिकारी (Reviewing officer)</td>
+                  <td><input name="reviewingofficername" kendoTextBox formControlName="reviewingofficername"></td>
+                  <td><input name="reviewingofficerdesignation" kendoTextBox formControlName="reviewingofficerdesignation"></td>
+                  <td><input name="reviewingofficerfromate" kendoTextBox formControlName="reviewingofficerfromate"></td>
+                  <td><input name="reviewingofficerto" kendoTextBox formControlName="reviewingofficerto"></td>
+                </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <table class="mt-2">
+            <tr>8. प्रतिवेदन काळातील रजा आणि इतर अनुपस्थितीचा तपशील (Details of leave and absence due to other reasons during period under repost)</tr>
+            <tr>
+              <td>
+                <!-- <table class="est-table">
+                  <tr>
+                    <td rowspan="2"></td>
+                    <td colspan="2">कालावधी (Period)</td>
+                    <td rowspan="2">प्रकार (Type)</td>
+                    <td rowspan="2">शेरा (Remarks)</td>
+                </tr>
+                <tr>
+                    <td>From</td>
+                    <td>To</td>
+                </tr>
+                <tr>
+                  <td>अ) रजा (Leave)</td>
+                  <td><input name="leavefromdate" kendoTextBox formControlName="leavefromdate"></td>
+                  <td><input name="leavetodate" kendoTextBox formControlName="leavetodate"></td>
+                  <td><input name="leavetype" kendoTextBox formControlName="leavetype"></td>
+                  <td><input name="leaveremark" kendoTextBox formControlName="leaveremark"></td>
+                </tr>
+                <tr>
+                  <td>ब) इतर कारणे (विशद करा) जसे आस्थापना की, विनापरवानगी गैरहजेरी /फरार.(Other reasons (specify) such as absconding, unauthorized absence, etc)</td>
+                  <td><input name="otherreasonfromdate" kendoTextBox formControlName="otherreasonfromdate"></td>
+                  <td><input name="otherreasontodate" kendoTextBox formControlName="otherreasontodate"></td>
+                  <td><input name="otherreasonleavetype" kendoTextBox formControlName="otherreasonleavetype"></td>
+                  <td><input name="otherreasonremark" kendoTextBox formControlName="otherreasonremark"></td>
+                </tr>
+                </table> -->
+
+                <form [formGroup]="establishmentLeaveForm">
+                  <kendo-grid #grid1 [kendoGridTemplateEditing]="createNewLeaveDetail" [kendoGridBinding]="LeaveData"
+                      [filterable]="false">
+                      <ng-template kendoGridToolbarTemplate>
+                          <button kendoGridAddCommand type="button" (click)="addNewLeaveDetail()"> Add New
+                          </button>
+                      </ng-template>
+                      <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
+                          <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                              {{rowIndex+1}}
+                          </ng-template>
+                      </kendo-grid-column>
+                      <kendo-grid-column field="leavefromdate" title="From Date" [columnMenu]="false" [width]="150">
+                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                              {{dataItem.leavefromdate}}
+                          </ng-template>
+                          <ng-template kendoGridEditTemplate let-dataItem>
+                              <kendo-datepicker format="dd/MM/yyyy" formControlName="leavefromdate">
+                              </kendo-datepicker>
+                          </ng-template>
+                      </kendo-grid-column>
+                      <kendo-grid-column field="leavetodate" title="To Date">
+                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                              {{dataItem.leavetodate}}
+                          </ng-template>                               
+        
+                          <ng-template kendoGridEditTemplate let-dataItem>
+                            <kendo-datepicker format="dd/MM/yyyy" formControlName="leavetodate">
+                            </kendo-datepicker>
+                          </ng-template>
+                      </kendo-grid-column>
+                      <kendo-grid-column field="leavetype" title="Leave Type">
+                          <ng-template kendoGridToolbarTemplate let-dataItem="april">
+                              {{dataItem.leavetype}}
+                          </ng-template>
+                          <ng-template kendoGridEditTemplate let-dataItem>
+                              <kendo-textbox formControlName="leavetype">
+                              </kendo-textbox>
+                          </ng-template>
+                      </kendo-grid-column>
+                      <kendo-grid-column field="leaveremark" title="Remark">
+                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                              {{dataItem.leaveremark}}
+                          </ng-template>
+                          <ng-template kendoGridEditTemplate let-dataItem>
+                              <kendo-textbox formControlName="leaveremark">
+                              </kendo-textbox>
+                          </ng-template>
+                      </kendo-grid-column>
+                      
+                      <kendo-grid-command-column title="Action" [width]="200">
+                          <ng-template kendoGridCellTemplate let-dataItem="dataItem" let-isNew="isNewLeaveDetail" let-rowIndex="rowIndex">
+                              <button kendoButton (click)="saveLeaveData(dataItem, grid1)" *ngIf="rowIndex == -1 ? true : false">Save</button>
+                              <button kendoButton kendoGridEditCommand (click)="EditHandlerLeave(dataItem)"
+                              *ngIf="isEditLeave">Edit</button> 
+                              <button kendoButton kendoGridSaveCommand (click)="saveLeaveData(dataItem, grid1)"
+                              *ngIf="isUpdateLeave">Update</button> 
+                              <button kendoButton (click)="OnDeleteLeaveData(dataItem)">Remove</button>
+                          </ng-template>
+                      </kendo-grid-command-column>
+                  </kendo-grid>
+                </form>
+        
+              </td>
+            </tr>
+          </table>
+  
+       
+  
+          <table class="mt-2">
+            <tr>9. प्रतिवेदन काळात घेतलेल्या प्रशिक्षणाचा तपशील (Details of training undergone during period under report)</tr>
+            <tr>
+              <td>
+                <!-- <table class="est-table">
+                  <tr>
+                    <td rowspan="2"></td>
+                    <td colspan="2">कालावधी (Period)</td>
+                    <td rowspan="2">संस्था (Institute)</td>
+                    <td rowspan="2">विषय (Subject)</td>
+                </tr>
+                <tr>
+                    <td>From</td>
+                    <td>To</td>
+                </tr>
+                <tr>
+                  <td>अ) रजा (Leave)</td>
+                  <td><input name="trainingfromdate" kendoTextBox formControlName="trainingfromdate"></td>
+                  <td><input name="trainingtodate" kendoTextBox formControlName="trainingtodate"></td>
+                  <td><input name="traininginstitution" kendoTextBox formControlName="traininginstitution"></td>
+                  <td><input name="trainingsubject" kendoTextBox formControlName="trainingsubject"></td>
+                </tr>
+                </table> -->
+                <form [formGroup]="establishmentTrainingForm">
+                  <kendo-grid #grid1 [kendoGridTemplateEditing]="createNewTariningDetail" [kendoGridBinding]="TrainingData"
+                      [filterable]="false">
+                      <ng-template kendoGridToolbarTemplate>
+                          <button kendoGridAddCommand type="button" (click)="addNewTrainingDetail()"> Add New
+                          </button>
+                      </ng-template>
+                      <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
+                          <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                              {{rowIndex+1}}
+                          </ng-template>
+                      </kendo-grid-column>
+                      <kendo-grid-column field="trainingfromdate" title="From Date" [columnMenu]="false" [width]="150">
+                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                              {{dataItem.trainingfromdate}}
+                          </ng-template>
+                          <ng-template kendoGridEditTemplate let-dataItem>
+                              <kendo-datepicker format="dd/MM/yyyy" formControlName="trainingfromdate">
+                              </kendo-datepicker>
+                          </ng-template>
+                      </kendo-grid-column>
+                      <kendo-grid-column field="trainingtodate" title="To Date">
+                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                              {{dataItem.trainingtodate}}
+                          </ng-template>                               
+        
+                          <ng-template kendoGridEditTemplate let-dataItem>
+                            <kendo-datepicker format="dd/MM/yyyy" formControlName="trainingtodate">
+                            </kendo-datepicker>
+                          </ng-template>
+                      </kendo-grid-column>
+                      <kendo-grid-column field="traininginstitution" title="Institution">
+                          <ng-template kendoGridToolbarTemplate let-dataItem="april">
+                              {{dataItem.traininginstitution}}
+                          </ng-template>
+                          <ng-template kendoGridEditTemplate let-dataItem>
+                              <kendo-textbox formControlName="traininginstitution">
+                              </kendo-textbox>
+                          </ng-template>
+                      </kendo-grid-column>
+                      <kendo-grid-column field="trainingsubject" title="Subject">
+                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                              {{dataItem.trainingsubject}}
+                          </ng-template>
+                          <ng-template kendoGridEditTemplate let-dataItem>
+                              <kendo-textbox formControlName="trainingsubject">
+                              </kendo-textbox>
+                          </ng-template>
+                      </kendo-grid-column>
+                      
+                      <kendo-grid-command-column title="Action" [width]="200">
+                          <ng-template kendoGridCellTemplate let-dataItem="dataItem" let-isNew="isNewLeaveDetail" let-rowIndex="rowIndex">
+                              <button kendoButton (click)="saveTrainingData(dataItem, grid1)" *ngIf="rowIndex == -1 ? true : false">Save</button>
+                              <button kendoButton kendoGridEditCommand (click)="EditHandlerTraining(dataItem)"
+                              *ngIf="isEditLeave">Edit</button> 
+                              <button kendoButton kendoGridSaveCommand (click)="saveTrainingData(dataItem, grid1)"
+                              *ngIf="isUpdateLeave">Update</button> 
+                              <button kendoButton (click)="OnDeleteTrainingData(dataItem)">Remove</button>
+                          </ng-template>
+                      </kendo-grid-command-column>
+                  </kendo-grid>
+                </form>
+              </td>
+            </tr>
+          </table>
+          <div class="row mt-2">
+            <label>10.मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केल्याचा दिनांक (Date of filing Assets and Liability statement of previous year to concerned authority.)</label>
+          </div>
+          <table class="mt-2 w-100">
+            <!-- <tr>10.मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केल्याचा दिनांक (Date of filing Assets and Liability statement of previous year to concerned authority.)</tr> -->
+            <tr class="d-flex">
+              <td class="w-25">
+                <kendo-label text="दिनांक (Date)" class="d-block mt-2 product_labelinput"><sup class="text-danger w-100">*</sup>
+                </kendo-label>
+              </td>
+              <td class="w-40">
+                <kendo-datepicker format="dd/MM/yyyy" formControlName="date">
+                </kendo-datepicker>
+              </td>
+            </tr>
+            <tr class="d-flex">
+              <td class="w-25">
+                <kendo-label text="ठिकाण (Place):-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+                </kendo-label>
+              </td>
+              <td class="w-40"><input name="place" kendoTextBox formControlName="place"></td>
+            </tr>
+          </table>
+            
+         
+            <!-- <tr class="float-end w-40">
+              <td>
+                <td class="text-center w-50">
+              </td>
+              
+            </tr>
+            <tr>
+              <td colspan="2">
+               
+              </td>
+            </tr> -->
+          
+      </tr>   
+      
+    </table>
+    <div class="float end">
+    <div class="row">
+      <input name="signature" kendoTextBox formControlName="signature" class="w-40">
+    </div>
+    <div class="row">
+      <kendo-label text="आस्थापना / संस्करि अणिकारी यांचे नाव, पदनाम व स्वाक्षरी
+      Name, Designation and signature of Establishment /Processing officer" class="float-end d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      </kendo-label>
+    </div>
+  </div>
+  </div>
+  <!-- <div class="row">
+    <div class=" mb-3">
+      <div class="w-100 d-flex">
+        <kendo-label text="प्रतिवेदन करावयाच्या शासकीय कर्मचाऱ्याचे नाव (Name of the Employee reported upon)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+        </kendo-label>
+        <div class="d-flex flex-column w-25 me-2">
+           <input name="employeename" kendoTextBox formControlName="employeename">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class=" mb-3">
+      <div class="w-100 d-flex">
+        <kendo-label text="संवर्ग (Cadre)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+        </kendo-label>
+        <div class="d-flex flex-column w-25 me-2">
+           <input name="cadre" kendoTextBox formControlName="cadre">
+        </div>
+      </div>
+    </div>
+  </div> -->
   </form>
 </div>

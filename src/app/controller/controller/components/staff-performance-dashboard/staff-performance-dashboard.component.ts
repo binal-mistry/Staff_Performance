@@ -8,11 +8,20 @@ import { SelectEvent } from '@progress/kendo-angular-layout';
 })
 export class StaffPerformanceDashboardComponent implements OnInit {
 
+  tabList: any[] = [
+    { name: "परिशिष्ठ-अ", id: 1 },
+    { name: "लक्षांक आणि साध्य", id: 2 },
+    { name: "परिशिष्ठ-ब", id: 3 },
+    { name: "परिशिष्ठ-क", id: 4 },
+    { name: "परिशिष्ठ-ड", id: 5 },
+  ];
+  activeChartTab: any = 1;
+
   constructor() { }
 
   ngOnInit() {
   }
   public onTabSelect(tabid: SelectEvent): void{
-debugger
+    this.activeChartTab = tabid;
   }
 }
