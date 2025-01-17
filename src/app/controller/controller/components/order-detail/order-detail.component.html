@@ -26,9 +26,9 @@
                         </kendo-grid-column>
                         <kendo-grid-column class="cursor-pointer text-center" title="View Detail" [width]="50">
                             <ng-template kendoGridCellTemplate let-dataItem>
-                                <button (click)="ViewDetails(dataItem.id)"> view
-                                    <i class="fa fa-eye fa-lg text-success" title="View Detail"></i>
-                                </button>
+                                <span (click)="ViewDetails(dataItem.id)">
+                                    <i  class="fa fa-eye fa-lg text-success" title="View Detail"></i>
+                                </span>
                                 <!-- need to configure font awesome for fa-eye-->
                                 <!-- <div (click)="ViewDetails(dataItem.userid)">
                                     <i class="fa fa-eye fa-lg text-success" title="View Detail"></i>

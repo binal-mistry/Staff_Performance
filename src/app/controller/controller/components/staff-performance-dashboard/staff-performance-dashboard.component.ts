@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SelectEvent } from '@progress/kendo-angular-layout';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-staff-performance-dashboard',
@@ -8,11 +9,15 @@ import { SelectEvent } from '@progress/kendo-angular-layout';
 })
 export class StaffPerformanceDashboardComponent implements OnInit {
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit() {
   }
   public onTabSelect(tabid: SelectEvent): void{
-debugger
+
+  }
+
+  public Back(){
+    this.router.navigate([`/controller/order-detail`]);
   }
 }

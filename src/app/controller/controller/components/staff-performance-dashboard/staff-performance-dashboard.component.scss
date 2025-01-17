@@ -18,3 +18,22 @@
         box-shadow: none;
     }
 } 
+
+.back-arrow-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #198754; /* Filled circle color */
+    border-radius: 50%; /* Makes it a circle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white; /* Icon color */
+    font-size: 20px; /* Icon size */
+    margin-right: 10px; /* Space between the icon and text */
+    font-weight: 300;
+  }
+  
+  .back-arrow-circle i {
+    margin: 0; /* Removes any margin around the icon */
+  }
+  
