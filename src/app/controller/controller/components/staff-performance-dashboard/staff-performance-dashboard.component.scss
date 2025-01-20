@@ -303,18 +303,18 @@
 }
 
 .nav-pills .nav-link {
-  color: white;
+  color: #056839;
   flex: 1 1 calc(14.28% - 10px); 
   margin: 0 7px; 
 }
 
 .active-tab {
-  background-color: darkred;
+  background-color: #ffc107;
   font-weight: 600;
 }
 
 .inactive-tab {
-  background-color: black;
+  background-color: white;
   font-weight: 500;
 }
 
@@ -345,8 +345,8 @@
 } 
 
 .back-arrow-circle {
-    width: 40px;
-    height: 40px;
+    width: 50px;
+    height: 50px;
     background-color: #198754; /* Filled circle color */
     border-radius: 50%; /* Makes it a circle */
     display: flex;
