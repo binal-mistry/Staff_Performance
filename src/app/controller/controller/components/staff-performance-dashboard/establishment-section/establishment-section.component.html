@@ -305,7 +305,6 @@
             <label>10.मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केल्याचा दिनांक (Date of filing Assets and Liability statement of previous year to concerned authority.)</label>
           </div>
           <table class="mt-2 w-100">
-            <!-- <tr>10.मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केल्याचा दिनांक (Date of filing Assets and Liability statement of previous year to concerned authority.)</tr> -->
             <tr class="d-flex">
               <td class="w-25">
                 <kendo-label text="दिनांक (Date)" class="d-block mt-2 product_labelinput"><sup class="text-danger w-100">*</sup>
@@ -324,55 +323,25 @@
               <td class="w-40"><input name="place" kendoTextBox formControlName="place"></td>
             </tr>
           </table>
-            
-         
-            <!-- <tr class="float-end w-40">
-              <td>
-                <td class="text-center w-50">
-              </td>
-              
-            </tr>
-            <tr>
-              <td colspan="2">
-               
-              </td>
-            </tr> -->
-          
       </tr>   
-      
     </table>
-    <div class="float end">
-    <div class="row">
-      <input name="signature" kendoTextBox formControlName="signature" class="w-40">
-    </div>
-    <div class="row">
-      <kendo-label text="आस्थापना / संस्करि अणिकारी यांचे नाव, पदनाम व स्वाक्षरी
-      Name, Designation and signature of Establishment /Processing officer" class="float-end d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-      </kendo-label>
-    </div>
-  </div>
-  </div>
-  <!-- <div class="row">
-    <div class=" mb-3">
-      <div class="w-100 d-flex">
-        <kendo-label text="प्रतिवेदन करावयाच्या शासकीय कर्मचाऱ्याचे नाव (Name of the Employee reported upon)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+    <div class="float-end mt-5">
+      <div class="text-center">
+        <input name="signature" kendoTextBox formControlName="signature" class="w-75">
+      </div>
+      <div class="row">
+        <kendo-label text="आस्थापना / संस्करि अणिकारी यांचे नाव, पदनाम व स्वाक्षरी
+        Name, Designation and signature of Establishment /Processing officer" class="float-end d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
         </kendo-label>
-        <div class="d-flex flex-column w-25 me-2">
-           <input name="employeename" kendoTextBox formControlName="employeename">
-        </div>
       </div>
     </div>
-  </div>
-  <div class="row">
-    <div class=" mb-3">
-      <div class="w-100 d-flex">
-        <kendo-label text="संवर्ग (Cadre)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-        </kendo-label>
-        <div class="d-flex flex-column w-25 me-2">
-           <input name="cadre" kendoTextBox formControlName="cadre">
-        </div>
+    <div class="row mt-3">
+      <div class="ms-auto text-center">
+        <button kendoButton themeColor="primary" class="agri-viewall me-2" (click)="SaveDraftDetail()" style="color: white;">Save As Draft</button>
+          <button kendoButton themeColor="primary" class="agri-viewall me-2" (click)="SubmitAndForwardDetail()" style="color: white;">Submit & Forward</button>
       </div>
     </div>
-  </div> -->
-  </form>
+    
+  </div>
+</form>
 </div>

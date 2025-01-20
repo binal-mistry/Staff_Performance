@@ -18,7 +18,8 @@ export class EstablishmentSectionComponent implements OnInit {
 
   ngOnInit() {
     this.buildEstablishmentSectionForm();
-    //this.buildLeaveForm();
+    this.buildLeaveForm();
+    this.buildTrainingForm();
   }
   buildEstablishmentSectionForm(){
     this.establishmentSectionForm = new FormGroup({
@@ -46,7 +47,7 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   buildLeaveForm(){
-    this.establishmentSectionForm = new FormGroup({
+    this.establishmentLeaveForm = new FormGroup({
     id: new FormControl(null, [Validators.required]),
     leavefromdate :new FormControl(null, [Validators.required]),
     leavetodate: new FormControl(null, [Validators.required]),
@@ -58,6 +59,15 @@ export class EstablishmentSectionComponent implements OnInit {
     otherreasonleavetype: new FormControl(null, [Validators.required]),
     otherreasonremark: new FormControl(null, [Validators.required])
   });
+  }
+  buildTrainingForm(){
+    this.establishmentTrainingForm = new FormGroup({
+      id: new FormControl(null, [Validators.required]),
+      trainingfromdate :new FormControl(null, [Validators.required]),
+      trainingtodate: new FormControl(null, [Validators.required]),
+      traininginstitution: new FormControl(null, [Validators.required]),
+      trainingsubject: new FormControl(null, [Validators.required])      
+    });
   }
   LeaveData: any = [];
 
@@ -105,5 +115,19 @@ export class EstablishmentSectionComponent implements OnInit {
   }
   OnDeleteTrainingData(data){
 
+  }
+  SubmitAndForwardDetail(){
+   
+  }
+  SaveDraftDetail(){
+
+  }
+  onTabSelect(event: any) {
+    
+    //  on load crop details  
+    
+
+   // }
+    //this.cropDetailsMapFlage = false;
   }
 }
