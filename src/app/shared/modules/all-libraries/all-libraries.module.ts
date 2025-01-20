@@ -22,6 +22,7 @@ import { PopupModule } from '@progress/kendo-angular-popup';
 import { TreeListModule } from '@progress/kendo-angular-treelist';
 import { LoginService } from 'src/app/core/services/login.service';
 import { OrderDetailsService } from 'src/app/core/services/order-details.service';
+import { TabStripModule } from '@progress/kendo-angular-layout';
 
 @NgModule({
   declarations: [],
@@ -87,7 +88,8 @@ import { OrderDetailsService } from 'src/app/core/services/order-details.service
     ColorPickerModule,
     FloatingLabelModule,
     TextBoxModule,
-    TreeListModule
+    TreeListModule,
+    TabStripModule
   ],
   providers: [
     LoginService,

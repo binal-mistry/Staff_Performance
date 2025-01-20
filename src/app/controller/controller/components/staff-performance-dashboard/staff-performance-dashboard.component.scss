@@ -303,18 +303,18 @@
 }
 
 .nav-pills .nav-link {
-  color: white;
+  color: #056839;
   flex: 1 1 calc(14.28% - 10px); 
   margin: 0 7px; 
 }
 
 .active-tab {
-  background-color: darkred;
+  background-color: #ffc107;
   font-weight: 600;
 }
 
 .inactive-tab {
-  background-color: black;
+  background-color: white;
   font-weight: 500;
 }
 
@@ -327,3 +327,38 @@
   cursor: pointer;
   text-decoration: underline;
 }
+:host ::ng-deep {
+    .k-tabstrip-items .k-link {
+        padding: 0.5rem 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    .k-tabstrip-top > .k-tabstrip-items-wrapper .k-item{
+        color: #333333;
+    }
+    .k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active {
+        font-weight: 400;
+    }
+    .k-tabstrip-items-wrapper .k-item:focus, .k-tabstrip-items-wrapper .k-item.k-focus{
+        box-shadow: none;
+    }
+} 
+
+.back-arrow-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #198754; /* Filled circle color */
+    border-radius: 50%; /* Makes it a circle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white; /* Icon color */
+    font-size: 20px; /* Icon size */
+    margin-right: 10px; /* Space between the icon and text */
+    font-weight: 300;
+  }
+  
+  .back-arrow-circle i {
+    margin: 0; /* Removes any margin around the icon */
+  }
+  

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SelectEvent } from '@progress/kendo-angular-layout';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-staff-performance-dashboard',
@@ -15,13 +16,18 @@ export class StaffPerformanceDashboardComponent implements OnInit {
     { name: "परिशिष्ठ-क", id: 4 },
     { name: "परिशिष्ठ-ड", id: 5 },
   ];
-  activeChartTab: any = 1;
+    activeChartTab: any = 1;
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit() {
   }
   public onTabSelect(tabid: SelectEvent): void{
     this.activeChartTab = tabid;
+
+  }
+
+  public Back(){
+    this.router.navigate([`/controller/order-detail`]);
   }
 }

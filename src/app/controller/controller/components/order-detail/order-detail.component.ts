@@ -64,6 +64,6 @@ export class OrderDetailComponent implements OnInit {
   ViewDetails(id:string){
     console.log("UserId",id)
     this.router.navigate([`/controller/staff-performance-dashboard`]);
-     //this.router.navigate([`/controller/cbo-dashboard/report/project-implementation/${id}`]);
+    // this.router.navigate([`/controller/staff-performance-dashboard/${id}`]);
   }
 }

@@ -80,7 +80,27 @@
                 </kendo-label>
               </td>
             </tr>
-          </table>       
+          </table>    
+          
+          <div class="">
+            <kendo-tabstrip>
+              <!-- Home Tab -->
+              <kendo-tabstrip-tab title="Home" [selected]="true">
+                <ng-template kendoTabContent>
+                  <p>Welcome to the Home tab.</p>
+                </ng-template>
+              </kendo-tabstrip-tab>
+          
+              <!-- Profile Tab -->
+              <kendo-tabstrip-tab title="Profile">
+                <ng-template kendoTabContent>
+                  <p>This is the Profile tab.</p>
+                </ng-template>
+              </kendo-tabstrip-tab>
+              
+            </kendo-tabstrip>
+          </div>
+
           <table>
             <tr>
               <td>
