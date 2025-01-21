@@ -9,6 +9,7 @@ import { AppraisalReportComponent } from './appraisal-report/appraisal-report.co
 import { ReportingOfficerSectionComponent } from './reporting-officer-section/reporting-officer-section.component';
 import { ReviewingOfficerSectionComponent } from './reviewing-officer-section/reviewing-officer-section.component';
 import { SelfAppraisalComponent } from './self-appraisal/self-appraisal.component';
+import { StaffPerformanceDashboardService } from './staff-performace-dashboard.service';
 
 @NgModule({
     declarations: [
@@ -24,6 +25,9 @@ import { SelfAppraisalComponent } from './self-appraisal/self-appraisal.componen
         AllLibrariesModule,
         StaffPerformanceDashboardRoutingModule,
         GridModule
+    ],
+    providers: [
+        StaffPerformanceDashboardService
     ]
 })
 export class StaffPerformanceDashboardModule { }

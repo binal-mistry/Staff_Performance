@@ -17,3 +17,19 @@ export class TrainingDetail{
     public traininginstitution: any;
     public trainingsubject: any;
 }
+
+export class ReportingOfficerDetail{
+    public id: any;
+    public reportingofficername: any;
+    public reportingofficerdesignation: any;
+    public reportingofficerfromate: any;
+    public reportingofficerto: any;
+}
+
+export class ReviewingOfficerDetail{
+    public id: any;
+    public reviewingofficername: any;
+    public reviewingofficerdesignation: any;
+    public reviewingofficerfromate: any;
+    public reviewingofficerto: any;
+}
