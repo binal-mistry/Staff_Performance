@@ -14,6 +14,10 @@ export class StaffPerformanceDashboardService {
 
   private reportingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReportingOfficerDetail';
   private dropdownData: string = environment.StaffPerformanceUrl + 'Establishment/GetDropDownList';
+  private saveEstablishmentUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveEstablishmentSectionDetail';
+  private getEstablishmentDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentSectionDetail';
+  private getEstablishmentLeaveDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentLeaveDetail';
+  private getEstablishmentTrainingDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentTrainingDetail';
 
   GetReportingOfficerDetail(data: RoleLocationModel){
     const body = JSON.stringify(data);
@@ -41,5 +45,56 @@ export class StaffPerformanceDashboardService {
     // return 0;
     return this.http.post(this.dropdownData, body, { headers: header.headers })
   }
+  getEstablishmentDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.getEstablishmentDetailUrl, body, { headers: header.headers })
+  }
+  
+  saveEstablishmentDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.saveEstablishmentUrl, body, { headers: header.headers })
+  }
 
+  getEstablishmentLeaveDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.getEstablishmentLeaveDetailUrl, body, { headers: header.headers })
+  }
+  
+
+  getEstablishmentTrainingDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.getEstablishmentTrainingDetailUrl, body, { headers: header.headers })
+  }
 }

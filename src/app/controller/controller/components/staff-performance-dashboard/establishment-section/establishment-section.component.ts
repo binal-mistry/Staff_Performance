@@ -32,6 +32,9 @@ export class EstablishmentSectionComponent implements OnInit {
 
   OfficerData: any;
   reportingOfficerName: any;
+  defaultItem: any = "Select";
+  userid: any;
+  roleid: any;
 
   isNewReportingOfficerDetail: boolean = false;
   isNewReviewingOfficerDetail: boolean = false;
@@ -42,11 +45,13 @@ export class EstablishmentSectionComponent implements OnInit {
   
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
-    private staffPerformanceDashboardService : StaffPerformanceDashboardService) { }
+    private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
+      this.userid = this.loginService.currentUserSubject.value.id;
+      this.roleid = this.loginService.currentUserSubject.value.role_id;
+    }
 
   ngOnInit() {
     this.OfficerData = history.state.data;
-    debugger
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
@@ -55,15 +60,17 @@ export class EstablishmentSectionComponent implements OnInit {
     this.getReportingOfficerDetail();
     this.getLeaveType();
     this.getInstituteList();
+    this.getEstablishmentDetail();
   }
   buildEstablishmentSectionForm(){
     this.establishmentSectionForm = new FormGroup({
+      id: new FormControl(null),
       aprraisalfromdate: new FormControl(null, Validators.required),
       aprraisaltodate: new FormControl(null, [Validators.required]),
       employeename: new FormControl(null, [Validators.required]),
       cadre: new FormControl(null, [Validators.required]),
       birthdate: new FormControl(null, [Validators.required]),
-      responsiblepersonname: new FormControl(null, [Validators.required]),
+     // responsiblepersonname: new FormControl(null, [Validators.required]),
       presentpost: new FormControl(null, [Validators.required]),
       appointmentdate: new FormControl(null, [Validators.required]),
       administrativeoffice: new FormControl(null),
@@ -84,10 +91,11 @@ export class EstablishmentSectionComponent implements OnInit {
   buildLeaveForm(){
     this.establishmentLeaveForm = new FormGroup({
     id: new FormControl(null),
-    leavefromdate :new FormControl(null, [Validators.required]),
-    leavetodate: new FormControl(null, [Validators.required]),
-    leavetype: new FormControl(null, [Validators.required]),
-    leaveremark: new FormControl(null, [Validators.required]),
+    leavefromdate :new FormControl(null),
+    leavetodate: new FormControl(null),
+    leavetype: new FormControl(null),
+    leavename: new FormControl(null),
+    leaveremark: new FormControl(null),
     //otherreason: new FormControl(null, [Validators.required]),
     otherreasonfromdate: new FormControl(null),
     otherreasontodate: new FormControl(null),
@@ -98,10 +106,11 @@ export class EstablishmentSectionComponent implements OnInit {
   buildTrainingForm(){
     this.establishmentTrainingForm = new FormGroup({
       id: new FormControl(null),
-      trainingfromdate :new FormControl(null, [Validators.required]),
-      trainingtodate: new FormControl(null, [Validators.required]),
-      traininginstitution: new FormControl(null, [Validators.required]),
-      trainingsubject: new FormControl(null, [Validators.required])      
+      trainingfromdate :new FormControl(null),
+      trainingtodate: new FormControl(null),
+      traininginstitution: new FormControl(null),
+      institutename: new FormControl(null),
+      trainingsubject: new FormControl(null)      
     });
   }
 
@@ -204,7 +213,6 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   saveLeaveData(data, grid3: GridComponent){
-    debugger
     if (this.establishmentLeaveForm.valid) {
       if(this.establishmentLeaveForm.value.id == null){
       var LeaveObj = {
@@ -217,6 +225,7 @@ export class EstablishmentSectionComponent implements OnInit {
         otherreasonleavetype: this.establishmentLeaveForm.value.otherreasonleavetype,
         leaveremark: this.establishmentLeaveForm.value.leaveremark,
         otherreasonremark: this.establishmentLeaveForm.value.otherreasonremark,
+        leavename : this.LeaveDataLst.find(x=>x.id == this.establishmentLeaveForm.value.leavetype).name,
         isactive: true
       }
       this.LeaveData.push(LeaveObj);
@@ -260,7 +269,7 @@ export class EstablishmentSectionComponent implements OnInit {
 
   addNewTrainingDetail(){
     this.isNewTrainingDetail = true;
-    this.establishmentLeaveForm.reset();
+    this.establishmentTrainingForm.reset();
   }
 
   saveTrainingData(data, grid4: GridComponent){
@@ -271,7 +280,8 @@ export class EstablishmentSectionComponent implements OnInit {
         trainingfromdate: this.establishmentTrainingForm.value.trainingfromdate,
         trainingtodate: this.establishmentTrainingForm.value.trainingtodate,
         traininginstitution: this.establishmentTrainingForm.value.traininginstitution,
-        trainingsubject: this.establishmentTrainingForm.value.trainingsubject,       
+        trainingsubject: this.establishmentTrainingForm.value.trainingsubject, 
+        institutename: this.InstituteDataLst.find(x=>x.id == this.establishmentTrainingForm.value.traininginstitution).name,      
         isactive: true
       }
       this.TrainingData.push(TrainingObj);
@@ -310,16 +320,96 @@ export class EstablishmentSectionComponent implements OnInit {
       this.toastr.success("Training Detail Deleted successfully", 'Success');
     }
   }
+
+  getEstablishmentDetail(){
+    let obj={
+     // userid: this.userid,
+      employeeid: this.OfficerData.id
+     }
+     this.staffPerformanceDashboardService.getEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          var establishmentDetail = JSON.parse(result.Data);
+          this.establishmentSectionForm.patchValue({
+            id: establishmentDetail[0].id,
+            aprraisalfromdate: new Date(establishmentDetail[0].aprraisalfromdate),
+            aprraisaltodate: new Date(establishmentDetail[0].aprraisaltodate),
+            employeename: establishmentDetail[0].employeename,
+            cadre: establishmentDetail[0].cadre,
+            birthdate: new Date(establishmentDetail[0].birthdate),
+            presentpost: establishmentDetail[0].presentpost,
+            appointmentdate: new Date(establishmentDetail[0].appointmentdate),
+            administrativeoffice: establishmentDetail[0].administrativeoffice,
+            reportingofficername: establishmentDetail[0].reportingofficername,
+            reportingofficerdesignation: establishmentDetail[0].reportingofficerdesignation,
+            reportingofficerfromate: new Date(establishmentDetail[0].reportingofficerfromate),
+            reportingofficerto: new Date(establishmentDetail[0].reportingofficerto),
+            reviewingofficername: establishmentDetail[0].reviewingofficername,
+            reviewingofficerdesignation: establishmentDetail[0].reviewingofficerdesignation,
+            reviewingofficerfromate: new Date(establishmentDetail[0].reviewingofficerfromate),
+            reviewingofficerto: new Date(establishmentDetail[0].reviewingofficerto),
+            date: new Date(establishmentDetail[0].date),
+            place: establishmentDetail[0].place,
+            signature: establishmentDetail[0].signature
+          });
+
+          var leaveObj = {
+            employeeid: establishmentDetail[0].id            
+          }
+          this.staffPerformanceDashboardService.getEstablishmentLeaveDetail(leaveObj).pipe(first()).subscribe((result: any) => {
+            if (result) {
+              if (JSON.parse(result.Data).length > 0) {
+                this.LeaveData = JSON.parse(result.Data);
+
+              this.establishmentLeaveForm.patchValue({
+                otherreasonfromdate: new Date(this.LeaveData[0].otherreasonfromdate),
+                otherreasontodate: new Date(this.LeaveData[0].otherreasontodate),
+                otherreasonleavetype: this.LeaveData[0].otherreasonleavetype,
+                otherreasonremark: this.LeaveData[0].otherreasonremark
+           });
+
+              }
+            }
+          });
+
+          this.staffPerformanceDashboardService.getEstablishmentTrainingDetail(leaveObj).pipe(first()).subscribe((result: any) => {
+            if (result) {
+              if (JSON.parse(result.Data).length > 0) {
+                this.TrainingData = JSON.parse(result.Data);
+              }
+            }
+          });
+        }
+      }
+    });
+  }
   SubmitAndForwardDetail(){
-   debugger
-     console.log(this.establishmentSectionForm);
-     console.log(this.establishmentTrainingForm);
-     console.log(this.establishmentLeaveForm);
-     console.log(this.reportingOfficerForm);
-     console.log(this.reviewingOfficerForm);
+   
+ 
   }
   SaveDraftDetail(){
-
+    if(this.establishmentSectionForm.value.id > 0){
+      this.LeaveData.forEach(element => {
+          element.otherreasonfromdate = this.establishmentLeaveForm.value.otherreasonfromdate,
+          element.otherreasontodate = this.establishmentLeaveForm.value.otherreasontodate,
+          element.otherreasonleavetype = this.establishmentLeaveForm.value.otherreasonleavetype,
+          element.otherreasonremark = this.establishmentLeaveForm.value.otherreasonremark         
+      });
+    }
+     let obj={
+      EstablishmentSectionDataObj: this.establishmentSectionForm.value,
+      EstablishnemtTrainingObj:  this.TrainingData, //this.establishmentTrainingForm.value,
+      EstablishnemtLeaveObj: this.LeaveData,// this.establishmentLeaveForm.value
+      userid: this.userid,
+      employeeid: this.OfficerData.id
+     }
+     this.staffPerformanceDashboardService.saveEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (result.Data[0].flag == '1') {
+          this.toastr.success("Establishment Detail Save Successfully","Success");
+        }
+      }
+    });
   }
   onOfficerTabSelect(event: any) {
     
