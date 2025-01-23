@@ -67,8 +67,9 @@
                 </kendo-label>
               </td>
               <td>
-                <kendo-datepicker format="dd/MM/yyyy" formControlName="appointmentdate">
-                </kendo-datepicker>
+                <!-- <kendo-datepicker format="dd/MM/yyyy" formControlName="appointmentdate">
+                </kendo-datepicker> -->
+                <input name="appointmentdate" kendoTextBox formControlName="appointmentdate" [readOnly]="true"/>
               </td>
             </tr>
             <tr class="mt-2">
@@ -76,7 +77,14 @@
                 <kendo-label text="6. प्रशासकीय विभाग / कार्यालय (Administrative Department / office)" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
                 </kendo-label>
               </td>
-              <td><input name="administrativeoffice" kendoTextBox formControlName="administrativeoffice"></td>
+              <td class="d-flex">
+                <!-- <input name="administrativeoffice" kendoTextBox formControlName="administrativeoffice"> -->
+                <kendo-label text="Department Of Agriculture" class="d-block mt-2  k-button p-2 me-2"><sup class="text-danger">*</sup>
+                </kendo-label>
+                <kendo-dropdownlist class="mt-2"  formControlName="agriculturedepartment"  [data]="AgricultureDeptList" textField="department" valueField="id"
+                                [valuePrimitive]="true">
+                                </kendo-dropdownlist>
+              </td>
             </tr>
             <tr class="mt-2">
               <td>

@@ -29,6 +29,7 @@ export class EstablishmentSectionComponent implements OnInit {
   ReviewingOfficerData: any = [];
   LeaveDataLst: any =[];
   InstituteDataLst: any =[];
+  AgricultureDeptList: any = [];
 
   OfficerData: any;
   reportingOfficerName: any;
@@ -60,6 +61,7 @@ export class EstablishmentSectionComponent implements OnInit {
     this.getReportingOfficerDetail();
     this.getLeaveType();
     this.getInstituteList();
+    this.getAgricultureDepartmentList();
     this.getEstablishmentDetail();
   }
   buildEstablishmentSectionForm(){
@@ -68,11 +70,12 @@ export class EstablishmentSectionComponent implements OnInit {
       aprraisalfromdate: new FormControl(null, Validators.required),
       aprraisaltodate: new FormControl(null, [Validators.required]),
       employeename: new FormControl(null, [Validators.required]),
-      cadre: new FormControl(null, [Validators.required]),
+      cadre: new FormControl("Class-C", [Validators.required]),
       birthdate: new FormControl(null, [Validators.required]),
      // responsiblepersonname: new FormControl(null, [Validators.required]),
       presentpost: new FormControl(null, [Validators.required]),
-      appointmentdate: new FormControl(null, [Validators.required]),
+      appointmentdate: new FormControl(this.OfficerData?.designation, [Validators.required]),
+      agriculturedepartment: new FormControl(null, [Validators.required]),
       administrativeoffice: new FormControl(null),
       reportingofficername: new FormControl(null, [Validators.required]),
       reportingofficerdesignation: new FormControl(null, [Validators.required]),
@@ -176,6 +179,19 @@ export class EstablishmentSectionComponent implements OnInit {
       if (result) {
         if (JSON.parse(result.Data).length > 0) {
           this.InstituteDataLst = JSON.parse(result.Data);
+        }
+      }
+    });
+  }
+
+  getAgricultureDepartmentList(){
+    let obj={
+      chk: 4
+    }
+    this.staffPerformanceDashboardService.GetDropDownData(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          this.AgricultureDeptList = JSON.parse(result.Data);
         }
       }
     });
@@ -338,7 +354,7 @@ export class EstablishmentSectionComponent implements OnInit {
             cadre: establishmentDetail[0].cadre,
             birthdate: new Date(establishmentDetail[0].birthdate),
             presentpost: establishmentDetail[0].presentpost,
-            appointmentdate: new Date(establishmentDetail[0].appointmentdate),
+            appointmentdate: this.OfficerData?.designation,// establishmentDetail[0].appointmentdate,
             administrativeoffice: establishmentDetail[0].administrativeoffice,
             reportingofficername: establishmentDetail[0].reportingofficername,
             reportingofficerdesignation: establishmentDetail[0].reportingofficerdesignation,
@@ -350,7 +366,8 @@ export class EstablishmentSectionComponent implements OnInit {
             reviewingofficerto: new Date(establishmentDetail[0].reviewingofficerto),
             date: new Date(establishmentDetail[0].date),
             place: establishmentDetail[0].place,
-            signature: establishmentDetail[0].signature
+            signature: establishmentDetail[0].signature,
+            agriculturedepartment: establishmentDetail[0].agriculturedepartment
           });
 
           var leaveObj = {
