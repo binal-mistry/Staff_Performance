@@ -17,10 +17,11 @@ export class StaffPerformanceDashboardComponent implements OnInit {
     { name: "परिशिष्ठ-ड", id: 5 },
   ];
     activeChartTab: any = 1;
-
+    SelectedOfficerData: any;
   constructor(private router: Router) { }
 
   ngOnInit() {
+    this.SelectedOfficerData = history.state.data;
   }
   public onTabSelect(tabid: SelectEvent): void{
     this.activeChartTab = tabid;
