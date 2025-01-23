@@ -294,7 +294,7 @@ span.k-button-icon.k-icon.k-i-eye {
 
     .k-grid-header, .k-grid-footer{
         color: #fff;
-        background-color: #25c074;
+        // background-color: #25c074;
     }
 }
 
@@ -639,10 +639,8 @@ kendo-label>.k-label {
         background-color: #fdc344;
         border: 1px solid #d3a646;
       }
-  
-      tr:nth-child(1) th:nth-child(1) {
-        background-color: #fdd784;
-      }
+   
+     
     }
   
     tbody {
@@ -653,10 +651,17 @@ kendo-label>.k-label {
         background-color: #fff0d0;
         border: 1px solid #d3a646;
       }
-  
+      button {
+        background-color: #ffaf00;
+        color: #fff;
+        font-weight: bold;
+    }
       input {
         background-color: #fff;
       }
     }
   }
-  
+  .k-grid .k-grid-header, .k-grid .k-grid-footer tr.k-footer-template {
+    background-color: #fff0d0;
+    color: #000;
+}

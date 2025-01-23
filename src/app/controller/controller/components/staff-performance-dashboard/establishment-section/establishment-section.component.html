@@ -109,300 +109,314 @@
       </tr>
     </tbody>
   </table>
-  <table class="mt-2">
-    <tr>8. प्रतिवेदन काळातील रजा आणि इतर अनुपस्थितीचा तपशील (Details of leave and absence due to other reasons during period under repost)</tr>
-    <tr>
-      <td>
-        <!-- <table class="est-table">
-          <tr>
-            <td rowspan="2"></td>
-            <td colspan="2">कालावधी (Period)</td>
-            <td rowspan="2">प्रकार (Type)</td>
-            <td rowspan="2">शेरा (Remarks)</td>
-        </tr>
-        <tr>
-            <td>From</td>
-            <td>To</td>
-        </tr>
-        <tr>
-          <td>अ) रजा (Leave)</td>
-          <td><input name="leavefromdate" kendoTextBox formControlName="leavefromdate"></td>
-          <td><input name="leavetodate" kendoTextBox formControlName="leavetodate"></td>
-          <td><input name="leavetype" kendoTextBox formControlName="leavetype"></td>
-          <td><input name="leaveremark" kendoTextBox formControlName="leaveremark"></td>
-        </tr>
-        <tr>
-          <td>ब) इतर कारणे (विशद करा) जसे आस्थापना की, विनापरवानगी गैरहजेरी /फरार.(Other reasons (specify) such as absconding, unauthorized absence, etc)</td>
-          <td><input name="otherreasonfromdate" kendoTextBox formControlName="otherreasonfromdate"></td>
-          <td><input name="otherreasontodate" kendoTextBox formControlName="otherreasontodate"></td>
-          <td><input name="otherreasonleavetype" kendoTextBox formControlName="otherreasonleavetype"></td>
-          <td><input name="otherreasonremark" kendoTextBox formControlName="otherreasonremark"></td>
-        </tr>
-        </table> -->
-        <div class="">
-          <form [formGroup]="establishmentLeaveForm">
-            <kendo-grid #grid3 [kendoGridTemplateEditing]="createNewLeaveDetail" [kendoGridBinding]="LeaveData"
-                [filterable]="false">
-                <ng-template kendoGridToolbarTemplate>
-                    <button kendoGridAddCommand type="button" (click)="addNewLeaveDetail()"> Add New
-                    </button>
+  <div class="form-group mt-2 d-flex justify-content-between">
+    <label for="reportingofficers" class="d-block mt-2 product_labelinput">
+      8. प्रतिवेदन काळातील रजा आणि इतर अनुपस्थितीचा तपशील (Details of leave and absence due to other reasons during period under repost)
+    </label>
+  </div>
+
+  <table class="mt-2 customtables">
+<thead>
+  <tr>
+    <th>
+      <form [formGroup]="establishmentLeaveForm">
+        <kendo-grid #grid3 [kendoGridTemplateEditing]="createNewLeaveDetail" [kendoGridBinding]="LeaveData"
+            [filterable]="false">
+            <ng-template kendoGridToolbarTemplate>
+                <button kendoGridAddCommand type="button" (click)="addNewLeaveDetail()"> Add New
+                </button>
+            </ng-template>
+            <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
+                <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                    {{rowIndex+1}}
                 </ng-template>
-                <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
-                    <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
-                        {{rowIndex+1}}
-                    </ng-template>
-                </kendo-grid-column>
-                <kendo-grid-column title="" [width]="150" [columnMenu]="false">
-                  <ng-template kendoGridCellTemplate>
-                    अ) रजा (Leave)
-                  </ng-template>
-                  <ng-template kendoGridFooterTemplate>
-                    ब) इतर कारणे (विशद करा) जसे की, विनापरवानगी गैरहजेरी / फरार.(Other reasons (specify) such as absconding, unauthorized absence, etc.)
-                  </ng-template>
-              </kendo-grid-column>
-                <kendo-grid-column field="leavefromdate" title="From Date" [columnMenu]="false" [width]="150">
-                    <ng-template kendoGridCellTemplate let-dataItem="dataItem">
-                         {{dataItem.leavefromdate | date:'dd-MM-yyyy'}}
-                    </ng-template>
-                    <ng-template kendoGridEditTemplate let-dataItem>
-                        <kendo-datepicker format="dd/MM/yyyy" formControlName="leavefromdate">
-                        </kendo-datepicker>
-                    </ng-template>
-                    <ng-template kendoGridFooterTemplate let-dataItem>
-                      <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasonfromdate">
-                      </kendo-datepicker>
-                  </ng-template>
-                </kendo-grid-column>
-                <kendo-grid-column field="leavetodate" title="To Date">
-                    <ng-template kendoGridCellTemplate let-dataItem="dataItem">
-                        {{dataItem.leavetodate | date:'dd-MM-yyyy'}}
-                    </ng-template>                               
-  
-                    <ng-template kendoGridEditTemplate let-dataItem [width]="100">
-                      <kendo-datepicker format="dd/MM/yyyy" formControlName="leavetodate">
-                      </kendo-datepicker>
-                    </ng-template>
-                    <ng-template kendoGridFooterTemplate let-dataItem>
-                        <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasontodate">
-                        </kendo-datepicker>
-                    </ng-template>
-                    
-                </kendo-grid-column>
-                <kendo-grid-column field="leavename" title="Leave Type">
-                    <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
-                        {{dataItem.leavename}}
-                    </ng-template>
-                    <ng-template kendoGridEditTemplate let-dataItem>
-                        <kendo-dropdownlist  formControlName="leavetype"  [data]="LeaveDataLst" textField="name" valueField="id"
-                        [valuePrimitive]="true">
-                        </kendo-dropdownlist>
-                    </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column title="" [width]="150" [columnMenu]="false">
+              <ng-template kendoGridCellTemplate>
+                अ) रजा (Leave)
+              </ng-template>
+              <ng-template kendoGridFooterTemplate class="newtableclass">
+                ब) इतर कारणे (विशद करा) जसे की, विनापरवानगी गैरहजेरी / फरार.(Other reasons (specify) such as absconding, unauthorized absence, etc.)
+              </ng-template>
+          </kendo-grid-column>
+            <kendo-grid-column field="leavefromdate" title="From Date" [columnMenu]="false" [width]="150">
+                <ng-template kendoGridCellTemplate let-dataItem="dataItem">
+                     {{dataItem.leavefromdate | date:'dd-MM-yyyy'}}
+                </ng-template>
+                <ng-template kendoGridEditTemplate let-dataItem>
+                    <kendo-datepicker format="dd/MM/yyyy" formControlName="leavefromdate">
+                    </kendo-datepicker>
+                </ng-template>
+                <ng-template kendoGridFooterTemplate let-dataItem>
+                  <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasonfromdate">
+                  </kendo-datepicker>
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="leavetodate" title="To Date">
+                <ng-template kendoGridCellTemplate let-dataItem="dataItem">
+                    {{dataItem.leavetodate | date:'dd-MM-yyyy'}}
+                </ng-template>                               
 
-                    <ng-template kendoGridFooterTemplate let-dataItem>
-                      <kendo-textbox formControlName="otherreasonleavetype">
-                      </kendo-textbox>
-
-                      <!-- <kendo-dropdownlist  formControlName="otherreasonleavetype" defaultItem="Select" [data]="LeaveDataLst" textField="name" valueField="id"
-                        [valuePrimitive]="true">
-                        </kendo-dropdownlist> -->
-                  </ng-template>
-                </kendo-grid-column>
-                <kendo-grid-column field="leaveremark" title="Remark">
-                    <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
-                        {{dataItem.leaveremark}}
-                    </ng-template>
-
-                    <ng-template kendoGridEditTemplate let-dataItem>
-                      <kendo-textbox formControlName="leaveremark">
-                      </kendo-textbox>
-                  </ng-template>
-                    <ng-template kendoGridFooterTemplate let-dataItem>
-                        <kendo-textbox formControlName="otherreasonremark">
-                        </kendo-textbox>
-                    </ng-template>
-                </kendo-grid-column>
-
-               
+                <ng-template kendoGridEditTemplate let-dataItem [width]="100">
+                  <kendo-datepicker format="dd/MM/yyyy" formControlName="leavetodate">
+                  </kendo-datepicker>
+                </ng-template>
+                <ng-template kendoGridFooterTemplate let-dataItem>
+                    <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasontodate">
+                    </kendo-datepicker>
+                </ng-template>
                 
-                <kendo-grid-command-column title="Action" [width]="200">
-                    <ng-template kendoGridCellTemplate let-dataItem="dataItem" let-isNew="isNewLeaveDetail" let-rowIndex="rowIndex">
-                        <button kendoButton (click)="saveLeaveData(dataItem, grid3)" *ngIf="rowIndex == -1 ? true : false">Save</button>
-                        <button kendoButton kendoGridEditCommand (click)="EditHandlerLeave(dataItem)"
-                        *ngIf="isEditLeave">Edit</button> 
-                        <button kendoButton kendoGridSaveCommand (click)="saveLeaveData(dataItem, grid3)"
-                        *ngIf="isUpdateLeave">Update</button> 
-                        <button kendoButton (click)="OnDeleteLeaveData(dataItem)">Remove</button>
-                    </ng-template>
-                </kendo-grid-command-column>
-            </kendo-grid>
-          </form>
-          <!-- <kendo-tabstrip (tabSelect)="onLeaveTabSelect($event)">
+            </kendo-grid-column>
+            <kendo-grid-column field="leavename" title="Leave Type">
+                <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                    {{dataItem.leavename}}
+                </ng-template>
+                <ng-template kendoGridEditTemplate let-dataItem>
+                    <kendo-dropdownlist  formControlName="leavetype"  [data]="LeaveDataLst" textField="name" valueField="id"
+                    [valuePrimitive]="true">
+                    </kendo-dropdownlist>
+                </ng-template>
+
+                <ng-template kendoGridFooterTemplate let-dataItem>
+                  <kendo-textbox formControlName="otherreasonleavetype">
+                  </kendo-textbox>
+
+                  <!-- <kendo-dropdownlist  formControlName="otherreasonleavetype" defaultItem="Select" [data]="LeaveDataLst" textField="name" valueField="id"
+                    [valuePrimitive]="true">
+                    </kendo-dropdownlist> -->
+              </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="leaveremark" title="Remark">
+                <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                    {{dataItem.leaveremark}}
+                </ng-template>
+
+                <ng-template kendoGridEditTemplate let-dataItem>
+                  <kendo-textbox formControlName="leaveremark">
+                  </kendo-textbox>
+              </ng-template>
+                <ng-template kendoGridFooterTemplate let-dataItem>
+                    <kendo-textbox formControlName="otherreasonremark">
+                    </kendo-textbox>
+                </ng-template>
+            </kendo-grid-column>
+
+           
             
-            <kendo-tabstrip-tab title="Leave" [selected]="true">
-              <ng-template kendoTabContent>
-                <form [formGroup]="establishmentLeaveForm">
-                  <kendo-grid #grid3 [kendoGridTemplateEditing]="createNewLeaveDetail" [kendoGridBinding]="LeaveData"
-                      [filterable]="false">
-                      <ng-template kendoGridToolbarTemplate>
-                          <button kendoGridAddCommand type="button" (click)="addNewLeaveDetail()"> Add New
-                          </button>
-                      </ng-template>
-                      <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
-                          <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
-                              {{rowIndex+1}}
-                          </ng-template>
-                      </kendo-grid-column>
-                      <kendo-grid-column title="" [width]="150" [columnMenu]="false">
-                        <ng-template kendoGridCellTemplate>
-                          अ) रजा (Leave)
-                        </ng-template>
-                        <ng-template kendoGridFooterTemplate>
-                          ब) इतर कारणे (विशद करा) जसे की, विनापरवानगी गैरहजेरी / फरार.(Other reasons (specify) such as absconding, unauthorized absence, etc.)
+            <kendo-grid-command-column title="Action" [width]="200">
+                <ng-template kendoGridCellTemplate let-dataItem="dataItem" let-isNew="isNewLeaveDetail" let-rowIndex="rowIndex">
+                    <button kendoButton (click)="saveLeaveData(dataItem, grid3)" *ngIf="rowIndex == -1 ? true : false">Save</button>
+                    <button kendoButton kendoGridEditCommand (click)="EditHandlerLeave(dataItem)"
+                    *ngIf="isEditLeave">Edit</button> 
+                    <button kendoButton kendoGridSaveCommand (click)="saveLeaveData(dataItem, grid3)"
+                    *ngIf="isUpdateLeave">Update</button> 
+                    <button kendoButton (click)="OnDeleteLeaveData(dataItem)">Remove</button>
+                </ng-template>
+            </kendo-grid-command-column>
+        </kendo-grid>
+      </form>
+    </th>
+  </tr>
+</thead>
+ <tbody>
+  <tr>
+    <td>
+      <!-- <table class="est-table">
+        <tr>
+          <td rowspan="2"></td>
+          <td colspan="2">कालावधी (Period)</td>
+          <td rowspan="2">प्रकार (Type)</td>
+          <td rowspan="2">शेरा (Remarks)</td>
+      </tr>
+      <tr>
+          <td>From</td>
+          <td>To</td>
+      </tr>
+      <tr>
+        <td>अ) रजा (Leave)</td>
+        <td><input name="leavefromdate" kendoTextBox formControlName="leavefromdate"></td>
+        <td><input name="leavetodate" kendoTextBox formControlName="leavetodate"></td>
+        <td><input name="leavetype" kendoTextBox formControlName="leavetype"></td>
+        <td><input name="leaveremark" kendoTextBox formControlName="leaveremark"></td>
+      </tr>
+      <tr>
+        <td>ब) इतर कारणे (विशद करा) जसे आस्थापना की, विनापरवानगी गैरहजेरी /फरार.(Other reasons (specify) such as absconding, unauthorized absence, etc)</td>
+        <td><input name="otherreasonfromdate" kendoTextBox formControlName="otherreasonfromdate"></td>
+        <td><input name="otherreasontodate" kendoTextBox formControlName="otherreasontodate"></td>
+        <td><input name="otherreasonleavetype" kendoTextBox formControlName="otherreasonleavetype"></td>
+        <td><input name="otherreasonremark" kendoTextBox formControlName="otherreasonremark"></td>
+      </tr>
+      </table> -->
+      <div class="">
+      
+        <!-- <kendo-tabstrip (tabSelect)="onLeaveTabSelect($event)">
+          
+          <kendo-tabstrip-tab title="Leave" [selected]="true">
+            <ng-template kendoTabContent>
+              <form [formGroup]="establishmentLeaveForm">
+                <kendo-grid #grid3 [kendoGridTemplateEditing]="createNewLeaveDetail" [kendoGridBinding]="LeaveData"
+                    [filterable]="false">
+                    <ng-template kendoGridToolbarTemplate>
+                        <button kendoGridAddCommand type="button" (click)="addNewLeaveDetail()"> Add New
+                        </button>
+                    </ng-template>
+                    <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
+                        <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                            {{rowIndex+1}}
                         </ng-template>
                     </kendo-grid-column>
-                      <kendo-grid-column field="leavefromdate" title="From Date" [columnMenu]="false" [width]="150">
-                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
-                              {{dataItem.leavefromdate}}
-                          </ng-template>
-                          <ng-template kendoGridEditTemplate let-dataItem>
-                              <kendo-datepicker format="dd/MM/yyyy" formControlName="leavefromdate">
-                              </kendo-datepicker>
-                          </ng-template>
-                          <ng-template kendoGridFooterTemplate let-dataItem>
+                    <kendo-grid-column title="" [width]="150" [columnMenu]="false">
+                      <ng-template kendoGridCellTemplate>
+                        अ) रजा (Leave)
+                      </ng-template>
+                      <ng-template kendoGridFooterTemplate>
+                        ब) इतर कारणे (विशद करा) जसे की, विनापरवानगी गैरहजेरी / फरार.(Other reasons (specify) such as absconding, unauthorized absence, etc.)
+                      </ng-template>
+                  </kendo-grid-column>
+                    <kendo-grid-column field="leavefromdate" title="From Date" [columnMenu]="false" [width]="150">
+                        <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                            {{dataItem.leavefromdate}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem>
+                            <kendo-datepicker format="dd/MM/yyyy" formControlName="leavefromdate">
+                            </kendo-datepicker>
+                        </ng-template>
+                        <ng-template kendoGridFooterTemplate let-dataItem>
+                          <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasonfromdate">
+                          </kendo-datepicker>
+                      </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="leavetodate" title="To Date">
+                        <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                            {{dataItem.leavetodate}}
+                        </ng-template>                               
+      
+                        <ng-template kendoGridEditTemplate let-dataItem>
+                          <kendo-datepicker format="dd/MM/yyyy" formControlName="leavetodate">
+                          </kendo-datepicker>
+                        </ng-template>
+                        <ng-template kendoGridFooterTemplate let-dataItem>
+                            <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasontodate">
+                            </kendo-datepicker>
+                        </ng-template>
+                        
+                    </kendo-grid-column>
+                    <kendo-grid-column field="leavetype" title="Leave Type">
+                        <ng-template kendoGridToolbarTemplate let-dataItem="april">
+                            {{dataItem.leavetype}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem>
+                            <kendo-textbox formControlName="leavetype">
+                            </kendo-textbox>
+                        </ng-template>
+
+                        <ng-template kendoGridFooterTemplate let-dataItem>
+                          <kendo-textbox formControlName="otherreasonleavetype">
+                          </kendo-textbox>
+                      </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="leaveremark" title="Remark">
+                        <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                            {{dataItem.leaveremark}}
+                        </ng-template>
+                        <ng-template kendoGridFooterTemplate let-dataItem>
+                            <kendo-textbox formControlName="leaveremark">
+                            </kendo-textbox>
+                        </ng-template>
+                    </kendo-grid-column>
+
+                   
+                    
+                    <kendo-grid-command-column title="Action" [width]="200">
+                        <ng-template kendoGridCellTemplate let-dataItem="dataItem" let-isNew="isNewLeaveDetail" let-rowIndex="rowIndex">
+                            <button kendoButton (click)="saveLeaveData(dataItem, grid3)" *ngIf="rowIndex == -1 ? true : false">Save</button>
+                            <button kendoButton kendoGridEditCommand (click)="EditHandlerLeave(dataItem)"
+                            *ngIf="isEditLeave">Edit</button> 
+                            <button kendoButton kendoGridSaveCommand (click)="saveLeaveData(dataItem, grid3)"
+                            *ngIf="isUpdateLeave">Update</button> 
+                            <button kendoButton (click)="OnDeleteLeaveData(dataItem)">Remove</button>
+                        </ng-template>
+                    </kendo-grid-command-column>
+                </kendo-grid>
+              </form>
+            </ng-template>
+          </kendo-tabstrip-tab>
+      
+         
+          <kendo-tabstrip-tab title="Other Leave">
+            <ng-template kendoTabContent>
+              <form [formGroup]="establishmentLeaveForm">
+                <kendo-grid #grid3 [kendoGridTemplateEditing]="createNewLeaveDetail" [kendoGridBinding]="LeaveData"
+                    [filterable]="false">
+                    <ng-template kendoGridToolbarTemplate>
+                        <button kendoGridAddCommand type="button" (click)="addNewLeaveDetail()"> Add New
+                        </button>
+                    </ng-template>
+                    <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
+                        <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
+                            {{rowIndex+1}}
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="otherreasonfromdate" title="From Date" [columnMenu]="false" [width]="150">
+                        <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                            {{dataItem.otherreasonfromdate}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem>
                             <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasonfromdate">
                             </kendo-datepicker>
                         </ng-template>
-                      </kendo-grid-column>
-                      <kendo-grid-column field="leavetodate" title="To Date">
-                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
-                              {{dataItem.leavetodate}}
-                          </ng-template>                               
-        
-                          <ng-template kendoGridEditTemplate let-dataItem>
-                            <kendo-datepicker format="dd/MM/yyyy" formControlName="leavetodate">
-                            </kendo-datepicker>
-                          </ng-template>
-                          <ng-template kendoGridFooterTemplate let-dataItem>
-                              <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasontodate">
-                              </kendo-datepicker>
-                          </ng-template>
-                          
-                      </kendo-grid-column>
-                      <kendo-grid-column field="leavetype" title="Leave Type">
-                          <ng-template kendoGridToolbarTemplate let-dataItem="april">
-                              {{dataItem.leavetype}}
-                          </ng-template>
-                          <ng-template kendoGridEditTemplate let-dataItem>
-                              <kendo-textbox formControlName="leavetype">
-                              </kendo-textbox>
-                          </ng-template>
-
-                          <ng-template kendoGridFooterTemplate let-dataItem>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="otherreasontodate" title="To Date">
+                        <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                            {{dataItem.otherreasontodate}}
+                        </ng-template>                               
+      
+                        <ng-template kendoGridEditTemplate let-dataItem>
+                          <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasontodate">
+                          </kendo-datepicker>
+                        </ng-template>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="otherreasonleavetype" title="Leave Type">
+                        <ng-template kendoGridToolbarTemplate let-dataItem="april">
+                            {{dataItem.otherreasonleavetype}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem>
                             <kendo-textbox formControlName="otherreasonleavetype">
                             </kendo-textbox>
                         </ng-template>
-                      </kendo-grid-column>
-                      <kendo-grid-column field="leaveremark" title="Remark">
-                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
-                              {{dataItem.leaveremark}}
-                          </ng-template>
-                          <ng-template kendoGridFooterTemplate let-dataItem>
-                              <kendo-textbox formControlName="leaveremark">
-                              </kendo-textbox>
-                          </ng-template>
-                      </kendo-grid-column>
+                    </kendo-grid-column>
+                    <kendo-grid-column field="otherreasonremark" title="Remark">
+                        <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
+                            {{dataItem.otherreasonremark}}
+                        </ng-template>
+                        <ng-template kendoGridEditTemplate let-dataItem>
+                            <kendo-textbox formControlName="otherreasonremark">
+                            </kendo-textbox>
+                        </ng-template>
+                    </kendo-grid-column>
+                    
+                    <kendo-grid-command-column title="Action" [width]="200">
+                        <ng-template kendoGridCellTemplate let-dataItem="dataItem" let-isNew="isNewLeaveDetail" let-rowIndex="rowIndex">
+                            <button kendoButton (click)="saveLeaveData(dataItem, grid3)" *ngIf="rowIndex == -1 ? true : false">Save</button>
+                            <button kendoButton kendoGridEditCommand (click)="EditHandlerLeave(dataItem)"
+                            *ngIf="isEditLeave">Edit</button> 
+                            <button kendoButton kendoGridSaveCommand (click)="saveLeaveData(dataItem, grid3)"
+                            *ngIf="isUpdateLeave">Update</button> 
+                            <button kendoButton (click)="OnDeleteLeaveData(dataItem)">Remove</button>
+                        </ng-template>
+                    </kendo-grid-command-column>
+                </kendo-grid>
+              </form>
+            </ng-template>
+          </kendo-tabstrip-tab>
+          
+        </kendo-tabstrip> -->
+      </div>
+   
 
-                     
-                      
-                      <kendo-grid-command-column title="Action" [width]="200">
-                          <ng-template kendoGridCellTemplate let-dataItem="dataItem" let-isNew="isNewLeaveDetail" let-rowIndex="rowIndex">
-                              <button kendoButton (click)="saveLeaveData(dataItem, grid3)" *ngIf="rowIndex == -1 ? true : false">Save</button>
-                              <button kendoButton kendoGridEditCommand (click)="EditHandlerLeave(dataItem)"
-                              *ngIf="isEditLeave">Edit</button> 
-                              <button kendoButton kendoGridSaveCommand (click)="saveLeaveData(dataItem, grid3)"
-                              *ngIf="isUpdateLeave">Update</button> 
-                              <button kendoButton (click)="OnDeleteLeaveData(dataItem)">Remove</button>
-                          </ng-template>
-                      </kendo-grid-command-column>
-                  </kendo-grid>
-                </form>
-              </ng-template>
-            </kendo-tabstrip-tab>
-        
-           
-            <kendo-tabstrip-tab title="Other Leave">
-              <ng-template kendoTabContent>
-                <form [formGroup]="establishmentLeaveForm">
-                  <kendo-grid #grid3 [kendoGridTemplateEditing]="createNewLeaveDetail" [kendoGridBinding]="LeaveData"
-                      [filterable]="false">
-                      <ng-template kendoGridToolbarTemplate>
-                          <button kendoGridAddCommand type="button" (click)="addNewLeaveDetail()"> Add New
-                          </button>
-                      </ng-template>
-                      <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
-                          <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
-                              {{rowIndex+1}}
-                          </ng-template>
-                      </kendo-grid-column>
-                      <kendo-grid-column field="otherreasonfromdate" title="From Date" [columnMenu]="false" [width]="150">
-                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
-                              {{dataItem.otherreasonfromdate}}
-                          </ng-template>
-                          <ng-template kendoGridEditTemplate let-dataItem>
-                              <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasonfromdate">
-                              </kendo-datepicker>
-                          </ng-template>
-                      </kendo-grid-column>
-                      <kendo-grid-column field="otherreasontodate" title="To Date">
-                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
-                              {{dataItem.otherreasontodate}}
-                          </ng-template>                               
-        
-                          <ng-template kendoGridEditTemplate let-dataItem>
-                            <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasontodate">
-                            </kendo-datepicker>
-                          </ng-template>
-                      </kendo-grid-column>
-                      <kendo-grid-column field="otherreasonleavetype" title="Leave Type">
-                          <ng-template kendoGridToolbarTemplate let-dataItem="april">
-                              {{dataItem.otherreasonleavetype}}
-                          </ng-template>
-                          <ng-template kendoGridEditTemplate let-dataItem>
-                              <kendo-textbox formControlName="otherreasonleavetype">
-                              </kendo-textbox>
-                          </ng-template>
-                      </kendo-grid-column>
-                      <kendo-grid-column field="otherreasonremark" title="Remark">
-                          <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
-                              {{dataItem.otherreasonremark}}
-                          </ng-template>
-                          <ng-template kendoGridEditTemplate let-dataItem>
-                              <kendo-textbox formControlName="otherreasonremark">
-                              </kendo-textbox>
-                          </ng-template>
-                      </kendo-grid-column>
-                      
-                      <kendo-grid-command-column title="Action" [width]="200">
-                          <ng-template kendoGridCellTemplate let-dataItem="dataItem" let-isNew="isNewLeaveDetail" let-rowIndex="rowIndex">
-                              <button kendoButton (click)="saveLeaveData(dataItem, grid3)" *ngIf="rowIndex == -1 ? true : false">Save</button>
-                              <button kendoButton kendoGridEditCommand (click)="EditHandlerLeave(dataItem)"
-                              *ngIf="isEditLeave">Edit</button> 
-                              <button kendoButton kendoGridSaveCommand (click)="saveLeaveData(dataItem, grid3)"
-                              *ngIf="isUpdateLeave">Update</button> 
-                              <button kendoButton (click)="OnDeleteLeaveData(dataItem)">Remove</button>
-                          </ng-template>
-                      </kendo-grid-command-column>
-                  </kendo-grid>
-                </form>
-              </ng-template>
-            </kendo-tabstrip-tab>
-            
-          </kendo-tabstrip> -->
-        </div>
-     
-
-      </td>
-    </tr>
+    </td>
+  </tr>
+ </tbody>
   </table>
     <table>
       <tr>
@@ -550,9 +564,12 @@
    
   
        
-  
-          <table class="mt-2">
-            <tr>9. प्रतिवेदन काळात घेतलेल्या प्रशिक्षणाचा तपशील (Details of training undergone during period under report)</tr>
+          <div class="form-group mt-2 d-flex justify-content-between">
+            <label for="reportingofficers" class="d-block mt-2 product_labelinput">
+              9. प्रतिवेदन काळात घेतलेल्या प्रशिक्षणाचा तपशील (Details of training undergone during period under report)
+            </label>
+          </div>
+          <table class="mt-2 customtables">
             <tr>
               <td>
                 <!-- <table class="est-table">
@@ -642,47 +659,41 @@
               </td>
             </tr>
           </table>
-          <div class="row mt-2">
+          <div class="mt-2">
             <label>10.मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केल्याचा दिनांक (Date of filing Assets and Liability statement of previous year to concerned authority.)</label>
           </div>
-          <table class="mt-2 w-100">
-            <tr class="d-flex">
-              <td class="w-25">
-                <kendo-label text="दिनांक (Date)" class="d-block mt-2 product_labelinput"><sup class="text-danger w-100">*</sup>
-                </kendo-label>
-              </td>
-              <td class="w-40">
-                <kendo-datepicker format="dd/MM/yyyy" formControlName="date">
-                </kendo-datepicker>
-              </td>
-            </tr>
-            <tr class="d-flex">
-              <td class="w-25">
-                <kendo-label text="ठिकाण (Place):-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-                </kendo-label>
-              </td>
-              <td class="w-40"><input name="place" kendoTextBox formControlName="place"></td>
-            </tr>
-          </table>
-          <div class="float-end mt-5">
-            <div class="text-center">
-              <input name="signature" kendoTextBox formControlName="signature" class="w-75">
-            </div>
-            <div class="row">
-              <kendo-label text="आस्थापना / संस्करि अणिकारी यांचे नाव, पदनाम व स्वाक्षरी
-              Name, Designation and signature of Establishment /Processing officer" class="float-end d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-              </kendo-label>
-            </div>
+          <div class="form-group mt-2 d-flex gap-2 w-50">
+            <label for="date" class="product_labelinput w-50">
+              दिनांक (Date):-<sup class="text-danger">*</sup>
+            </label>&nbsp;
+            <kendo-datepicker format="dd/MM/yyyy" class="form-control"   formControlName="date">
+            </kendo-datepicker>
           </div>
+
+         <div class="d-flex justify-content-between mt-2">
+          <div class="form-group d-flex gap-2 w-50">
+            <label for="place" class="product_labelinput w-50">
+              ठिकाण (Place):-<sup class="text-danger">*</sup>
+            </label>
+            <input name="place" class="form-control" style="margin-left: 16px;" doTextBox formControlName="place">
+          </div>
+
+          <div class="pull-right w-25">
+            <input name="signature" kendoTextBox formControlName="signature">
+            <kendo-label class="mt-2 product_labelinput">आस्थापना / संस्करि अणिकारी यांचे नाव, पदनाम व स्वाक्षरी
+              Name, Designation and signature of Establishment /Processing officer<sup class="text-danger">*</sup>
+            </kendo-label>
+        <div class="mt-3">
+          <button kendoButton class="me-2 btn-outline" (click)="SaveDraftDetail()" style="color: white;">Save As Draft</button>
+          <button kendoButton themeColor="success" class="me-2 " (click)="SubmitAndForwardDetail()" style="color: white;">Submit & Forward</button>
+        </div>
+           </div>
+         </div>
+
       </tr>   
     </table>
 
-  <div class="float-end mt-3">
-    <!-- <div class="ms-auto text-center"> -->
-      <button kendoButton themeColor="primary" class="agri-viewall me-2 background-color: #056839;" (click)="SaveDraftDetail()" style="color: white;">Save As Draft</button>
-        <button kendoButton themeColor="primary" class="agri-viewall me-2 background-color: #056839;" (click)="SubmitAndForwardDetail()" style="color: white;">Submit & Forward</button>
-    <!-- </div> -->
-  </div></div>
+</div>
 
 </form>
 </div>
