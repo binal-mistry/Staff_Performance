@@ -4,127 +4,53 @@
   </div>
 </div>
 <div class="content">
-  <div class="content-box">
-    <!-- <div class="detail-box">
-      <div class="head mb-3"> -->
-    <div class="bg-tabstrip">
-<!-- <kendo-tabstrip (tabSelect)="onTabSelect($event)" >
-                <kendo-tabstrip-tab title="परिशिष्ठ-अ" [selected]="true">
-                 
-                    <ng-template kendoTabContent>
-                      hello tab1
-                        <div class="content">
-                          hello tab1
-                           <app-establishment-section></app-establishment-section>
-                        </div>
-                    </ng-template>
-                </kendo-tabstrip-tab>
-
-
-                <kendo-tabstrip-tab title="लक्षांक आणि साध्य" >
-                  <ng-template kendoTabContent>
-                      <div class="content pt-0">
-                        <app-appraisal-report></app-appraisal-report>
-                      </div>
-                  </ng-template>
-              </kendo-tabstrip-tab>
-
-                <kendo-tabstrip-tab title="परिशिष्ठ-ब" >
-                  <ng-template kendoTabContent>
-                      <div class="content pt-0">
-                        <app-self-appraisal></app-self-appraisal>
-                      </div>
-                  </ng-template>
-              </kendo-tabstrip-tab>
-
-              <kendo-tabstrip-tab title="परिशिष्ठ-क" >
-                <ng-template kendoTabContent>
-                    <div class="content pt-0">
-                      <app-reporting-officer-section></app-reporting-officer-section>
-                    </div>
-                </ng-template>
-            </kendo-tabstrip-tab>
-
-            <kendo-tabstrip-tab title="परिशिष्ठ-ड" >
-              <ng-template kendoTabContent>
-                  <div class="content pt-0">
-                    <app-reviewing-officer-section></app-reviewing-officer-section>
-                  </div>
-              </ng-template>
-          </kendo-tabstrip-tab>
-
-            </kendo-tabstrip> -->
-
-      <div class="bg-white border p-2 chart-card">
-
-
-        <div class="d-flex">
-          <div class="mx-auto d-flex align-items-center">
-            <div class="back-arrow-circle ms-auto" (click)="Back()">
-              <i class="fa fa-arrow-left"></i>
-            </div>
-            <div class="row py-2 d-flex " style="margin: 0px 32px;">
-              <ul class="nav nav-pills my-3 border rounded-pill py-2 px-1 bg-success">
-                <li class="nav-item" *ngFor="let tab of tabList; let i = index">
-                  <a class="nav-link rounded-pill" style="width: 180px;text-align: center;"
-                    [ngClass]="{'active-tab': activeChartTab === tab.id, 'inactive-tab': activeChartTab !== tab.id}"
-                    (click)="onTabSelect(tab.id)">
-                    {{ tab.name }}
-                  </a>
-                </li>
-              </ul>
+  <div class="d-flex">
+    <div class="mx-auto d-flex align-items-center">
+      <div class="back-arrow-circle ms-auto" (click)="Back()">
+        <i class="fa fa-arrow-left"></i>
+      </div>
+      <div class="row py-2 d-flex " style="margin: 0px 32px;">
+        <ul class="nav nav-pills my-3 border rounded-pill py-2 px-1 bg-success">
+          <li class="nav-item" *ngFor="let tab of tabList; let i = index">
+            <a class="nav-link rounded-pill" style="width: 180px;text-align: center;"
+              [ngClass]="{'active-tab': activeChartTab === tab.id, 'inactive-tab': activeChartTab !== tab.id}"
+              (click)="onTabSelect(tab.id)">
+              {{ tab.name }}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="activeChartTab == 1" >
+    <div class="container">
+      <app-establishment-section></app-establishment-section>
+    </div>
+  </div>
+  <div *ngIf="activeChartTab == 2">
+    <div class="row ">
+      <div class="col-12 d-flex title py-2">
+        <div class="w-100">
+          <div class="ms-5 gx-2">
+            <div class="ms-auto">
+              <app-appraisal-report></app-appraisal-report>
             </div>
           </div>
-        </div>
-        <div *ngIf="activeChartTab == 1">
-          <div class="row ">
-            <div class="col-12 d-flex title py-2">
-              <div class="w-100">
-                <div class="ms-5 gx-2">
-                  <div class="ms-auto">
-                    <app-establishment-section></app-establishment-section>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div *ngIf="activeChartTab == 2">
-          <div class="row ">
-            <div class="col-12 d-flex title py-2">
-              <div class="w-100">
-                <div class="ms-5 gx-2">
-                  <div class="ms-auto">
-                    <app-appraisal-report></app-appraisal-report>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div *ngIf="activeChartTab == 3">
-          <div class="row ">
-            <div class="col-12 d-flex title py-2">
-              <div class="w-100">
-                <div class="gx-2">
-                  <div class="ms-auto">
-                    <app-self-appraisal [SelectedOfficerData]="SelectedOfficerData"></app-self-appraisal>
-                    <!-- <button class="btn icon_btn p-0" (click)="toggleChartExpansion($event)"><img src="../../../../assets/images/expan_img.png"></button> -->
-                  </div>
-
-                </div>
-              </div>
-              <div class="ms-auto text-end">
-                <!-- <button type="submit" class="btn btn-dark ms-2">Expand</button> -->
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </div>
-    <!-- </div>
-    </div> -->
   </div>
+
+  <div *ngIf="activeChartTab == 3">
+    <div class="container">
+        <app-self-appraisal [SelectedOfficerData]="SelectedOfficerData"></app-self-appraisal>
+    </div>
+  </div>
+
+  <div *ngIf="activeChartTab == 5">
+    <div class="container">
+        <app-reviewing-officer-section [SelectedOfficerData]="SelectedOfficerData"></app-reviewing-officer-section>
+    </div>
+  </div>
+  
 </div>

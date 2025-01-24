@@ -21,6 +21,9 @@ export class StaffPerformanceDashboardService {
 
   private getSelfAppraisalDetailUrl: string = environment.StaffPerformanceUrl + 'SelfAppraisalReport/GetSelfAppraisalReportDetail';
   private saveSelfAppraisalReportDetailUrl: string = environment.StaffPerformanceUrl + 'SelfAppraisalReport/SaveAppraisalReportDetail';
+  
+  private getReviewingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'ReviewingOfficer/GetReviewingOfficerDetail';
+  private saveReviewingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'ReviewingOfficer/SaveReviewingOfficerDetail';
 
   GetReportingOfficerDetail(data: RoleLocationModel){
     const body = JSON.stringify(data);
@@ -127,4 +130,29 @@ export class StaffPerformanceDashboardService {
     return this.http.post(this.getSelfAppraisalDetailUrl, body, { headers: header.headers })
   }
 
+  saveReviewingOfficerDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.saveReviewingOfficerDetailUrl, body, { headers: header.headers })
+  }
+
+  getReviewingOfficerDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.getReviewingOfficerDetailUrl, body, { headers: header.headers })
+  }
 }

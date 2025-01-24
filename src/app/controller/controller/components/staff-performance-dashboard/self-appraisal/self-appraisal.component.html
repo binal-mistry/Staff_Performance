@@ -1,101 +1,96 @@
-<div class="w-100 grid-heightbox">
-  <div class="text-center fs-4  fw-bold text-success">स्वयंमूल्यनिर्धारण अहवाल</div>
-  <div class="text-center fs-4  fw-bold text-success">(Self-Appraisal Report)</div>
-  <div class="text-center mt-3 fs-5 fw-bold">भाग-2 (Section-2)</div>
-</div>
-<div class="row" style="padding: 0px 103px;">
+<div class="mt-0 pt-0">
+  <div class="mb-4 fw-bold">
+    <div class="text-center" style="color: darkgreen;">स्वयंमूल्यनिर्धारण अहवाल</div>
+    <div class="text-center mt-2" style="color: darkgreen;">(Self-Appraisal Report)</div>
+    <div class="text-center mt-2">भाग-2 (Section-2)</div>
+  </div>
   <form [formGroup]="selfAppraisalReportForm">
-  <div class="w-100">
-    <kendo-label text="1. धारण केलेल्या पदावरून करणे अपेक्षित असलेल्या कामाचे थोडक्यात विवरण (Brief description of tasks
-    required to be performed while holding the post.) (50 शब्द) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-    </kendo-label>
-    <div class="d-flex flex-column me-2">
-      <textarea kendoTextArea class="w-100" formControlName="taskdescription"
-      oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
-    </div>
-    
-  </div>
-  <div class="w-100">
-    <kendo-label text=" 2. वार्षिक / प्रतिवेदनाच्या कालावधी करिता नेमून दिलेल्या कामाची उद्दीष्टे (असल्यास)
-    (Allocated Tasks (if any) for the year or period reported upon) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-    </kendo-label>
-    <div class="d-flex flex-column me-2">
-      <textarea kendoTextArea class="w-100" formControlName="taskallocateperiod"
-      oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
-    </div>
-    
-  </div>
-  <div class="w-100">
-    <kendo-label text="3. वर्षभरात / सदर कालावधीत पार पाडलेल्या 4-5 महत्वाच्या व उल्लेखनीय कामांचे संक्षिप्त वर्णन
-    (List 4-5 important and noteworthy works done during the period) (100 शब्दात) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-    </kendo-label>
-    <div class="d-flex flex-column me-2">
-      <textarea kendoTextArea class="w-100" formControlName="importantworkperiod"
-      oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
-    </div>
-    
-  </div>
-  <div class="w-100">
-    <kendo-label text="4. जे उद्दीष्टे पूर्ण होऊ शकली नाहीत, त्याकरीता आलेल्या अडचणी (Difficulties faced in not achieving
-    certain targets) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-    </kendo-label>
-    <div class="d-flex flex-column me-2">
-      <textarea kendoTextArea class="w-100" formControlName="difficultiesfaced"
-      oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
-    </div>
-    
-  </div>
-  <div class="w-100">
-    <kendo-label text="5.कार्यक्षमता वाढविण्याकरीता स्वत:स आवश्यक वाटते असे प्रशिक्षणाचे क्षेत्र (Mention areas of required
-    training which you feel necessary for higher efficiency) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-    </kendo-label>
-    <div class="d-flex flex-column me-2">
-      <textarea kendoTextArea class="w-100" formControlName="areaofrequiredtraining"
-      oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
-    </div>
-    
-  </div>
-  <div class="w-100">
-    <kendo-label text="6. मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केले आहे
-    काय ?, सादर केले असल्यास दिनांक (Whether Assets and Liability statement of previous year,
-    submitted to concerned authority?- Yes / No, Date of submission, if submitted) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-    </kendo-label>
-    <div class="d-flex flex-column me-2">
-      <textarea kendoTextArea class="w-100" formControlName="assetsliabilitystatement"
-      oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
-    </div>    
-  </div>
-  <div class="w-100 d-flex mt-5">
-    <kendo-label text="ठिकाण (Place) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
-    </kendo-label>
-    <div class="d-flex flex-column me-2 mt-2">
-      <input name="place" kendoTextBox formControlName="place">
-    </div>    
-  </div>
-  <div class="w-100 d-flex mt-2">
-    <kendo-label text="दिनांक (Date) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger w-100">*</sup>
-    </kendo-label>
-    <div class="d-flex flex-column me-2 mt-2">
-      <kendo-datepicker format="dd/MM/yyyy" formControlName="date">
-      </kendo-datepicker>
-    </div>    
-  </div>
-  <div class="float-end mt-5">
-    <div class="text-end">
-      <input name="signature" kendoTextBox  class="w-50" formControlName="signature">
-    </div>
-    <div>
-      <kendo-label text="अणिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम
-      Signature, Name and Designation of officer/ employee" class="float-end d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+  <div class="bg-white p-4 rounded-3" >
+    <div class="form-group w-100">
+      <kendo-label text="1. धारण केलेल्या पदावरून करणे अपेक्षित असलेल्या कामाचे थोडक्यात विवरण (Brief description of tasks
+      required to be performed while holding the post.) (50 शब्द) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
       </kendo-label>
+      <div class="d-flex flex-column me-2">
+        <textarea kendoTextArea class="w-100" formControlName="taskdescription"
+        oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+      </div>
     </div>
+    <div class="form-group w-100">
+      <kendo-label text=" 2. वार्षिक / प्रतिवेदनाच्या कालावधी करिता नेमून दिलेल्या कामाची उद्दीष्टे (असल्यास)
+      (Allocated Tasks (if any) for the year or period reported upon) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      </kendo-label>
+      <div class="d-flex flex-column me-2">
+        <textarea kendoTextArea class="w-100" formControlName="taskallocateperiod"
+        oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+      </div>
+      
+    </div>
+    <div class="form-group w-100">
+      <kendo-label text="3. वर्षभरात / सदर कालावधीत पार पाडलेल्या 4-5 महत्वाच्या व उल्लेखनीय कामांचे संक्षिप्त वर्णन
+      (List 4-5 important and noteworthy works done during the period) (100 शब्दात) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      </kendo-label>
+      <div class="d-flex flex-column me-2">
+        <textarea kendoTextArea class="w-100" formControlName="importantworkperiod"
+        oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+      </div>
+      
+    </div>
+    <div class="form-group w-100">
+      <kendo-label text="4. जे उद्दीष्टे पूर्ण होऊ शकली नाहीत, त्याकरीता आलेल्या अडचणी (Difficulties faced in not achieving
+      certain targets) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      </kendo-label>
+      <div class="d-flex flex-column me-2">
+        <textarea kendoTextArea class="w-100" formControlName="difficultiesfaced"
+        oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+      </div>
+      
+    </div>
+    <div class="form-group w-100">
+      <kendo-label text="5.कार्यक्षमता वाढविण्याकरीता स्वत:स आवश्यक वाटते असे प्रशिक्षणाचे क्षेत्र (Mention areas of required
+      training which you feel necessary for higher efficiency) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      </kendo-label>
+      <div class="d-flex flex-column me-2">
+        <textarea kendoTextArea class="w-100" formControlName="areaofrequiredtraining"
+        oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+      </div>
+      
+    </div>
+    <div class="form-group w-100">
+      <kendo-label class="d-block mt-2 product_labelinput">6. मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केले आहे
+        काय ?, सादर केले असल्यास दिनांक (Whether Assets and Liability statement of previous year,
+        submitted to concerned authority?- Yes / No, Date of submission, if submitted) :-<sup class="text-danger">*</sup>
+      </kendo-label>
+      <div class="d-flex flex-column me-2">
+        <textarea kendoTextArea class="w-100" formControlName="assetsliabilitystatement"
+        oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+      </div>    
+    </div>
+    <div class="form-group mt-2 d-flex gap-2 w-50">
+      <kendo-label text="ठिकाण (Place) :-" class="mt-2 product_labelinput w-50" style="margin-left: 16px;"><sup class="text-danger">*</sup>
+      </kendo-label>
+        <input name="place" kendoTextBox class="form-control" formControlName="place">
+    </div>
+    <div class="d-flex justify-content-between mt-2">
+      <div class="form-group d-flex gap-2 w-50">
+        <kendo-label text="दिनांक (Date) :-" class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;"><sup class="text-danger w-100">*</sup>
+        </kendo-label>
+        <!-- <div class="d-flex flex-column me-2 mt-2"> -->
+          <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="date">
+          </kendo-datepicker>
+        <!-- </div>     -->
+      </div>
+      <div class="pull-right w-35">
+          <input name="signature" kendoTextBox  formControlName="signature">
+          <kendo-label class="mt-2 product_labelinput">अणिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम
+            Signature, Name and Designation of officer/ employee
+          </kendo-label>
+          <div class="mt-3">
+              <button kendoButton  class="me-2 btn-outline" style="color: white;" (click)="RevertSelfAppraisalReportDetail()">Revert Back</button>
+              <button kendoButton  class="me-2 btn-outline" style="color: white;"  (click)="SaveDraftDetail()" >Save As Draft</button>
+              <button kendoButton themeColor="success" class="me-2" (click)="forwardSelfAppraisalReportData()" style="color: white;">Submit & Forward</button>
+          </div>
+      </div>
+    </div>  
   </div>
 </form>
-<div class="float-end mt-3">
-  <!-- <div class="ms-auto text-center"> -->
-    <button kendoButton themeColor="primary" class="agri-viewall me-2 background-color: #056839;" (click)="RevertSelfAppraisalReportDetail()" style="color: white;">Revert Back</button>
-    <button kendoButton themeColor="primary" class="agri-viewall me-2 background-color: #056839;" (click)="SaveDraftDetail()" style="color: white;">Save As Draft</button>
-    <button kendoButton themeColor="primary" class="agri-viewall me-2 background-color: #056839;" (click)="forwardSelfAppraisalReportData()" style="color: white;">Submit & Forward</button>
-  <!-- </div> -->
-</div>
 </div>

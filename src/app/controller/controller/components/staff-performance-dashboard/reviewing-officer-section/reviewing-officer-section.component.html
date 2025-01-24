@@ -1,3 +1,245 @@
-<p>
-  reviewing-officer-section works!
-</p>
+<div class="mt-0 pt-0">
+  <div class="mb-4 fw-bold">
+    <div class="text-center" style="color: darkgreen;">पुनर्विलोकन (Review)</div>
+    <div class="text-center mt-2" style="color: darkgreen;">पुनर्विलोकन अधिकाऱ्याचे अभिप्राय (Remarks of Reviewing Officer)</div>
+    <div class="text-center mt-2">भाग-4 (Section-4)</div>
+  </div>
+  <form [formGroup]="reviewingOfficerForm">
+  <div class="bg-white p-4 rounded-3" >
+    <div class="form-group w-100">
+      <kendo-label text="" class="d-block mt-2 product_labelinput">
+        1. आपण प्रतिवेदन अधिकाऱ्याने, संबंधित अधिकारी / कर्मचाऱ्याच्या कार्यपूर्तता, कार्यक्षमता, वैयक्तिक
+      गुणवैशिष्ट्ये यासंबंधाने भाग-3 मधील मुद्यांच्या सहाय्याने केलेल्या मूल्यनिर्धारणाशी सहमत आहात काय?
+      (Do you agree with assessment of Reporting Officer on work done, efficiency, personal attributes in
+      part-3 of concerned officer / employee?):-<sup class="text-danger">*</sup>
+      </kendo-label>
+      <div class="d-flex w-100">
+        <input id="isreprotingofficerworkdoneYes" type="radio" class="custom-control-input me-2"
+        value="true" name="isreprotingofficerworkdone"
+        formControlName="isreprotingofficerworkdone" (keypress)="notallowsspace($event)">
+        <label class="custom-control-label ml-5 me-2" for="isreprotingofficerworkdoneYes">Yes</label>
+        <input id="isreprotingofficerworkdoneNo" type="radio" class="custom-control-input ml-5 me-2"
+            value="false" name="isreprotingofficerworkdone"
+            formControlName="isreprotingofficerworkdone" (keypress)="notallowsspace($event)">
+        <label class="custom-control-label ml-5" for="isreprotingofficerworkdoneNo">No</label>
+      </div>
+    </div>
+    <div class="form-group w-100">
+      <kendo-label text="" class="d-block mt-2 product_labelinput">2. सहमत नसल्यास, तपशिल व कारणे द्यावीत.(In case of difference of opinion details and reasons for
+        the same may be given) :-<sup class="text-danger">*</sup>
+      </kendo-label>
+      <div class="d-flex flex-column me-2">
+        <textarea kendoTextArea class="w-100" formControlName="opiniondetailsandreason"
+        oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+      </div>
+      
+    </div>
+    <div class="form-group w-100">
+      <kendo-label text="" class="d-block mt-2 product_labelinput">3. अधिकारी / कर्मचाऱ्याचे एकंदरीत मूल्यमापन (जास्तीत जास्त 100 शब्द) (Overall Assessment of
+        officer / employee (Maximum 100 words)
+        यामध्ये संबंधित अधिकारी / कर्मचाऱ्याची बलस्थाने, उणीवा आणि दिव्यांग व्यक्ती, महिला व
+        मागासवर्गीयां बाबतचा दृष्टीकोन यांचा समावेश असावा. (Include Strengths and lesser strengths and his
+        attitude towards disabled persons, women and Backward classes) :-<sup class="text-danger">*</sup>
+      </kendo-label>
+      <div class="d-flex flex-column me-2">
+        <textarea kendoTextArea class="w-100" formControlName="overallassessment"
+        oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+      </div>
+      
+    </div>
+
+    <div class="form-group w-100">
+      <kendo-label text="" class="d-block mt-2 product_labelinput">4. अधिकारी / कर्मचारी यांची कार्यपूर्तता, कार्यक्षमता व वैयक्तिक गुणवैशिष्ट्ये याबाबतचे गुणांकन.
+        (Gradation on works completed, efficiency and personal attributes by officers / employees)
+        (1-10 या मर्यादेत गुणांकन देण्यात यावे.) :-<sup class="text-danger">*</sup>
+      </kendo-label>
+    </div>
+
+    <div class="form-group w-100">
+      <kendo-label text="" class="d-block mt-2 product_labelinput text-center">अ कार्यपूर्तता(Work Completion), (Weightage 40 %)
+      </kendo-label>
+    </div>
+    <table class="table table-bordered  customtables">
+      <thead>
+        <tr>
+          <th style="width: 10px;">अ.क्र.(Sr.No.)</th>
+          <th>मुद्दे (Points)</th>
+          <th>पुनर्विलोकन अधिकारी (Review Officer)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>1</th>
+          <td>उद्दिष्टांनुसार नेमून दिलेल्या कार्याची पूर्तता(Accomplishment of planned work)</td>
+          <td>
+            <input name="reviewingofficerdesignation" kendoTextBox formControlName="workaccomplishmentreviewingofficer" class="form-control">
+          </td>
+        </tr>
+        <tr>
+          <th>2</th>
+          <td>केलेल्या कामाचा दर्जा(Quality of Output)</td>
+          <td>
+            <input name="reviewingofficerdesignation" kendoTextBox formControlName="qualityoutputreviewingofficer" class="form-control">
+          </td>
+        </tr>
+        <tr>
+          <th>3</th>
+          <td>केलेली उल्लेखनीय / वैशिष्ट्येपूर्ण कामे (Accomplishment of exceptional work / unforeseen tasks performed)</td>
+          <td>
+            <input name="reviewingofficerdesignation" kendoTextBox formControlName="exceptionalworkreviewingofficer" class="form-control">
+          </td>
+        </tr>
+        <tr>
+          <th></th>
+          <td>कार्यपूर्तता या घटकाचे सरासरी गुणांकन (Average gradation on Work completion)</td>
+          <td>
+            <input name="reviewingofficerdesignation" kendoTextBox formControlName="avggradationreviewingofficer" class="form-control">
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <div class="form-group w-100">
+      <kendo-label text="" class="d-block mt-2 product_labelinput text-center">ब (वैयक्तिक गुणवैशिष्ट्ये) (Personal attributes) (weightage 30 %)
+      </kendo-label>
+    </div>
+    <table class="table table-bordered  customtables">
+      <thead>
+        <tr>
+          <th style="width: 10px;">अ.क्र.(Sr.No.)</th>
+          <th>मुद्दे (Points)</th>
+          <th>पुनर्विलोकन अधिकारी (Review Officer)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>1</th>
+          <td>कामाबाबतचा दृष्टीकोन (Attitude to work)</td>
+          <td>
+            <input name="workattrreviewingofficer" kendoTextBox formControlName="workattrreviewingofficer" class="form-control"  (keypress)="numberOnly($event)">
+          </td>
+        </tr>
+        <tr>
+          <th>2</th>
+          <td>जबाबदारीची जाणीव (Sense of responsibility)</td>
+          <td>
+            <input name="reviewingofficerresponsibility" kendoTextBox formControlName="reviewingofficerresponsibility" class="form-control"  (keypress)="numberOnly($event)">
+          </td>
+        </tr>
+        <tr>
+          <th>3</th>
+          <td>सर्वसाधारण वर्तणूक व व्यक्तिमत्व (Overall bearing and Personality)</td>
+          <td>
+            <input name="overallbearingreviewingofficer" kendoTextBox formControlName="overallbearingreviewingofficer" class="form-control"  (keypress)="numberOnly($event)">
+          </td>
+        </tr>
+        <tr>
+          <th>4</th>
+          <td>भावनिक संतुलन (Emotional stability)</td>
+          <td><input name="emontionalstabilityreviewingofficer" kendoTextBox formControlName="emontionalstabilityreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+        <tr>
+          <th>5</th>
+          <td>संवादकौशल्य (Communication Skills)</td>
+          <td><input name="communicationskillreviewingofficer" kendoTextBox formControlName="communicationskillreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+        <tr>
+          <th>6</th>
+          <td>विहीत कालमर्यादेत काम करण्याची क्षमता (Capacity to work in time limit)</td>
+          <td><input name="workcapacityreviewingofficer" kendoTextBox formControlName="workcapacityreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+        <tr>
+          <th></th>
+          <td>वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
+          <td><input name="avgpersonalgradationreviewingofficer" kendoTextBox formControlName="avgpersonalgradationreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="form-group w-100">
+      <kendo-label text="" class="d-block mt-2 product_labelinput text-center">क) कार्यक्षमता (Efficiency) (weightage 30 %)
+      </kendo-label>
+    </div>
+    <table class="table table-bordered  customtables">
+      <thead>
+        <tr>
+          <th style="width: 10px;">अ.क्र.(Sr.No.)</th>
+          <th style="width: 70%;">मुद्दे (Points)</th>
+          <th>पुनर्विलोकन अधिकारी (Review Officer)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>1</th>
+          <td>संबंधित कायदे, नियम व प्रचलित कार्यपध्दती, माहिती तंत्रज्ञान आणि संबंधित क्षेत्रातील स्थानिक पध्दती याबाबतचे ज्ञान (Knowledge of relevant Acts/
+            Rules/procedures/IT Skill and awareness of
+            local norms in the relevant area)</td>
+          <td><input name="knowledgeofreviewingofficer" kendoTextBox formControlName="knowledgeofreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+        <tr>
+          <th>2</th>
+          <td>कौशल्यपूर्ण नियोजनाची क्षमता (Strategic planning ability)</td>
+          <td><input name="stratergicplanningreviewingofficer" kendoTextBox formControlName="stratergicplanningreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+        <tr>
+          <th>3</th>
+          <td>स्वत: निर्णय घेऊन काम करण्याची क्षमता (Decision making ability)</td>
+          <td><input name="decisionabilityreviewingofficer" kendoTextBox formControlName="decisionabilityreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+        <tr>
+          <th>4</th>
+          <td>उपक्रमशीलता (Initiative)</td>
+          <td><input name="initiativereviewingofficer" kendoTextBox formControlName="initiativereviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+        <tr>
+          <th>5</th>
+          <td>आपल्या कामांशी संबंध येणाऱ्या इतर शासकीय यंत्रणेशी समन्वय साधण्याची क्षमता (Ability to co-ordinate
+            with other government agencies in relation to work.)</td>
+          <td><input name="reviewingofficerdesignation" kendoTextBox formControlName="coordinationabilityreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+        <tr>
+          <th></th>
+          <td>वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
+          <td><input name="reviewingofficerdesignation" kendoTextBox formControlName="efficiencyavggradationreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="form-group w-100 d-flex">
+      <kendo-label text="5. एकंदरीत गुणांकन (Overall Gradation) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      </kendo-label>
+      <div class="d-flex flex-column me-2">
+        <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control"  (keypress)="numberOnly($event)">
+      </div>
+      
+    </div>
+    
+    <div class="form-group mt-2 d-flex gap-2 w-50">
+      <kendo-label text="ठिकाण (Place) :-" class="mt-2 product_labelinput w-50" style="margin-left: 16px;"><sup class="text-danger">*</sup>
+      </kendo-label>
+        <input name="place" kendoTextBox class="form-control" formControlName="place">
+    </div>
+    <div class="d-flex justify-content-between mt-2">
+      <div class="form-group d-flex gap-2 w-50">
+        <kendo-label text="दिनांक (Date) :-" class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;"><sup class="text-danger w-100">*</sup>
+        </kendo-label>
+        <!-- <div class="d-flex flex-column me-2 mt-2"> -->
+          <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="date">
+          </kendo-datepicker>
+        <!-- </div>     -->
+      </div>
+      <div class="pull-right w-35">
+          <input name="signature" kendoTextBox  formControlName="signature">
+          <kendo-label class="mt-2 product_labelinput">पुनर्विलोकण अणिकाऱ्याची सही, नाव व पदनाम
+            Signature, Name &amp; Designation of Reviewing Officer
+          </kendo-label>
+          <div class="mt-3">
+              <button kendoButton  class="me-2 btn-outline" style="color: white;" (click)="RevertReviewingDetail()">Revert Back</button>
+              <button kendoButton  class="me-2 btn-outline" style="color: white;"  (click)="SaveDraftDetail()" >Save As Draft</button>
+              <button kendoButton themeColor="success" class="me-2" (click)="forwardReviewingOfficerData()" style="color: white;">Submit & Forward</button>
+          </div>
+      </div>
+    </div>  
+  </div>
+</form>
+</div>

@@ -294,7 +294,7 @@ span.k-button-icon.k-icon.k-i-eye {
 
     .k-grid-header, .k-grid-footer{
         color: #fff;
-        background-color: #25c074;
+        // background-color: #25c074;
     }
 }
 
@@ -574,18 +574,94 @@ kendo-label>.k-label {
         width: 320px;
     }
 }
-
-.k-grid .k-grid-header-locked, .k-grid .k-grid-content-locked, .k-grid .k-grid-header-locked .k-header, .k-grid .k-grid-content-locked td {
-    border-color: #dee2e6;
-}
-
-.k-grid-header .k-grid-header-sticky, .k-grid-header .k-grid-header-sticky.k-sorted,.k-master-row .k-grid-content-sticky{
-    border-color: #dee2e6 !important;
-}
-kendo-grid .k-grid-content-sticky:hover, kendo-grid .k-grid-content-sticky.k-hover{background: unset;}
-.k-master-row:hover .k-grid-content-sticky, .k-master-row.k-hover .k-grid-content-sticky, .k-master-row:hover .k-grid-row-sticky, .k-master-row.k-hover .k-grid-row-sticky {
-    background-color: #fff;
-}
-.k-master-row.k-alt .k-grid-content-sticky, .k-master-row.k-alt .k-grid-row-sticky,kendo-grid tr:hover .k-grid-content-sticky,kendo-grid .k-alt:hover .k-grid-content-sticky{
-    background-color: #fff;
+.k-grid {
+    .k-grid-header-locked, .k-grid-content-locked {
+      border-color: #dee2e6;
+      
+      .k-header, td {
+        border-color: #dee2e6;
+      }
+    }
+  
+    .k-grid-header {
+      .k-grid-header-sticky, .k-grid-header-sticky.k-sorted {
+        border-color: #dee2e6 !important;
+      }
+    }
+  
+    .k-master-row {
+      &:hover {
+        .k-grid-content-sticky, .k-grid-row-sticky {
+          background-color: #fff;
+        }
+      }
+  
+      .k-hover {
+        .k-grid-content-sticky, .k-grid-row-sticky {
+          background-color: #fff;
+        }
+      }
+  
+      &.k-alt {
+        .k-grid-content-sticky, .k-grid-row-sticky {
+          background-color: #fff;
+        }
+  
+        &:hover {
+          .k-grid-content-sticky {
+            background-color: #fff;
+          }
+        }
+      }
+    }
+  }
+  
+  kendo-grid {
+    .k-grid-content-sticky:hover, 
+    .k-grid-content-sticky.k-hover {
+      background: unset;
+    }
+  }
+  
+  .bg-white.p-4.rounded-3 {
+    label {
+      font-size: 14px !important;
+    }
+  }
+  
+  .customtables {
+    thead {
+      font-size: 12px !important;
+      text-align: center !important;
+      vertical-align: middle !important;
+  
+      th {
+        background-color: #fdc344;
+        border: 1px solid #d3a646;
+      }
+   
+     
+    }
+  
+    tbody {
+      font-size: 12px !important;
+      vertical-align: middle !important;
+  
+      td, th {
+        background-color: #fff0d0;
+        border: 1px solid #d3a646;
+      }
+      button {
+        background-color: #ffaf00;
+        color: #fff;
+        font-weight: bold;
+    }
+      input {
+        background-color: #fff;
+      }
+    }
+  }
+  .k-grid .k-grid-header, .k-grid .k-grid-footer tr.k-footer-template {
+    background-color: #fff0d0;
+    color: #000;
 }

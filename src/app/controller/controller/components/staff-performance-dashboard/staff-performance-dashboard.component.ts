@@ -24,6 +24,7 @@ export class StaffPerformanceDashboardComponent implements OnInit {
     this.SelectedOfficerData = history.state.data;
   }
   public onTabSelect(tabid: SelectEvent): void{
+    debugger
     this.activeChartTab = tabid;
 
   }

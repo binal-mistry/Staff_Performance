@@ -8,7 +8,7 @@ import { first } from 'rxjs/operators';
 @Component({
   selector: 'app-self-appraisal',
   templateUrl: './self-appraisal.component.html',
-  styleUrls: ['./self-appraisal.component.css']
+  styleUrls: ['./self-appraisal.component.scss']
 })
 export class SelfAppraisalComponent implements OnInit {
   @Input() SelectedOfficerData: any;
@@ -35,7 +35,7 @@ export class SelfAppraisalComponent implements OnInit {
       taskdescription: new FormControl(null, Validators.required),
       taskallocateperiod: new FormControl(null, [Validators.required]),
       importantworkperiod: new FormControl(null, [Validators.required]),
-      difficultiesfaced: new FormControl("Class-C", [Validators.required]),
+      difficultiesfaced: new FormControl(null, [Validators.required]),
       areaofrequiredtraining: new FormControl(null, [Validators.required]),
       assetsliabilitystatement: new FormControl(null, [Validators.required]),
       date: new FormControl(null, [Validators.required]),
