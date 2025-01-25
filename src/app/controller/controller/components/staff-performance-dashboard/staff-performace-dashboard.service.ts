@@ -14,6 +14,7 @@ export class StaffPerformanceDashboardService {
 
   private reportingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReportingOfficerDetail';
   private dropdownData: string = environment.StaffPerformanceUrl + 'Establishment/GetDropDownList';
+  private targetAndAchievedDetailsUrl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/GetTargetAndAchievedDetails';
 
   GetReportingOfficerDetail(data: RoleLocationModel){
     const body = JSON.stringify(data);
@@ -40,6 +41,18 @@ export class StaffPerformanceDashboardService {
     }
     // return 0;
     return this.http.post(this.dropdownData, body, { headers: header.headers })
+  }
+
+  GetTargetAndAchievedDetails(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.targetAndAchievedDetailsUrl, body, { headers: header.headers })
   }
 
 }

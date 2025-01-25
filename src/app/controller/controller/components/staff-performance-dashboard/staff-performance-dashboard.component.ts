@@ -16,7 +16,7 @@ export class StaffPerformanceDashboardComponent implements OnInit {
     { name: "परिशिष्ठ-क", id: 4 },
     { name: "परिशिष्ठ-ड", id: 5 },
   ];
-    activeChartTab: any = 1;
+    activeChartTab: any = 2;
 
   constructor(private router: Router) { }
 
