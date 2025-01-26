@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { StaffPerformanceDashboardComponent } from './staff-performance-dashboard.component';
 const routes: Routes = [
     {
-      path: '',
+      path: ':id',
       component: StaffPerformanceDashboardComponent,
     }
 ]

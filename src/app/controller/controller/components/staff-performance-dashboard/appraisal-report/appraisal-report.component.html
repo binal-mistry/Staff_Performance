@@ -46,9 +46,9 @@
                 <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
                   compulsory task
                 </span>
+                <!-- [(value)]="applicableSelections['TaskDetailsData_' + item.MasterId]" -->
                 <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
                   [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
-                  [(value)]="applicableSelections['TaskDetailsData_' + item.MasterId]"
                   (valueChange)="onApplicableChange('TaskDetailsData_' + item.MasterId, $event,'TaskDetailsData',item.MasterId + '_TaskId' )"
                   valueField="value" [valuePrimitive]="true">
                 </kendo-dropdownlist>
@@ -199,7 +199,7 @@
                    [data]="SoilConservationTaskList" 
                    
                     [formControlName]="item.MasterId + '_TaskId'" textField="taskname" valueField="id"
-                    (valueChange)="onTaskSelectionChange('SoilConservationData', item.MasterId, $event)">
+                    (valueChange)="onTaskSelectionChange('SoilConservationData', item.MasterId, $event)"
                     [valuePrimitive]="true" [(value)]="taskSelections['SoilConservationData_' + item.MasterId]">
                   </kendo-dropdownlist>
                 </ng-container>
@@ -506,8 +506,9 @@
   </div>
 
   <div class="text-end my-3">
-    <button type="submit" class="mx-3 btn btn-outline-success" (click)="onSaveAndDraft()">Save as Draft</button>
-    <button type="submit" class="btn btn-success">Submit and forward</button>
+    <button class="btn btn-sm btn-outline-success" (click)="Revert()">Revert Back</button>
+    <button type="submit" class="mx-3 btn btn-sm btn-outline-success" (click)="onSaveAndDraft()">Save as Draft</button>
+    <button type="submit" class="btn btn-sm btn-success" (click)="Submit(3)" >Submit and forward</button>
   </div>
 
 </div>

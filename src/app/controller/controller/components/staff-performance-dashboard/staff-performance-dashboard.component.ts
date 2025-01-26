@@ -1,6 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { SelectEvent } from '@progress/kendo-angular-layout';
 import { Router } from '@angular/router';
+import { LoginService } from 'src/app/core/services/login.service';
+import { EncryptionService } from 'src/app/core/services/encryption.service';
 
 @Component({
   selector: 'app-staff-performance-dashboard',
@@ -16,16 +18,30 @@ export class StaffPerformanceDashboardComponent implements OnInit {
     { name: "परिशिष्ठ-क", id: 4 },
     { name: "परिशिष्ठ-ड", id: 5 },
   ];
-    activeChartTab: any = 1;
+    activeChartTab: any = 2;
     SelectedOfficerData: any;
-  constructor(private router: Router) { }
+
+    RoleId: any = null;
+
+  constructor(private router: Router,
+    private encryptionService: EncryptionService,
+    private loginService: LoginService) { 
+      this.RoleId = this.loginService.currentUserValue()?.role_id;
+    }
 
   ngOnInit() {
     this.SelectedOfficerData = history.state.data;
+
+    if(this.RoleId == 4){
+      this.activeChartTab = 1
+    }
   }
   public onTabSelect(tabid: SelectEvent): void{
     this.activeChartTab = tabid;
+  }
 
+  updateActiveChartTab(newTabValue: any): void {
+    this.activeChartTab = newTabValue;
   }
 
   public Back(){

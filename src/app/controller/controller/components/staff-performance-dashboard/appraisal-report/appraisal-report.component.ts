@@ -1,13 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { RoleLocationModel } from 'src/app/core/models/UserModels';
 import { ToastrService } from 'ngx-toastr';
 import { firstValueFrom } from 'rxjs';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { TargetAndAchievedModel, TargetAndAchievedData, TargetAchievedDetails, TargetAndAchievedDataModel, TargetAchievedOtherDetails } from 'src/app/core/models/target-achieved-models';
 import { TileLayoutResizeHandleDirective } from '@progress/kendo-angular-layout';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboard.component';
+import { EncryptionService } from 'src/app/core/services/encryption.service';
 
 @Component({
   selector: 'app-appraisal-report',
@@ -31,10 +33,13 @@ export class AppraisalReportComponent implements OnInit {
   selectedTasks: { [formGroupKey: string]: Set<number> } = {};
 
   constructor(private router: Router,
+    private route: ActivatedRoute,
     private toastr: ToastrService,
     private loginService: LoginService,
+    private encryptionService: EncryptionService,
     private staffPerformanceDashboardService: StaffPerformanceDashboardService,
     private fb: FormBuilder) {
+    this.RoleId = this.loginService.currentUserValue()?.role_id;
     this.targetAndAchievedForm = this.fb.group({
       TaskDetailsData: this.fb.group({}),
       HorticultureData: this.fb.group({}),
@@ -52,6 +57,11 @@ export class AppraisalReportComponent implements OnInit {
   HorticultureTaskList: any[];
   SoilConservationTaskList: any[];
 
+  EmployeeData: any;
+  EmployeeId: any = null;
+  RoleId: any;
+  WorkDurationId: any = 1;
+
   ddlApplicableOrNot = [
     { value: true, text: 'Yes' },
     { value: false, text: 'No' },
@@ -62,6 +72,20 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   async InitializeComponent() {
+    this.route.paramMap.subscribe((params) => {
+      const encryptedId = params.get('id');
+      if (encryptedId) {
+        this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
+      }
+    });
+
+    if (this.RoleId == 1 || this.RoleId == 2) {
+      this.EmployeeId = this.loginService.currentUserValue()?.id;
+    }
+    // else{
+    //   this.EmployeeId = this.EmployeeData?.id;
+    // }
+
     this.selectedTasks = {
       TaskDetailsData: new Set(),
       HorticultureData: new Set(),
@@ -99,15 +123,15 @@ export class AppraisalReportComponent implements OnInit {
         });
       }
       if (key == 'TargetAchievedOtherDetails') {
-        this.ReportingInnovativeAvg = dataModel[key]?.ReportingInnovativeAvg,
-          this.ReviewingInnovativeAvg = dataModel[key]?.ReviewingInnovativeAvg,
-          this.ReportingQualityAvg = dataModel[key]?.ReportingQualityAvg,
-          this.ReviewingQualityAvg = dataModel[key]?.ReviewingQualityAvg,
-          this.TotalReportingGrade = dataModel[key]?.TotalReportingGrade,
-          this.TotalReviewingGrade = dataModel[key]?.TotalReviewingGrade,
-          this.Date = dataModel[key]?.Date,
-          this.Place = dataModel[key]?.Place,
-          this.Signature = dataModel[key]?.Signature
+        this.ReportingInnovativeAvg = dataModel[key][0]?.ReportingInnovativeAvg,
+          this.ReviewingInnovativeAvg = dataModel[key][0]?.ReviewingInnovativeAvg,
+          this.ReportingQualityAvg = dataModel[key][0]?.ReportingQualityAvg,
+          this.ReviewingQualityAvg = dataModel[key][0]?.ReviewingQualityAvg,
+          this.TotalReportingGrade = dataModel[key][0]?.TotalReportingGrade,
+          this.TotalReviewingGrade = dataModel[key][0]?.TotalReviewingGrade,
+          this.Date = new Date(dataModel[key][0]?.Date) ?? null,
+          this.Place = dataModel[key][0]?.Place,
+          this.Signature = dataModel[key][0]?.Signature
       }
     });
 
@@ -185,8 +209,8 @@ export class AppraisalReportComponent implements OnInit {
 
     const obj: TargetAndAchievedModel = {
       check: 1,
-      workdurationid: null,
-      employeeid: null,
+      workdurationid: this.WorkDurationId,
+      employeeid: this.EmployeeId,
       userid: this.loginService.currentUserValue()?.id,
       TaskDetailsData: null,
       HorticultureData: null,
@@ -208,6 +232,8 @@ export class AppraisalReportComponent implements OnInit {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('TaskDetailsData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
           // this.applicableSelections['TaskDetailsData_' + item.MasterId] = true; // Default to "Yes"
+        } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
+          this.applicableSelections['TaskDetailsData_' + item.MasterId] = false; // Set "No"
         }
       });
 
@@ -215,6 +241,8 @@ export class AppraisalReportComponent implements OnInit {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('HorticultureData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
           // this.applicableSelections['HorticultureData_' + item.MasterId] = true; // Default to "Yes"
+        } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
+          this.applicableSelections['HorticultureData_' + item.MasterId] = false; // Set "No"
         }
       });
 
@@ -222,6 +250,8 @@ export class AppraisalReportComponent implements OnInit {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('SoilConservationData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
           // this.applicableSelections['SoilConservationData_' + item.MasterId] = true; // Default to "Yes"
+        } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
+          this.applicableSelections['SoilConservationData_' + item.MasterId] = false; // Set "No"
         }
       });
 
@@ -229,6 +259,8 @@ export class AppraisalReportComponent implements OnInit {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('SoulData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
           // this.applicableSelections['SoulData_' + item.MasterId] = true; // Default to "Yes"
+        } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
+          this.applicableSelections['SoulData_' + item.MasterId] = false; // Set "No"
         }
       });
 
@@ -236,6 +268,8 @@ export class AppraisalReportComponent implements OnInit {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('AgriculturalData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
           // this.applicableSelections['AgriculturalData_' + item.MasterId] = true; // Default to "Yes"
+        } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
+          this.applicableSelections['AgriculturalData_' + item.MasterId] = false; // Set "No"
         }
       });
     }
@@ -281,6 +315,48 @@ export class AppraisalReportComponent implements OnInit {
     taskListControl?.updateValueAndValidity();
   }
 
+  setRoleBasedControlState(formGroup: FormGroup, item: any): void {
+    const taskControl = formGroup.get(`${item.MasterId}_TaskId`);
+    const applicableControl = formGroup.get(`${item.MasterId}_ApplicableOrNot`);
+    const targetControl = formGroup.get(`${item.MasterId}_Target`);
+    const achievedControl = formGroup.get(`${item.MasterId}_Achieved`);
+    const reportingControl = formGroup.get(`${item.MasterId}_ReportingOfficerGrade`);
+    const reviewingControl = formGroup.get(`${item.MasterId}_ReviewingOfficerGrade`);
+
+    // Disable/enable controls based on RoleId
+    if (this.RoleId === 1 || this.RoleId === 2) {
+      // Enable only specific controls for RoleId 1 and 2
+      taskControl?.enable({ emitEvent: false });
+      applicableControl?.enable({ emitEvent: false });
+      targetControl?.enable({ emitEvent: false });
+      achievedControl?.enable({ emitEvent: false });
+
+      // Disable Reporting and Reviewing controls
+      reportingControl?.disable({ emitEvent: false });
+      reviewingControl?.disable({ emitEvent: false });
+    } else if (this.RoleId === 3) {
+      // Enable only ReportingOfficerGrade for RoleId 3
+      reportingControl?.enable({ emitEvent: false });
+
+      // Disable other controls
+      taskControl?.disable({ emitEvent: false });
+      applicableControl?.disable({ emitEvent: false });
+      targetControl?.disable({ emitEvent: false });
+      achievedControl?.disable({ emitEvent: false });
+      reviewingControl?.disable({ emitEvent: false });
+    } else if (this.RoleId === 4) {
+      // Enable only ReviewingOfficerGrade for RoleId 4
+      reviewingControl?.enable({ emitEvent: false });
+
+      // Disable other controls
+      taskControl?.disable({ emitEvent: false });
+      applicableControl?.disable({ emitEvent: false });
+      targetControl?.disable({ emitEvent: false });
+      achievedControl?.disable({ emitEvent: false });
+      reportingControl?.disable({ emitEvent: false });
+    }
+  }
+
   subscribeToGradeChanges(): void {
     const dataModel = this.TargetAndAchievedDetails.TargetAchievedData;
 
@@ -290,6 +366,9 @@ export class AppraisalReportComponent implements OnInit {
 
         // Subscribe to changes for each control with SectionId = 1
         dataModel[key].forEach((item: any) => {
+          // Call the role-based control state method
+          this.setRoleBasedControlState(formGroup, item);
+
           if (item.SectionId === 1) {
             // Subscribe to ReportingOfficerGrade changes
             const reportingControl = formGroup.get(`${item.MasterId}_ReportingOfficerGrade`);
@@ -492,7 +571,7 @@ export class AppraisalReportComponent implements OnInit {
     return dataModel.map((item: TargetAchievedDetails) => ({
       MasterId: item.MasterId,
       TaskId: formGroup.get(`${item.MasterId}_TaskId`)?.value || null,
-      ApplicableOrNot: formGroup.get(`${item.MasterId}_ApplicableOrNot`)?.value || null,
+      ApplicableOrNot: formGroup.get(`${item.MasterId}_ApplicableOrNot`)?.value,
       Target: formGroup.get(`${item.MasterId}_Target`)?.value || null,
       Achieved: formGroup.get(`${item.MasterId}_Achieved`)?.value || null,
       ReportingOfficerGrade: formGroup.get(`${item.MasterId}_ReportingOfficerGrade`)?.value || null,
@@ -515,12 +594,12 @@ export class AppraisalReportComponent implements OnInit {
     return targetAchievedOtherDetails;
   }
 
-  onSaveAndDraft() {
+  async onSaveAndDraft() {
     const targetAndAchievedData = this.getTargetAndAchievedData()
     var obj = {
       check: 2,
-      workdurationid: null,
-      employeeid: null,
+      workdurationid: 1,
+      employeeid: this.EmployeeId,
       userid: this.loginService.currentUserValue()?.id,
       TaskDetailsData: targetAndAchievedData.TaskDetailsData,
       HorticultureData: targetAndAchievedData.HorticultureData,
@@ -530,5 +609,21 @@ export class AppraisalReportComponent implements OnInit {
       TargetAchievedOtherDetails: targetAndAchievedData.TargetAchievedOtherDetails,
     }
     console.log(obj);
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveTargetAndAchievedDetails(obj));
+    if (result) {
+      this.toastr.success("Details saved successfully");
+      console.log(result);
+    }
   }
+
+  Revert(){
+
+  }
+
+  @Output() changeActiveTab = new EventEmitter<any>();
+
+  Submit(newTabValue: any): void {
+    this.changeActiveTab.emit(newTabValue);
+  }
+
 }

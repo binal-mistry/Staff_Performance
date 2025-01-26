@@ -7,6 +7,7 @@ import { OrderDetailsService } from 'src/app/core/services/order-details.service
 import { firstValueFrom } from 'rxjs';
 import { RoleLocationModel } from 'src/app/core/models/UserModels';
 import { Router } from '@angular/router';
+import { EncryptionService } from 'src/app/core/services/encryption.service';
 
 @Component({
   selector: 'app-order-detail',
@@ -33,6 +34,7 @@ export class OrderDetailComponent implements OnInit {
   constructor(
     private loginService: LoginService,
     private router: Router,
+    private encryptionService: EncryptionService,
     private OrderDetailsService: OrderDetailsService
   ) { }
 
@@ -61,9 +63,10 @@ export class OrderDetailComponent implements OnInit {
       }
   }
 
-  ViewDetails(data:string){
-    console.log("UserId",data);
-    this.router.navigate([`/controller/staff-performance-dashboard`],{
+  ViewDetails(data:any){
+    const encryptedId = this.encryptionService.encrypt(data.id.toString());
+    
+    this.router.navigate([`/controller/staff-performance-dashboard/${encryptedId}`],{
       state: { data: data }
     });
     // this.router.navigate([`/controller/staff-performance-dashboard/${id}`]);
