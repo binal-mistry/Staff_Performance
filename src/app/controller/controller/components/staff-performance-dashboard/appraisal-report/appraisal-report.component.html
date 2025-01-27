@@ -1,5 +1,514 @@
-<div class="w-100 grid-heightbox">
+<div class="w-100">
   <div class="text-center fs-4  fw-bold text-success">प्रतिवेदन अधिकाऱ्याने लिहावयाचा मूल्यमापन अहवाल</div>
   <div class="text-center fs-4  fw-bold text-success">Performance Appraisal Report prepared by {{roleName}} </div>
   <div class="text-center mt-3 fs-5 fw-bold">भाग -3 (Section-3)</div>
+  <div class="">कृषी सहाय्यक यांच्‍या मूल्‍यमापनासाठी गुणांकन प्रपत्र</div>
+</div>
+<div class="">
+  <!-- {{getFormGroup('TaskDetailsData').value | json}} -->
+  <form class=" mx-auto mt-4" [formGroup]="getFormGroup('TaskDetailsData')">
+    <div class="" id="TaskDetailsform">
+      <table id="tblTaskDetails" name="tbldoc" class="table w-100">
+        <thead>
+          <tr class="border rounded text-center">
+            <th style="width: 7%;" class="">अ.क्र. (Sr.No.)</th>
+            <th style="width: 18%;" class="text-start">कामाचा तपशील(Task Details)</th>
+            <th style="width: 13%;" class="">लागू आहे की नाही</th>
+            <th style="width: 8%;" class="">गुण (Marks)</th>
+            <th style="width: 13%;" class="">लक्षांक (Target)</th>
+            <th style="width: 13%;" class="">साध्य (Achieved)</th>
+            <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+            <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+          </tr>
+        </thead>
+
+        <tbody id="trdoc">
+          <ng-container
+            *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.TaskDetailsData; let i = index">
+            <tr class="border">
+              <td class="text-center">
+                {{item.SrNo}}
+              </td>
+              <td title="{{item.DescriptionLocal}}">
+                <ng-container *ngIf="shouldShowTaskList('TaskDetailsData_' + item.MasterId)">
+                  <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }" [data]="TaskDetailsTaskList"
+                    textField="taskname" valueField="id" [valuePrimitive]="true"
+                    [formControlName]="item.MasterId + '_TaskId'"
+                    (valueChange)="onTaskSelectionChange('TaskDetailsData', item.MasterId, $event)"
+                    [(value)]="taskSelections['TaskDetailsData_' + item.MasterId]">
+                  </kendo-dropdownlist>
+                </ng-container>
+                <ng-container *ngIf="!shouldShowTaskList('TaskDetailsData_' + item.MasterId)">
+                  {{ item.Description }}
+                </ng-container>
+              </td>
+              <td class="text-center">
+                <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
+                  compulsory task
+                </span>
+                <!-- [(value)]="applicableSelections['TaskDetailsData_' + item.MasterId]" -->
+                <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
+                  (valueChange)="onApplicableChange('TaskDetailsData_' + item.MasterId, $event,'TaskDetailsData',item.MasterId + '_TaskId' )"
+                  valueField="value" [valuePrimitive]="true">
+                </kendo-dropdownlist>
+              </td>
+              <td class="text-center">
+                <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
+                  disabled class="centered-input">
+                <span *ngIf="item?.SectionId == 2"
+                  class="fw-bold">{{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.TaskDetailsData) }}</span>
+                <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </form>
+
+
+  <!-- -------------------------------------- Horticulture Form -------------------------------------- -->
+
+  <form class=" mx-auto mt-4" [formGroup]="getFormGroup('HorticultureData')">
+    <div class="" id="HorticultureForm">
+      <table id="tblHorticulture" name="tbldoc" class="table w-100">
+        <thead>
+          <tr class="border rounded text-center">
+            <th style="width: 7%;" class="">अ.क्र. (Sr.No.)</th>
+            <th style="width: 18%;" class="text-start">फलोत्पादन (Horticulture)</th>
+            <th style="width: 13%;" class="">लागू आहे की नाही</th>
+            <th style="width: 8%;" class="">गुण (Marks)</th>
+            <th style="width: 13%;" class="">लक्षांक (Target)</th>
+            <th style="width: 13%;" class="">साध्य (Achieved)</th>
+            <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+            <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+          </tr>
+        </thead>
+
+        <tbody id="trdoc">
+          <ng-container
+            *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.HorticultureData; let i = index">
+            <tr class="border">
+              <td class="text-center">
+                {{item.SrNo}}
+              </td>
+              <td title="{{item.DescriptionLocal}}">
+                <ng-container *ngIf="shouldShowTaskList('HorticultureData_' + item.MasterId)">
+                  <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }" [data]="HorticultureTaskList"
+                    [formControlName]="item.MasterId + '_TaskId'" textField="taskname" valueField="id"
+                    (valueChange)="onTaskSelectionChange('HorticultureData', item.MasterId, $event)"
+                    [valuePrimitive]="true" [(value)]="taskSelections['HorticultureData_' + item.MasterId]">
+                  </kendo-dropdownlist>
+                </ng-container>
+                <ng-container *ngIf="!shouldShowTaskList('HorticultureData_' + item.MasterId)">
+                  {{ item.Description }}
+                </ng-container>
+              </td>
+              <td class="text-center">
+                <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
+                  compulsory task
+                </span>
+                <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
+                  [(value)]="applicableSelections['HorticultureData_' + item.MasterId]"
+                  (valueChange)="onApplicableChange('HorticultureData_' + item.MasterId, $event,'HorticultureData',item.MasterId + '_ApplicableOrNot')"
+                  valueField="value" [valuePrimitive]="true">
+                </kendo-dropdownlist>
+              </td>
+              <td class="text-center">
+                <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
+                  disabled class="centered-input">
+                <span *ngIf="item?.SectionId == 2" class="fw-bold">
+                  {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.HorticultureData) }}
+                </span>
+                <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+              </td>
+
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+            </tr>
+          </ng-container>
+
+        </tbody>
+      </table>
+    </div>
+
+  </form>
+
+
+  <!-- -------------------------------------- Soil Conservation Form -------------------------------------- -->
+
+  <form class=" mx-auto mt-4" [formGroup]="getFormGroup('SoilConservationData')">
+    <div class="" id="SoilConservationForm">
+      <table id="tblSoilConservation" name="tbldoc" class="table w-100">
+        <thead>
+          <tr class="border rounded text-center">
+            <th style="width: 7%;" class="">अ.क्र. (Sr.No.)</th>
+            <th style="width: 18%;" class="text-start">मृद संधारण (Soil Conservation)</th>
+            <th style="width: 13%;" class="">लागू आहे की नाही</th>
+            <th style="width: 8%;" class="">गुण (Marks)</th>
+            <th style="width: 13%;" class="">लक्षांक (Target)</th>
+            <th style="width: 13%;" class="">साध्य (Achieved)</th>
+            <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+            <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+          </tr>
+        </thead>
+
+        <tbody id="trdoc">
+          <ng-container
+            *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.SoilConservationData; let i = index">
+            <tr class="border">
+              <td class="text-center">
+                {{item.SrNo}}
+              </td>
+              <td title="{{item.DescriptionLocal}}">
+                <ng-container *ngIf="shouldShowTaskList('SoilConservationData_' + item.MasterId)">
+                  <!-- [data]="getFilteredTaskList('SoilConservationData', item.MasterId)"  -->
+                  <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }"
+                   [data]="SoilConservationTaskList" 
+                   
+                    [formControlName]="item.MasterId + '_TaskId'" textField="taskname" valueField="id"
+                    (valueChange)="onTaskSelectionChange('SoilConservationData', item.MasterId, $event)"
+                    [valuePrimitive]="true" [(value)]="taskSelections['SoilConservationData_' + item.MasterId]">
+                  </kendo-dropdownlist>
+                </ng-container>
+                <ng-container *ngIf="!shouldShowTaskList('SoilConservationData_' + item.MasterId)">
+                  {{ item.Description }}
+                </ng-container>
+              </td>
+              <td class="text-center">
+                <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
+                  compulsory task
+                </span>
+                <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
+                  [(value)]="applicableSelections['SoilConservationData_' + item.MasterId]"
+                  (valueChange)="onApplicableChange('SoilConservationData_' + item.MasterId, $event,'SoilConservationData',item.MasterId + '_ApplicableOrNot')"
+                  valueField="value" [valuePrimitive]="true">
+                </kendo-dropdownlist>
+              </td>
+              <td class="text-center">
+                <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
+                  disabled class="centered-input">
+                <span *ngIf="item?.SectionId == 2" class="fw-bold">
+                  {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.SoilConservationData) }}
+                </span>
+                <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+              </td>
+
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+            </tr>
+          </ng-container>
+
+        </tbody>
+      </table>
+    </div>
+
+  </form>
+
+
+  <!-- -------------------------------------- Soul Form -------------------------------------- -->
+
+  <form class=" mx-auto mt-4" [formGroup]="getFormGroup('SoulData')">
+    <div class="" id="Soulform">
+      <table id="tblSoul" name="tbldoc" class="table w-100">
+        <thead>
+          <tr class="border rounded text-center">
+            <th style="width: 7%;" class="">अ.क्र. (Sr.No.)</th>
+            <th style="width: 18%;" class="text-start">आत्मा (Soul)</th>
+            <th style="width: 13%;" class="">लागू आहे की नाही</th>
+            <th style="width: 8%;" class="">गुण (Marks)</th>
+            <th style="width: 13%;" class="">लक्षांक (Target)</th>
+            <th style="width: 13%;" class="">साध्य (Achieved)</th>
+            <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+            <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+          </tr>
+        </thead>
+
+        <tbody id="trdoc">
+          <ng-container *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.SoulData; let i = index">
+            <tr class="border">
+              <td class="text-center">
+                {{item.SrNo}}
+              </td>
+              <td title="{{item.DescriptionLocal}}">
+                <ng-container *ngIf="shouldShowTaskList('SoulData_' + item.MasterId)">
+                  <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }" [data]="TaskList"
+                    [formControlName]="item.MasterId + '_TaskId'" textField="taskname" valueField="id"
+                    [valuePrimitive]="true" [(value)]="taskSelections['SoulData_' + item.MasterId]">
+                  </kendo-dropdownlist>
+                </ng-container>
+                <ng-container *ngIf="!shouldShowTaskList('SoulData_' + item.MasterId)">
+                  {{ item.Description }}
+                </ng-container>
+              </td>
+              <td class="text-center">
+                <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
+                  compulsory task
+                </span>
+                <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
+                  [(value)]="applicableSelections['SoulData_' + item.MasterId]"
+                  (valueChange)="onApplicableChange('SoulData_' + item.MasterId, $event,'SoulData',item.MasterId + '_ApplicableOrNot')"
+                  valueField="value" [valuePrimitive]="true">
+                </kendo-dropdownlist>
+              </td>
+              <td class="text-center">
+                <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
+                  disabled class="centered-input">
+                <span *ngIf="item?.SectionId == 2" class="fw-bold">
+                  {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.SoulData) }}
+                </span>
+                <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+              </td>
+
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+            </tr>
+          </ng-container>
+
+        </tbody>
+      </table>
+    </div>
+  </form>
+
+
+  <!-- -------------------------------------- Agricultural Form -------------------------------------- -->
+
+  <form class=" mx-auto mt-4" [formGroup]="getFormGroup('AgriculturalData')">
+    <div class="" id="Agriculturalform">
+      <table id="tblAgricultural" name="tbldoc" class="table w-100">
+        <thead>
+          <tr class="border rounded text-center">
+            <th style="width: 7%;" class="">अ.क्र. (Sr.No.)</th>
+            <th style="width: 18%;" class="text-start">कृषी प्रक्रिया व नियोजन (Agricultural Processes and Planning)
+            </th>
+            <th style="width: 13%;" class="">लागू आहे की नाही</th>
+            <th style="width: 8%;" class="">गुण (Marks)</th>
+            <th style="width: 13%;" class="">लक्षांक (Target)</th>
+            <th style="width: 13%;" class="">साध्य (Achieved)</th>
+            <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+            <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+          </tr>
+        </thead>
+
+        <tbody id="trdoc">
+          <ng-container
+            *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.AgriculturalData; let i = index">
+            <tr class="border">
+              <td class="text-center">
+                {{item.SrNo}}
+              </td>
+              <td title="{{item.DescriptionLocal}}">
+                <ng-container *ngIf="shouldShowTaskList('AgriculturalData_' + item.MasterId)">
+                  <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }" [data]="TaskList"
+                    [formControlName]="item.MasterId + '_TaskId'" textField="taskname" valueField="id"
+                    [valuePrimitive]="true" [(value)]="taskSelections['AgriculturalData_' + item.MasterId]">
+                  </kendo-dropdownlist>
+                </ng-container>
+                <ng-container *ngIf="!shouldShowTaskList('AgriculturalData_' + item.MasterId)">
+                  {{ item.Description }}
+                </ng-container>
+              </td>
+              <td class="text-center">
+                <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
+                  compulsory task
+                </span>
+                <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
+                  [(value)]="applicableSelections['AgriculturalData_' + item.MasterId]"
+                  (valueChange)="onApplicableChange('AgriculturalData_' + item.MasterId, $event,'AgriculturalData',item.MasterId + '_ApplicableOrNot')"
+                  valueField="value" [valuePrimitive]="true">
+                </kendo-dropdownlist>
+              </td>
+              <td class="text-center">
+                <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
+                  disabled class="centered-input">
+                <span *ngIf="item?.SectionId == 2" class="fw-bold">
+                  {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.AgriculturalData) }}
+                </span>
+                <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+              </td>
+
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+              <td>
+                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+              </td>
+            </tr>
+          </ng-container>
+
+        </tbody>
+      </table>
+    </div>
+  </form>
+
+  <div >
+    <div class="">
+
+      <div class="mx-auto mt-3 row py-3 text-white fw-bold fs-5 rounded" style="background-color: #403e5e;">
+        <div class="col-1"></div>
+        <div class="col-4">
+          (VI) नाविण्यपुर्ण कामे
+        </div>
+        <div class="col-4">
+          10
+        </div>
+        <div class="col-2">
+          <!-- Innovative average of reporting -->
+          <span>{{ReportingInnovativeAvg}}</span>
+        </div>
+        <div class="col-1">
+          <!-- Innovative average of reviewing -->
+          <span>{{ReviewingInnovativeAvg}}</span>
+        </div>
+      </div>
+
+      <div class="mx-auto row my-3 py-3 text-white fw-bold fs-5 rounded" style="background-color: #403e5e;">
+        <div class="col-1"></div>
+        <div class="col-4">
+          (VII) कामाचा दर्जा
+        </div>
+        <div class="col-4">
+          10
+        </div>
+        <div class="col-2">
+          <!-- Quality average of reporting -->
+          <span> {{ReportingQualityAvg}} </span>
+        </div>
+        <div class="col-1">
+          <!-- Quality average of reviewing -->
+          <span>{{ReviewingQualityAvg}}</span>
+        </div>
+      </div>
+
+      <div class="mx-auto row my-3 py-3 text-white fw-bold fs-5 rounded" style="background-color: #f89999;">
+        <div class="col-1"></div>
+        <div class="col-4">
+          एकूण एकंदर (I+II+III+IV+V+VI+VII)
+        </div>
+        <div class="col-4">
+          100
+        </div>
+        <div class="col-2">
+          <!-- total Reporting Grade -->
+          <span> {{TotalReportingGrade}} </span>
+        </div>
+        <div class="col-1">
+          <!-- total Reviewing Grade -->
+          <span> {{TotalReviewingGrade}} </span>
+        </div>
+      </div>
+
+      <div class="row mt-5">
+        <div class="col-3">
+          <div class="row">
+            <div class="col-3">दिनांक(Date):</div>
+            <div class="col-9">
+              <kendo-datepicker format="dd/MM/yyyy" [(ngModel)]="Date">
+              </kendo-datepicker>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row my-4">
+        <div class="col-3">
+          <div class="row">
+            <div class="col-3">ठिकाण(Place):</div>
+            <div class="col-9">
+              <input kendoTextBox type="text" class="" [(ngModel)]="Place">
+            </div>
+          </div>
+        </div>
+        <div class="col-3"></div>
+        <div class="col-3"></div>
+        <div class="col-3">
+          <input class="" kendoTextBox type="text" class="centered-input" [(ngModel)]="Signature">
+          <span class="mt-2">
+            अणिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम <br>
+            Signature, Name and Designation of officer/ employee
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-end my-3">
+    <button class="btn btn-sm btn-outline-success" (click)="Revert()">Revert Back</button>
+    <button type="submit" class="mx-3 btn btn-sm btn-outline-success" (click)="onSaveAndDraft()">Save as Draft</button>
+    <button type="submit" class="btn btn-sm btn-success" (click)="Submit(3)" >Submit and forward</button>
+  </div>
+
 </div>
