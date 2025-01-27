@@ -623,6 +623,7 @@ export class AppraisalReportComponent implements OnInit {
   @Output() changeActiveTab = new EventEmitter<any>();
 
   Submit(newTabValue: any): void {
+    this.onSaveAndDraft()
     this.changeActiveTab.emit(newTabValue);
   }
 
