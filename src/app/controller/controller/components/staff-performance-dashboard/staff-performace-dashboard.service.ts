@@ -27,6 +27,10 @@ export class StaffPerformanceDashboardService {
   private getReviewingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'ReviewingOfficer/GetReviewingOfficerDetail';
   private saveReviewingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'ReviewingOfficer/SaveReviewingOfficerDetail';
 
+  private saveReportingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'ReportingOfficer/SaveReportingOfficerDetail';
+  private getWorkCompletionDetailsUrl: string = environment.StaffPerformanceUrl + 'ReportingOfficer/GetWorkCompletionDetails';
+  private getReportingofficerDetailsUrl: string = environment.StaffPerformanceUrl + 'ReportingOfficer/GetReportingofficerDetails';
+
   GetReportingOfficerDetail(data: RoleLocationModel){
     const body = JSON.stringify(data);
     const header = {
@@ -182,4 +186,39 @@ export class StaffPerformanceDashboardService {
     // return 0;
     return this.http.post(this.getReviewingOfficerDetailUrl, body, { headers: header.headers })
   }
+
+  saveReportingOfficerDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.saveReportingOfficerDetailUrl, body, { headers: header.headers })
+  }
+
+  getWorkCompletionDetails(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.getWorkCompletionDetailsUrl, body, { headers: header.headers })
+  }
+
+  getReportingofficerDetails(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.getReportingofficerDetailsUrl, body, { headers: header.headers })
+  }
 }
+

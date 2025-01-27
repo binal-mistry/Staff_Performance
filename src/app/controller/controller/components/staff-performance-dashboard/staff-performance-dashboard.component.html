@@ -47,6 +47,12 @@
     </div>
   </div>
 
+  <div *ngIf="activeChartTab == 4">
+    <div class="container">
+        <app-reporting-officer-section [SelectedOfficerData]="SelectedOfficerData"></app-reporting-officer-section>
+    </div>
+  </div>
+
   <div *ngIf="activeChartTab == 5">
     <div class="container">
         <app-reviewing-officer-section [SelectedOfficerData]="SelectedOfficerData"></app-reviewing-officer-section>
