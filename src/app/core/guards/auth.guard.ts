@@ -1,0 +1,44 @@
+import { Injectable } from '@angular/core';
+import { ActivatedRouteSnapshot, CanActivate, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { LoginService } from '../services/login.service';
+import { EncryptionService } from '../services/encryption.service';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthGuard implements CanActivate {
+
+  constructor(
+    private loginService: LoginService,
+    private encryptionService: EncryptionService,
+    private router: Router) {
+
+
+  }
+
+  canActivate(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
+
+
+    const userRoleId = this.loginService.currentUserValue()?.role_id; // Get user role from AuthService
+    const userId = this.loginService.currentUserValue()?.id; // Get user role from AuthService
+    // const requiredRole = route.data['role']; // Get the required role from route data
+
+    // if (!this.loginService.isLoggedIn()) {
+    //   // If user is not logged in, redirect to login
+    //   this.router.navigate(['/login']);
+    //   return false;
+    // }
+    if (userRoleId == 1 || userRoleId == 2 ) {
+      this.router.navigate([`/controller/staff-performance-dashboard/${userId}`]);
+      return true;
+    }
+
+    return true; // Allow access
+
+
+  }
+
+}

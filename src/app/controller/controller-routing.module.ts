@@ -1,11 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { OrderDetailComponent } from './controller/components/order-detail/order-detail.component';
+import { AuthGuard } from '../core/guards/auth.guard';
 
 const routes: Routes = [
   { 
     path: 'order-detail',
-    component: OrderDetailComponent
+    component: OrderDetailComponent,
+    canActivate: [AuthGuard]
   },
   {
     path: 'staff-performance-dashboard',

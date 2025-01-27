@@ -147,9 +147,9 @@ export class EstablishmentSectionComponent implements OnInit {
       
     if (result) {
       this.ReportingOfficerData = JSON.parse(result.Data);
-      var reportingOfficerObj = this.ReportingOfficerData.find(x=> x.circle_name == this.OfficerData.circle_name);
+      var reportingOfficerObj = this.ReportingOfficerData.find(x=> x.circle_name == this.OfficerData?.circle_name);
       //this.gridData = process(this.OrderData, this.pageState);
-      this.reportingOfficerName = reportingOfficerObj.first_name + " " + reportingOfficerObj.middle_name + " " + reportingOfficerObj.last_name;
+      this.reportingOfficerName = reportingOfficerObj?.first_name + " " + reportingOfficerObj?.middle_name + " " + reportingOfficerObj?.last_name;
       //console.log(this.OrderData);
       this.establishmentSectionForm.patchValue({
         reportingofficername: this.reportingOfficerName

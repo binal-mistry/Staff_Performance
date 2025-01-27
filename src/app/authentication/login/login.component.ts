@@ -46,7 +46,7 @@ export class LoginComponent implements OnInit {
       const result: any = await firstValueFrom(this.loginService.Login(obj));
       if (result) {
         this.LoginDetails = JSON.parse(result.Data);
-        this.toastr.success('You have successfully logged in!', 'Success');
+        this.toastr.success('logged in successfully!', 'Success');
         this.router.navigate([`/controller/order-detail`]);
       }
     }
