@@ -3,6 +3,8 @@ import { SelectEvent } from '@progress/kendo-angular-layout';
 import { Router } from '@angular/router';
 import { LoginService } from 'src/app/core/services/login.service';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
+import { firstValueFrom } from 'rxjs';
+import { StaffPerformanceDashboardService } from './staff-performace-dashboard.service';
 
 @Component({
   selector: 'app-staff-performance-dashboard',
@@ -22,9 +24,11 @@ export class StaffPerformanceDashboardComponent implements OnInit {
     SelectedOfficerData: any;
 
     RoleId: any = null;
+    FormList: any = [];
 
   constructor(private router: Router,
     private encryptionService: EncryptionService,
+    private staffPerformanceDashboardService: StaffPerformanceDashboardService,
     private loginService: LoginService) { 
       this.RoleId = this.loginService.currentUserValue()?.role_id;
     }
@@ -35,7 +39,16 @@ export class StaffPerformanceDashboardComponent implements OnInit {
     if(this.RoleId == 4){
       this.activeChartTab = 1
     }
+    this.getFormList()
   }
+
+  async getFormList() {
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetFormList());
+    if (result) {
+      this.FormList = JSON.parse(result.Data);
+    }
+  }
+
   public onTabSelect(tabid: SelectEvent): void{
     this.activeChartTab = tabid;
   }

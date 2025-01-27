@@ -11,11 +11,11 @@
       </div>
       <div class="row py-2 d-flex " style="margin: 0px 32px;">
         <ul class="nav nav-pills my-3 border rounded-pill py-2 px-1 bg-success">
-          <li class="nav-item" *ngFor="let tab of tabList; let i = index">
+          <li class="nav-item" *ngFor="let tab of FormList; let i = index">
             <a class="nav-link rounded-pill" style="width: 180px;text-align: center;"
               [ngClass]="{'active-tab': activeChartTab === tab.id, 'inactive-tab': activeChartTab !== tab.id}"
               (click)="onTabSelect(tab.id)">
-              {{ tab.name }}
+              {{ tab.descriptionlocal }}
             </a>
           </li>
         </ul>
