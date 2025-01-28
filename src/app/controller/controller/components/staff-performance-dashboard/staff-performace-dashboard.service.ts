@@ -27,6 +27,8 @@ export class StaffPerformanceDashboardService {
   private getReviewingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'ReviewingOfficer/GetReviewingOfficerDetail';
   private saveReviewingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'ReviewingOfficer/SaveReviewingOfficerDetail';
 
+  private getWorkDurationUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetWorkDurationList';
+
   GetReportingOfficerDetail(data: RoleLocationModel){
     const body = JSON.stringify(data);
     const header = {
@@ -181,5 +183,18 @@ export class StaffPerformanceDashboardService {
     }
     // return 0;
     return this.http.post(this.getReviewingOfficerDetailUrl, body, { headers: header.headers })
+  }
+
+  getWorkDurationDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.getWorkDurationUrl, body, { headers: header.headers })
   }
 }
