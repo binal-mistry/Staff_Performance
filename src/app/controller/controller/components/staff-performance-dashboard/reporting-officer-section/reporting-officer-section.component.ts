@@ -1,15 +1,217 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
+import { LoginService } from 'src/app/core/services/login.service';
+import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
+import { first } from 'rxjs/operators';
 
 @Component({
   selector: 'app-reporting-officer-section',
   templateUrl: './reporting-officer-section.component.html',
-  styleUrls: ['./reporting-officer-section.component.css']
+  styleUrls: ['./reporting-officer-section.component.scss']
 })
 export class ReportingOfficerSectionComponent implements OnInit {
+  @Input() SelectedOfficerData: any;
+  userid: any;
+  roleid: any;
+  public reportingOfficerForm: FormGroup = new FormGroup({});
 
-  constructor() { }
+  constructor(private toastr: ToastrService,
+    private loginService: LoginService,
+    private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
+      this.userid = this.loginService.currentUserValue().id;
+      this.roleid = this.loginService.currentUserValue().role_id;
+    }
+
 
   ngOnInit() {
+    this.buildReportingOfficerForm();
+    this.GetWorkCompletionDetails();
+    this.GetReportingofficerDetails();
+  }
+
+  buildReportingOfficerForm(){
+    this.reportingOfficerForm = new FormGroup({
+      id: new FormControl(null),
+      isreportingofficerworkagree: new FormControl(null, [Validators.required]),
+      opiniondetailsandreason: new FormControl(null, [Validators.required]),
+      overallassessment: new FormControl(null, [Validators.required]),
+      isfurnishfactualdetails: new FormControl(null, [Validators.required]),
+      furnishfactualdetailsRemarks: new FormControl(null, [Validators.required]),
+      isskillupgradation: new FormControl(null, [Validators.required]),
+      skillupgradationRemark: new FormControl(null, [Validators.required]),
+      workaccomplishmentreportingofficer: new FormControl(null, [Validators.required]),
+      qualityoutputreportingofficer: new FormControl(null, [Validators.required]),
+      exceptionalworkreportingofficer: new FormControl(null, [Validators.required]),
+      avggradationreportingofficer: new FormControl(null, [Validators.required]),
+      workattrreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      reportingofficerresponsibility: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      overallbearingreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      emontionalstabilityreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      communicationskillreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      workcapacityreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      avgpersonalgradationreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      knowledgeofreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      stratergicplanningreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      decisionabilityreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      initiativereportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      coordinationabilityreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      efficiencyavggradationreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      characterandintegrityRemarks: new FormControl(null, [Validators.required]),
+      StrengthsRemark: new FormControl(null, [Validators.required]),
+      isStateofHealth: new FormControl(null, [Validators.required]),
+      overallgradation: new FormControl(null, [Validators.required]),
+      place: new FormControl(null, [Validators.required]),
+      date: new FormControl(null, [Validators.required]),
+      signature: new FormControl(null, [Validators.required])
+    })
+  }
+
+  numberOnly(event: any): boolean {
+    const charCode = (event.which) ? event.which : event.keyCode;
+    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+      return false;
+    }
+    return true;
+  }
+
+  forwardReportingOfficerData(){
+
+  }
+
+  RevertReportingDetail(){
+
+  }
+
+  SaveDraftDetail(){
+    if (this.reportingOfficerForm.invalid) {
+      this.toastr.error("Enter Valid details.","Error");
+      return;
+    }
+    let obj={
+      ReportingOfficerData: this.reportingOfficerForm.value,
+      userid: this.userid,
+      employeeid: this.SelectedOfficerData?.id,
+      workdurationid: 1
+     }
+     this.staffPerformanceDashboardService.saveReportingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (result.Data[0].flag == '1') {
+          this.toastr.success("Reporting Officer Detail Save Successfully","Success");
+        }
+      }
+    });
+  }
+
+  GetWorkCompletionDetails(){
+    let obj={
+      // userid: this.userid,
+       employeeid: this.SelectedOfficerData?.id,
+       workdurationid: 1
+      }
+      this.staffPerformanceDashboardService.getWorkCompletionDetails(obj).pipe(first()).subscribe((result: any) => {
+       if (result) {
+         if (JSON.parse(result.Data).length > 0) {
+           var workCompletionDetails = JSON.parse(result.Data);
+
+           this.reportingOfficerForm.patchValue({
+            workaccomplishmentreportingofficer: (workCompletionDetails[0].totalreportinggrade - (workCompletionDetails[0].reportingqualityavg + workCompletionDetails[0].reportinginnovativeavg)).toString(),
+            qualityoutputreportingofficer : workCompletionDetails[0].reportingqualityavg.toString(),
+            exceptionalworkreportingofficer : workCompletionDetails[0].reportinginnovativeavg.toString(),
+            avggradationreportingofficer : workCompletionDetails[0].totalreportinggrade.toString(),
+           })
+         }
+         this.OverallGradation();
+       }
+     });
+  }
+
+  GetReportingofficerDetails(){
+    let obj={
+      // userid: this.userid,
+       employeeid: this.SelectedOfficerData?.id,
+       workdurationid: 1
+      }
+      this.staffPerformanceDashboardService.getReportingofficerDetails(obj).pipe(first()).subscribe((result: any) => {
+       if (result) {
+         if (JSON.parse(result.Data).length > 0) {
+           var ReportingOfficerDetails = JSON.parse(result.Data);
+
+           this.reportingOfficerForm.patchValue({
+            id: ReportingOfficerDetails[0].id,
+            isreportingofficerworkagree: ReportingOfficerDetails[0].isreportingofficerworkagree,
+            opiniondetailsandreason: ReportingOfficerDetails[0].opiniondetailsandreason,
+            overallassessment: ReportingOfficerDetails[0].overallassessment,
+            isfurnishfactualdetails: ReportingOfficerDetails[0].isfurnishfactualdetails,
+            furnishfactualdetailsRemarks: ReportingOfficerDetails[0].furnishfactualdetailsremarks,
+            isskillupgradation: ReportingOfficerDetails[0].isskillupgradation,
+            skillupgradationRemark: ReportingOfficerDetails[0].skillupgradationremark,
+            workaccomplishmentreportingofficer: ReportingOfficerDetails[0].workaccomplishmentreportingofficer.toString(),
+            qualityoutputreportingofficer: ReportingOfficerDetails[0].qualityoutputreportingofficer.toString(),
+            exceptionalworkreportingofficer: ReportingOfficerDetails[0].exceptionalworkreportingofficer.toString(),
+            avggradationreportingofficer: ReportingOfficerDetails[0].avggradationreportingofficer.toString(),
+            workattrreportingofficer: ReportingOfficerDetails[0].workattrreportingofficer.toString(),
+            reportingofficerresponsibility: ReportingOfficerDetails[0].reportingofficerresponsibility.toString(),
+            overallbearingreportingofficer: ReportingOfficerDetails[0].overallbearingreportingofficer.toString(),
+            emontionalstabilityreportingofficer: ReportingOfficerDetails[0].emontionalstabilityreportingofficer.toString(),
+            communicationskillreportingofficer: ReportingOfficerDetails[0].communicationskillreportingofficer.toString(),
+            workcapacityreportingofficer: ReportingOfficerDetails[0].workcapacityreportingofficer.toString(),
+            avgpersonalgradationreportingofficer: ReportingOfficerDetails[0].avgpersonalgradationreportingofficer.toString(),
+            knowledgeofreportingofficer: ReportingOfficerDetails[0].knowledgeofreportingofficer.toString(),
+            stratergicplanningreportingofficer: ReportingOfficerDetails[0].stratergicplanningreportingofficer.toString(),
+            decisionabilityreportingofficer: ReportingOfficerDetails[0].decisionabilityreportingofficer.toString(),
+            initiativereportingofficer: ReportingOfficerDetails[0].initiativereportingofficer.toString(),
+            coordinationabilityreportingofficer: ReportingOfficerDetails[0].coordinationabilityreportingofficer.toString(),
+            efficiencyavggradationreportingofficer: ReportingOfficerDetails[0].efficiencyavggradationreportingofficer.toString(),
+            characterandintegrityRemarks: ReportingOfficerDetails[0].characterandintegrityremarks,
+            StrengthsRemark: ReportingOfficerDetails[0].strengthsremark,
+            isStateofHealth: ReportingOfficerDetails[0].isstateofhealth,
+            overallgradation: ReportingOfficerDetails[0].overallgradation.toString(),
+            place: ReportingOfficerDetails[0].place,
+            date: new Date(ReportingOfficerDetails[0].date),
+            signature: ReportingOfficerDetails[0].signature
+           })
+         }
+       }
+     });
+  }
+
+  AveragegradationonPersonalAttributes(){
+    
+    var avgpersonalgradationreportingofficer =  (Number(this.reportingOfficerForm.get('workattrreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('reportingofficerresponsibility')?.value)
+    + Number(this.reportingOfficerForm.get('overallbearingreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('emontionalstabilityreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('communicationskillreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('workcapacityreportingofficer')?.value)) ;
+
+    this.reportingOfficerForm.patchValue({
+      avgpersonalgradationreportingofficer: (avgpersonalgradationreportingofficer/6).toFixed(2).toString()
+
+     })
+     this.OverallGradation();
+  }
+
+  EfficiencyData(){
+    var efficiencyavggradationreportingofficer = (Number(this.reportingOfficerForm.get('knowledgeofreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('stratergicplanningreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('decisionabilityreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('initiativereportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('coordinationabilityreportingofficer')?.value))
+
+    this.reportingOfficerForm.patchValue({
+      efficiencyavggradationreportingofficer: (efficiencyavggradationreportingofficer/5).toFixed(2).toString()
+
+     })
+     this.OverallGradation();
+  }
+
+  OverallGradation(){
+    this.reportingOfficerForm.patchValue({
+      overallgradation: (((Number(this.reportingOfficerForm.get('avggradationreportingofficer')?.value)*4)
+                        + (Number(this.reportingOfficerForm.get('avgpersonalgradationreportingofficer')?.value)*3)
+                        + (Number(this.reportingOfficerForm.get('efficiencyavggradationreportingofficer')?.value)*3))/100).toFixed(2).toString()
+     })
   }
 
 }

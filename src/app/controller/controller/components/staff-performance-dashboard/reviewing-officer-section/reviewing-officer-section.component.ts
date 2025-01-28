@@ -26,6 +26,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   ngOnInit() {
     this.buildReviewingOfficerForm();
+    this.setupCalculations();
     this.getReviewingOfficerDetail();
   }
 
@@ -81,7 +82,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   getReviewingOfficerDetail(){
     let obj={
      // userid: this.userid,
-      employeeid: this.SelectedOfficerData?.id
+      employeeid: this.SelectedOfficerData != undefined && this.SelectedOfficerData.id > 0 ? this.SelectedOfficerData.id : this.userid
      }
      this.staffPerformanceDashboardService.getReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
@@ -96,23 +97,23 @@ export class ReviewingOfficerSectionComponent implements OnInit {
             date: new Date(appraisalRepotDetail[0].date),
             place: appraisalRepotDetail[0].place,
             signature: appraisalRepotDetail[0].signature,
-            workaccomplishmentreviewingofficer: appraisalRepotDetail[0].workaccomplishmentreviewingofficer.toString(),
-            qualityoutputreviewingofficer: appraisalRepotDetail[0].qualityoutputreviewingofficer.toString(),
-            exceptionalworkreviewingofficer: appraisalRepotDetail[0].exceptionalworkreviewingofficer.toString(),
-            avggradationreviewingofficer: appraisalRepotDetail[0].avggradationreviewingofficer.toString(),
-            workattrreviewingofficer: appraisalRepotDetail[0].workattrreviewingofficer.toString(),
-            reviewingofficerresponsibility: appraisalRepotDetail[0].reviewingofficerresponsibility.toString(),
-            overallbearingreviewingofficer: appraisalRepotDetail[0].overallbearingreviewingofficer.toString(),
-            emontionalstabilityreviewingofficer: appraisalRepotDetail[0].emontionalstabilityreviewingofficer.toString(),
-            communicationskillreviewingofficer: appraisalRepotDetail[0].communicationskillreviewingofficer.toString(),
-            workcapacityreviewingofficer: appraisalRepotDetail[0].workcapacityreviewingofficer.toString(),
-            avgpersonalgradationreviewingofficer: appraisalRepotDetail[0].avgpersonalgradationreviewingofficer.toString(),
-            knowledgeofreviewingofficer: appraisalRepotDetail[0].knowledgeofreviewingofficer.toString(),
-            stratergicplanningreviewingofficer: appraisalRepotDetail[0].stratergicplanningreviewingofficer.toString(),
-            decisionabilityreviewingofficer: appraisalRepotDetail[0].decisionabilityreviewingofficer.toString(),
-            initiativereviewingofficer: appraisalRepotDetail[0].initiativereviewingofficer.toString(),
-            coordinationabilityreviewingofficer: appraisalRepotDetail[0].coordinationabilityreviewingofficer.toString(),
-            efficiencyavggradationreviewingofficer : appraisalRepotDetail[0].efficiencyavggradationreviewingofficer.toString()
+            workaccomplishmentreviewingofficer: appraisalRepotDetail[0]?.remainingmarks,
+            qualityoutputreviewingofficer: appraisalRepotDetail[0].reviewinginnovativeavg != null ? appraisalRepotDetail[0]?.reviewinginnovativeavg.toString() : null,
+            exceptionalworkreviewingofficer: appraisalRepotDetail[0].reviewingqualityavg != null ? appraisalRepotDetail[0]?.reviewingqualityavg.toString() : null,
+            avggradationreviewingofficer: appraisalRepotDetail[0].avggradationreviewingofficer != null ? appraisalRepotDetail[0].avggradationreviewingofficer.toString()  : null,
+            workattrreviewingofficer: appraisalRepotDetail[0].workattrreviewingofficer != null ? appraisalRepotDetail[0].workattrreviewingofficer.toString() : null,
+            reviewingofficerresponsibility: appraisalRepotDetail[0].reviewingofficerresponsibility != null ? appraisalRepotDetail[0].reviewingofficerresponsibility.toString() : null,
+            overallbearingreviewingofficer: appraisalRepotDetail[0].overallbearingreviewingofficer != null ? appraisalRepotDetail[0].overallbearingreviewingofficer.toString() : null,
+            emontionalstabilityreviewingofficer: appraisalRepotDetail[0].emontionalstabilityreviewingofficer != null ? appraisalRepotDetail[0].emontionalstabilityreviewingofficer.toString() : null,
+            communicationskillreviewingofficer: appraisalRepotDetail[0].communicationskillreviewingofficer != null ? appraisalRepotDetail[0].communicationskillreviewingofficer.toString() : null,
+            workcapacityreviewingofficer: appraisalRepotDetail[0].workcapacityreviewingofficer != null ? appraisalRepotDetail[0].workcapacityreviewingofficer.toString() : null,
+            avgpersonalgradationreviewingofficer: appraisalRepotDetail[0].avgpersonalgradationreviewingofficer != null ? appraisalRepotDetail[0].avgpersonalgradationreviewingofficer.toString() : null,
+            knowledgeofreviewingofficer: appraisalRepotDetail[0].knowledgeofreviewingofficer != null ? appraisalRepotDetail[0].knowledgeofreviewingofficer.toString() : null,
+            stratergicplanningreviewingofficer: appraisalRepotDetail[0].stratergicplanningreviewingofficer != null ? appraisalRepotDetail[0].stratergicplanningreviewingofficer.toString() : null,
+            decisionabilityreviewingofficer: appraisalRepotDetail[0].decisionabilityreviewingofficer != null ? appraisalRepotDetail[0].decisionabilityreviewingofficer.toString() : null,
+            initiativereviewingofficer: appraisalRepotDetail[0].initiativereviewingofficer != null ? appraisalRepotDetail[0].initiativereviewingofficer.toString() : null,
+            coordinationabilityreviewingofficer: appraisalRepotDetail[0].coordinationabilityreviewingofficer != null ? appraisalRepotDetail[0].coordinationabilityreviewingofficer.toString() : null,
+            efficiencyavggradationreviewingofficer : appraisalRepotDetail[0].efficiencyavggradationreviewingofficer != null ? appraisalRepotDetail[0].efficiencyavggradationreviewingofficer.toString() : null
           })
         }
       }
@@ -139,7 +140,52 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   RevertReviewingDetail(){
 
   }
+  setupCalculations() {
+    this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('qualityoutputreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('exceptionalworkreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
 
+    this.reviewingOfficerForm.get('workattrreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('reviewingofficerresponsibility').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('overallbearingreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('emontionalstabilityreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('communicationskillreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('workcapacityreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+
+    this.reviewingOfficerForm.get('knowledgeofreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('stratergicplanningreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('decisionabilityreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('initiativereviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('coordinationabilityreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+
+  }
+  calculateavggradation() {
+    const workaccomplishval = parseFloat(this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').value) || 0; 
+    const qualityoutputval = parseFloat(this.reviewingOfficerForm.get('qualityoutputreviewingofficer').value) || 0; 
+    const exceptionalworkval = parseFloat(this.reviewingOfficerForm.get('exceptionalworkreviewingofficer').value) || 0; 
+    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue(workaccomplishval + qualityoutputval + exceptionalworkval, { emitEvent: false });
+
+    const workattributeval = parseInt(this.reviewingOfficerForm.get('workattrreviewingofficer').value) || 0; 
+    const responsibilityval = parseInt(this.reviewingOfficerForm.get('reviewingofficerresponsibility').value) || 0; 
+    const overallbearingval = parseInt(this.reviewingOfficerForm.get('overallbearingreviewingofficer').value) || 0; 
+    const emotinalstabilityval = parseInt(this.reviewingOfficerForm.get('emontionalstabilityreviewingofficer').value) || 0; 
+    const communicationskillval = parseInt(this.reviewingOfficerForm.get('communicationskillreviewingofficer').value) || 0; 
+    const workcapacityval = parseInt(this.reviewingOfficerForm.get('workcapacityreviewingofficer').value) || 0; 
+    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval, { emitEvent: false });
+
+    const knowledgeval = parseInt(this.reviewingOfficerForm.get('knowledgeofreviewingofficer').value) || 0; 
+    const stratergicval = parseInt(this.reviewingOfficerForm.get('stratergicplanningreviewingofficer').value) || 0; 
+    const decisionabilityval = parseInt(this.reviewingOfficerForm.get('decisionabilityreviewingofficer').value) || 0; 
+    const initiativeval = parseInt(this.reviewingOfficerForm.get('initiativereviewingofficer').value) || 0; 
+    const coordinationabilityval = parseInt(this.reviewingOfficerForm.get('coordinationabilityreviewingofficer').value) || 0; 
+    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval, { emitEvent: false });
+  
+    const overallgradationval = (parseInt(this.reviewingOfficerForm.get('avggradationreviewingofficer').value) * 4 + 
+                             parseInt(this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').value) * 3 + 
+                             parseInt(this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').value) * 3) / 100 ; 
+    this.reviewingOfficerForm.get('overallgradation').setValue(overallgradationval, { emitEvent: false });
+  }
   notallowsspace(event: any): boolean {
     const charCode = (event.which) ? event.which : event.keyCode;
     // if ((event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode == 32)) {----Allowed Space Jay---
