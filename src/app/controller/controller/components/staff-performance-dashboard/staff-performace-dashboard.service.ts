@@ -34,6 +34,7 @@ export class StaffPerformanceDashboardService {
   private getFormListUrl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/GetFormList';
 
   private getWorkDurationUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetWorkDurationList';
+  private getSaveForwardFormDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveForwardFormDetail';
 
   GetReportingOfficerDetail(data: RoleLocationModel){
     const body = JSON.stringify(data);
@@ -85,6 +86,18 @@ export class StaffPerformanceDashboardService {
         })
     }
     return this.http.post(this.targetAndAchievedDetailsUrl, body, { headers: header.headers })
+  }
+
+  SaveForwardFormDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.getSaveForwardFormDetailUrl, body, { headers: header.headers })
   }
 
   SaveTargetAndAchievedDetails(data:any){

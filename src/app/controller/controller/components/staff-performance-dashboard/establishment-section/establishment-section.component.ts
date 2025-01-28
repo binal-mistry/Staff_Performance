@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild } from '@angular/core';
+import { Component, OnInit,ViewChild, Input } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LeaveDetail, TrainingDetail,ReportingOfficerDetail, ReviewingOfficerDetail } from '../staff-performance-dashboard';
 import { GridComponent, CellClickEvent, CreateFormGroupArgs, NumericFilterCellComponent } from '@progress/kendo-angular-grid';
@@ -9,6 +9,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
+import { Status } from 'src/app/core/enums/enums';
 
 @Component({
   selector: 'app-establishment-section',
@@ -20,6 +21,8 @@ export class EstablishmentSectionComponent implements OnInit {
   @ViewChild(GridComponent) private grid2!: GridComponent;
   @ViewChild(GridComponent) private grid3!: GridComponent;
   @ViewChild(GridComponent) private grid4!: GridComponent;
+
+  @Input() activeFormId!: number;
   
   public establishmentSectionForm: FormGroup = new FormGroup({});
   public establishmentLeaveForm: FormGroup = new FormGroup({});
@@ -39,7 +42,7 @@ export class EstablishmentSectionComponent implements OnInit {
   userid: any;
   roleid: any;
   EmployeeId: any = null;
-  WorkDurationId: any = 1;
+  WorkDurationId: any = null;
 
   isNewReportingOfficerDetail: boolean = false;
   isNewReviewingOfficerDetail: boolean = false;
@@ -47,7 +50,8 @@ export class EstablishmentSectionComponent implements OnInit {
   isNewReportingOfficer: boolean = false;
   isEditReportingOfficer: boolean = false;
   isUpdateReportingOfficer: boolean = false;
-  
+  myStateData: any;
+
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
@@ -58,8 +62,12 @@ export class EstablishmentSectionComponent implements OnInit {
     }
 
   ngOnInit() {
-    this.OfficerData = history.state.data;
-
+   // this.OfficerData = history.state.data;
+    const storedData = localStorage.getItem('myData');
+    if (storedData) {
+      this.OfficerData = JSON.parse(storedData);
+    }
+    
     this.route.paramMap.subscribe((params) => {
       const encryptedId = params.get('id');
       if (encryptedId) {
@@ -364,7 +372,8 @@ export class EstablishmentSectionComponent implements OnInit {
       workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.getEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
-      if (result) {
+       
+      if (result.Data != "[]" && result != null) {
         if (JSON.parse(result.Data).length > 0) {
           var establishmentDetail = JSON.parse(result.Data);
           this.establishmentSectionForm.patchValue({
@@ -418,13 +427,30 @@ export class EstablishmentSectionComponent implements OnInit {
             }
           });
         }
+      }else{
+        this.ResetForms();
       }
     });
   }
-  SubmitAndForwardDetail(){
-   
  
+  async SubmitAndForwardDetail(){
+   
+    const obj = {
+      employeeid:this.EmployeeId,
+      formid:this.activeFormId,
+      workdurationid:this.WorkDurationId,
+      statusid: Status.Forward,
+      assignedby:this.loginService.currentUserValue()?.id,
+      assigneduserid:this.EmployeeId,
+      userid:this.loginService.currentUserValue()?.id
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result.Data[0].flag === 1) {
+      this.toastr.success("Forwarded successfully");
+    }
   }
+
   SaveDraftDetail(){
     if(this.establishmentSectionForm.value.id > 0){
       this.LeaveData.forEach(element => {
@@ -446,6 +472,8 @@ export class EstablishmentSectionComponent implements OnInit {
      this.staffPerformanceDashboardService.saveEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
+          this.GetWorkDurationDetail();
+          this.getEstablishmentDetail();
           this.toastr.success("Establishment Detail Save Successfully","Success");
         }
       }
@@ -628,9 +656,30 @@ export class EstablishmentSectionComponent implements OnInit {
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
-        this.workDurationLst = JSON.stringify(result.Data);
+        this.workDurationLst = JSON.parse(result.Data);
       }
     });
+  }
+
+  onWorkDurationChange(id:any){
+    debugger
+    this.WorkDurationId = id;
+    this.getEstablishmentDetail();
+  }
+
+  ResetForms(){
+    this.establishmentSectionForm.reset();
+    this.establishmentLeaveForm.reset();
+    this.establishmentTrainingForm.reset();
+    this.reportingOfficerForm.reset();
+    this.reviewingOfficerForm.reset();
+    this.TrainingData = [];
+    this.buildEstablishmentSectionForm();
+    this.buildLeaveForm();
+    this.buildTrainingForm();
+    this.buildReportingOfficerForm();
+    this.buildReViewingOfficerForm();
+    this.getReportingOfficerDetail();
   }
 
 }
