@@ -72,28 +72,28 @@
           <th>1</th>
           <td>उद्दिष्टांनुसार नेमून दिलेल्या कार्याची पूर्तता(Accomplishment of planned work)</td>
           <td>
-            <input name="reviewingofficerdesignation" kendoTextBox formControlName="workaccomplishmentreviewingofficer" class="form-control">
+            <input name="reviewingofficerdesignation" kendoTextBox formControlName="workaccomplishmentreviewingofficer" class="form-control" (keypress)="numberOnly($event)">
           </td>
         </tr>
         <tr>
           <th>2</th>
           <td>केलेल्या कामाचा दर्जा(Quality of Output)</td>
           <td>
-            <input name="reviewingofficerdesignation" kendoTextBox formControlName="qualityoutputreviewingofficer" class="form-control">
+            <input name="reviewingofficerdesignation" kendoTextBox formControlName="qualityoutputreviewingofficer" class="form-control" (keypress)="numberOnly($event)">
           </td>
         </tr>
         <tr>
           <th>3</th>
           <td>केलेली उल्लेखनीय / वैशिष्ट्येपूर्ण कामे (Accomplishment of exceptional work / unforeseen tasks performed)</td>
           <td>
-            <input name="reviewingofficerdesignation" kendoTextBox formControlName="exceptionalworkreviewingofficer" class="form-control">
+            <input name="reviewingofficerdesignation" kendoTextBox formControlName="exceptionalworkreviewingofficer" class="form-control" (keypress)="numberOnly($event)">
           </td>
         </tr>
         <tr>
           <th></th>
           <td>कार्यपूर्तता या घटकाचे सरासरी गुणांकन (Average gradation on Work completion)</td>
           <td>
-            <input name="reviewingofficerdesignation" kendoTextBox formControlName="avggradationreviewingofficer" class="form-control">
+            <input name="reviewingofficerdesignation" kendoTextBox formControlName="avggradationreviewingofficer" class="form-control" [readOnly]="true">
           </td>
         </tr>
         
@@ -152,7 +152,7 @@
         <tr>
           <th></th>
           <td>वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
-          <td><input name="avgpersonalgradationreviewingofficer" kendoTextBox formControlName="avgpersonalgradationreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+          <td><input name="avgpersonalgradationreviewingofficer" kendoTextBox formControlName="avgpersonalgradationreviewingofficer" class="form-control"  [readOnly]="true"></td>
         </tr>
       </tbody>
     </table>
@@ -201,7 +201,7 @@
         <tr>
           <th></th>
           <td>वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
-          <td><input name="reviewingofficerdesignation" kendoTextBox formControlName="efficiencyavggradationreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
+          <td><input name="reviewingofficerdesignation" kendoTextBox formControlName="efficiencyavggradationreviewingofficer" class="form-control" [readOnly]="true"></td>
         </tr>
       </tbody>
     </table>
@@ -209,7 +209,7 @@
       <kendo-label text="5. एकंदरीत गुणांकन (Overall Gradation) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
       </kendo-label>
       <div class="d-flex flex-column me-2">
-        <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control"  (keypress)="numberOnly($event)">
+        <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control"  [readOnly]="true">
       </div>
       
     </div>

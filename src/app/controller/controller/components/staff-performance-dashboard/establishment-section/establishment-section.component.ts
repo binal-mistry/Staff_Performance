@@ -7,6 +7,8 @@ import { LoginService } from 'src/app/core/services/login.service';
 import { firstValueFrom } from 'rxjs';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { first } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
+import { EncryptionService } from 'src/app/core/services/encryption.service';
 
 @Component({
   selector: 'app-establishment-section',
@@ -36,6 +38,8 @@ export class EstablishmentSectionComponent implements OnInit {
   defaultItem: any = "Select";
   userid: any;
   roleid: any;
+  EmployeeId: any = null;
+  WorkDurationId: any = 1;
 
   isNewReportingOfficerDetail: boolean = false;
   isNewReviewingOfficerDetail: boolean = false;
@@ -46,6 +50,8 @@ export class EstablishmentSectionComponent implements OnInit {
   
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
+    private route: ActivatedRoute,
+    private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
       this.roleid = this.loginService.currentUserSubject.value.role_id;
@@ -53,11 +59,24 @@ export class EstablishmentSectionComponent implements OnInit {
 
   ngOnInit() {
     this.OfficerData = history.state.data;
+
+    this.route.paramMap.subscribe((params) => {
+      const encryptedId = params.get('id');
+      if (encryptedId) {
+        this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
+      }
+    });
+
+    // if (this.roleid == 1 || this.roleid == 2) {
+    //   this.EmployeeId = this.loginService.currentUserValue()?.id;
+    // }
+
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
     //this.buildReportingOfficerForm();
     //this.buildReViewingOfficerForm();
+    this.GetWorkDurationDetail();
     this.getReportingOfficerDetail();
     this.getLeaveType();
     this.getInstituteList();
@@ -340,7 +359,9 @@ export class EstablishmentSectionComponent implements OnInit {
   getEstablishmentDetail(){
     let obj={
      // userid: this.userid,
-      employeeid: this.OfficerData.id
+      // employeeid: this.OfficerData.id
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.getEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
@@ -418,7 +439,9 @@ export class EstablishmentSectionComponent implements OnInit {
       EstablishnemtTrainingObj:  this.TrainingData, //this.establishmentTrainingForm.value,
       EstablishnemtLeaveObj: this.LeaveData,// this.establishmentLeaveForm.value
       userid: this.userid,
-      employeeid: this.OfficerData.id
+      // employeeid: this.OfficerData.id
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
@@ -595,6 +618,18 @@ export class EstablishmentSectionComponent implements OnInit {
 
   }
 
+  workDurationLst:any;
+  selectedDuration: any;
 
+  GetWorkDurationDetail(){
+    let obj={
+      employeeid: this.OfficerData != undefined && this.OfficerData.id > 0 ? this.OfficerData.id : this.userid
+    }
+     this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        this.workDurationLst = JSON.stringify(result.Data);
+      }
+    });
+  }
 
 }

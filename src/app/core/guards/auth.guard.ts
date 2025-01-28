@@ -32,7 +32,9 @@ export class AuthGuard implements CanActivate {
     //   return false;
     // }
     if (userRoleId == 1 || userRoleId == 2 ) {
-      this.router.navigate([`/controller/staff-performance-dashboard/${userId}`]);
+      const encryptedId = this.encryptionService.encrypt(userId.toString());
+
+      this.router.navigate([`/controller/staff-performance-dashboard/${encryptedId}`]);
       return true;
     }
 

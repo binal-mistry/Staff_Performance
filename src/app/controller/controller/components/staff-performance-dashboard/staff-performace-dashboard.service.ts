@@ -33,6 +33,8 @@ export class StaffPerformanceDashboardService {
 
   private getFormListUrl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/GetFormList';
 
+  private getWorkDurationUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetWorkDurationList';
+
   GetReportingOfficerDetail(data: RoleLocationModel){
     const body = JSON.stringify(data);
     const header = {
@@ -235,5 +237,16 @@ export class StaffPerformanceDashboardService {
     }
     return this.http.post(this.getReportingofficerDetailsUrl, body, { headers: header.headers })
   }
+  getWorkDurationDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.getWorkDurationUrl, body, { headers: header.headers })
+  }
 }
-

@@ -10,6 +10,7 @@
   <form [formGroup]="establishmentSectionForm">
 
   <div class="d-flex justify-content-start gap-1 mb-2">
+    <!-- <div class="d-flex mb-2 gap-1"> -->
       <div>
         <kendo-label><sup class="text-danger">*</sup>मूल्यमापन अहवालाचा कालावधी<br/> (Appraisal report for the period)
         </kendo-label>      
@@ -21,8 +22,18 @@
       <div>
         <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="aprraisaltodate">
       </kendo-datepicker>
-      </div> 
-  
+      </div>
+      <div>
+        <kendo-dropdownlist  formControlName="selectedDuration" class="form-control" defaultItem="Select" [data]="workDurationLst" textField="duration" valueField="id"
+      [valuePrimitive]="true">
+      </kendo-dropdownlist>
+      </div>
+    <!-- </div>  -->
+    <!-- <div>
+      <kendo-dropdownlist  formControlName="selectedDuration" class="form-control" defaultItem="Select" [data]="workDurationLst" textField="duration" valueField="id"
+      [valuePrimitive]="true">
+      </kendo-dropdownlist>
+    </div> -->
   </div>
 <div class="bg-white p-4 rounded-3">
   <div class="form-group mt-2 d-flex justify-content-between">
