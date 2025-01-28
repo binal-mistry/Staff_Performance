@@ -39,7 +39,7 @@ export class EstablishmentSectionComponent implements OnInit {
   userid: any;
   roleid: any;
   EmployeeId: any = null;
-  WorkDurationId: any = 1;
+  WorkDurationId: any = null;
 
   isNewReportingOfficerDetail: boolean = false;
   isNewReviewingOfficerDetail: boolean = false;
@@ -364,7 +364,8 @@ export class EstablishmentSectionComponent implements OnInit {
       workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.getEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
-      if (result) {
+       
+      if (result.Data != "[]" && result != null) {
         if (JSON.parse(result.Data).length > 0) {
           var establishmentDetail = JSON.parse(result.Data);
           this.establishmentSectionForm.patchValue({
@@ -418,6 +419,8 @@ export class EstablishmentSectionComponent implements OnInit {
             }
           });
         }
+      }else{
+        this.ResetForms();
       }
     });
   }
@@ -446,6 +449,8 @@ export class EstablishmentSectionComponent implements OnInit {
      this.staffPerformanceDashboardService.saveEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
+          this.GetWorkDurationDetail();
+          this.getEstablishmentDetail();
           this.toastr.success("Establishment Detail Save Successfully","Success");
         }
       }
@@ -628,9 +633,30 @@ export class EstablishmentSectionComponent implements OnInit {
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
-        this.workDurationLst = JSON.stringify(result.Data);
+        this.workDurationLst = JSON.parse(result.Data);
       }
     });
+  }
+
+  onWorkDurationChange(id:any){
+    debugger
+    this.WorkDurationId = id;
+    this.getEstablishmentDetail();
+  }
+
+  ResetForms(){
+    this.establishmentSectionForm.reset();
+    this.establishmentLeaveForm.reset();
+    this.establishmentTrainingForm.reset();
+    this.reportingOfficerForm.reset();
+    this.reviewingOfficerForm.reset();
+    this.TrainingData = [];
+    this.buildEstablishmentSectionForm();
+    this.buildLeaveForm();
+    this.buildTrainingForm();
+    this.buildReportingOfficerForm();
+    this.buildReViewingOfficerForm();
+    this.getReportingOfficerDetail();
   }
 
 }
