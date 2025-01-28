@@ -1,66 +1,127 @@
 @import '../../../../common.scss';
 
-$color-greeen: #047704;
+$color-green: #047704;
 $color-white: #fff;
 $color-black: #000;
 
-.default-btn, .default-btn:active, .default-btn:focus{
-    background-color: $color-greeen;
-    color: $color-white;
-    border-color: $color-greeen;
+.default-btn, 
+.default-btn:active, 
+.default-btn:focus {
+  background-color: $color-green;
+  color: $color-white;
+  border-color: $color-green;
 }
-.white-btn, .white-btn:active, .white-btn:focus{
-    background-color: $color-white;
-    color: $color-black;
-    border-color: $color-black;
+
+.white-btn, 
+.white-btn:active, 
+.white-btn:focus {
+  background-color: $color-white;
+  color: $color-black;
+  border-color: $color-black;
 }
-.grid-heightbox{height: calc(100vh - 230px);}
-:host::ng-deep{
-    .k-button-md.k-icon-button > .k-button-icon {
-        min-width: unset;
-        min-height: unset;
-        width: 0.7rem;
-        height: 0.7rem;
-    }
-    
-    .k-button-md{font-size: 0.85rem;}
-    .treelist-data.k-grid tr{cursor: move;}
-    .k-grid th{font-weight: 500;}
+
+.grid-heightbox {
+  height: calc(100vh - 230px);
+}
+
+:host::ng-deep {
+  .k-button-md.k-icon-button > .k-button-icon {
+    min-width: unset;
+    min-height: unset;
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  .k-button-md {
+    font-size: 0.85rem;
+  }
+
+  .treelist-data.k-grid tr {
+    cursor: move;
+  }
+
+  .k-grid th {
+    font-weight: 500;
+  }
 }
 
 .est-table {
-    tr {
-        td {
-            border: 1px solid #D6D6D6;
-            padding: 0.375rem 0.6rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            line-height: 1.063rem;
-            color: #43454A;
+  tr {
+    td {
+      border: 1px solid #d6d6d6;
+      padding: 0.375rem 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.063rem;
+      color: #43454a;
 
-            &:last-child {
-                max-width: 257px;
-                width: 20%;
-            }
-        }
+      &:last-child {
+        max-width: 257px;
+        width: 20%;
+      }
     }
+  }
 }
+
 .k-button-solid-success.k-button-solid {
-    background-color: #095e35;
+  background-color: #095e35;
 }
+
 .k-button-solid-success.k-button-solid:hover {
-    background-color: #0e824a;
+  background-color: #0e824a;
 }
+
 button.me-2.btn-outline {
-    border: 1px solid #198754;
-    color: #056839 !important;
-}
-button.me-2.btn-outline:hover
-{
-    background-color: #095e35!important;
+  border: 1px solid #198754;
+  color: #056839 !important;
+
+  &:hover {
+    background-color: #095e35 !important;
     color: #fff !important;
+  }
 }
+
 form .k-grid tfoot tr td {
-    text-align: right;
-    background-color: red!important;
+  text-align: right;
+  background-color: red !important;
+}
+
+.lightsuccess {
+  background-color: rgba(25, 135, 84, 0.12) !important;
+  border: 1px solid rgb(0, 174, 92) !important;
+  min-width: 140px;
+  padding: 4px 8px;
+  display: flex;
+  border-radius: 5px;
+}
+
+textarea {
+  background-color: rgba(25, 135, 84, 0.12) !important;
+  border: 1px solid rgb(0, 174, 92) !important;
+}
+
+.customtables {
+  tbody {
+    tr:nth-last-child(1) {
+      td, th {
+        background-color: #ffffff !important;
+        font-weight: bold !important;
+      }
+
+      label {
+        font-size: 18px !important;
+      }
+    }
+  }
+}
+
+.lasttabletbody {
+  th {
+    background-color: #fff0d0 !important;
+    border: 1px solid #d3a646 !important;
+  }
+}
+
+.lasttr {
+  background-color: red !important;
 }
