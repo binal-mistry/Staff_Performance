@@ -6,7 +6,7 @@
         <div class="detail-box">
             <div class="detail main mt-0">
                 <div class="detail-box">
-                    <kendo-grid [data]="gridData" class="h-100" [pageSize]="pageState.take" [skip]="pageState.skip"
+                    <kendo-grid [data]="gridData" class="h-100 theads" [pageSize]="pageState.take" [skip]="pageState.skip"
                         [pageable]="true" [pageable]="{ pageSizes: pageSizes }" [sortable]="true"
                         (dataStateChange)="dataStateChange($event)">
                         <kendo-grid-column title="Sr No." [width]="50">
