@@ -40,7 +40,8 @@ export class SelfAppraisalComponent implements OnInit {
       assetsliabilitystatement: new FormControl(null, [Validators.required]),
       date: new FormControl(null, [Validators.required]),
       place: new FormControl(null, [Validators.required]),
-      signature: new FormControl(null, [Validators.required])
+      signature: new FormControl(null, [Validators.required]),
+      dateofsubmission: new FormControl(null, [Validators.required])
     });
   }
 
@@ -63,7 +64,8 @@ export class SelfAppraisalComponent implements OnInit {
             assetsliabilitystatement: appraisalRptDetail[0].assetsliabilitystatement,
             date: new Date(appraisalRptDetail[0].date),
             place: appraisalRptDetail[0].place,
-            signature: appraisalRptDetail[0].signature
+            signature: appraisalRptDetail[0].signature,
+            dateofsubmission: new Date(appraisalRptDetail[0].dateofsubmission)
           })
         }
       }
