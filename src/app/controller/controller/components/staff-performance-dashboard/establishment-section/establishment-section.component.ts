@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild } from '@angular/core';
+import { Component, OnInit,ViewChild, Input } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LeaveDetail, TrainingDetail,ReportingOfficerDetail, ReviewingOfficerDetail } from '../staff-performance-dashboard';
 import { GridComponent, CellClickEvent, CreateFormGroupArgs, NumericFilterCellComponent } from '@progress/kendo-angular-grid';
@@ -9,6 +9,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
+import { Status } from 'src/app/core/enums/enums';
 
 @Component({
   selector: 'app-establishment-section',
@@ -20,6 +21,8 @@ export class EstablishmentSectionComponent implements OnInit {
   @ViewChild(GridComponent) private grid2!: GridComponent;
   @ViewChild(GridComponent) private grid3!: GridComponent;
   @ViewChild(GridComponent) private grid4!: GridComponent;
+
+  @Input() activeFormId!: number;
   
   public establishmentSectionForm: FormGroup = new FormGroup({});
   public establishmentLeaveForm: FormGroup = new FormGroup({});
@@ -429,10 +432,25 @@ export class EstablishmentSectionComponent implements OnInit {
       }
     });
   }
-  SubmitAndForwardDetail(){
-   
  
+  async SubmitAndForwardDetail(){
+   
+    const obj = {
+      employeeid:this.EmployeeId,
+      formid:this.activeFormId,
+      workdurationid:this.WorkDurationId,
+      statusid: Status.Forward,
+      assignedby:this.loginService.currentUserValue()?.id,
+      assigneduserid:this.EmployeeId,
+      userid:this.loginService.currentUserValue()?.id
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result.Data[0].flag === 1) {
+      this.toastr.success("Forwarded successfully");
+    }
   }
+
   SaveDraftDetail(){
     if(this.establishmentSectionForm.value.id > 0){
       this.LeaveData.forEach(element => {
