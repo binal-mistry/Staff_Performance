@@ -237,9 +237,6 @@ export class StaffPerformanceDashboardService {
     }
     return this.http.post(this.getReportingofficerDetailsUrl, body, { headers: header.headers })
   }
-}
-
-
   getWorkDurationDetail(data:any){
     const body = JSON.stringify(data);
     const header = {
