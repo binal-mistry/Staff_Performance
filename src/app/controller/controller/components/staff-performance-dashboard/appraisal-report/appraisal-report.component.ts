@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, ViewChild, Output, EventEmitter, Input } from '@angular/core';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { RoleLocationModel } from 'src/app/core/models/UserModels';
@@ -10,6 +10,7 @@ import { TileLayoutResizeHandleDirective } from '@progress/kendo-angular-layout'
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboard.component';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
+import { Status } from 'src/app/core/enums/enums';
 
 @Component({
   selector: 'app-appraisal-report',
@@ -621,10 +622,30 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   @Output() changeActiveTab = new EventEmitter<any>();
+  @Input() activeFormId!: number;
 
-  Submit(newTabValue: any): void {
+  // Submit(newTabValue: any): void {
+    
+  // }
+  async SubmitAndForwardDetail(newTabValue: any){
+   
     this.onSaveAndDraft()
     this.changeActiveTab.emit(newTabValue);
+
+    const obj = {
+      employeeid:this.EmployeeId,
+      formid:this.activeFormId,
+      workdurationid:this.WorkDurationId,
+      statusid: Status.Forward,
+      assignedby:this.loginService.currentUserValue()?.id,
+      // assigneduserid:1,
+      userid:this.loginService.currentUserValue()?.id
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result) {
+
+    }
   }
 
 }
