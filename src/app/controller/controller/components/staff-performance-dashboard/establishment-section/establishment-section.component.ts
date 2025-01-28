@@ -359,7 +359,8 @@ export class EstablishmentSectionComponent implements OnInit {
     let obj={
      // userid: this.userid,
       // employeeid: this.OfficerData.id
-      employeeid: this.EmployeeId
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.getEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
@@ -437,7 +438,9 @@ export class EstablishmentSectionComponent implements OnInit {
       EstablishnemtTrainingObj:  this.TrainingData, //this.establishmentTrainingForm.value,
       EstablishnemtLeaveObj: this.LeaveData,// this.establishmentLeaveForm.value
       userid: this.userid,
-      employeeid: this.OfficerData.id
+      // employeeid: this.OfficerData.id
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
