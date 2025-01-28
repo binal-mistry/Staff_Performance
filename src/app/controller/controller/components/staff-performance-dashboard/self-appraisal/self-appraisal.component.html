@@ -62,10 +62,24 @@
         काय ?, सादर केले असल्यास दिनांक (Whether Assets and Liability statement of previous year,
         submitted to concerned authority?- Yes / No, Date of submission, if submitted) :-<sup class="text-danger">*</sup>
       </kendo-label>
-      <div class="d-flex flex-column me-2">
+      <!-- <div class="d-flex flex-column me-2">
         <textarea kendoTextArea class="w-100" formControlName="assetsliabilitystatement"
         oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
-      </div>    
+      </div>    -->
+      <div class="d-flex w-100">
+        <input id="isassetsliabilitystatementYes" type="radio" class="custom-control-input me-2" value="true"
+          name="assetsliabilitystatement" formControlName="assetsliabilitystatement">
+        <label class="custom-control-label ml-5 me-2" for="isassetsliabilitystatementYes">Yes</label>
+        <input id="isassetsliabilitystatementNo" type="radio" class="custom-control-input ml-5 me-2" value="false"
+          name="assetsliabilitystatement" formControlName="assetsliabilitystatement">
+        <label class="custom-control-label ml-5" for="isassetsliabilitystatementNo">No</label>
+      </div> 
+    </div>
+    <div class="form-group mt-2 d-flex gap-2 w-50" *ngIf="selfAppraisalReportForm.get('assetsliabilitystatement')?.value === 'true'" >
+      <kendo-label text="सादर करण्याची तारीख (Date of submission) :-" class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
+      </kendo-label>
+      <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="dateofsubmission">
+      </kendo-datepicker>
     </div>
     <div class="form-group mt-2 d-flex gap-2 w-50">
       <kendo-label text="ठिकाण (Place) :-" class="mt-2 product_labelinput w-50" style="margin-left: 16px;"><sup class="text-danger">*</sup>
