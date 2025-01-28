@@ -23,6 +23,7 @@ export class HeaderComponent implements OnInit {
   }
 
   logout(){
+    localStorage.removeItem('myData');
     localStorage.removeItem('currentUser');
     this.router.navigate([`/login`]);
   }

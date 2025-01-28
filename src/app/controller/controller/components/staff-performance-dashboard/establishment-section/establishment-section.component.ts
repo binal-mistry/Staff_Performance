@@ -47,7 +47,8 @@ export class EstablishmentSectionComponent implements OnInit {
   isNewReportingOfficer: boolean = false;
   isEditReportingOfficer: boolean = false;
   isUpdateReportingOfficer: boolean = false;
-  
+  myStateData: any;
+
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
@@ -58,8 +59,12 @@ export class EstablishmentSectionComponent implements OnInit {
     }
 
   ngOnInit() {
-    this.OfficerData = history.state.data;
-
+   // this.OfficerData = history.state.data;
+    const storedData = localStorage.getItem('myData');
+    if (storedData) {
+      this.OfficerData = JSON.parse(storedData);
+    }
+    
     this.route.paramMap.subscribe((params) => {
       const encryptedId = params.get('id');
       if (encryptedId) {
