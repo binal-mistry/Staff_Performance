@@ -1,52 +1,150 @@
 @import '../../../../common.scss';
 
-$color-greeen: #047704;
+$color-green: #047704;
 $color-white: #fff;
 $color-black: #000;
 
-.default-btn, .default-btn:active, .default-btn:focus{
-    background-color: $color-greeen;
-    color: $color-white;
-    border-color: $color-greeen;
+.default-btn,
+.default-btn:active,
+.default-btn:focus {
+  background-color: $color-green;
+  color: $color-white;
+  border-color: $color-green;
 }
-.white-btn, .white-btn:active, .white-btn:focus{
-    background-color: $color-white;
-    color: $color-black;
-    border-color: $color-black;
+
+.white-btn,
+.white-btn:active,
+.white-btn:focus {
+  background-color: $color-white;
+  color: $color-black;
+  border-color: $color-black;
 }
-.grid-heightbox{height: calc(100vh - 230px);}
-:host::ng-deep{
-    .k-button-md.k-icon-button > .k-button-icon {
-        min-width: unset;
-        min-height: unset;
-        width: 0.7rem;
-        height: 0.7rem;
-    }
-    
-    .k-button-md{font-size: 0.85rem;}
-    .treelist-data.k-grid tr{cursor: move;}
-    .k-grid th{font-weight: 500;}
+
+.grid-heightbox {
+  height: calc(100vh - 230px);
+}
+
+:host::ng-deep {
+  .k-button-md.k-icon-button > .k-button-icon {
+    min-width: unset;
+    min-height: unset;
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  .k-button-md {
+    font-size: 0.85rem;
+  }
+
+  .treelist-data.k-grid tr {
+    cursor: move;
+  }
+
+  .k-grid th {
+    font-weight: 500;
+  }
 }
 
 .est-table {
-    tr {
-        td {
-            border: 1px solid #D6D6D6;
-            padding: 0.375rem 0.6rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            line-height: 1.063rem;
-            color: #43454A;
+  tr {
+    td {
+      border: 1px solid #d6d6d6;
+      padding: 0.375rem 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.063rem;
+      color: #43454a;
 
-            &:last-child {
-                max-width: 257px;
-                width: 20%;
-            }
-        }
+      &:last-child {
+        max-width: 257px;
+        width: 20%;
+      }
     }
+  }
 }
 
 .centered-input {
-    text-align: center;
-  }
-  
+  text-align: center;
+}
+
+.table > thead tr th {
+  vertical-align: bottom;
+  background-color: #056739;
+  color: $color-white;
+  font-size: 12px;
+  vertical-align: middle;
+  border: 1px solid #ffffff4d;
+  padding: 4px 14px;
+}
+
+.table > thead tr th:nth-child(1) {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.table > thead tr th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.table {
+  border-spacing: 0 8px; /* Adds vertical spacing between rows */
+  border-collapse: separate; /* Required for border-spacing to work */
+}
+
+.table > tbody tr td:nth-child(1) {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.table > tbody tr td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+tbody td {
+  font-size: 13px !important;
+  vertical-align: middle;
+}
+
+tbody tr td:nth-child(5) {
+  background-color: #d2ccdb;
+}
+
+tbody tr td:nth-child(6) {
+  background-color: #d2ccdb;
+}
+
+tbody tr td:nth-child(7) {
+  background-color: #fce0c9;
+}
+
+tbody tr td:nth-child(8) {
+  background-color: #ccffcc;
+}
+
+input.k-input:disabled,
+input.k-input[disabled],
+textarea.k-textarea:disabled,
+textarea.k-textarea[disabled] {
+  outline: none;
+  cursor: default;
+  opacity: 0.9;
+  filter: grayscale(0.7);
+  pointer-events: none;
+  box-shadow: none;
+}
+
+tr.border.bg-highlight-2 td {
+  background-color: #fdc344 !important;
+}
+
+tr.border.bg-highlight-3 td,
+tr.border.bg-highlight-4 td {
+  background-color: #fff !important;
+}
+
+.fontsizes {
+  font-size: 14px !important;
+  padding: 15px 12px !important;
+}
