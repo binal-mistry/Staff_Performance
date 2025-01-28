@@ -4,6 +4,8 @@ import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { first } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
+import { EncryptionService } from 'src/app/core/services/encryption.service';
 
 @Component({
   selector: 'app-reporting-officer-section',
@@ -14,10 +16,13 @@ export class ReportingOfficerSectionComponent implements OnInit {
   @Input() SelectedOfficerData: any;
   userid: any;
   roleid: any;
+  EmployeeId: any;
   public reportingOfficerForm: FormGroup = new FormGroup({});
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
+    private route: ActivatedRoute,
+    private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserValue().id;
       this.roleid = this.loginService.currentUserValue().role_id;
@@ -25,6 +30,12 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
 
   ngOnInit() {
+    this.route.paramMap.subscribe((params) => {
+      const encryptedId = params.get('id');
+      if (encryptedId) {
+        this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
+      }
+    });
     this.buildReportingOfficerForm();
     this.GetWorkCompletionDetails();
     this.GetReportingofficerDetails();
@@ -106,7 +117,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
   GetWorkCompletionDetails(){
     let obj={
       // userid: this.userid,
-       employeeid: this.SelectedOfficerData?.id,
+       employeeid: this.EmployeeId,
        workdurationid: 1
       }
       this.staffPerformanceDashboardService.getWorkCompletionDetails(obj).pipe(first()).subscribe((result: any) => {
@@ -129,7 +140,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
   GetReportingofficerDetails(){
     let obj={
       // userid: this.userid,
-       employeeid: this.SelectedOfficerData?.id,
+       employeeid: this.EmployeeId,
        workdurationid: 1
       }
       this.staffPerformanceDashboardService.getReportingofficerDetails(obj).pipe(first()).subscribe((result: any) => {
