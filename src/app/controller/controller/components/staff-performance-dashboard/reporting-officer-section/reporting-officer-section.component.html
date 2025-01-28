@@ -14,13 +14,13 @@
           <div>(Whether you agree with self-assessment recorded in
           part two? If not, then state factual position):- <sup class="text-danger">*</sup></div>
         </kendo-label>
-        <div class="d-flex w-100">
-          <input id="isreviewingofficerworkagree" type="radio" class="custom-control-input me-2" value="true"
+        <div class="d-flex w-100 mb-2">
+          <label class="custom-control-label ml-5 me-2 lightsuccess" for="isreviewingofficerworkagree">   <input id="isreviewingofficerworkagree" type="radio" class="custom-control-input me-2" value="true"
             name="isreportingofficerworkagree" formControlName="isreportingofficerworkagree">
-          <label class="custom-control-label ml-5 me-2" for="isreviewingofficerworkagree">I agree</label>
-          <input id="isreviewingofficerworknotagree" type="radio" class="custom-control-input ml-5 me-2" value="false"
+         I agree</label>
+         <label class="custom-control-label ml-5 lightsuccess" for="isreviewingofficerworknotagree"> <input id="isreviewingofficerworknotagree" type="radio" class="custom-control-input ml-5 me-2" value="false"
             name="isreportingofficerworkagree" formControlName="isreportingofficerworkagree">
-          <label class="custom-control-label ml-5" for="isreviewingofficerworknotagree">I do not agree</label>
+         I do not agree</label>
         </div>
         <div class="d-flex flex-column me-2">
           <textarea kendoTextArea class="w-100" formControlName="opiniondetailsandreason"
@@ -132,14 +132,16 @@
                 class="form-control" (keypress)="numberOnly($event)" (input)="OverallGradation" readonly>
             </td>
           </tr>
+          <tr>
+            <th colspan="3">
+              <div class="form-group w-100">
+                <kendo-label text="" class="d-block mt-2 product_labelinput text-center">ब (वैयक्तिक गुणवैशिष्ट्ये) (Personal
+                  attributes) (weightage 30 %)
+                </kendo-label>
+              </div>
+            </th>
+           </tr>
         </tbody>
-      </table>
-      <div class="form-group w-100">
-        <kendo-label text="" class="d-block mt-2 product_labelinput text-center">ब (वैयक्तिक गुणवैशिष्ट्ये) (Personal
-          attributes) (weightage 30 %)
-        </kendo-label>
-      </div>
-      <table class="table table-bordered  customtables">
         <thead>
           <tr>
             <th style="width: 10px;">अ.क्र.(Sr.No.)</th>
@@ -199,13 +201,15 @@
                 formControlName="avgpersonalgradationreportingofficer" class="form-control"
                 (keypress)="numberOnly($event)" (input)="OverallGradation"  readonly></td>
           </tr>
+          <tr>
+            <th colspan="3">
+              <div class="form-group w-100">
+                <kendo-label text="" class="d-block mt-2 product_labelinput text-center">क) कार्यक्षमता (Efficiency) (weightage 30 %)
+                </kendo-label>
+              </div>
+            </th>
+          </tr>
         </tbody>
-      </table>
-      <div class="form-group w-100">
-        <kendo-label text="" class="d-block mt-2 product_labelinput text-center">क) कार्यक्षमता (Efficiency) (weightage 30 %)
-        </kendo-label>
-      </div>
-      <table class="table table-bordered  customtables">
         <thead>
           <tr>
             <th style="width: 10px;">अ.क्र.(Sr.No.)</th>
@@ -213,7 +217,7 @@
             <th>प्रतिवेदन अधिकारी (Reporting Officer)</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody >
           <tr>
             <th>1</th>
             <td>संबंधित कायदे, नियम व प्रचलित कार्यपध्दती, माहिती तंत्रज्ञान आणि संबंधित क्षेत्रातील स्थानिक पध्दती
@@ -251,7 +255,7 @@
                 formControlName="coordinationabilityreportingofficer" class="form-control"
                 (keypress)="numberOnly($event)"  (input)="EfficiencyData()"></td>
           </tr>
-          <tr>
+          <tr class="lasttabletbody">
             <th></th>
             <td>कार्यक्षमता या घटकाचे सरासरी गुणांकन (Average gradation on Work efficiency)</td>
             <td><input name="efficiencyavggradationreportingofficer" kendoTextBox
@@ -260,6 +264,8 @@
           </tr>
         </tbody>
       </table>
+     
+   
       <div class="form-group w-100">
         <kendo-label text="" class="d-block mt-2 product_labelinput"><div>6. संबंधित अधिकारी / कर्मचाऱ्याच्या सचोटी व
           चारित्र्याबाबत आपले स्वयंस्पष्ट अभिप्राय द्यावेत (प्रतिकूल
@@ -291,20 +297,23 @@
           8. प्रकृतीमान (State of Health)
           (उत्कृष्ट / चांगले / चांगले नाही) (Very good / Good/ Not Good):- <sup class="text-danger">*</sup>
         </kendo-label>
-        <div class="d-flex w-100">
-          <input id="isStateofHealthverygood" type="radio" class="custom-control-input me-2" value="very_good"
+        <div class="d-flex gap-2">
+          <label class="custom-control-label lightsuccess" for="isStateofHealthverygood">
+             <input id="isStateofHealthverygood" type="radio" class="custom-control-input me-2" value="very_good"
             name="isStateofHealth" formControlName="isStateofHealth">
-          <label class="custom-control-label ml-5 me-2" for="isStateofHealthverygood">Very Good </label>
-          <input id="isStateofHealthgood" type="radio" class="custom-control-input ml-5 me-2" value="good"
+          Very Good </label>
+          <label class="custom-control-label lightsuccess" for="isStateofHealthgood">
+              <input id="isStateofHealthgood" type="radio" class="custom-control-input ml-5 me-2" value="good"
             name="isStateofHealth" formControlName="isStateofHealth">
-          <label class="custom-control-label ml-5" for="isStateofHealthgood">Good</label>
-          <input id="isStateofHealthnotgood" type="radio" class="custom-control-input ml-5 me-2" value="not_good"
+         Good</label>
+         <label class="custom-control-label  lightsuccess" for="isStateofHealthnotgood">
+           <input id="isStateofHealthnotgood" type="radio" class="custom-control-input ml-5 me-2" value="not_good"
             name="isStateofHealth" formControlName="isStateofHealth">
-          <label class="custom-control-label ml-5" for="isStateofHealthnotgood">Not Good</label>
+         Not Good</label>
         </div>
       </div>
-      <div class="form-group w-100 d-flex">
-        <kendo-label text="5. एकंदरीत गुणांकन (Overall Gradation) :-" class="d-block mt-2 product_labelinput"><sup
+      <div class="form-group mt-2 d-flex gap-2  w-50">
+        <kendo-label   class="mt-2 product_labelinput" style="margin-left: 16px;">5. एकंदरीत गुणांकन<br/> (Overall Gradation) :- <sup
             class="text-danger">*</sup>
         </kendo-label>
         <div class="d-flex flex-column me-2">
