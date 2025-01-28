@@ -624,6 +624,7 @@ export class EstablishmentSectionComponent implements OnInit {
   GetWorkDurationDetail(){
     let obj={
       employeeid: this.OfficerData != undefined && this.OfficerData.id > 0 ? this.OfficerData.id : this.userid
+      // employeeid: this.EmployeeId
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {

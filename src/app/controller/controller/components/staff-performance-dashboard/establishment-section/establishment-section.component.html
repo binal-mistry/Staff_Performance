@@ -24,7 +24,8 @@
       </kendo-datepicker>
       </div>
       <div>
-        <kendo-dropdownlist  formControlName="selectedDuration" class="form-control" defaultItem="Select" [data]="workDurationLst" textField="duration" valueField="id"
+        <kendo-dropdownlist  [(ngModel)]="selectedDuration" class="form-control" [defaultItem]="{ id: null, duration: 'Select duration' }"
+         [data]="workDurationLst" textField="duration" valueField="id"
       [valuePrimitive]="true">
       </kendo-dropdownlist>
       </div>
