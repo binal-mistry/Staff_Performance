@@ -58,6 +58,7 @@ export class EstablishmentSectionComponent implements OnInit {
     this.buildTrainingForm();
     //this.buildReportingOfficerForm();
     //this.buildReViewingOfficerForm();
+    this.GetWorkDurationDetail();
     this.getReportingOfficerDetail();
     this.getLeaveType();
     this.getInstituteList();
@@ -595,6 +596,18 @@ export class EstablishmentSectionComponent implements OnInit {
 
   }
 
+  workDurationLst:any;
+  selectedDuration: any;
 
+  GetWorkDurationDetail(){
+    let obj={
+      employeeid: this.OfficerData != undefined && this.OfficerData.id > 0 ? this.OfficerData.id : this.userid
+    }
+     this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        this.workDurationLst = JSON.stringify(result.Data);
+      }
+    });
+  }
 
 }
