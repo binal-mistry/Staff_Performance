@@ -41,8 +41,9 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
       }
     });
-    this.buildReviewingOfficerForm();
     this.GetWorkDurationDetail();
+    this.buildReviewingOfficerForm();
+    
     this.setupCalculations();
     this.getReviewingOfficerDetail();
   }
@@ -139,6 +140,11 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
+    if(this.WorkDurationId == null){
+       this.toastr.error("Please Select Duration", "Error");
+       return;
+    }
+    
     let obj={
       ReviewingOfficerData: this.reviewingOfficerForm.value,
       userid: this.userid,
@@ -148,15 +154,19 @@ export class ReviewingOfficerSectionComponent implements OnInit {
      this.staffPerformanceDashboardService.saveReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
+          this.reviewingOfficerForm.reset();
+          this.WorkDurationId = null;
           this.GetWorkDurationDetail();
           this.getReviewingOfficerDetail();
           this.setupCalculations();
+          
           this.toastr.success("Reviewing Officer Detail Save Successfully","Success");
         }
       }
     });
   }
   async forwardReviewingOfficerData(){
+    this.SaveDraftDetail();
     const obj = {
         employeeid:this.EmployeeId,
         formid:this.activeFormId,
@@ -176,7 +186,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     
     const obj = {
       employeeid:this.EmployeeId,
-      formid:this.activeFormId,
+      formid:this.activeFormId - 1,
       workdurationid:this.WorkDurationId,
       statusid: Status.Revert,
       assignedby:this.loginService.currentUserValue()?.id,
@@ -262,7 +272,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   GetWorkDurationDetail(){
     let obj={
-      employeeid: this.SelectedOfficerData != undefined && this.SelectedOfficerData.id > 0 ? this.SelectedOfficerData.id : this.userid
+      employeeid:  this.EmployeeId
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
