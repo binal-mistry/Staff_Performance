@@ -99,8 +99,9 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   getReviewingOfficerDetail(){
     let obj={
      // userid: this.userid,
-      employeeid: this.SelectedOfficerData != undefined && this.SelectedOfficerData.id > 0 ? this.SelectedOfficerData.id : this.userid
-     }
+      employeeid: this.SelectedOfficerData != undefined && this.SelectedOfficerData.id > 0 ? this.SelectedOfficerData.id : this.userid,
+      workdurationid: this.WorkDurationId 
+    }
      this.staffPerformanceDashboardService.getReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (JSON.parse(result.Data).length > 0) {
@@ -108,13 +109,13 @@ export class ReviewingOfficerSectionComponent implements OnInit {
           this.reviewingOfficerForm.patchValue({
             id: appraisalRepotDetail[0].id,
             isreprotingofficerworkdone: appraisalRepotDetail[0].isreprotingofficerworkdone === true ? "true" : "false",
-            opiniondetailsandreason: appraisalRepotDetail[0].opiniondetailsandreason,
-            overallassessment: appraisalRepotDetail[0].overallassessment,
-            overallgradation: appraisalRepotDetail[0].overallgradation,
+            opiniondetailsandreason: appraisalRepotDetail[0].opiniondetailsandreason != null ? appraisalRepotDetail[0].opiniondetailsandreason : null,
+            overallassessment: appraisalRepotDetail[0].overallassessment != null ? appraisalRepotDetail[0].overallassessment.toString() : null,
+            overallgradation: appraisalRepotDetail[0].overallgradation != null ? appraisalRepotDetail[0].overallgradation.toString() : null,
             date: new Date(appraisalRepotDetail[0].date),
             place: appraisalRepotDetail[0].place,
             signature: appraisalRepotDetail[0].signature,
-            workaccomplishmentreviewingofficer: appraisalRepotDetail[0]?.remainingmarks,
+            workaccomplishmentreviewingofficer: appraisalRepotDetail[0]?.remainingmarks != null ? appraisalRepotDetail[0]?.remainingmarks.toString() : null,
             qualityoutputreviewingofficer: appraisalRepotDetail[0].reviewinginnovativeavg != null ? appraisalRepotDetail[0]?.reviewinginnovativeavg.toString() : null,
             exceptionalworkreviewingofficer: appraisalRepotDetail[0].reviewingqualityavg != null ? appraisalRepotDetail[0]?.reviewingqualityavg.toString() : null,
             avggradationreviewingofficer: appraisalRepotDetail[0].avggradationreviewingofficer != null ? appraisalRepotDetail[0].avggradationreviewingofficer.toString()  : null,
@@ -141,11 +142,15 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     let obj={
       ReviewingOfficerData: this.reviewingOfficerForm.value,
       userid: this.userid,
-      employeeid: this.SelectedOfficerData?.id
+      employeeid: this.SelectedOfficerData?.id,
+      workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
+          this.GetWorkDurationDetail();
+          this.getReviewingOfficerDetail();
+          this.setupCalculations();
           this.toastr.success("Reviewing Officer Detail Save Successfully","Success");
         }
       }
@@ -164,7 +169,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
       const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
       if (result.Data[0].flag === 1) {
-        this.toastr.success("Forwarded successfully");
+        this.toastr.success("Submitted successfully");
       }
   }
   async RevertReviewingDetail(){
@@ -208,7 +213,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const workaccomplishval = parseFloat(this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').value) || 0; 
     const qualityoutputval = parseFloat(this.reviewingOfficerForm.get('qualityoutputreviewingofficer').value) || 0; 
     const exceptionalworkval = parseFloat(this.reviewingOfficerForm.get('exceptionalworkreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue(workaccomplishval + qualityoutputval + exceptionalworkval, { emitEvent: false });
+    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue((workaccomplishval + qualityoutputval + exceptionalworkval).toString(), { emitEvent: false });
 
     const workattributeval = parseInt(this.reviewingOfficerForm.get('workattrreviewingofficer').value) || 0; 
     const responsibilityval = parseInt(this.reviewingOfficerForm.get('reviewingofficerresponsibility').value) || 0; 
@@ -216,19 +221,19 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const emotinalstabilityval = parseInt(this.reviewingOfficerForm.get('emontionalstabilityreviewingofficer').value) || 0; 
     const communicationskillval = parseInt(this.reviewingOfficerForm.get('communicationskillreviewingofficer').value) || 0; 
     const workcapacityval = parseInt(this.reviewingOfficerForm.get('workcapacityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval, { emitEvent: false });
+    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue((workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval).toString(), { emitEvent: false });
 
     const knowledgeval = parseInt(this.reviewingOfficerForm.get('knowledgeofreviewingofficer').value) || 0; 
     const stratergicval = parseInt(this.reviewingOfficerForm.get('stratergicplanningreviewingofficer').value) || 0; 
     const decisionabilityval = parseInt(this.reviewingOfficerForm.get('decisionabilityreviewingofficer').value) || 0; 
     const initiativeval = parseInt(this.reviewingOfficerForm.get('initiativereviewingofficer').value) || 0; 
     const coordinationabilityval = parseInt(this.reviewingOfficerForm.get('coordinationabilityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval, { emitEvent: false });
+    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue((knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval).toString(), { emitEvent: false });
   
     const overallgradationval = (parseInt(this.reviewingOfficerForm.get('avggradationreviewingofficer').value) * 4 + 
                              parseInt(this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').value) * 3 + 
                              parseInt(this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').value) * 3) / 100 ; 
-    this.reviewingOfficerForm.get('overallgradation').setValue(overallgradationval, { emitEvent: false });
+    this.reviewingOfficerForm.get('overallgradation').setValue(overallgradationval.toFixed(2).toString(), { emitEvent: false });
   }
   notallowsspace(event: any): boolean {
     const charCode = (event.which) ? event.which : event.keyCode;
@@ -248,7 +253,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   onWorkDurationChange(id:any){
     this.WorkDurationId = id;
-    //this.getEstablishmentDetail();
+    this.setupCalculations();
+    this.getReviewingOfficerDetail();
   }
 
   workDurationLst:any;

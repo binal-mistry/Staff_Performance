@@ -98,7 +98,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
       formid:this.activeFormId,
       workdurationid:this.WorkDurationId,
       statusid: Status.Forward,
-      assignedby:this.loginService.currentUserValue()?.id,
+      assignedby:13376, //this.loginService.currentUserValue()?.id,
       assigneduserid: 11817,// this.EmployeeId,
       userid:this.loginService.currentUserValue()?.id
     }
@@ -135,11 +135,14 @@ export class ReportingOfficerSectionComponent implements OnInit {
       ReportingOfficerData: this.reportingOfficerForm.value,
       userid: this.userid,
       employeeid: this.SelectedOfficerData?.id,
-      workdurationid: 1
+      workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveReportingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
+          this.GetWorkDurationDetail();
+          this.GetWorkCompletionDetails();
+          this.GetReportingofficerDetails();
           this.toastr.success("Reporting Officer Detail Save Successfully","Success");
         }
       }
@@ -150,7 +153,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     let obj={
       // userid: this.userid,
        employeeid: this.EmployeeId,
-       workdurationid: 1
+       workdurationid: this.WorkDurationId
       }
       this.staffPerformanceDashboardService.getWorkCompletionDetails(obj).pipe(first()).subscribe((result: any) => {
        if (result) {
@@ -173,7 +176,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     let obj={
       // userid: this.userid,
        employeeid: this.EmployeeId,
-       workdurationid: 1
+       workdurationid: this.WorkDurationId
       }
       this.staffPerformanceDashboardService.getReportingofficerDetails(obj).pipe(first()).subscribe((result: any) => {
        if (result) {
@@ -260,7 +263,8 @@ export class ReportingOfficerSectionComponent implements OnInit {
   onWorkDurationChange(id:any){
     debugger
     this.WorkDurationId = id;
-    //this.getEstablishmentDetail();
+    this.GetWorkCompletionDetails();
+    this.GetReportingofficerDetails();
   }
 
   workDurationLst:any;
