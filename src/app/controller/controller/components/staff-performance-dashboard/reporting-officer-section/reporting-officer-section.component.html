@@ -7,6 +7,14 @@
   </div>
   <form [formGroup]="reportingOfficerForm">
     <div class="bg-white p-4 rounded-3">
+      <div class="w-25 float-end">
+        <kendo-dropdownlist formControlName="workdurationid" class="form-control"
+          [defaultItem]="{ id: null, duration: 'Select duration' }"
+          [data]="workDurationLst" textField="duration" valueField="id"
+          (valueChange)="onWorkDurationChange($event)"
+          [valuePrimitive]="true">
+        </kendo-dropdownlist>
+      </div>
       <div class="form-group w-100">
         <kendo-label text="" class="d-block mt-2 product_labelinput">
          <div>1. भाग-2 मध्ये नमूद करण्यात आलेल्या स्वयंमूल्यनिर्धारण अहवालाशी आपण सहमत आहात काय?

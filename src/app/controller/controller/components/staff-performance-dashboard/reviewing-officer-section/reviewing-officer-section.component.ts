@@ -4,6 +4,10 @@ import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { first } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
+import { EncryptionService } from 'src/app/core/services/encryption.service';
+import { Status } from 'src/app/core/enums/enums';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-reviewing-officer-section',
@@ -12,20 +16,33 @@ import { first } from 'rxjs/operators';
 })
 export class ReviewingOfficerSectionComponent implements OnInit {
   @Input() SelectedOfficerData: any;
+  @Input() activeFormId!: number;
 
   userid: any;
   roleid: any;
+  EmployeeId: any;
+  WorkDurationId: any;
+
   public reviewingOfficerForm: FormGroup = new FormGroup({});
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
+    private route: ActivatedRoute,
+    private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
       this.roleid = this.loginService.currentUserSubject.value.role_id;
     }
 
   ngOnInit() {
+    this.route.paramMap.subscribe((params) => {
+      const encryptedId = params.get('id');
+      if (encryptedId) {
+        this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
+      }
+    });
     this.buildReviewingOfficerForm();
+    this.GetWorkDurationDetail();
     this.setupCalculations();
     this.getReviewingOfficerDetail();
   }
@@ -134,11 +151,38 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       }
     });
   }
-  forwardReviewingOfficerData(){
+  async forwardReviewingOfficerData(){
+    const obj = {
+        employeeid:this.EmployeeId,
+        formid:this.activeFormId,
+        workdurationid:this.WorkDurationId,
+        statusid: Status.Submitted,
+        assignedby:this.loginService.currentUserValue()?.id,
+        assigneduserid: this.loginService.currentUserValue()?.id,// this.EmployeeId,
+        userid:this.loginService.currentUserValue()?.id
+      }
 
+      const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+      if (result.Data[0].flag === 1) {
+        this.toastr.success("Forwarded successfully");
+      }
   }
-  RevertReviewingDetail(){
+  async RevertReviewingDetail(){
+    
+    const obj = {
+      employeeid:this.EmployeeId,
+      formid:this.activeFormId,
+      workdurationid:this.WorkDurationId,
+      statusid: Status.Revert,
+      assignedby:this.loginService.currentUserValue()?.id,
+      assigneduserid: 13376,// this.EmployeeId,
+      userid:this.loginService.currentUserValue()?.id
+    }
 
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result.Data[0].flag === 1) {
+      this.toastr.success("Reverted successfully");
+    }
   }
   setupCalculations() {
     this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
@@ -200,5 +244,24 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       return false;
     }
     return true;
+  }
+
+  onWorkDurationChange(id:any){
+    this.WorkDurationId = id;
+    //this.getEstablishmentDetail();
+  }
+
+  workDurationLst:any;
+  selectedDuration: any;
+
+  GetWorkDurationDetail(){
+    let obj={
+      employeeid: this.SelectedOfficerData != undefined && this.SelectedOfficerData.id > 0 ? this.SelectedOfficerData.id : this.userid
+    }
+     this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        this.workDurationLst = JSON.parse(result.Data);
+      }
+    });
   }
 }

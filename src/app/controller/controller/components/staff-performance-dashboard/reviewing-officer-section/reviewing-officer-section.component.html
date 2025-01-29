@@ -5,6 +5,14 @@
     <div class="text-center mt-2">भाग-4 (Section-4)</div>
   </div>
   <form [formGroup]="reviewingOfficerForm">
+    <div class="w-25 float-end mt-2">
+      <kendo-dropdownlist formControlName="workdurationid" class="form-control"
+        [defaultItem]="{ id: null, duration: 'Select duration' }"
+        [data]="workDurationLst" textField="duration" valueField="id"
+        (valueChange)="onWorkDurationChange($event)"
+        [valuePrimitive]="true">
+      </kendo-dropdownlist>
+    </div>
   <div class="bg-white p-4 rounded-3" >
     <div class="form-group w-100">
       <kendo-label text="" class="d-block mt-2 product_labelinput">
