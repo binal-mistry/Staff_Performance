@@ -6,6 +6,8 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
+import { Status } from 'src/app/core/enums/enums';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-reporting-officer-section',
@@ -14,9 +16,12 @@ import { EncryptionService } from 'src/app/core/services/encryption.service';
 })
 export class ReportingOfficerSectionComponent implements OnInit {
   @Input() SelectedOfficerData: any;
+  @Input() activeFormId!: number;
+
   userid: any;
   roleid: any;
   EmployeeId: any;
+  WorkDurationId: any = null;
   public reportingOfficerForm: FormGroup = new FormGroup({});
 
   constructor(private toastr: ToastrService,
@@ -37,6 +42,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
       }
     });
     this.buildReportingOfficerForm();
+    this.GetWorkDurationDetail();
     this.GetWorkCompletionDetails();
     this.GetReportingofficerDetails();
   }
@@ -86,12 +92,39 @@ export class ReportingOfficerSectionComponent implements OnInit {
     return true;
   }
 
-  forwardReportingOfficerData(){
+  async forwardReportingOfficerData(){
+    this.SaveDraftDetail();
+    const obj = {
+      employeeid:this.EmployeeId,
+      formid:this.activeFormId,
+      workdurationid:this.WorkDurationId,
+      statusid: Status.Forward,
+      assignedby: this.loginService.currentUserValue()?.id, //13376
+      assigneduserid: 11817,// this.EmployeeId,
+      userid:this.loginService.currentUserValue()?.id
+    }
 
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result.Data[0].flag === 1) {
+      this.toastr.success("Forwarded successfully");
+    }
   }
 
-  RevertReportingDetail(){
+  async RevertReportingDetail(){
+    const obj = {
+      employeeid:this.EmployeeId,
+      formid:this.activeFormId - 1,
+      workdurationid:this.WorkDurationId,
+      statusid: Status.Revert,
+      assignedby:this.loginService.currentUserValue()?.id,
+      assigneduserid: this.EmployeeId,
+      userid:this.loginService.currentUserValue()?.id
+    }
 
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result.Data[0].flag === 1) {
+      this.toastr.success("Reverted successfully");
+    }
   }
 
   SaveDraftDetail(){
@@ -103,11 +136,17 @@ export class ReportingOfficerSectionComponent implements OnInit {
       ReportingOfficerData: this.reportingOfficerForm.value,
       userid: this.userid,
       employeeid: this.SelectedOfficerData?.id,
-      workdurationid: 1
+      workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveReportingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
+          this.reportingOfficerForm.reset();
+          this.WorkDurationId = null;
+          this.GetWorkDurationDetail();
+          this.GetWorkCompletionDetails();
+          this.GetReportingofficerDetails();
+         
           this.toastr.success("Reporting Officer Detail Save Successfully","Success");
         }
       }
@@ -118,7 +157,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     let obj={
       // userid: this.userid,
        employeeid: this.EmployeeId,
-       workdurationid: 1
+       workdurationid: this.WorkDurationId
       }
       this.staffPerformanceDashboardService.getWorkCompletionDetails(obj).pipe(first()).subscribe((result: any) => {
        if (result) {
@@ -141,7 +180,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     let obj={
       // userid: this.userid,
        employeeid: this.EmployeeId,
-       workdurationid: 1
+       workdurationid: this.WorkDurationId
       }
       this.staffPerformanceDashboardService.getReportingofficerDetails(obj).pipe(first()).subscribe((result: any) => {
        if (result) {
@@ -223,6 +262,27 @@ export class ReportingOfficerSectionComponent implements OnInit {
                         + (Number(this.reportingOfficerForm.get('avgpersonalgradationreportingofficer')?.value)*3)
                         + (Number(this.reportingOfficerForm.get('efficiencyavggradationreportingofficer')?.value)*3))/100).toFixed(2).toString()
      })
+  }
+
+  onWorkDurationChange(id:any){
+    debugger
+    this.WorkDurationId = id;
+    this.GetWorkCompletionDetails();
+    this.GetReportingofficerDetails();
+  }
+
+  workDurationLst:any;
+  selectedDuration: any;
+
+  GetWorkDurationDetail(){
+    let obj={
+      employeeid: this.EmployeeId
+    }
+     this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        this.workDurationLst = JSON.parse(result.Data);
+      }
+    });
   }
 
 }

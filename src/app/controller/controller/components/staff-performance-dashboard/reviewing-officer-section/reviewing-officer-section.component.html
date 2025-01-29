@@ -3,9 +3,20 @@
     <div class="text-center" style="color: darkgreen;">पुनर्विलोकन (Review)</div>
     <div class="text-center mt-2" style="color: darkgreen;">पुनर्विलोकन अधिकाऱ्याचे अभिप्राय (Remarks of Reviewing Officer)</div>
     <div class="text-center mt-2">भाग-4 (Section-4)</div>
+    <div class="w-25 float-end">
+      <!-- formControlName="workdurationid" -->
+      <kendo-dropdownlist  class="form-control"
+        [defaultItem]="{ id: null, duration: 'Select duration' }"
+        [data]="workDurationLst" textField="duration" valueField="id"
+        (valueChange)="onWorkDurationChange($event)"
+        [valuePrimitive]="true" [ngModel]="WorkDurationId">
+      </kendo-dropdownlist>
+    </div>
   </div>
+  
   <form [formGroup]="reviewingOfficerForm">
-  <div class="bg-white p-4 rounded-3" >
+   
+  <div class="bg-white p-4 rounded-3 mt-5" >
     <div class="form-group w-100">
       <kendo-label text="" class="d-block mt-2 product_labelinput">
         1. आपण प्रतिवेदन अधिकाऱ्याने, संबंधित अधिकारी / कर्मचाऱ्याच्या कार्यपूर्तता, कार्यक्षमता, वैयक्तिक

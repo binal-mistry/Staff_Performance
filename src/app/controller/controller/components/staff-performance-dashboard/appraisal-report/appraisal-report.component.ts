@@ -625,21 +625,32 @@ export class AppraisalReportComponent implements OnInit {
   @Input() activeFormId!: number;
 
   // Submit(newTabValue: any): void {
-    
+
   // }
-  async SubmitAndForwardDetail(newTabValue: any){
-   
+
+  async SubmitAndForwardDetail() {
+    var tabVal = null;
+    if (this.RoleId == 1 || this.RoleId == 2) {
+      tabVal = 3;
+    }
+    else if (this.RoleId == 3) {
+      tabVal = 4;
+    }
+    else if (this.RoleId == 4) {
+      tabVal = 5;
+    }
     this.onSaveAndDraft()
-    this.changeActiveTab.emit(newTabValue);
+
+    this.changeActiveTab.emit(tabVal);
 
     const obj = {
-      employeeid:this.EmployeeId,
-      formid:this.activeFormId,
-      workdurationid:this.WorkDurationId,
+      employeeid: this.EmployeeId,
+      formid: this.activeFormId,
+      workdurationid: this.WorkDurationId,
       statusid: Status.Forward,
-      assignedby:this.loginService.currentUserValue()?.id,
+      assignedby: this.loginService.currentUserValue()?.id,
       // assigneduserid:1,
-      userid:this.loginService.currentUserValue()?.id
+      userid: this.loginService.currentUserValue()?.id
     }
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
