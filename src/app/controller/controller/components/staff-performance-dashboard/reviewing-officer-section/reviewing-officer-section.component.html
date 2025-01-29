@@ -25,14 +25,16 @@
       part-3 of concerned officer / employee?):-<sup class="text-danger">*</sup>
       </kendo-label>
       <div class="d-flex w-100">
-        <input id="isreprotingofficerworkdoneYes" type="radio" class="custom-control-input me-2"
+        <label class="custom-control-label ml-5 me-2 lightsuccess" for="isreprotingofficerworkdoneYes">
+           <input id="isreprotingofficerworkdoneYes" type="radio" class="custom-control-input me-2"
         value="true" name="isreprotingofficerworkdone"
         formControlName="isreprotingofficerworkdone" (keypress)="notallowsspace($event)">
-        <label class="custom-control-label ml-5 me-2" for="isreprotingofficerworkdoneYes">Yes</label>
-        <input id="isreprotingofficerworkdoneNo" type="radio" class="custom-control-input ml-5 me-2"
+        Yes</label>
+        <label class="custom-control-label ml-5 lightsuccess" for="isreprotingofficerworkdoneNo">
+          <input id="isreprotingofficerworkdoneNo" type="radio" class="custom-control-input ml-5 me-2"
             value="false" name="isreprotingofficerworkdone"
             formControlName="isreprotingofficerworkdone" (keypress)="notallowsspace($event)">
-        <label class="custom-control-label ml-5" for="isreprotingofficerworkdoneNo">No</label>
+       No</label>
       </div>
     </div>
     <div class="form-group w-100">
@@ -107,15 +109,13 @@
             <input name="reviewingofficerdesignation" kendoTextBox formControlName="avggradationreviewingofficer" class="form-control" [readOnly]="true">
           </td>
         </tr>
-        
+        <tr>
+          <td colspan="3"> <div class="form-group w-100">
+            <kendo-label text="" class="d-block mt-2 product_labelinput text-center">ब (वैयक्तिक गुणवैशिष्ट्ये) (Personal attributes) (weightage 30 %)
+            </kendo-label>
+          </div></td>
+        </tr>
       </tbody>
-    </table>
-
-    <div class="form-group w-100">
-      <kendo-label text="" class="d-block mt-2 product_labelinput text-center">ब (वैयक्तिक गुणवैशिष्ट्ये) (Personal attributes) (weightage 30 %)
-      </kendo-label>
-    </div>
-    <table class="table table-bordered  customtables">
       <thead>
         <tr>
           <th style="width: 10px;">अ.क्र.(Sr.No.)</th>
@@ -165,14 +165,13 @@
           <td>वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
           <td><input name="avgpersonalgradationreviewingofficer" kendoTextBox formControlName="avgpersonalgradationreviewingofficer" class="form-control"  [readOnly]="true"></td>
         </tr>
+        <tr>
+          <td colspan="3"> <div class="form-group w-100">
+            <kendo-label text="" class="d-block mt-2 product_labelinput text-center">क) कार्यक्षमता (Efficiency) (weightage 30 %)
+            </kendo-label>
+          </div></td>
+        </tr>
       </tbody>
-    </table>
-
-    <div class="form-group w-100">
-      <kendo-label text="" class="d-block mt-2 product_labelinput text-center">क) कार्यक्षमता (Efficiency) (weightage 30 %)
-      </kendo-label>
-    </div>
-    <table class="table table-bordered  customtables">
       <thead>
         <tr>
           <th style="width: 10px;">अ.क्र.(Sr.No.)</th>
@@ -180,7 +179,7 @@
           <th>पुनर्विलोकन अधिकारी (Review Officer)</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody class="lasttr">
         <tr>
           <th>1</th>
           <td>संबंधित कायदे, नियम व प्रचलित कार्यपध्दती, माहिती तंत्रज्ञान आणि संबंधित क्षेत्रातील स्थानिक पध्दती याबाबतचे ज्ञान (Knowledge of relevant Acts/
@@ -210,13 +209,16 @@
           <td><input name="reviewingofficerdesignation" kendoTextBox formControlName="coordinationabilityreviewingofficer" class="form-control"  (keypress)="numberOnly($event)"></td>
         </tr>
         <tr>
-          <th></th>
-          <td>वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
-          <td><input name="reviewingofficerdesignation" kendoTextBox formControlName="efficiencyavggradationreviewingofficer" class="form-control" [readOnly]="true"></td>
+          <th class="lasttr"></th>
+          <td class="lasttr">वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
+          <td class="lasttr"><input name="reviewingofficerdesignation" kendoTextBox formControlName="efficiencyavggradationreviewingofficer" class="form-control" [readOnly]="true"></td>
         </tr>
       </tbody>
     </table>
-    <div class="form-group w-100 d-flex mt-2">
+
+
+   
+    <div class="form-group w-100 d-flex">
       <kendo-label text="5. एकंदरीत गुणांकन (Overall Gradation) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
       </kendo-label>
       <div class="d-flex flex-column me-2 ms-2 w-25">
