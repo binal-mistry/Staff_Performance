@@ -64,3 +64,29 @@ form .k-grid tfoot tr td {
     text-align: right;
     background-color: red!important;
 }
+.lightsuccess  {
+    background-color: rgba(25, 135, 84, 0.12) !important;
+    border: 1px solid rgb(0, 174, 92) !important;
+    min-width: 140px;
+    padding: 4px 8px;
+    display: flex;
+    border-radius: 5px;
+}
+textarea{
+    background-color: rgb(25 135 84 / 12%) !important;
+    border: 1px solid rgb(0 174 92) !important;
+}
+.customtables tbody tr:nth-last-child(1) td, .customtables tbody tr:nth-last-child(1) th{
+    background-color: #ffffff !important;
+    font-weight: bold !important;
+  
+}
+.customtables tbody tr:nth-last-child(1) label
+{
+    font-size: 18px !important;
+}
+.lasttabletbody th
+{
+    background-color: #fff0d0!important;
+    border: 1px solid #d3a646!important;
+}

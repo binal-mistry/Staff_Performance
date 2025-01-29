@@ -24,21 +24,14 @@
   </div>
   <div *ngIf="activeChartTab == 1" >
     <div class="container">
-      <app-establishment-section></app-establishment-section>
+      <app-establishment-section [activeFormId]="activeChartTab"></app-establishment-section>
     </div>
   </div>
   <div *ngIf="activeChartTab == 2">
-    <div class="row ">
-      <div class="col-12 d-flex title py-2">
-        <div class="w-100">
-          <div class="ms-5 gx-2">
-            <div class="ms-auto">
+    <div class="container">
               <app-appraisal-report (changeActiveTab)="updateActiveChartTab($event)"></app-appraisal-report>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+   </div>
+   
   </div>
 
   <div *ngIf="activeChartTab == 3">

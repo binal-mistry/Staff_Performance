@@ -23,11 +23,13 @@
         <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="aprraisaltodate">
       </kendo-datepicker>
       </div>
-      <div>
-        <kendo-dropdownlist  [(ngModel)]="selectedDuration" class="form-control" [defaultItem]="{ id: null, duration: 'Select duration' }"
-         [data]="workDurationLst" textField="duration" valueField="id"
-      [valuePrimitive]="true">
-      </kendo-dropdownlist>
+      <div class="w-25">
+        <kendo-dropdownlist formControlName="workdurationid" class="form-control"
+          [defaultItem]="{ id: null, duration: 'Select duration' }"
+          [data]="workDurationLst" textField="duration" valueField="id"
+          (valueChange)="onWorkDurationChange($event)"
+          [valuePrimitive]="true">
+        </kendo-dropdownlist>
       </div>
     <!-- </div>  -->
     <!-- <div>
