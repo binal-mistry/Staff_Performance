@@ -6,6 +6,15 @@
     <div class="text-center mt-2">(ज्यांचे प्रतिवेदन व पुनर्विलोकन होईल त्या अधिकारी / कर्मचारी यांनी भरावयाची माहिती)</div> 
     <div class="text-center mt-2">(To be filled in by officer / employee reported upon and reviewed)</div> 
   </div>
+  <div class="text-end my-2">
+    <kendo-dropdownlist class="form-control w-25"
+      [(ngModel)]="WorkDurationId"
+      [defaultItem]="{ id: null, duration: 'Select duration' }"
+      [data]="workDurationLst" textField="duration" valueField="id"
+      (valueChange)="onWorkDurationChange($event)"
+      [valuePrimitive]="true">
+    </kendo-dropdownlist>
+  </div>
   <form [formGroup]="selfAppraisalReportForm">
   <div class="bg-white p-4 rounded-3" >
     <div class="form-group w-100">
@@ -59,7 +68,8 @@
     </div>
     <div class="form-group w-100">
       <kendo-label class="d-block mt-2 product_labelinput">6. मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केले आहे
-        काय ?, सादर केले असल्यास दिनांक (Whether Assets and Liability statement of previous year,
+        काय ?, सादर केले असल्यास दिनांक <br>
+        (Whether Assets and Liability statement of previous year,
         submitted to concerned authority?- Yes / No, Date of submission, if submitted) :-<sup class="text-danger">*</sup>
       </kendo-label>
       <!-- <div class="d-flex flex-column me-2">
@@ -101,9 +111,9 @@
           </kendo-datepicker>
         <!-- </div>     -->
       </div>
-      <div class="pull-right w-35">
-          <input name="signature" kendoTextBox  formControlName="signature">
-          <kendo-label class="mt-2 product_labelinput">अणिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम
+      <div class="pull-right w-35 centered-input">
+          <input name="signature" class="centered-input" kendoTextBox  formControlName="signature">
+          <kendo-label class="mt-2 product_labelinput">अणिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम <br>
             Signature, Name and Designation of officer/ employee
           </kendo-label>
           <div class="mt-3">

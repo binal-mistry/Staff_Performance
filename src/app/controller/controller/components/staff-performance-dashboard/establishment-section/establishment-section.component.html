@@ -24,7 +24,7 @@
       </kendo-datepicker>
       </div>
       <div>
-        <kendo-dropdownlist formControlName="workdurationid" class="form-control"
+        <kendo-dropdownlist [(ngModel)]="WorkDurationId" class="form-control"
           [defaultItem]="{ id: null, duration: 'Select duration' }"
           [data]="workDurationLst" textField="duration" valueField="id"
           (valueChange)="onWorkDurationChange($event)"
@@ -698,10 +698,10 @@
             <input name="place" class="form-control" style="margin-left: 16px;" kedoTextBox formControlName="place">
           </div>
 
-          <div class="pull-right w-25">
-            <input name="signature" kendoTextBox formControlName="signature">
-            <kendo-label class="mt-2 product_labelinput">आस्थापना / संस्करि अणिकारी यांचे नाव, पदनाम व स्वाक्षरी
-              Name, Designation and signature of Establishment /Processing officer
+          <div class="pull-right w-25 centered-input">
+            <input name="signature" class="centered-input" kendoTextBox formControlName="signature">
+            <kendo-label class="mt-2 product_labelinput">आस्थापना / संस्करि अणिकारी यांचे नाव, पदनाम व स्वाक्षरी <br>
+              Name, Designation and signature of <br> Establishment /Processing officer
             </kendo-label>
         <div class="mt-3">
           <button kendoButton class="me-2 btn-outline" (click)="SaveDraftDetail()" style="color: white;">Save As Draft</button>

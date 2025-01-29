@@ -29,14 +29,14 @@
   </div>
   <div *ngIf="activeChartTab == 2">
     <div class="container">
-              <app-appraisal-report (changeActiveTab)="updateActiveChartTab($event)"></app-appraisal-report>
+              <app-appraisal-report [activeFormId]="activeChartTab" (changeActiveTab)="updateActiveChartTab($event)"></app-appraisal-report>
    </div>
    
   </div>
 
   <div *ngIf="activeChartTab == 3">
     <div class="container">
-        <app-self-appraisal [SelectedOfficerData]="SelectedOfficerData"></app-self-appraisal>
+        <app-self-appraisal [activeFormId]="activeChartTab" [SelectedOfficerData]="SelectedOfficerData"></app-self-appraisal>
     </div>
   </div>
 
