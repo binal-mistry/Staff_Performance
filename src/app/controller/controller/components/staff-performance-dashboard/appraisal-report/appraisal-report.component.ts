@@ -716,14 +716,23 @@ export class AppraisalReportComponent implements OnInit {
   // Submit(newTabValue: any): void {
 
   // }
-  async SubmitAndForwardDetail(newTabValue: any) {
 
-    this.onSaveAndDraft()
-    this.changeActiveTab.emit(newTabValue);
+    async SubmitAndForwardDetail() {
+        var tabVal = null;
+        if (this.RoleId == 1 || this.RoleId == 2) {
+            tabVal = 3;
+        }
+        else if (this.RoleId == 3) {
+            tabVal = 4;
+        }
+        else if (this.RoleId == 4) {
+            tabVal = 5;
+        }
+        this.onSaveAndDraft()
 
-    if (this.RoleId == 1 || this.RoleId == 2) {
+        this.changeActiveTab.emit(tabVal);
     }
-  }
+
 
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;

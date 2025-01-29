@@ -4,9 +4,18 @@
     <div class="text-center mt-2" style="color: darkgreen;">Performance Appraisal Report prepared by reporting officer
     </div>
     <div class="text-center mt-2">भाग-3 (Section-3)</div>
+    <div class="w-25 float-end">
+      <!-- formControlName="workdurationid" -->
+      <kendo-dropdownlist  class="form-control"
+        [defaultItem]="{ id: null, duration: 'Select duration' }"
+        [data]="workDurationLst" textField="duration" valueField="id"
+        (valueChange)="onWorkDurationChange($event)" [ngModel]="WorkDurationId"
+        [valuePrimitive]="true">
+      </kendo-dropdownlist>
+    </div>
   </div>
   <form [formGroup]="reportingOfficerForm">
-    <div class="bg-white p-4 rounded-3">
+    <div class="bg-white p-4 rounded-3 mt-5">
       <div class="form-group w-100">
         <kendo-label text="" class="d-block mt-2 product_labelinput">
          <div>1. भाग-2 मध्ये नमूद करण्यात आलेल्या स्वयंमूल्यनिर्धारण अहवालाशी आपण सहमत आहात काय?
@@ -24,7 +33,7 @@
         </div>
         <div class="d-flex flex-column me-2">
           <textarea kendoTextArea class="w-100" formControlName="opiniondetailsandreason"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -35,7 +44,7 @@
         </kendo-label>
         <div class="d-flex flex-column me-2">
           <textarea kendoTextArea class="w-100" formControlName="overallassessment"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -55,7 +64,7 @@
         </div>
         <div class="d-flex flex-column me-2">
           <textarea kendoTextArea class="w-100" formControlName="furnishfactualdetailsRemarks"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -75,7 +84,7 @@
         </div>
         <div class="d-flex flex-column me-2">
           <textarea kendoTextArea class="w-100" formControlName="skillupgradationRemark"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -316,7 +325,7 @@
         <kendo-label   class="mt-2 product_labelinput" style="margin-left: 16px;">5. एकंदरीत गुणांकन<br/> (Overall Gradation) :- <sup
             class="text-danger">*</sup>
         </kendo-label>
-        <div class="d-flex flex-column me-2">
+        <div class="d-flex flex-column me-2 w-30">
           <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control"
             (keypress)="numberOnly($event)">
         </div>
@@ -337,10 +346,10 @@
         </div>
         <div class="pull-right w-35">
           <input name="signature" kendoTextBox formControlName="signature">
-          <kendo-label class="mt-2 product_labelinput"><div>प्रणतवेदन अणिकाऱ्याची सही, नाव व पदनाम</div>
+          <kendo-label class="mt-2 product_labelinput"><div>प्रणतवेदन अधिकाऱ्याची सही, नाव व पदनाम</div>
            <div>Signature, Name &amp; Designation of Reporting Officer </div> 
           </kendo-label>
-          <div class="mt-3"  *ngIf="roleid == 3">
+          <div class="mt-3" >
             <button kendoButton class="me-2 btn-outline" style="color: white;" (click)="RevertReportingDetail()">Revert
               Back</button>
             <button kendoButton class="me-2 btn-outline" style="color: white;" (click)="SaveDraftDetail()">Save As

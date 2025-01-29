@@ -3,8 +3,8 @@
   <div class="text-center mt-2" style="color: darkgreen;">Performance Appraisal Report prepared by {{roleName}} </div>
   <div class="text-center mt-2">भाग -3 (Section-3)</div>
   <div class="fw-normal fw-bold row">
-    <div class="col-6">
-      कृषी सहाय्यक यांच्‍या मूल्‍यमापनासाठी गुणांकन प्रपत्र
+    <div class="col-6" style="color: darkgreen;">
+      (I) कृषी सहाय्यक यांच्‍या मूल्‍यमापनासाठी गुणांकन प्रपत्र
     </div>
     <div class="col-2"></div>
     <div class="col-4">
@@ -106,14 +106,16 @@
 
 
   <!-- -------------------------------------- Horticulture Form -------------------------------------- -->
-
-  <form class=" mx-auto mt-4" [formGroup]="getFormGroup('HorticultureData')">
+  <div class="w-100 fw-bold mt-2">
+    <div style="color: darkgreen;">(II) फलोत्पादन</div>
+  </div>
+  <form class=" mx-auto mt-2" [formGroup]="getFormGroup('HorticultureData')">
     <div class="" id="HorticultureForm">
       <table id="tblHorticulture" name="tbldoc" class="table w-100">
         <thead>
           <tr class="border rounded text-center">
             <th style="width: 7%;" class="">अ.क्र. (Sr.No.)</th>
-            <th style="width: 18%;" class="text-start">फलोत्पादन (Horticulture)</th>
+            <th style="width: 18%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
             <th style="width: 13%;" class="">लागू आहे की नाही</th>
             <th style="width: 8%;" class="">गुण (Marks)</th>
             <th style="width: 13%;" class="">लक्षांक (Target)</th>
@@ -191,14 +193,16 @@
 
 
   <!-- -------------------------------------- Soil Conservation Form -------------------------------------- -->
-
-  <form class=" mx-auto mt-4" [formGroup]="getFormGroup('SoilConservationData')">
+  <div class="w-100 fw-bold mt-2">
+    <div style="color: darkgreen;">(III) मृद संधारण</div>
+  </div>
+  <form class=" mx-auto mt-2" [formGroup]="getFormGroup('SoilConservationData')">
     <div class="" id="SoilConservationForm">
       <table id="tblSoilConservation" name="tbldoc" class="table w-100">
         <thead>
           <tr class="border rounded text-center">
             <th style="width: 7%;" class="">अ.क्र. (Sr.No.)</th>
-            <th style="width: 18%;" class="text-start">मृद संधारण<br/> (Soil Conservation)</th>
+            <th style="width: 18%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
             <th style="width: 13%;" class="">लागू आहे की नाही</th>
             <th style="width: 8%;" class="">गुण (Marks)</th>
             <th style="width: 13%;" class="">लक्षांक (Target)</th>
@@ -279,14 +283,16 @@
 
 
   <!-- -------------------------------------- Soul Form -------------------------------------- -->
-
-  <form class=" mx-auto mt-4" [formGroup]="getFormGroup('SoulData')">
+  <div class="w-100 fw-bold mt-2">
+    <div style="color: darkgreen;">(IV) आत्मा</div>
+  </div>
+  <form class=" mx-auto mt-2" [formGroup]="getFormGroup('SoulData')">
     <div class="" id="Soulform">
       <table id="tblSoul" name="tbldoc" class="table w-100">
         <thead>
           <tr class="border rounded text-center">
             <th style="width: 7%;" class="">अ.क्र. (Sr.No.)</th>
-            <th style="width: 18%;" class="text-start">आत्मा (Soul)</th>
+            <th style="width: 18%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
             <th style="width: 13%;" class="">लागू आहे की नाही</th>
             <th style="width: 8%;" class="">गुण (Marks)</th>
             <th style="width: 13%;" class="">लक्षांक (Target)</th>
@@ -361,15 +367,16 @@
 
 
   <!-- -------------------------------------- Agricultural Form -------------------------------------- -->
-
-  <form class=" mx-auto mt-4" [formGroup]="getFormGroup('AgriculturalData')">
+  <div class="w-100 fw-bold mt-2">
+    <div style="color: darkgreen;">(V) कृषी प्रक्रिया व नियोजन</div>
+  </div>
+  <form class=" mx-auto mt-2" [formGroup]="getFormGroup('AgriculturalData')">
     <div class="" id="Agriculturalform">
       <table id="tblAgricultural" name="tbldoc" class="table w-100">
         <thead>
           <tr class="border rounded text-center">
             <th style="width: 7%;" class="">अ.क्र. (Sr.No.)</th>
-            <th style="width: 18%;" class="text-start">कृषी प्रक्रिया व नियोजन (Agricultural Processes and Planning)
-            </th>
+            <th style="width: 18%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
             <th style="width: 13%;" class="">लागू आहे की नाही</th>
             <th style="width: 8%;" class="">गुण (Marks)</th>
             <th style="width: 13%;" class="">लक्षांक (Target)</th>
@@ -525,7 +532,7 @@
         <div class="col-md-4 centered-input">
           <input class="form-control centered-input" kendoTextBox type="text" [(ngModel)]="Signature" />
           <span class="mt-2 d-block">
-            अणिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम <br />
+            अधिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम <br />
             Signature, Name and Designation of officer/ employee
           </span>
         </div>
@@ -540,7 +547,7 @@
   <div class="text-end my-3">
     <button class="btn btn-sm btn-outline-success" (click)="Revert()">Revert Back</button>
     <button type="submit" class="mx-3 btn btn-sm btn-outline-success" (click)="onSaveAndDraft()">Save as Draft</button>
-    <button type="submit" class="btn btn-sm btn-success" (click)="SubmitAndForwardDetail(3)" >Submit and forward</button>
+    <button type="submit" class="btn btn-sm btn-success" (click)="SubmitAndForwardDetail()" >Submit and forward</button>
   </div>
 
 </div>

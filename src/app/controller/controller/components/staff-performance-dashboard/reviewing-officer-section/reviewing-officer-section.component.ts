@@ -4,6 +4,10 @@ import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { first } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
+import { EncryptionService } from 'src/app/core/services/encryption.service';
+import { Status } from 'src/app/core/enums/enums';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-reviewing-officer-section',
@@ -12,20 +16,34 @@ import { first } from 'rxjs/operators';
 })
 export class ReviewingOfficerSectionComponent implements OnInit {
   @Input() SelectedOfficerData: any;
+  @Input() activeFormId!: number;
 
   userid: any;
   roleid: any;
+  EmployeeId: any;
+  WorkDurationId: any;
+
   public reviewingOfficerForm: FormGroup = new FormGroup({});
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
+    private route: ActivatedRoute,
+    private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
       this.roleid = this.loginService.currentUserSubject.value.role_id;
     }
 
   ngOnInit() {
+    this.route.paramMap.subscribe((params) => {
+      const encryptedId = params.get('id');
+      if (encryptedId) {
+        this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
+      }
+    });
+    this.GetWorkDurationDetail();
     this.buildReviewingOfficerForm();
+    
     this.setupCalculations();
     this.getReviewingOfficerDetail();
   }
@@ -82,8 +100,9 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   getReviewingOfficerDetail(){
     let obj={
      // userid: this.userid,
-      employeeid: this.SelectedOfficerData != undefined && this.SelectedOfficerData.id > 0 ? this.SelectedOfficerData.id : this.userid
-     }
+      employeeid: this.SelectedOfficerData != undefined && this.SelectedOfficerData.id > 0 ? this.SelectedOfficerData.id : this.userid,
+      workdurationid: this.WorkDurationId 
+    }
      this.staffPerformanceDashboardService.getReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (JSON.parse(result.Data).length > 0) {
@@ -91,13 +110,13 @@ export class ReviewingOfficerSectionComponent implements OnInit {
           this.reviewingOfficerForm.patchValue({
             id: appraisalRepotDetail[0].id,
             isreprotingofficerworkdone: appraisalRepotDetail[0].isreprotingofficerworkdone === true ? "true" : "false",
-            opiniondetailsandreason: appraisalRepotDetail[0].opiniondetailsandreason,
-            overallassessment: appraisalRepotDetail[0].overallassessment,
-            overallgradation: appraisalRepotDetail[0].overallgradation,
+            opiniondetailsandreason: appraisalRepotDetail[0].opiniondetailsandreason != null ? appraisalRepotDetail[0].opiniondetailsandreason : null,
+            overallassessment: appraisalRepotDetail[0].overallassessment != null ? appraisalRepotDetail[0].overallassessment.toString() : null,
+            overallgradation: appraisalRepotDetail[0].overallgradation != null ? appraisalRepotDetail[0].overallgradation.toString() : null,
             date: new Date(appraisalRepotDetail[0].date),
             place: appraisalRepotDetail[0].place,
             signature: appraisalRepotDetail[0].signature,
-            workaccomplishmentreviewingofficer: appraisalRepotDetail[0]?.remainingmarks,
+            workaccomplishmentreviewingofficer: appraisalRepotDetail[0]?.remainingmarks != null ? appraisalRepotDetail[0]?.remainingmarks.toString() : null,
             qualityoutputreviewingofficer: appraisalRepotDetail[0].reviewinginnovativeavg != null ? appraisalRepotDetail[0]?.reviewinginnovativeavg.toString() : null,
             exceptionalworkreviewingofficer: appraisalRepotDetail[0].reviewingqualityavg != null ? appraisalRepotDetail[0]?.reviewingqualityavg.toString() : null,
             avggradationreviewingofficer: appraisalRepotDetail[0].avggradationreviewingofficer != null ? appraisalRepotDetail[0].avggradationreviewingofficer.toString()  : null,
@@ -121,24 +140,64 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
+    if(this.WorkDurationId == null){
+       this.toastr.error("Please Select Duration", "Error");
+       return;
+    }
+    
     let obj={
       ReviewingOfficerData: this.reviewingOfficerForm.value,
       userid: this.userid,
-      employeeid: this.SelectedOfficerData?.id
+      employeeid: this.SelectedOfficerData?.id,
+      workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
+          this.reviewingOfficerForm.reset();
+          this.WorkDurationId = null;
+          this.GetWorkDurationDetail();
+          this.getReviewingOfficerDetail();
+          this.setupCalculations();
+          
           this.toastr.success("Reviewing Officer Detail Save Successfully","Success");
         }
       }
     });
   }
-  forwardReviewingOfficerData(){
+  async forwardReviewingOfficerData(){
+    this.SaveDraftDetail();
+    const obj = {
+        employeeid:this.EmployeeId,
+        formid:this.activeFormId,
+        workdurationid:this.WorkDurationId,
+        statusid: Status.Submitted,
+        assignedby:this.loginService.currentUserValue()?.id,
+        assigneduserid: this.loginService.currentUserValue()?.id,// this.EmployeeId,
+        userid:this.loginService.currentUserValue()?.id
+      }
 
+      const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+      if (result.Data[0].flag === 1) {
+        this.toastr.success("Submitted successfully");
+      }
   }
-  RevertReviewingDetail(){
+  async RevertReviewingDetail(){
+    
+    const obj = {
+      employeeid:this.EmployeeId,
+      formid:this.activeFormId - 1,
+      workdurationid:this.WorkDurationId,
+      statusid: Status.Revert,
+      assignedby:this.loginService.currentUserValue()?.id,
+      assigneduserid: 13376,// this.EmployeeId,
+      userid:this.loginService.currentUserValue()?.id
+    }
 
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result.Data[0].flag === 1) {
+      this.toastr.success("Reverted successfully");
+    }
   }
   setupCalculations() {
     this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
@@ -164,7 +223,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const workaccomplishval = parseFloat(this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').value) || 0; 
     const qualityoutputval = parseFloat(this.reviewingOfficerForm.get('qualityoutputreviewingofficer').value) || 0; 
     const exceptionalworkval = parseFloat(this.reviewingOfficerForm.get('exceptionalworkreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue(workaccomplishval + qualityoutputval + exceptionalworkval, { emitEvent: false });
+    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue((workaccomplishval + qualityoutputval + exceptionalworkval).toString(), { emitEvent: false });
 
     const workattributeval = parseInt(this.reviewingOfficerForm.get('workattrreviewingofficer').value) || 0; 
     const responsibilityval = parseInt(this.reviewingOfficerForm.get('reviewingofficerresponsibility').value) || 0; 
@@ -172,19 +231,19 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const emotinalstabilityval = parseInt(this.reviewingOfficerForm.get('emontionalstabilityreviewingofficer').value) || 0; 
     const communicationskillval = parseInt(this.reviewingOfficerForm.get('communicationskillreviewingofficer').value) || 0; 
     const workcapacityval = parseInt(this.reviewingOfficerForm.get('workcapacityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval, { emitEvent: false });
+    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue((workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval).toString(), { emitEvent: false });
 
     const knowledgeval = parseInt(this.reviewingOfficerForm.get('knowledgeofreviewingofficer').value) || 0; 
     const stratergicval = parseInt(this.reviewingOfficerForm.get('stratergicplanningreviewingofficer').value) || 0; 
     const decisionabilityval = parseInt(this.reviewingOfficerForm.get('decisionabilityreviewingofficer').value) || 0; 
     const initiativeval = parseInt(this.reviewingOfficerForm.get('initiativereviewingofficer').value) || 0; 
     const coordinationabilityval = parseInt(this.reviewingOfficerForm.get('coordinationabilityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval, { emitEvent: false });
+    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue((knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval).toString(), { emitEvent: false });
   
     const overallgradationval = (parseInt(this.reviewingOfficerForm.get('avggradationreviewingofficer').value) * 4 + 
                              parseInt(this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').value) * 3 + 
                              parseInt(this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').value) * 3) / 100 ; 
-    this.reviewingOfficerForm.get('overallgradation').setValue(overallgradationval, { emitEvent: false });
+    this.reviewingOfficerForm.get('overallgradation').setValue(overallgradationval.toFixed(2).toString(), { emitEvent: false });
   }
   notallowsspace(event: any): boolean {
     const charCode = (event.which) ? event.which : event.keyCode;
@@ -200,5 +259,25 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       return false;
     }
     return true;
+  }
+
+  onWorkDurationChange(id:any){
+    this.WorkDurationId = id;
+    this.setupCalculations();
+    this.getReviewingOfficerDetail();
+  }
+
+  workDurationLst:any;
+  selectedDuration: any;
+
+  GetWorkDurationDetail(){
+    let obj={
+      employeeid:  this.EmployeeId
+    }
+     this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        this.workDurationLst = JSON.parse(result.Data);
+      }
+    });
   }
 }
