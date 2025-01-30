@@ -43,14 +43,14 @@
     <label for="employeename" class="product_labelinput col-7">
       1. प्रतिवेदन करावयाच्या शासकीय कर्मचाऱ्याचे नाव (Name of the Employee reported upon) <sup class="text-danger">*</sup>
     </label>
-    <input id="employeename" name="employeename" kendoTextBox formControlName="employeename" class="form-control">
+    <input id="employeename" name="employeename" kendoTextBox formControlName="employeename" class="form-control" [readOnly]="true">
   </div>
   
   <div class="form-group mt-2 d-flex justify-content-between">
     <label for="cadre" class="product_labelinput col-7">
       2. संवर्ग (Cadre) <sup class="text-danger">*</sup>
     </label>
-    <input id="cadre" name="cadre" kendoTextBox formControlName="cadre" class="form-control">
+    <input id="cadre" name="cadre" kendoTextBox formControlName="cadre" class="form-control" [readOnly]="true">
   </div>
   
   <div class="form-group mt-2 d-flex justify-content-between">
@@ -107,24 +107,24 @@
     <tbody>
       <tr>
         <th>अ) प्रतिवेदन अधिकारी (Reporting officer)</th>
-        <td><input name="reportingofficername" kendoTextBox formControlName="reportingofficername" class="form-control" [disabled]="true"></td>
-        <td><input name="reportingofficerdesignation" kendoTextBox formControlName="reportingofficerdesignation" class="form-control"></td>
+        <td><input name="reportingofficername" kendoTextBox formControlName="reportingofficername" class="form-control" [readOnly]="true"></td>
+        <td><input name="reportingofficerdesignation" kendoTextBox formControlName="reportingofficerdesignation" class="form-control" [readOnly]="true"></td>
         <td>
           <kendo-datepicker format="dd/MM/yyyy" formControlName="reportingofficerfromate" class="form-control"></kendo-datepicker>
         </td>
         <td>
-          <kendo-datepicker format="dd/MM/yyyy" formControlName="reportingofficerto" class="form-control"></kendo-datepicker>
+          <kendo-datepicker format="dd/MM/yyyy" id="reportingofficerto" formControlName="reportingofficerto" class="form-control"  (valueChange)="checkDateValidation($event, 7)"></kendo-datepicker>
         </td>
       </tr>
       <tr>
         <th>ब) पुनर्विलोकन अधिकारी (Reviewing officer)</th>
-        <td><input name="reviewingofficername" kendoTextBox formControlName="reviewingofficername" class="form-control" [disabled]="true"></td>
-        <td><input name="reviewingofficerdesignation" kendoTextBox formControlName="reviewingofficerdesignation" class="form-control"></td>
+        <td><input name="reviewingofficername" kendoTextBox formControlName="reviewingofficername" class="form-control" [readOnly]="true"></td>
+        <td><input name="reviewingofficerdesignation" kendoTextBox formControlName="reviewingofficerdesignation" class="form-control" [readOnly]="true"></td>
         <td>
           <kendo-datepicker format="dd/MM/yyyy" formControlName="reviewingofficerfromate" class="form-control"></kendo-datepicker>
         </td>
         <td>
-          <kendo-datepicker format="dd/MM/yyyy" formControlName="reviewingofficerto" class="form-control"></kendo-datepicker>
+          <kendo-datepicker format="dd/MM/yyyy" id="reviewingofficerto" formControlName="reviewingofficerto" class="form-control" (valueChange)="checkDateValidation($event, 7)"></kendo-datepicker>
         </td>
       </tr>
     </tbody>
@@ -164,7 +164,7 @@
                      {{dataItem.leavefromdate | date:'dd-MM-yyyy'}}
                 </ng-template>
                 <ng-template kendoGridEditTemplate let-dataItem>
-                    <kendo-datepicker format="dd/MM/yyyy" formControlName="leavefromdate">
+                    <kendo-datepicker format="dd/MM/yyyy" id="leavefromdate" formControlName="leavefromdate">
                     </kendo-datepicker>
                 </ng-template>
                 <ng-template kendoGridFooterTemplate let-dataItem>
@@ -178,11 +178,11 @@
                 </ng-template>                               
 
                 <ng-template kendoGridEditTemplate let-dataItem [width]="100">
-                  <kendo-datepicker format="dd/MM/yyyy" formControlName="leavetodate">
+                  <kendo-datepicker format="dd/MM/yyyy" id="leavetodate" formControlName="leavetodate" (valueChange)="checkDateValidation($event, 8)">
                   </kendo-datepicker>
                 </ng-template>
                 <ng-template kendoGridFooterTemplate let-dataItem>
-                    <kendo-datepicker format="dd/MM/yyyy" formControlName="otherreasontodate">
+                    <kendo-datepicker format="dd/MM/yyyy" id="otherreasontodate" formControlName="otherreasontodate" (valueChange)="checkDateValidation($event, 8)">
                     </kendo-datepicker>
                 </ng-template>
                 
@@ -638,7 +638,7 @@
                           </ng-template>                               
         
                           <ng-template kendoGridEditTemplate let-dataItem>
-                            <kendo-datepicker format="dd/MM/yyyy" formControlName="trainingtodate">
+                            <kendo-datepicker format="dd/MM/yyyy" id = "trainingtodate" formControlName="trainingtodate" (valueChange)="checkDateValidation($event, 9)">
                             </kendo-datepicker>
                           </ng-template>
                       </kendo-grid-column>
