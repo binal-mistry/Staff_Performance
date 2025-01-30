@@ -168,8 +168,11 @@ export class ReportingOfficerSectionComponent implements OnInit {
             workaccomplishmentreportingofficer: (workCompletionDetails[0].totalreportinggrade - (workCompletionDetails[0].reportingqualityavg + workCompletionDetails[0].reportinginnovativeavg)).toString(),
             qualityoutputreportingofficer : workCompletionDetails[0].reportingqualityavg.toString(),
             exceptionalworkreportingofficer : workCompletionDetails[0].reportinginnovativeavg.toString(),
-            avggradationreportingofficer : workCompletionDetails[0].totalreportinggrade.toString(),
+            avggradationreportingofficer : workCompletionDetails[0].totalreportinggrade?.toFixed(2).toString(),
            })
+         }
+         else{
+           this.reportingOfficerForm.reset();
          }
          this.OverallGradation();
        }

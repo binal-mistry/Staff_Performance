@@ -284,7 +284,7 @@
         </kendo-label>
         <div class="d-flex flex-column me-2">
           <textarea kendoTextArea class="w-100" formControlName="characterandintegrityRemarks"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -298,7 +298,7 @@
         </kendo-label>
         <div class="d-flex flex-column me-2">
           <textarea kendoTextArea class="w-100" formControlName="StrengthsRemark"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -321,15 +321,16 @@
          Not Good</label>
         </div>
       </div>
-      <div class="form-group mt-2 d-flex gap-2  w-50">
-        <kendo-label   class="mt-2 product_labelinput" style="margin-left: 16px;">5. एकंदरीत गुणांकन<br/> (Overall Gradation) :- <sup
-            class="text-danger">*</sup>
+
+      <div class="form-group mt-4 w-100 d-flex">
+        <kendo-label text="5. एकंदरीत गुणांकन (Overall Gradation) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
         </kendo-label>
-        <div class="d-flex flex-column me-2 w-30">
-          <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control"
-            (keypress)="numberOnly($event)">
+        <div class="d-flex flex-column me-2 ms-2 w-25">
+          <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control"  [readOnly]="true">
         </div>
+        
       </div>
+
       <div class="form-group mt-2 d-flex gap-2 w-50">
         <kendo-label text="ठिकाण (Place) :-" class="mt-2 product_labelinput w-50" style="margin-left: 16px;"><sup
             class="text-danger">*</sup>
