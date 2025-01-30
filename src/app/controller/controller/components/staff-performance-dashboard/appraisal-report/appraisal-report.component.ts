@@ -7,7 +7,7 @@ import { firstValueFrom } from 'rxjs';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TargetAndAchievedModel, TargetAndAchievedData, TargetAchievedDetails, TargetAndAchievedDataModel, TargetAchievedOtherDetails } from 'src/app/core/models/target-achieved-models';
 import { TileLayoutResizeHandleDirective } from '@progress/kendo-angular-layout';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboard.component';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status } from 'src/app/core/enums/enums';
@@ -135,12 +135,17 @@ export class AppraisalReportComponent implements OnInit {
             validators.push(Validators.max(item.Marks)); // Set max based on item.Marks
           }
 
+          const decimalValidator = (control: FormControl) => {
+              if (control.value === null || control.value === '') return null;
+              return /^\d+(\.\d{1,2})?$/.test(control.value) ? null : { invalidDecimal: true };
+          };
+
           formGroup.addControl(`${item.MasterId}_TaskId`, this.fb.control(item.TaskId));
           formGroup.addControl(`${item.MasterId}_ApplicableOrNot`, this.fb.control(item.ApplicableOrNot));
-          formGroup.addControl(`${item.MasterId}_Target`, this.fb.control(item.Target, validators));
-          formGroup.addControl(`${item.MasterId}_Achieved`, this.fb.control(item.Achieved, validators));
-          formGroup.addControl(`${item.MasterId}_ReportingOfficerGrade`, this.fb.control(item.ReportingOfficerGrade, validators));
-          formGroup.addControl(`${item.MasterId}_ReviewingOfficerGrade`, this.fb.control(item.ReviewingOfficerGrade, validators));
+          formGroup.addControl(`${item.MasterId}_Target`, this.fb.control(item.Target,  [decimalValidator]));
+          formGroup.addControl(`${item.MasterId}_Achieved`, this.fb.control(item.Achieved,  [decimalValidator]));
+          formGroup.addControl(`${item.MasterId}_ReportingOfficerGrade`, this.fb.control(item.ReportingOfficerGrade,  [...validators, decimalValidator]));
+          formGroup.addControl(`${item.MasterId}_ReviewingOfficerGrade`, this.fb.control(item.ReviewingOfficerGrade,  [...validators, decimalValidator]));
         });
       }
       if (key == 'TargetAchievedOtherDetails') {
@@ -740,5 +745,17 @@ export class AppraisalReportComponent implements OnInit {
     this.WorkDurationId = id;
     this.GetTargetAndAchievedDetails();
   }
+
+  restrictDecimalInput(event: any): void {
+    let value = event.target.value;
+  
+    value = value
+                .replace(/[^0-9.]/g, '')  // Remove non-numeric characters except "."
+                 .replace(/(\..*?)\./g, '$1') // Prevent multiple dots
+                 .replace(/^(\d*\.\d{2}).*/, '$1'); // Allow only two decimal places
+  
+    event.target.value = value;
+  }
+  
 
 }
