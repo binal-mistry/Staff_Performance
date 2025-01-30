@@ -95,7 +95,7 @@
         </kendo-label>
       </div>
       <div class="form-group w-100">
-        <kendo-label text="" class="d-block mt-2 product_labelinput text-center">अ कार्यपूर्तता(Work Completion),
+        <kendo-label text="" class="d-block mt-2 product_labelinput text-center" style="font-weight: 700;font-size: 14px;">अ कार्यपूर्तता(Work Completion),
           (Weightage 40 %)
         </kendo-label>
       </div>
@@ -113,7 +113,7 @@
             <td>उद्दिष्टांनुसार नेमून दिलेल्या कार्याची पूर्तता(Accomplishment of planned work)</td>
             <td>
               <input name="workaccomplishmentreportingofficer" kendoTextBox (keypress)="numberOnly($event)"
-                formControlName="workaccomplishmentreportingofficer" class="form-control" readonly>
+                formControlName="workaccomplishmentreportingofficer" class="form-control text-center" readonly>
             </td>
           </tr>
           <tr>
@@ -121,7 +121,7 @@
             <td>केलेल्या कामाचा दर्जा(Quality of Output)</td>
             <td>
               <input name="qualityoutputreportingofficer" kendoTextBox formControlName="qualityoutputreportingofficer"
-                class="form-control" (keypress)="numberOnly($event)" readonly>
+                class="form-control text-center" (keypress)="numberOnly($event)" readonly>
             </td>
           </tr>
           <tr>
@@ -130,21 +130,21 @@
               performed)</td>
             <td>
               <input name="exceptionalworkreportingofficer" kendoTextBox (keypress)="numberOnly($event)"
-                formControlName="exceptionalworkreportingofficer" class="form-control" readonly>
+                formControlName="exceptionalworkreportingofficer" class="form-control text-center" readonly>
             </td>
           </tr>
           <tr>
             <th></th>
-            <td>कार्यपूर्तता या घटकाचे सरासरी गुणांकन (Average gradation on Work completion)</td>
+            <td style="font-weight: 700;">कार्यपूर्तता या घटकाचे सरासरी गुणांकन (Average gradation on Work completion)</td>
             <td>
               <input name="avggradationreportingofficer" kendoTextBox formControlName="avggradationreportingofficer"
-                class="form-control" (keypress)="numberOnly($event)" (input)="OverallGradation" readonly>
+                class="form-control text-center" (keypress)="numberOnly($event)" (input)="OverallGradation" readonly>
             </td>
           </tr>
           <tr>
             <th colspan="3">
               <div class="form-group w-100">
-                <kendo-label text="" class="d-block mt-2 product_labelinput text-center">ब (वैयक्तिक गुणवैशिष्ट्ये) (Personal
+                <kendo-label text="" class="d-block mt-2 product_labelinput text-center" style="font-weight: 700;font-size: 14px;">ब (वैयक्तिक गुणवैशिष्ट्ये) (Personal
                   attributes) (weightage 30 %)
                 </kendo-label>
               </div>
@@ -164,7 +164,7 @@
             <td>कामाबाबतचा दृष्टीकोन (Attitude to work)</td>
             <td>
               <input name="workattrreportingofficer" kendoTextBox formControlName="workattrreportingofficer"
-                class="form-control" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
+                class="form-control text-center" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
             </td>
           </tr>
           <tr>
@@ -172,7 +172,7 @@
             <td>जबाबदारीची जाणीव (Sense of responsibility)</td>
             <td>
               <input name="reportingofficerresponsibility" kendoTextBox formControlName="reportingofficerresponsibility"
-                class="form-control" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
+                class="form-control text-center" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
             </td>
           </tr>
           <tr>
@@ -180,40 +180,40 @@
             <td>सर्वसाधारण वर्तणूक व व्यक्तिमत्व (Overall bearing and Personality)</td>
             <td>
               <input name="overallbearingreportingofficer" kendoTextBox formControlName="overallbearingreportingofficer"
-                class="form-control" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
+                class="form-control text-center" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
             </td>
           </tr>
           <tr>
             <th>4</th>
             <td>भावनिक संतुलन (Emotional stability)</td>
             <td><input name="emontionalstabilityreportingofficer" kendoTextBox
-                formControlName="emontionalstabilityreportingofficer" class="form-control"
+                formControlName="emontionalstabilityreportingofficer" class="form-control text-center"
                 (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()"></td>
           </tr>
           <tr>
             <th>5</th>
             <td>संवादकौशल्य (Communication Skills)</td>
             <td><input name="communicationskillreportingofficer" kendoTextBox
-                formControlName="communicationskillreportingofficer" class="form-control"
+                formControlName="communicationskillreportingofficer" class="form-control text-center"
                 (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()"></td>
           </tr>
           <tr>
             <th>6</th>
             <td>विहीत कालमर्यादेत काम करण्याची क्षमता (Capacity to work in time limit)</td>
             <td><input name="workcapacityreportingofficer" kendoTextBox formControlName="workcapacityreportingofficer"
-                class="form-control" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()"></td>
+                class="form-control text-center" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()"></td>
           </tr>
           <tr>
             <th></th>
-            <td>वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
+            <td style="font-weight: 700;">वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
             <td><input name="avgpersonalgradationreportingofficer" kendoTextBox
-                formControlName="avgpersonalgradationreportingofficer" class="form-control"
+                formControlName="avgpersonalgradationreportingofficer" class="form-control text-center"
                 (keypress)="numberOnly($event)" (input)="OverallGradation"  readonly></td>
           </tr>
           <tr>
             <th colspan="3">
               <div class="form-group w-100">
-                <kendo-label text="" class="d-block mt-2 product_labelinput text-center">क) कार्यक्षमता (Efficiency) (weightage 30 %)
+                <kendo-label text="" class="d-block mt-2 product_labelinput text-center" style="font-weight: 700;font-size: 14px;">क) कार्यक्षमता (Efficiency) (weightage 30 %)
                 </kendo-label>
               </div>
             </th>
@@ -234,41 +234,41 @@
               Rules/procedures/IT Skill and awareness of
               local norms in the relevant area)</td>
             <td><input name="knowledgeofreportingofficer" kendoTextBox formControlName="knowledgeofreportingofficer"
-                class="form-control" (keypress)="numberOnly($event)" (input)="EfficiencyData()"></td>
+                class="form-control text-center" (keypress)="numberOnly($event)" (input)="EfficiencyData()"></td>
           </tr>
           <tr>
             <th>2</th>
             <td>कौशल्यपूर्ण नियोजनाची क्षमता (Strategic planning ability)</td>
             <td><input name="stratergicplanningreportingofficer" kendoTextBox
-                formControlName="stratergicplanningreportingofficer" class="form-control"
+                formControlName="stratergicplanningreportingofficer" class="form-control text-center"
                 (keypress)="numberOnly($event)"  (input)="EfficiencyData()"></td>
           </tr>
           <tr>
             <th>3</th>
             <td>स्वत: निर्णय घेऊन काम करण्याची क्षमता (Decision making ability)</td>
             <td><input name="decisionabilityreportingofficer" kendoTextBox  (input)="EfficiencyData()"
-                formControlName="decisionabilityreportingofficer" class="form-control" (keypress)="numberOnly($event)">
+                formControlName="decisionabilityreportingofficer" class="form-control text-center" (keypress)="numberOnly($event)">
             </td>
           </tr>
           <tr>
             <th>4</th>
             <td>उपक्रमशीलता (Initiative)</td>
             <td><input name="initiativereportingofficer" kendoTextBox formControlName="initiativereportingofficer"
-                class="form-control" (keypress)="numberOnly($event)"  (input)="EfficiencyData()"></td>
+                class="form-control text-center" (keypress)="numberOnly($event)"  (input)="EfficiencyData()"></td>
           </tr>
           <tr>
             <th>5</th>
             <td>आपल्या कामांशी संबंध येणाऱ्या इतर शासकीय यंत्रणेशी समन्वय साधण्याची क्षमता (Ability to co-ordinate
               with other government agencies in relation to work.)</td>
             <td><input name="coordinationabilityreportingofficer" kendoTextBox
-                formControlName="coordinationabilityreportingofficer" class="form-control"
+                formControlName="coordinationabilityreportingofficer" class="form-control text-center"
                 (keypress)="numberOnly($event)"  (input)="EfficiencyData()"></td>
           </tr>
           <tr class="lasttabletbody">
             <th></th>
-            <td>कार्यक्षमता या घटकाचे सरासरी गुणांकन (Average gradation on Work efficiency)</td>
+            <td style="font-weight: 700;">कार्यक्षमता या घटकाचे सरासरी गुणांकन (Average gradation on Work efficiency)</td>
             <td><input name="efficiencyavggradationreportingofficer" kendoTextBox
-                formControlName="efficiencyavggradationreportingofficer" class="form-control"
+                formControlName="efficiencyavggradationreportingofficer" class="form-control text-center"
                 (keypress)="numberOnly($event)" (input)="OverallGradation"  readonly></td>
           </tr>
         </tbody>
@@ -290,8 +290,8 @@
       <div class="form-group w-100">
         <kendo-label text="" class="d-block mt-2 product_labelinput"><div>7. अधिकारी / कर्मचारी यांचे एकंदरीत मूल्यमापन
           (जास्तीत जास्त 100 शब्द) (Overall Assesment of
-          officer/employee (Maximum 100 words)
-          यामध्ये संबंधित अधिकाऱ्याची बलस्थाने, उणीवा आणि दिव्यांग व्यक्ती, महिला व मागासवर्गीयांबाबतचा
+          officer/employee (Maximum 100 words)</div>
+          <div>यामध्ये संबंधित अधिकाऱ्याची बलस्थाने, उणीवा आणि दिव्यांग व्यक्ती, महिला व मागासवर्गीयांबाबतचा
           दृष्टीकोन यांचा समावेश असावा.</div>
           <div>(Include Strengths and lesser strengths and his attitude towards
           disabled persons, women and Backward classes) :-<sup class="text-danger">*</sup></div>
