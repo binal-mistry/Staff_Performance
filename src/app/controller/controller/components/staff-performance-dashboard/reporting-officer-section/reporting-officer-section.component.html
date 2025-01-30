@@ -1,12 +1,12 @@
 <div class="mt-0 pt-0">
-  <div class="mb-4 fw-bold">
+  <div class="fw-bold">
     <div class="text-center" style="color: darkgreen;">प्रतिवेदन अधिकाऱ्याने लिहावयाचा मूल्यमापन अहवाल</div>
     <div class="text-center mt-2" style="color: darkgreen;">Performance Appraisal Report prepared by reporting officer
     </div>
     <div class="text-center mt-2">भाग-3 (Section-3)</div>
-    <div class="w-25 float-end">
+    <div class="d-flex justify-content-end">
       <!-- formControlName="workdurationid" -->
-      <kendo-dropdownlist  class="form-control"
+      <kendo-dropdownlist  class="form-control w-25 mb-1"
         [defaultItem]="{ id: null, duration: 'Select duration' }"
         [data]="workDurationLst" textField="duration" valueField="id"
         (valueChange)="onWorkDurationChange($event)" [ngModel]="WorkDurationId"
@@ -15,7 +15,7 @@
     </div>
   </div>
   <form [formGroup]="reportingOfficerForm">
-    <div class="bg-white p-4 rounded-3 mt-5">
+    <div class="bg-white p-4 rounded-3">
       <div class="form-group w-100">
         <kendo-label text="" class="d-block mt-2 product_labelinput">
          <div>1. भाग-2 मध्ये नमूद करण्यात आलेल्या स्वयंमूल्यनिर्धारण अहवालाशी आपण सहमत आहात काय?
@@ -261,9 +261,9 @@
                 (keypress)="numberOnly($event)"  (input)="EfficiencyData()"></td>
           </tr>
           <tr class="lasttabletbody">
-            <th></th>
-            <td style="font-weight: 700;">कार्यक्षमता या घटकाचे सरासरी गुणांकन (Average gradation on Work efficiency)</td>
-            <td><input name="efficiencyavggradationreportingofficer" kendoTextBox
+            <th style="background-color: #fff0d0!important;"></th>
+            <td style="background-color: #fff0d0!important;">कार्यक्षमता या घटकाचे सरासरी गुणांकन (Average gradation on Work efficiency)</td>
+            <td style="background-color: #fff0d0!important;"><input name="efficiencyavggradationreportingofficer" kendoTextBox
                 formControlName="efficiencyavggradationreportingofficer" class="form-control text-center"
                 (keypress)="numberOnly($event)" (input)="OverallGradation"  readonly></td>
           </tr>
