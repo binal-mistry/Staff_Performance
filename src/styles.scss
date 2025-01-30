@@ -667,9 +667,22 @@ kendo-label>.k-label {
 }
 .k-focus
 {
-    background-color: #ffefbe!important;
+    background-color: #fff!important;
     color: #000!important;
     // color: #fff!important;
+}
+.k-button-md.k-icon-button {
+    background-color: #fdc344;
+    color: #fff;
+}
+.k-picker .k-input-button {
+    color: #ffffff!important;
+    background: rgb(246 189 63)!important;
+    border-color: rgb(246 189 63)!important;
+}
+.k-button-solid-base:active, .k-button-solid-base.k-active, .k-button-solid-base:hover, .k-button-solid-base.k-hover {
+    background-color: #e78c04!important;
+    color: #fff!important;
 }
 // .k-grid .k-grid-header, .k-grid .k-grid-footer tr.k-footer-template {
 //     background-color: #056839;
