@@ -691,21 +691,8 @@ max-width: 95%!important;
 .nav-pills {
     cursor: pointer;
 }
-.orderdetailtable thead tr th {
-    background-color: #fdc344;
-    // border: 1px solid #131313;
 
-}
-.orderdetailtable thead tr th:nth-child(1)
-{
-    border-top-left-radius: 20px !important;
-    border-bottom-left-radius: 20px !important;
-}
-.orderdetailtable thead tr th:nth-last-child(1)
-{
-    border-top-right-radius: 20px !important;
-    border-bottom-right-radius: 20px !important;
-}
+
 // .k-grid .k-grid-header, .k-grid .k-grid-footer tr.k-footer-template {
 //     background-color: #056839;
 //     color: #ffffff;
@@ -713,15 +700,28 @@ max-width: 95%!important;
 // }
 .orderdetailtable table
 {
-    border-spacing: 3px!important;
+    border-spacing: 0px!important;
 }
-.orderdetailtable tbody tr td {
-    background-color: #fff0d0 !important;
-   
+.orderdetailtable tbody tr {
+    // background-color: #ffffff !important;
     color: #000 !important;
+  
 }
+// .orderdetailtable tbody tr td
+// {
+// border-bottom: 3px solid #c6c6c6!important;
+// }
 .k-pager-numbers .k-link.k-selected {
     border-color: #fdc344!important;
     color: white;
     background-color: #fdc344!important;
 }
+
+
+.orderdetailtable .k-grid .k-grid-header, .orderdetailtable .k-grid .k-grid-footer tr.k-footer-template {
+    background-color: #05683A !important;
+    color: #ffffff;
+   border-top-left-radius: 20px;
+   border-top-right-radius: 20px;
+}
+
