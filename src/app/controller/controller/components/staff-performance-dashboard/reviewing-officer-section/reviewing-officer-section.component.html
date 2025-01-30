@@ -249,7 +249,7 @@
           <kendo-label class="mt-2 product_labelinput"><div>पुनर्विलोकण अधिकाऱ्याची सही, नाव व पदनाम</div>
            <div> Signature, Name &amp; Designation of Reviewing Officer</div>
           </kendo-label>
-          <div class="mt-3">
+          <div class="mt-3"*ngIf="roleid == 4">
               <button kendoButton  class="me-2 btn-outline" style="color: white;" (click)="RevertReviewingDetail()">Revert Back</button>
               <button kendoButton  class="me-2 btn-outline" style="color: white;"  (click)="SaveDraftDetail()" >Save As Draft</button>
               <button kendoButton themeColor="success" class="me-2" (click)="forwardReviewingOfficerData()" style="color: white;">Submit</button>

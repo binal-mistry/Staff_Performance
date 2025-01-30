@@ -86,8 +86,24 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
   numberOnly(event: any): boolean {
     const charCode = (event.which) ? event.which : event.keyCode;
-    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
-      return false;
+    const inputValue = event.target.value;
+    // if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+    //   return false;
+    // }
+    if ((charCode >= 48 && charCode <= 57) || charCode === 46) {
+      // Ensure only one decimal point (.)
+      if (charCode === 46 && event.target.value.includes('.')) {
+        return false;
+      }
+
+       // Ensure only up to 2 decimal places
+    if (inputValue.includes('.')) {
+      const decimalPart = inputValue.split('.')[1];
+      if (decimalPart && decimalPart.length >= 2) {
+        return false;
+      }
+    }
+      return true;
     }
     return true;
   }
@@ -106,7 +122,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
-      this.toastr.success("Forwarded successfully");
+      this.toastr.success("Details Forwarded successfully");
     }
   }
 
@@ -123,7 +139,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
-      this.toastr.success("Reverted successfully");
+      this.toastr.success("Details Reverted successfully");
     }
   }
 

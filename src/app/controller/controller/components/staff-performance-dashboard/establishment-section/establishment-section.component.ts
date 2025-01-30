@@ -454,19 +454,22 @@ export class EstablishmentSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
-      this.toastr.success("Forwarded successfully");
+      this.toastr.success("Details Forwarded successfully");
     }
   }
 
   SaveDraftDetail(){
-
-    // if (this.WorkDurationId == null 
-    //   && (this.establishmentSectionForm.get('establishmentSectionForm')?.value == null
-    //   || this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
-    //   ) {
-    //   this.toastr.error("Please Select Work Duration")
-    //   return;
-    // }
+    if (this.WorkDurationId == null 
+      && ((this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
+      && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
+      || (this.establishmentSectionForm.get('aprraisalfromdate')?.value != null
+      && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
+      || (this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
+      && this.establishmentSectionForm.get('aprraisaltodate')?.value != null))
+      ) {
+      this.toastr.error("Please Select Work Duration")
+      return;
+    }
 
     if(this.establishmentSectionForm.value.id > 0){
       this.LeaveData.forEach(element => {
@@ -680,7 +683,6 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   onWorkDurationChange(id:any){
-    debugger
     this.WorkDurationId = id;
     this.getEstablishmentDetail();
   }
@@ -702,6 +704,14 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   checkDateValidation(date, id){
+    if(id == null){
+      if (date && this.establishmentSectionForm.get('aprraisalfromdate').value > date) {
+        document.getElementById('aprraisaltodate').style.border = 'solid 1px red';
+        this.toastr.error("To date should be grater than from date","Error");
+     }
+     else
+       document.getElementById('aprraisaltodate').style.border = 'gray';
+    }
     if(id == 7){
       if (date && this.establishmentSectionForm.get('reportingofficerfromate').value > date) {
         document.getElementById('reportingofficerto').style.border = 'solid 1px red';
@@ -716,9 +726,8 @@ export class EstablishmentSectionComponent implements OnInit {
       }
       else
         document.getElementById('reviewingofficerto').style.border = 'gray';
-  
- 
     }
+
     //table no 8
     if(id == 8){
       if (date && this.establishmentLeaveForm.get('otherreasonfromdate').value > date) {

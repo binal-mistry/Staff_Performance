@@ -58,41 +58,22 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       date: new FormControl(null, [Validators.required]),
       place: new FormControl(null, [Validators.required]),
       signature: new FormControl(null, [Validators.required]),
-     // workaccomplishmentreportingofficer: new FormControl(null, [Validators.required]),
       workaccomplishmentreviewingofficer: new FormControl(null, [Validators.required]),
-     // qualityoutputreportingofficer: new FormControl(null, [Validators.required]),
       qualityoutputreviewingofficer: new FormControl(null, [Validators.required]),
-     // exceptionalworkreportingofficer: new FormControl(null, [Validators.required]),
       exceptionalworkreviewingofficer: new FormControl(null, [Validators.required]),
-     // avggradationreportingofficer: new FormControl(null, [Validators.required]),
       avggradationreviewingofficer: new FormControl(null, [Validators.required]),
-     // personalattrreportingofficer: new FormControl(null, [Validators.required]),
-    //  personalattrreviewingofficer: new FormControl(null, [Validators.required]),
-     // workattrreportingofficer: new FormControl(null, [Validators.required]),
       workattrreviewingofficer: new FormControl(null, [Validators.required]),
-     // reportingofficerresponsibility: new FormControl(null, [Validators.required]),
       reviewingofficerresponsibility: new FormControl(null, [Validators.required]),
-     // overallbearingreportingofficer: new FormControl(null, [Validators.required]),
       overallbearingreviewingofficer: new FormControl(null, [Validators.required]),
-     // emontionalstabilityreportingofficer: new FormControl(null, [Validators.required]),
       emontionalstabilityreviewingofficer: new FormControl(null, [Validators.required]),
-     // communicationskillreportingofficer: new FormControl(null, [Validators.required]),
       communicationskillreviewingofficer: new FormControl(null, [Validators.required]),
-     // workcapacityreportingofficer: new FormControl(null, [Validators.required]),
       workcapacityreviewingofficer: new FormControl(null, [Validators.required]),
-     // avgpersonalgradationreportingofficer: new FormControl(null, [Validators.required]),
       avgpersonalgradationreviewingofficer: new FormControl(null, [Validators.required]),
-      //knowledgeofreportingofficer: new FormControl(null, [Validators.required]),
       knowledgeofreviewingofficer: new FormControl(null, [Validators.required]),
-     // stratergicplanningreportingofficer: new FormControl(null, [Validators.required]),
       stratergicplanningreviewingofficer: new FormControl(null, [Validators.required]),
-     // decisionabilityreportingofficer: new FormControl(null, [Validators.required]),
       decisionabilityreviewingofficer: new FormControl(null, [Validators.required]),
-     // initiativereportingofficer: new FormControl(null, [Validators.required]),
       initiativereviewingofficer: new FormControl(null, [Validators.required]),
-     // coordinationabilityreportingofficer: new FormControl(null, [Validators.required]),
       coordinationabilityreviewingofficer: new FormControl(null, [Validators.required]),
-      //efficiencyavggradationreportingofficer: new FormControl(null, [Validators.required]),
       efficiencyavggradationreviewingofficer: new FormControl(null, [Validators.required])
     });
   }
@@ -160,7 +141,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
           this.getReviewingOfficerDetail();
           this.setupCalculations();
           
-          this.toastr.success("Reviewing Officer Detail Save Successfully","Success");
+          this.toastr.success("Reviewing Officer Details Save Successfully","Success");
         }
       }
     });
@@ -179,7 +160,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
       const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
       if (result.Data[0].flag === 1) {
-        this.toastr.success("Submitted successfully");
+        this.toastr.success("Details Submitted successfully");
       }
   }
   async RevertReviewingDetail(){
@@ -196,7 +177,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
-      this.toastr.success("Reverted successfully");
+      this.toastr.success("Details Reverted successfully");
     }
   }
   setupCalculations() {
@@ -223,7 +204,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const workaccomplishval = parseFloat(this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').value) || 0; 
     const qualityoutputval = parseFloat(this.reviewingOfficerForm.get('qualityoutputreviewingofficer').value) || 0; 
     const exceptionalworkval = parseFloat(this.reviewingOfficerForm.get('exceptionalworkreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue((workaccomplishval + qualityoutputval + exceptionalworkval).toString(), { emitEvent: false });
+    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue((workaccomplishval + qualityoutputval + exceptionalworkval).toFixed(2).toString(), { emitEvent: false });
 
     const workattributeval = parseInt(this.reviewingOfficerForm.get('workattrreviewingofficer').value) || 0; 
     const responsibilityval = parseInt(this.reviewingOfficerForm.get('reviewingofficerresponsibility').value) || 0; 
@@ -231,14 +212,14 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const emotinalstabilityval = parseInt(this.reviewingOfficerForm.get('emontionalstabilityreviewingofficer').value) || 0; 
     const communicationskillval = parseInt(this.reviewingOfficerForm.get('communicationskillreviewingofficer').value) || 0; 
     const workcapacityval = parseInt(this.reviewingOfficerForm.get('workcapacityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(((workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval)/6).toString(), { emitEvent: false });
+    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(((workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval)/6).toFixed(2).toString(), { emitEvent: false });
 
     const knowledgeval = parseInt(this.reviewingOfficerForm.get('knowledgeofreviewingofficer').value) || 0; 
     const stratergicval = parseInt(this.reviewingOfficerForm.get('stratergicplanningreviewingofficer').value) || 0; 
     const decisionabilityval = parseInt(this.reviewingOfficerForm.get('decisionabilityreviewingofficer').value) || 0; 
     const initiativeval = parseInt(this.reviewingOfficerForm.get('initiativereviewingofficer').value) || 0; 
     const coordinationabilityval = parseInt(this.reviewingOfficerForm.get('coordinationabilityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(((knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval)/5).toString(), { emitEvent: false });
+    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(((knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval)/5).toFixed(2).toString(), { emitEvent: false });
   
     const overallgradationval = (parseInt(this.reviewingOfficerForm.get('avggradationreviewingofficer').value) * 4 + 
                              parseInt(this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').value) * 3 + 
@@ -255,8 +236,24 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   numberOnly(event: any): boolean {
     const charCode = (event.which) ? event.which : event.keyCode;
-    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
-      return false;
+    const inputValue = event.target.value;
+    // if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+    //   return false;
+    // }
+    if ((charCode >= 48 && charCode <= 57) || charCode === 46) {
+      // Ensure only one decimal point (.)
+      if (charCode === 46 && event.target.value.includes('.')) {
+        return false;
+      }
+
+       // Ensure only up to 2 decimal places
+    if (inputValue.includes('.')) {
+      const decimalPart = inputValue.split('.')[1];
+      if (decimalPart && decimalPart.length >= 2) {
+        return false;
+      }
+    }
+      return true;
     }
     return true;
   }

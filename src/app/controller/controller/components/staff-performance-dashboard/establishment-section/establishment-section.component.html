@@ -20,7 +20,7 @@
       </kendo-datepicker>
       </div> 
       <div>
-        <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="aprraisaltodate">
+        <kendo-datepicker format="dd/MM/yyyy" class="form-control" id="aprraisaltodate" formControlName="aprraisaltodate" (valueChange)="checkDateValidation($event, null)">
       </kendo-datepicker>
       </div>
       <div>
