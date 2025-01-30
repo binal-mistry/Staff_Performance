@@ -92,11 +92,12 @@ export class EstablishmentSectionComponent implements OnInit {
     this.getEstablishmentDetail();
   }
   buildEstablishmentSectionForm(){
+    var empName = this.OfficerData?.first_name + " " + this.OfficerData?.middle_name + " " + this.OfficerData?.last_name;
     this.establishmentSectionForm = new FormGroup({
       id: new FormControl(null),
       aprraisalfromdate: new FormControl(null, Validators.required),
       aprraisaltodate: new FormControl(null, [Validators.required]),
-      employeename: new FormControl(null, [Validators.required]),
+      employeename: new FormControl(empName, [Validators.required]),
       cadre: new FormControl("Class-C", [Validators.required]),
       birthdate: new FormControl(null, [Validators.required]),
      // responsiblepersonname: new FormControl(null, [Validators.required]),
@@ -179,7 +180,8 @@ export class EstablishmentSectionComponent implements OnInit {
       this.reportingOfficerName = reportingOfficerObj?.first_name + " " + reportingOfficerObj?.middle_name + " " + reportingOfficerObj?.last_name;
       //console.log(this.OrderData);
       this.establishmentSectionForm.patchValue({
-        reportingofficername: this.reportingOfficerName
+        reportingofficername: this.reportingOfficerName,
+        reportingofficerdesignation: reportingOfficerObj?.name
       })
     }
   }
@@ -380,7 +382,7 @@ export class EstablishmentSectionComponent implements OnInit {
             id: establishmentDetail[0].id,
             aprraisalfromdate: new Date(establishmentDetail[0].aprraisalfromdate),
             aprraisaltodate: new Date(establishmentDetail[0].aprraisaltodate),
-            employeename: establishmentDetail[0].employeename,
+            employeename: this.OfficerData?.first_name + " " + this.OfficerData?.middle_name + " " + this.OfficerData?.last_name,
             cadre: establishmentDetail[0].cadre,
             birthdate: new Date(establishmentDetail[0].birthdate),
             presentpost: this.OfficerData?.designation, //establishmentDetail[0].presentpost,
@@ -663,8 +665,9 @@ export class EstablishmentSectionComponent implements OnInit {
 
   GetWorkDurationDetail(){
     let obj={
-      employeeid: this.OfficerData != undefined && this.OfficerData.id > 0 ? this.OfficerData.id : this.userid
-      // employeeid: this.EmployeeId
+      // employeeid: this.OfficerData != undefined && this.OfficerData.id > 0 ? this.OfficerData.id : this.userid
+      employeeid: this.EmployeeId,
+      formid: this.activeFormId
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
@@ -695,4 +698,49 @@ export class EstablishmentSectionComponent implements OnInit {
     this.getReportingOfficerDetail();
   }
 
+  checkDateValidation(date, id){
+    if(id == 7){
+      if (date && this.establishmentSectionForm.get('reportingofficerfromate').value > date) {
+        document.getElementById('reportingofficerto').style.border = 'solid 1px red';
+        this.toastr.error("To date should be grater than from date","Error");
+     }
+     else
+       document.getElementById('reportingofficerto').style.border = 'gray';
+ 
+     if (date && this.establishmentSectionForm.get('reviewingofficerfromate').value > date) {
+         document.getElementById('reviewingofficerto').style.border = 'solid 1px red';
+         this.toastr.error("To date should be grater than from date","Error");
+      }
+      else
+        document.getElementById('reviewingofficerto').style.border = 'gray';
+  
+ 
+    }
+    //table no 8
+    if(id == 8){
+      if (date && this.establishmentLeaveForm.get('otherreasonfromdate').value > date) {
+        document.getElementById('otherreasontodate').style.border = 'solid 1px red';
+        this.toastr.error("To date should be grater than from date","Error");
+      }
+      else
+        document.getElementById('otherreasontodate').style.border = 'gray';
+ 
+      if (date && this.establishmentLeaveForm.get('leavefromdate').value > date) {
+          document.getElementById('leavetodate').style.border = 'solid 1px red';
+          this.toastr.error("To date should be grater than from date","Error");
+      }
+      else
+        document.getElementById('leavetodate').style.border = 'gray';
+    }
+    
+    //table no 9
+    if(id == 9){
+      if (date && this.establishmentTrainingForm.get('trainingfromdate').value > date) {
+        document.getElementById('trainingtodate').style.border = 'solid 1px red';
+        this.toastr.error("To date should be grater than from date","Error");
+      }
+      else
+        document.getElementById('trainingtodate').style.border = 'gray';
+    }
+  }
 }

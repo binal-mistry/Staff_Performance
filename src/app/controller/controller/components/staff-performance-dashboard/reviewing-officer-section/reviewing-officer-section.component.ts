@@ -231,14 +231,14 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const emotinalstabilityval = parseInt(this.reviewingOfficerForm.get('emontionalstabilityreviewingofficer').value) || 0; 
     const communicationskillval = parseInt(this.reviewingOfficerForm.get('communicationskillreviewingofficer').value) || 0; 
     const workcapacityval = parseInt(this.reviewingOfficerForm.get('workcapacityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue((workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval).toString(), { emitEvent: false });
+    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(((workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval)/6).toString(), { emitEvent: false });
 
     const knowledgeval = parseInt(this.reviewingOfficerForm.get('knowledgeofreviewingofficer').value) || 0; 
     const stratergicval = parseInt(this.reviewingOfficerForm.get('stratergicplanningreviewingofficer').value) || 0; 
     const decisionabilityval = parseInt(this.reviewingOfficerForm.get('decisionabilityreviewingofficer').value) || 0; 
     const initiativeval = parseInt(this.reviewingOfficerForm.get('initiativereviewingofficer').value) || 0; 
     const coordinationabilityval = parseInt(this.reviewingOfficerForm.get('coordinationabilityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue((knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval).toString(), { emitEvent: false });
+    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(((knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval)/5).toString(), { emitEvent: false });
   
     const overallgradationval = (parseInt(this.reviewingOfficerForm.get('avggradationreviewingofficer').value) * 4 + 
                              parseInt(this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').value) * 3 + 
@@ -272,7 +272,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   GetWorkDurationDetail(){
     let obj={
-      employeeid:  this.EmployeeId
+      employeeid:  this.EmployeeId,
+      formid: this.activeFormId
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {

@@ -135,7 +135,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     let obj={
       ReportingOfficerData: this.reportingOfficerForm.value,
       userid: this.userid,
-      employeeid: this.SelectedOfficerData?.id,
+      employeeid: this.EmployeeId,
       workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveReportingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
@@ -168,8 +168,11 @@ export class ReportingOfficerSectionComponent implements OnInit {
             workaccomplishmentreportingofficer: (workCompletionDetails[0].totalreportinggrade - (workCompletionDetails[0].reportingqualityavg + workCompletionDetails[0].reportinginnovativeavg)).toString(),
             qualityoutputreportingofficer : workCompletionDetails[0].reportingqualityavg.toString(),
             exceptionalworkreportingofficer : workCompletionDetails[0].reportinginnovativeavg.toString(),
-            avggradationreportingofficer : workCompletionDetails[0].totalreportinggrade.toString(),
+            avggradationreportingofficer : workCompletionDetails[0].totalreportinggrade?.toFixed(2).toString(),
            })
+         }
+         else{
+           this.reportingOfficerForm.reset();
          }
          this.OverallGradation();
        }
@@ -267,6 +270,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
   onWorkDurationChange(id:any){
     debugger
     this.WorkDurationId = id;
+    this.reportingOfficerForm.reset();
     this.GetWorkCompletionDetails();
     this.GetReportingofficerDetails();
   }
@@ -276,7 +280,8 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
   GetWorkDurationDetail(){
     let obj={
-      employeeid: this.EmployeeId
+      employeeid: this.EmployeeId,
+      formid: this.activeFormId
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
