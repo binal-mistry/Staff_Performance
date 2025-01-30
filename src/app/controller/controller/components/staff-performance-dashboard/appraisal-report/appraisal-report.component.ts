@@ -27,8 +27,8 @@ export class AppraisalReportComponent implements OnInit {
   ReviewingInnovativeAvg: any = 0;
   ReportingQualityAvg: any = 0;
   ReviewingQualityAvg: any = 0;
-  TotalReportingGrade: any = 0;
-  TotalReviewingGrade: any = 0;
+  TotalReportingGrade: number = 0;
+  TotalReviewingGrade: number = 0;
   Date: Date = new Date();
   Place: any = 0;
   Signature: any = 0;
@@ -102,7 +102,8 @@ export class AppraisalReportComponent implements OnInit {
 
   async GetWorkDurationDetail() {
     let obj = {
-      employeeid: this.EmployeeId
+      employeeid: this.EmployeeId,
+      formid: 3 // 3 for considering परिशिष्ट-ब status
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {
@@ -192,15 +193,16 @@ export class AppraisalReportComponent implements OnInit {
       // Handle TargetAchievedOtherDetails separately
       if (key === 'TargetAchievedOtherDetails' && dataModel[key]) {
         const details = dataModel[key] as TargetAchievedOtherDetails;
-        this.ReportingInnovativeAvg = details.ReportingInnovativeAvg;
-        this.ReviewingInnovativeAvg = details.ReviewingInnovativeAvg;
-        this.ReportingQualityAvg = details.ReportingQualityAvg;
-        this.ReviewingQualityAvg = details.ReviewingQualityAvg;
-        this.TotalReportingGrade = details.TotalReportingGrade;
-        this.TotalReviewingGrade = details.TotalReviewingGrade;
-        this.Date = details.Date ? new Date(details.Date) : new Date();
-        this.Place = details.Place;
-        this.Signature = details.Signature;
+        this.ReportingInnovativeAvg = details[0]?.ReportingInnovativeAvg;
+        this.ReviewingInnovativeAvg = details[0]?.ReviewingInnovativeAvg;
+        this.ReportingQualityAvg = details[0]?.ReportingQualityAvg;
+        this.ReviewingQualityAvg = details[0]?.ReviewingQualityAvg;
+        this.TotalReportingGrade = details[0]?.TotalReportingGrade;
+        this.TotalReviewingGrade = details[0]?.TotalReviewingGrade;
+        this.Date = details[0]?.Date ? new Date(details[0]?.Date) : new Date();
+        debugger
+        this.Place = details[0]?.Place;
+        this.Signature = details[0]?.Signature;
       }
     });
 
@@ -604,7 +606,7 @@ export class AppraisalReportComponent implements OnInit {
     const reviewingOfficerInnovativeAvg = countInnovative > 0 ? totalReviewingOfficerInnovativeGrade / countInnovative : 0;
 
     this.ReportingInnovativeAvg = reportingOfficerInnovativeAvg
-    this.ReviewingInnovativeAvg = reviewingOfficerInnovativeAvg
+    this.ReviewingInnovativeAvg = reviewingOfficerInnovativeAvg;
 
 
     const reportingOfficerQualityAvg = countQuality > 0 ? totalReportingOfficerQualityGrade / countQuality : 0;
@@ -613,8 +615,8 @@ export class AppraisalReportComponent implements OnInit {
     this.ReportingQualityAvg = reportingOfficerQualityAvg;
     this.ReviewingQualityAvg = reviewingOfficerQualityAvg;
 
-    this.TotalReportingGrade = totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg;
-    this.TotalReviewingGrade = totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg;
+    this.TotalReportingGrade = parseFloat(parseFloat((totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg)).toFixed(2));
+    this.TotalReviewingGrade = parseFloat(parseFloat((totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg)).toFixed(2));
   }
 
   getTargetAndAchievedData(): TargetAndAchievedDataModel | null {
@@ -718,6 +720,8 @@ export class AppraisalReportComponent implements OnInit {
   // }
 
     async SubmitAndForwardDetail() {
+        this.onSaveAndDraft();
+
         var tabVal = null;
         if (this.RoleId == 1 || this.RoleId == 2) {
             tabVal = 3;
@@ -728,8 +732,6 @@ export class AppraisalReportComponent implements OnInit {
         else if (this.RoleId == 4) {
             tabVal = 5;
         }
-        this.onSaveAndDraft()
-
         this.changeActiveTab.emit(tabVal);
     }
 

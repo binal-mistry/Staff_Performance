@@ -272,7 +272,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   GetWorkDurationDetail(){
     let obj={
-      employeeid:  this.EmployeeId
+      employeeid:  this.EmployeeId,
+      formid: this.activeFormId
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {

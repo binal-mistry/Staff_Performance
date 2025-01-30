@@ -67,7 +67,8 @@ export class SelfAppraisalComponent implements OnInit {
 
   async GetWorkDurationDetail() {
     let obj = {
-      employeeid: this.EmployeeId
+      employeeid: this.EmployeeId,
+      formid: this.activeFormId
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {
@@ -168,6 +169,7 @@ export class SelfAppraisalComponent implements OnInit {
 
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
+    this.selfAppraisalReportForm.reset();
     this.getSelfAppraisalReportDetail();
   }
 }

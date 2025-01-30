@@ -32,8 +32,7 @@
          I do not agree</label>
         </div>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="opiniondetailsandreason"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" formControlName="opiniondetailsandreason" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -43,8 +42,7 @@
             class="text-danger">*</sup></div> 
         </kendo-label>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="overallassessment"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" formControlName="overallassessment" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -63,8 +61,7 @@
          No</label>
         </div>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="furnishfactualdetailsRemarks"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" formControlName="furnishfactualdetailsRemarks" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -83,8 +80,7 @@
           No</label>
         </div>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="skillupgradationRemark"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')" rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" formControlName="skillupgradationRemark" rows="3"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -284,7 +280,7 @@
         </kendo-label>
         <div class="d-flex flex-column me-2">
           <textarea kendoTextArea class="w-100" formControlName="characterandintegrityRemarks"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+           ></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -298,7 +294,7 @@
         </kendo-label>
         <div class="d-flex flex-column me-2">
           <textarea kendoTextArea class="w-100" formControlName="StrengthsRemark"
-            oninput="this.value = this.value.replace(/[^A-Za-z0-9-,.;'&/.() ]|^ /g,'')"></textarea>
+           ></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -344,8 +340,8 @@
           <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="date">
           </kendo-datepicker>
         </div>
-        <div class="pull-right w-35">
-          <input name="signature" kendoTextBox formControlName="signature">
+        <div class="pull-right w-35 centered-input">
+          <input name="signature" class="centered-input" kendoTextBox formControlName="signature">
           <kendo-label class="mt-2 product_labelinput"><div>प्रणतवेदन अधिकाऱ्याची सही, नाव व पदनाम</div>
            <div>Signature, Name &amp; Designation of Reporting Officer </div> 
           </kendo-label>
