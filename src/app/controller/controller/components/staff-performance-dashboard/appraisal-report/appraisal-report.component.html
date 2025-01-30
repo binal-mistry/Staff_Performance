@@ -60,7 +60,9 @@
                   </kendo-dropdownlist>
                 </ng-container>
                 <ng-container *ngIf="!shouldShowTaskList('TaskDetailsData_' + item.MasterId)">
-                  {{ item.Description }}
+                  <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                    {{ item.Description }}
+                  </span>
                 </ng-container>
               </td>
               <td class="text-center">
@@ -76,16 +78,18 @@
               <td class="text-center">
                 <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
                   disabled class="centered-input">
-                <span *ngIf="item?.SectionId == 2" 
+                <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}" 
                   class="fw-bold">{{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.TaskDetailsData) }}</span>
-                <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
+                <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4" >{{item?.Marks}}</span>
               </td>
               <td>
                 <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  pattern="^\d+(\.\d{1,2})?$"
                   [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
               </td>
               <td>
                 <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
+                  pattern="^\d+(\.\d{1,2})?$"
                   [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
               </td>
               <td>
@@ -143,7 +147,9 @@
                   </kendo-dropdownlist>
                 </ng-container>
                 <ng-container *ngIf="!shouldShowTaskList('HorticultureData_' + item.MasterId)">
-                  {{ item.Description }}
+                  <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                    {{ item.Description }}
+                  </span>
                 </ng-container>
               </td>
               <td class="text-center">
@@ -160,7 +166,7 @@
               <td class="text-center">
                 <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
                   disabled class="centered-input">
-                <span *ngIf="item?.SectionId == 2" class="fw-bold">
+                <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}"  class="fw-bold">
                   {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.HorticultureData) }}
                 </span>
                 <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
@@ -233,7 +239,9 @@
                   </kendo-dropdownlist>
                 </ng-container>
                 <ng-container *ngIf="!shouldShowTaskList('SoilConservationData_' + item.MasterId)">
-                  {{ item.Description }}
+                  <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                    {{ item.Description }}
+                  </span>
                 </ng-container>
               </td>
               <td class="text-center">
@@ -250,7 +258,7 @@
               <td class="text-center">
                 <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
                   disabled class="centered-input">
-                <span *ngIf="item?.SectionId == 2" class="fw-bold">
+                <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}"  class="fw-bold">
                   {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.SoilConservationData) }}
                 </span>
                 <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
@@ -318,7 +326,9 @@
                   </kendo-dropdownlist>
                 </ng-container>
                 <ng-container *ngIf="!shouldShowTaskList('SoulData_' + item.MasterId)">
-                  {{ item.Description }}
+                  <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                    {{ item.Description }}
+                  </span>
                 </ng-container>
               </td>
               <td class="text-center">
@@ -335,7 +345,7 @@
               <td class="text-center">
                 <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
                   disabled class="centered-input">
-                <span *ngIf="item?.SectionId == 2" class="fw-bold">
+                <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}"  class="fw-bold">
                   {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.SoulData) }}
                 </span>
                 <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
@@ -403,7 +413,9 @@
                   </kendo-dropdownlist>
                 </ng-container>
                 <ng-container *ngIf="!shouldShowTaskList('AgriculturalData_' + item.MasterId)">
-                  {{ item.Description }}
+                  <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                    {{ item.Description }}
+                  </span>
                 </ng-container>
               </td>
               <td class="text-center">
@@ -420,7 +432,7 @@
               <td class="text-center">
                 <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
                   disabled class="centered-input">
-                <span *ngIf="item?.SectionId == 2" class="fw-bold">
+                <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}"  class="fw-bold">
                   {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.AgriculturalData) }}
                 </span>
                 <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>

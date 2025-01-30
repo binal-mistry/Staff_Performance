@@ -459,11 +459,14 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
-    
-    if (this.WorkDurationId == null) {
-      this.toastr.error("Please Select Work Duration")
-      return;
-    }
+
+    // if (this.WorkDurationId == null 
+    //   && (this.establishmentSectionForm.get('establishmentSectionForm')?.value == null
+    //   || this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
+    //   ) {
+    //   this.toastr.error("Please Select Work Duration")
+    //   return;
+    // }
 
     if(this.establishmentSectionForm.value.id > 0){
       this.LeaveData.forEach(element => {
