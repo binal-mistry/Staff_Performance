@@ -2,10 +2,26 @@
   <div class="text-center mt-2" style="color: darkgreen;">प्रतिवेदन अधिकाऱ्याने लिहावयाचा मूल्यमापन अहवाल</div>
   <div class="text-center mt-2" style="color: darkgreen;">Performance Appraisal Report prepared by {{roleName}} </div>
   <div class="text-center mt-2">भाग -3 (Section-3)</div>
-  <div style="color: darkgreen;">(I) कृषी सहाय्यक यांच्‍या मूल्‍यमापनासाठी गुणांकन प्रपत्र</div>
+  <div class="fw-normal fw-bold row">
+    <div class="col-6" style="color: darkgreen;">
+      (I) कृषी सहाय्यक यांच्‍या मूल्‍यमापनासाठी गुणांकन प्रपत्र
+    </div>
+    <div class="col-2"></div>
+    <div class="col-4">
+      <!-- [defaultItem]="{ id: null, duration: 'Select duration' }" -->
+      <kendo-dropdownlist class="form-control"
+        [(ngModel)]="WorkDurationId"
+        [defaultItem]="{ id: null, duration: 'Select duration' }"
+        [data]="workDurationLst" textField="duration" valueField="id"
+        (valueChange)="onWorkDurationChange($event)"
+        [valuePrimitive]="true">
+      </kendo-dropdownlist>
+    </div>
+  </div>
 </div>
 <div class="">
-  <!-- {{getFormGroup('TaskDetailsData').value | json}} -->
+  <!-- {{TargetAndAchievedDetails?.TargetAchievedData?.TaskDetailsData | json}} -->
+  <!-- {{getFormGroup('TaskDetailsData').getRawValue() | json}} -->
   <form class=" mx-auto mt-2" [formGroup]="getFormGroup('TaskDetailsData')">
     <div class="" id="TaskDetailsform">
       <table id="tblTaskDetails" name="tbldoc" class="table w-100">
@@ -513,8 +529,8 @@
             </div>
           </div>
         </div>
-        <div class="col-md-4">
-          <input class="form-control" kendoTextBox type="text" [(ngModel)]="Signature" />
+        <div class="col-md-4 centered-input">
+          <input class="form-control centered-input" kendoTextBox type="text" [(ngModel)]="Signature" />
           <span class="mt-2 d-block">
             अधिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम <br />
             Signature, Name and Designation of officer/ employee
@@ -531,7 +547,7 @@
   <div class="text-end my-3">
     <button class="btn btn-sm btn-outline-success" (click)="Revert()">Revert Back</button>
     <button type="submit" class="mx-3 btn btn-sm btn-outline-success" (click)="onSaveAndDraft()">Save as Draft</button>
-    <button type="submit" class="btn btn-sm btn-success" (click)="SubmitAndForwardDetail(3)" >Submit and forward</button>
+    <button type="submit" class="btn btn-sm btn-success" (click)="SubmitAndForwardDetail()" >Submit and forward</button>
   </div>
 
 </div>

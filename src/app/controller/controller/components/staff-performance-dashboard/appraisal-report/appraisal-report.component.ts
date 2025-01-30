@@ -11,6 +11,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboard.component';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status } from 'src/app/core/enums/enums';
+import { first } from 'rxjs/operators';
+
 
 @Component({
   selector: 'app-appraisal-report',
@@ -27,7 +29,7 @@ export class AppraisalReportComponent implements OnInit {
   ReviewingQualityAvg: any = 0;
   TotalReportingGrade: any = 0;
   TotalReviewingGrade: any = 0;
-  Date: any = 0;
+  Date: Date = new Date();
   Place: any = 0;
   Signature: any = 0;
 
@@ -46,8 +48,7 @@ export class AppraisalReportComponent implements OnInit {
       HorticultureData: this.fb.group({}),
       SoilConservationData: this.fb.group({}),
       SoulData: this.fb.group({}),
-      AgriculturalData: this.fb.group({}),
-      TargetAchievedOtherDetails: this.fb.group({})
+      AgriculturalData: this.fb.group({})
     });
   }
 
@@ -61,7 +62,9 @@ export class AppraisalReportComponent implements OnInit {
   EmployeeData: any;
   EmployeeId: any = null;
   RoleId: any;
-  WorkDurationId: any = 1;
+  WorkDurationId: number = null;
+  workDurationLst: any;
+
 
   ddlApplicableOrNot = [
     { value: true, text: 'Yes' },
@@ -92,8 +95,24 @@ export class AppraisalReportComponent implements OnInit {
       HorticultureData: new Set(),
       SoilConservationData: new Set(),
     };
+    await this.GetWorkDurationDetail();
     await this.getTaskList();
     await this.GetTargetAndAchievedDetails();
+  }
+
+  async GetWorkDurationDetail() {
+    let obj = {
+      employeeid: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
+    if (result) {
+      this.workDurationLst = JSON.parse(result.Data);
+    }
+  }
+
+  getEstablishmentId(id: number): number | null {
+    const item = this.workDurationLst.find(work => work.id === id);
+    return item ? item.createdby : null;
   }
 
   initializeFormGroups(): void {
@@ -124,25 +143,68 @@ export class AppraisalReportComponent implements OnInit {
         });
       }
       if (key == 'TargetAchievedOtherDetails') {
-        this.ReportingInnovativeAvg = dataModel[key][0]?.ReportingInnovativeAvg,
-          this.ReviewingInnovativeAvg = dataModel[key][0]?.ReviewingInnovativeAvg,
-          this.ReportingQualityAvg = dataModel[key][0]?.ReportingQualityAvg,
-          this.ReviewingQualityAvg = dataModel[key][0]?.ReviewingQualityAvg,
-          this.TotalReportingGrade = dataModel[key][0]?.TotalReportingGrade,
-          this.TotalReviewingGrade = dataModel[key][0]?.TotalReviewingGrade,
-          this.Date = new Date(dataModel[key][0]?.Date) ?? null,
-          this.Place = dataModel[key][0]?.Place,
-          this.Signature = dataModel[key][0]?.Signature
+        this.ReportingInnovativeAvg = dataModel[key][0]?.ReportingInnovativeAvg;
+        this.ReviewingInnovativeAvg = dataModel[key][0]?.ReviewingInnovativeAvg;
+        this.ReportingQualityAvg = dataModel[key][0]?.ReportingQualityAvg;
+        this.ReviewingQualityAvg = dataModel[key][0]?.ReviewingQualityAvg;
+        this.TotalReportingGrade = dataModel[key][0]?.TotalReportingGrade;
+        this.TotalReviewingGrade = dataModel[key][0]?.TotalReviewingGrade;
+        this.Date = dataModel[key][0]?.Date ? new Date(dataModel[key][0]?.Date) : new Date();
+        this.Place = dataModel[key][0]?.Place;
+        this.Signature = dataModel[key][0]?.Signature
       }
     });
 
-    // const targetAchievedOtherDetailsFormGroup = this.fb.group({
-    //   Date: [null, Validators.required],
-    //   Place: [null, Validators.required],
-    //   Signature: [null, Validators.required],
-    // });
+    this.bindDataToFormGroups();
 
-    // this.targetAndAchievedForm.setControl('TargetAchievedOtherDetails', targetAchievedOtherDetailsFormGroup);
+  }
+  bindDataToFormGroups(): void {
+    const dataModel = this.TargetAndAchievedDetails.TargetAchievedData;
+
+    Object.keys(dataModel).forEach((key) => {
+      if (key !== 'TargetAchievedOtherDetails') { // Skip the other details section
+        const formGroup = this.targetAndAchievedForm.get(key) as FormGroup;
+
+        if (!formGroup) return; // Skip if formGroup is undefined
+
+        dataModel[key].forEach((item: TargetAchievedDetails) => {
+          if (formGroup.contains(`${item.MasterId}_TaskId`)) {
+            formGroup.get(`${item.MasterId}_TaskId`)?.setValue(item.TaskId);
+          }
+          if (formGroup.contains(`${item.MasterId}_ApplicableOrNot`)) {
+            formGroup.get(`${item.MasterId}_ApplicableOrNot`)?.setValue(item.ApplicableOrNot);
+          }
+          if (formGroup.contains(`${item.MasterId}_Target`)) {
+            formGroup.get(`${item.MasterId}_Target`)?.setValue(item.Target);
+          }
+          if (formGroup.contains(`${item.MasterId}_Achieved`)) {
+            formGroup.get(`${item.MasterId}_Achieved`)?.setValue(item.Achieved);
+          }
+          if (formGroup.contains(`${item.MasterId}_ReportingOfficerGrade`)) {
+            formGroup.get(`${item.MasterId}_ReportingOfficerGrade`)?.setValue(item.ReportingOfficerGrade);
+          }
+          if (formGroup.contains(`${item.MasterId}_ReviewingOfficerGrade`)) {
+            formGroup.get(`${item.MasterId}_ReviewingOfficerGrade`)?.setValue(item.ReviewingOfficerGrade);
+          }
+        });
+      }
+
+      // Handle TargetAchievedOtherDetails separately
+      if (key === 'TargetAchievedOtherDetails' && dataModel[key]) {
+        const details = dataModel[key] as TargetAchievedOtherDetails;
+        this.ReportingInnovativeAvg = details.ReportingInnovativeAvg;
+        this.ReviewingInnovativeAvg = details.ReviewingInnovativeAvg;
+        this.ReportingQualityAvg = details.ReportingQualityAvg;
+        this.ReviewingQualityAvg = details.ReviewingQualityAvg;
+        this.TotalReportingGrade = details.TotalReportingGrade;
+        this.TotalReviewingGrade = details.TotalReviewingGrade;
+        this.Date = details.Date ? new Date(details.Date) : new Date();
+        this.Place = details.Place;
+        this.Signature = details.Signature;
+      }
+    });
+
+    this.subscribeToGradeChanges();
   }
 
 
@@ -226,7 +288,7 @@ export class AppraisalReportComponent implements OnInit {
     if (result) {
       this.TargetAndAchievedDetails = JSON.parse(result.Data);
       this.initializeFormGroups();
-      this.subscribeToGradeChanges();
+
 
       // Populate with default "Yes" values for rows
       this.TargetAndAchievedDetails?.TargetAchievedData?.TaskDetailsData?.forEach(item => {
@@ -323,6 +385,14 @@ export class AppraisalReportComponent implements OnInit {
     const achievedControl = formGroup.get(`${item.MasterId}_Achieved`);
     const reportingControl = formGroup.get(`${item.MasterId}_ReportingOfficerGrade`);
     const reviewingControl = formGroup.get(`${item.MasterId}_ReviewingOfficerGrade`);
+
+    // Set values before disabling controls
+    taskControl?.setValue(item.TaskId, { emitEvent: false });
+    applicableControl?.setValue(item.ApplicableOrNot, { emitEvent: false });
+    targetControl?.setValue(item.Target, { emitEvent: false });
+    achievedControl?.setValue(item.Achieved, { emitEvent: false });
+    reportingControl?.setValue(item.ReportingOfficerGrade, { emitEvent: false });
+    reviewingControl?.setValue(item.ReviewingOfficerGrade, { emitEvent: false });
 
     // Disable/enable controls based on RoleId
     if (this.RoleId === 1 || this.RoleId === 2) {
@@ -588,7 +658,7 @@ export class AppraisalReportComponent implements OnInit {
       ReviewingQualityAvg: this.ReviewingQualityAvg,
       TotalReportingGrade: this.TotalReportingGrade,
       TotalReviewingGrade: this.TotalReviewingGrade,
-      Date: this.Date,
+      Date: this.Date.toISOString(),
       Place: this.Place,
       Signature: this.Signature
     }
@@ -596,10 +666,16 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   async onSaveAndDraft() {
+
+    if (this.WorkDurationId == null) {
+      this.toastr.error("Please Select Work Duration")
+      return;
+    }
+
     const targetAndAchievedData = this.getTargetAndAchievedData()
     var obj = {
       check: 2,
-      workdurationid: 1,
+      workdurationid: this.WorkDurationId,
       employeeid: this.EmployeeId,
       userid: this.loginService.currentUserValue()?.id,
       TaskDetailsData: targetAndAchievedData.TaskDetailsData,
@@ -609,7 +685,7 @@ export class AppraisalReportComponent implements OnInit {
       AgriculturalData: targetAndAchievedData.AgriculturalData,
       TargetAchievedOtherDetails: targetAndAchievedData.TargetAchievedOtherDetails,
     }
-    console.log(obj);
+
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveTargetAndAchievedDetails(obj));
     if (result) {
       this.toastr.success("Details saved successfully");
@@ -617,35 +693,50 @@ export class AppraisalReportComponent implements OnInit {
     }
   }
 
-  Revert(){
+  async Revert() {
+    const obj = {
+      employeeid: this.EmployeeId,
+      formid: 1,
+      workdurationid: this.WorkDurationId,
+      statusid: Status.Revert,
+      assignedby: this.loginService.currentUserValue()?.id,
+      assigneduserid: this.getEstablishmentId(this.WorkDurationId),
+      userid: this.loginService.currentUserValue()?.id
+    }
 
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result) {
+      this.toastr.success("Forwarded successfully");
+    }
   }
 
   @Output() changeActiveTab = new EventEmitter<any>();
   @Input() activeFormId!: number;
 
   // Submit(newTabValue: any): void {
-    
+
   // }
-  async SubmitAndForwardDetail(newTabValue: any){
-   
-    this.onSaveAndDraft()
-    this.changeActiveTab.emit(newTabValue);
 
-    const obj = {
-      employeeid:this.EmployeeId,
-      formid:this.activeFormId,
-      workdurationid:this.WorkDurationId,
-      statusid: Status.Forward,
-      assignedby:this.loginService.currentUserValue()?.id,
-      // assigneduserid:1,
-      userid:this.loginService.currentUserValue()?.id
+    async SubmitAndForwardDetail() {
+        var tabVal = null;
+        if (this.RoleId == 1 || this.RoleId == 2) {
+            tabVal = 3;
+        }
+        else if (this.RoleId == 3) {
+            tabVal = 4;
+        }
+        else if (this.RoleId == 4) {
+            tabVal = 5;
+        }
+        this.onSaveAndDraft()
+
+        this.changeActiveTab.emit(tabVal);
     }
 
-    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
-    if (result) {
 
-    }
+  onWorkDurationChange(id: any) {
+    this.WorkDurationId = id;
+    this.GetTargetAndAchievedDetails();
   }
 
 }

@@ -4,6 +4,11 @@ import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { first } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
+import { EncryptionService } from 'src/app/core/services/encryption.service';
+import { Status } from 'src/app/core/enums/enums';
+import { firstValueFrom } from 'rxjs';
+
 
 @Component({
   selector: 'app-self-appraisal',
@@ -12,24 +17,39 @@ import { first } from 'rxjs/operators';
 })
 export class SelfAppraisalComponent implements OnInit {
   @Input() SelectedOfficerData: any;
+  @Input() activeFormId!: number;
 
   userid: any;
   roleid: any;
   public selfAppraisalReportForm: FormGroup = new FormGroup({});
 
+  EmployeeId: any = null;
+  WorkDurationId: number = null;
+  workDurationLst: any;
+
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
-    private staffPerformanceDashboardService : StaffPerformanceDashboardService) {
+    private route: ActivatedRoute,
+    private encryptionService: EncryptionService,
+    private staffPerformanceDashboardService: StaffPerformanceDashboardService) {
     this.userid = this.loginService.currentUserSubject.value.id;
-      this.roleid = this.loginService.currentUserSubject.value.role_id;
-   }
+    this.roleid = this.loginService.currentUserSubject.value.role_id;
+  }
 
   ngOnInit() {
-    console.log(this.SelectedOfficerData);
+    this.route.paramMap.subscribe((params) => {
+      const encryptedId = params.get('id');
+      if (encryptedId) {
+        this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
+      }
+    });
+
+    this.GetWorkDurationDetail();
     this.buildSelfAppraisalForm();
     this.getSelfAppraisalReportDetail();
+
   }
-  buildSelfAppraisalForm(){
+  buildSelfAppraisalForm() {
     this.selfAppraisalReportForm = new FormGroup({
       id: new FormControl(null),
       taskdescription: new FormControl(null, Validators.required),
@@ -45,12 +65,31 @@ export class SelfAppraisalComponent implements OnInit {
     });
   }
 
-  getSelfAppraisalReportDetail(){
-    let obj={
-     // userid: this.userid,
-      employeeid: this.SelectedOfficerData?.id
-     }
-     this.staffPerformanceDashboardService.getSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
+  async GetWorkDurationDetail() {
+    let obj = {
+      employeeid: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
+    if (result) {
+      this.workDurationLst = JSON.parse(result.Data);
+      console.log(this.workDurationLst);
+
+    }
+  }
+
+  getEstablishmentId(id: number): number | null {
+    const item = this.workDurationLst.find(work => work.id === id);
+    return item ? item.createdby : null;
+  }
+
+
+  getSelfAppraisalReportDetail() {
+    let obj = {
+      // userid: this.userid,
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId
+    }
+    this.staffPerformanceDashboardService.getSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (JSON.parse(result.Data).length > 0) {
           var appraisalRptDetail = JSON.parse(result.Data);
@@ -71,25 +110,64 @@ export class SelfAppraisalComponent implements OnInit {
       }
     });
   }
-  SaveDraftDetail(){
-     let obj={
+  SaveDraftDetail() {
+
+    if (this.WorkDurationId == null) {
+      this.toastr.error("Please Select Work Duration")
+      return;
+    }
+
+    let obj = {
       SelfAppraisalReportData: this.selfAppraisalReportForm.value,
       userid: this.userid,
-      employeeid: this.SelectedOfficerData.id
-     }
-     this.staffPerformanceDashboardService.saveSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId
+    }
+    this.staffPerformanceDashboardService.saveSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
-          this.toastr.success("Selft Appraisal Detail Save Successfully","Success");
+          this.toastr.success("Selft Appraisal Detail Save Successfully", "Success");
         }
       }
     });
   }
 
-  RevertSelfAppraisalReportDetail(){
+  async RevertSelfAppraisalReportDetail() {
+    const obj = {
+      employeeid: this.EmployeeId,
+      formid: 1,
+      workdurationid: this.WorkDurationId,
+      statusid: Status.Revert,
+      assignedby: this.loginService.currentUserValue()?.id,
+      assigneduserid: this.getEstablishmentId(this.WorkDurationId),
+      userid: this.loginService.currentUserValue()?.id
+    }
 
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result) {
+      this.toastr.success("Reverted successfully");
+    }
   }
-  forwardSelfAppraisalReportData(){
 
+  async forwardSelfAppraisalReportData() {
+    const obj = {
+      employeeid: this.EmployeeId,
+      formid: this.activeFormId,
+      workdurationid: this.WorkDurationId,
+      statusid: Status.Forward,
+      assignedby: this.loginService.currentUserValue()?.id,
+      assigneduserid: 13376,
+      userid: this.loginService.currentUserValue()?.id
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
+    if (result) {
+      this.toastr.success("Forwarded successfully");
+    }
+  }
+
+  onWorkDurationChange(id: any) {
+    this.WorkDurationId = id;
+    this.getSelfAppraisalReportDetail();
   }
 }

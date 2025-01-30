@@ -29,26 +29,25 @@
   </div>
   <div *ngIf="activeChartTab == 2">
     <div class="container">
-              <app-appraisal-report (changeActiveTab)="updateActiveChartTab($event)"></app-appraisal-report>
+              <app-appraisal-report [activeFormId]="activeChartTab" (changeActiveTab)="updateActiveChartTab($event)"></app-appraisal-report>
    </div>
-   
   </div>
 
   <div *ngIf="activeChartTab == 3">
     <div class="container">
-        <app-self-appraisal [SelectedOfficerData]="SelectedOfficerData"></app-self-appraisal>
+        <app-self-appraisal [activeFormId]="activeChartTab" [SelectedOfficerData]="SelectedOfficerData"></app-self-appraisal>
     </div>
   </div>
 
   <div *ngIf="activeChartTab == 4">
     <div class="container">
-        <app-reporting-officer-section [SelectedOfficerData]="SelectedOfficerData"></app-reporting-officer-section>
+        <app-reporting-officer-section [SelectedOfficerData]="SelectedOfficerData" [activeFormId]="activeChartTab"></app-reporting-officer-section>
     </div>
   </div>
 
   <div *ngIf="activeChartTab == 5">
     <div class="container">
-        <app-reviewing-officer-section [SelectedOfficerData]="SelectedOfficerData"></app-reviewing-officer-section>
+        <app-reviewing-officer-section [SelectedOfficerData]="SelectedOfficerData" [activeFormId]="activeChartTab"></app-reviewing-officer-section>
     </div>
   </div>
   

@@ -435,6 +435,11 @@ export class EstablishmentSectionComponent implements OnInit {
  
   async SubmitAndForwardDetail(){
    
+    if (this.WorkDurationId == null) {
+      this.toastr.error("Please Select Work Duration")
+      return;
+    }
+
     const obj = {
       employeeid:this.EmployeeId,
       formid:this.activeFormId,
@@ -452,6 +457,12 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
+    
+    if (this.WorkDurationId == null) {
+      this.toastr.error("Please Select Work Duration")
+      return;
+    }
+
     if(this.establishmentSectionForm.value.id > 0){
       this.LeaveData.forEach(element => {
           element.otherreasonfromdate = this.establishmentLeaveForm.value.otherreasonfromdate,
@@ -472,6 +483,7 @@ export class EstablishmentSectionComponent implements OnInit {
      this.staffPerformanceDashboardService.saveEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
+          this.WorkDurationId = null;
           this.GetWorkDurationDetail();
           this.getEstablishmentDetail();
           this.toastr.success("Establishment Detail Save Successfully","Success");
@@ -673,6 +685,7 @@ export class EstablishmentSectionComponent implements OnInit {
     this.establishmentTrainingForm.reset();
     this.reportingOfficerForm.reset();
     this.reviewingOfficerForm.reset();
+    this.LeaveData = [];
     this.TrainingData = [];
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
