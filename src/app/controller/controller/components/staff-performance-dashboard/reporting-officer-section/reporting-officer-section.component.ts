@@ -297,7 +297,6 @@ export class ReportingOfficerSectionComponent implements OnInit {
   }
 
   onWorkDurationChange(id:any){
-    debugger
     this.WorkDurationId = id;
     this.reportingOfficerForm.reset();
     this.GetWorkCompletionDetails();
@@ -320,7 +319,6 @@ export class ReportingOfficerSectionComponent implements OnInit {
   }
   isrdbdisabled: boolean = false;
   handleRadioChange(event){
-    debugger
     if(event.target.value == "false"){
       this.isrdbdisabled = false;      
        this.reportingOfficerForm.controls['opiniondetailsandreason'].setValidators([Validators.required]);

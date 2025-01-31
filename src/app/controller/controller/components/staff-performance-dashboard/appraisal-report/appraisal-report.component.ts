@@ -246,7 +246,6 @@ export class AppraisalReportComponent implements OnInit {
         this.TotalReportingGrade = details[0]?.TotalReportingGrade;
         this.TotalReviewingGrade = details[0]?.TotalReviewingGrade;
         this.Date = details[0]?.Date ? new Date(details[0]?.Date) : new Date();
-        debugger
         this.Place = details[0]?.Place;
         this.Signature = details[0]?.Signature;
       }
