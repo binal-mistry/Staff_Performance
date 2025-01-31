@@ -121,12 +121,15 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
-    if(this.WorkDurationId == null || this.reviewingOfficerForm.invalid){
-      Object.values(this.reviewingOfficerForm.controls).forEach(control => {
-        control.markAsTouched();  // ✅ Mark fields as touched to show validation errors
-      });
+    if(this.WorkDurationId == null){
        this.toastr.error("Please Select Duration", "Error");
        return;
+    }
+
+    if (this.reviewingOfficerForm.invalid) {
+      this.reviewingOfficerForm.markAllAsTouched();
+      this.toastr.error("Enter Valid details.","Error");
+        return;
     }
     
     let obj={

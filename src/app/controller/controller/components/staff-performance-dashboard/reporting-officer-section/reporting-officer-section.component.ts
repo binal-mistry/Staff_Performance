@@ -155,12 +155,12 @@ export class ReportingOfficerSectionComponent implements OnInit {
       this.toastr.error("Please Select Duration", "Error");
       return;
    }
-   
-    if (this.reportingOfficerForm.invalid) {
-      this.toastr.error("Enter Valid details.","Error");
-        return;
-      
-    }
+
+   if (this.reportingOfficerForm.invalid) {
+    this.toastr.error("Enter Valid details.","Error");
+      return;
+  }
+
     let obj={
       ReportingOfficerData: this.reportingOfficerForm.value,
       userid: this.userid,

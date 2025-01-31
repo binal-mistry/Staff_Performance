@@ -703,7 +703,7 @@
             <kendo-label class="mt-2 product_labelinput">आस्थापना / संस्करि अधिकारी यांचे नाव, पदनाम व स्वाक्षरी <br>
               Name, Designation and signature of <br> Establishment /Processing officer
             </kendo-label>
-        <div class="mt-3">
+        <div class="mt-3" *ngIf="roleid == Roles.TAO">
           <button kendoButton class="me-2 btn-outline" (click)="SaveDraftDetail()" style="color: white;">Save As Draft</button>
           <button kendoButton themeColor="success" class="me-2 " (click)="SubmitAndForwardDetail()" style="color: white;">Submit & Forward</button>
         </div>

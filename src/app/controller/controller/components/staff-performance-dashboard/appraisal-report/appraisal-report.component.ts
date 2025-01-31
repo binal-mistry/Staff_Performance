@@ -880,4 +880,8 @@ export class AppraisalReportComponent implements OnInit {
     const dataModel = this.TargetAndAchievedDetails.TargetAchievedData[formName];
     return dataModel.find(x=>x.MasterId == MasterId)?.SrNo;
   }
+
+  isOtherDetailsDisabled(): boolean {
+    return !(this.RoleId == Roles.Assistant || this.RoleId == Roles.Assistant); 
+  }
 }

@@ -524,7 +524,8 @@
           <div class="row">
             <div class="col-3"><strong>दिनांक(Date):</strong></div>
             <div class="col-6">
-              <kendo-datepicker format="dd/MM/yyyy" class="forn-control" [(ngModel)]="Date"></kendo-datepicker>
+              <kendo-datepicker format="dd/MM/yyyy" class="forn-control" 
+              [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Date"></kendo-datepicker>
             </div>
           </div>
         </div>
@@ -536,12 +537,14 @@
           <div class="row">
             <div class="col-3"><strong>ठिकाण(Place):</strong></div>
             <div class="col-6">
-              <input kendoTextBox type="text" class="forn-control" [(ngModel)]="Place" class="form-control">
+              <input kendoTextBox type="text" class="forn-control" 
+              [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Place" class="form-control">
             </div>
           </div>
         </div>
         <div class="col-md-4 centered-input">
-          <input class="form-control centered-input" kendoTextBox type="text" [(ngModel)]="Signature" />
+          <input class="form-control centered-input" kendoTextBox type="text" 
+          [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Signature" />
           <span class="mt-2 d-block">
             अधिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम <br />
             Signature, Name and Designation of officer/ employee
