@@ -523,7 +523,6 @@ export class EstablishmentSectionComponent implements OnInit {
     //this.cropDetailsMapFlage = false;
   }
   onLeaveTabSelect(tab){
-    debugger
    if(tab.index == 0)
    { 
      this.establishmentLeaveForm.controls['otherreasonfromdate'].clearValidators();
