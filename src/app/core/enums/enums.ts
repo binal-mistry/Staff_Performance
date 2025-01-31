@@ -2,4 +2,19 @@ export enum Status {
     Forward = 1,
     Revert = 2,
     Submitted = 3
-  }
+}
+
+export enum Roles {
+    Assistant = 1,
+    Superwiser = 2,
+    CAO = 3,
+    TAO = 4,
+}
+
+export enum FormNames {
+    TaskDetailsData = "कृषी सहाय्यक",
+    HorticultureData = "फलोत्पादन",
+    SoilConservationData = "मृद संधारण",
+    SoulData = "आत्मा",
+    AgriculturalData = "कृषी प्रक्रिया व नियोजन",
+}

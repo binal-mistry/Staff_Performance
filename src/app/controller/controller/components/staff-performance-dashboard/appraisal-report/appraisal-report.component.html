@@ -83,22 +83,21 @@
                 <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4" >{{item?.Marks}}</span>
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  pattern="^\d+(\.\d{1,2})?$"
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1"
+                  kendoTextBox type="text" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_Target')"
                   [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  pattern="^\d+(\.\d{1,2})?$"
-                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_Achieved')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReportingOfficerGrade')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReviewingOfficerGrade')">
               </td>
             </tr>
           </ng-container>
@@ -172,21 +171,21 @@
                 <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_Target')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_Achieved')">
               </td>
 
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReportingOfficerGrade')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReviewingOfficerGrade')">
               </td>
             </tr>
           </ng-container>
@@ -264,21 +263,21 @@
                 <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_Target')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_Achieved')">
               </td>
 
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReportingOfficerGrade')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReviewingOfficerGrade')">
               </td>
             </tr>
           </ng-container>
@@ -351,21 +350,21 @@
                 <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_Target')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_Achieved')">
               </td>
 
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReportingOfficerGrade')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReviewingOfficerGrade')">
               </td>
             </tr>
           </ng-container>
@@ -438,21 +437,21 @@
                 <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_Target')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" *ngIf="item?.SectionId == 1" kendoTextBox type="number"
-                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_Achieved')">
               </td>
 
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReportingOfficerGrade')">
               </td>
               <td>
-                <input placeholder="Enter Value" class="" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
-                  kendoTextBox type="number" (wheel)="disableScroll($event)">
+                <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReviewingOfficerGrade')">
               </td>
             </tr>
           </ng-container>
@@ -501,19 +500,19 @@
         </div>
       </div>
 
-      <div class="mx-auto row my-3 py-3 fontsizes text-white fw-bold fs-5 rounded" style="background-color: #e57373">
+      <div class="mx-auto row my-3 py-3 fontsizes text-white fw-bold fs-5 rounded " style="background-color: #e57373">
         <div class="col-1"></div>
-        <div class="col-4">
+        <div class="col-4 total-font">
           एकूण एकंदर (I+II+III+IV+V+VI+VII)
         </div>
-        <div class="col-4">
+        <div class="col-4 total-font">
           100
         </div>
-        <div class="col-2">
+        <div class="col-2 total-font">
           <!-- total Reporting Grade -->
           <span> {{TotalReportingGrade}} </span>
         </div>
-        <div class="col-1">
+        <div class="col-1 total-font">
           <!-- total Reviewing Grade -->
           <span> {{TotalReviewingGrade}} </span>
         </div>

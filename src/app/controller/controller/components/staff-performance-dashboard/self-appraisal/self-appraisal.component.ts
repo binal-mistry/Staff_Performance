@@ -118,6 +118,11 @@ export class SelfAppraisalComponent implements OnInit {
       return;
     }
 
+    if(this.selfAppraisalReportForm.invalid){
+      this.toastr.error("Enter Valid details.","Error");
+      return;
+    }
+
     let obj = {
       SelfAppraisalReportData: this.selfAppraisalReportForm.value,
       userid: this.userid,

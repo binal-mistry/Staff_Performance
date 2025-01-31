@@ -128,6 +128,12 @@ export class ReportingOfficerSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
+
+    if(this.WorkDurationId == null){
+      this.toastr.error("Please Select Duration", "Error");
+      return;
+   }
+   
     if (this.reportingOfficerForm.invalid) {
       this.toastr.error("Enter Valid details.","Error");
       return;

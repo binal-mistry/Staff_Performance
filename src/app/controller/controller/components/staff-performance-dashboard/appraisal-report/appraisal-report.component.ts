@@ -7,10 +7,10 @@ import { firstValueFrom } from 'rxjs';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TargetAndAchievedModel, TargetAndAchievedData, TargetAchievedDetails, TargetAndAchievedDataModel, TargetAchievedOtherDetails } from 'src/app/core/models/target-achieved-models';
 import { TileLayoutResizeHandleDirective } from '@progress/kendo-angular-layout';
-import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormControl, AbstractControl } from '@angular/forms';
 import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboard.component';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status } from 'src/app/core/enums/enums';
+import { Status, Roles, FormNames } from 'src/app/core/enums/enums';
 import { first } from 'rxjs/operators';
 
 
@@ -83,7 +83,7 @@ export class AppraisalReportComponent implements OnInit {
       }
     });
 
-    if (this.RoleId == 1 || this.RoleId == 2) {
+    if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
       this.EmployeeId = this.loginService.currentUserValue()?.id;
     }
     // else{
@@ -126,26 +126,59 @@ export class AppraisalReportComponent implements OnInit {
 
         dataModel[key].forEach((item: any) => {
 
-          const validators = [
-            // Validators.required
-          ];
+          const targetAchievedValidators = []
+          const reportingValidators = []
+          const reviewingValidators = []
+          const validators = [];
+
+          if ((this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) && item.SectionId == 1) {
+            targetAchievedValidators.push(Validators.required)
+            targetAchievedValidators.push(Validators.max(item.Target))
+          }
+
+          if (this.RoleId == Roles.CAO) {
+            reportingValidators.push(Validators.required)
+          }
+
+          if (this.RoleId == Roles.TAO) {
+            reviewingValidators.push(Validators.required)
+          }
 
           if (item.SectionId === 1 || item.SectionId === 3) {
-            // validators.push(Validators.min(0));
             validators.push(Validators.max(item.Marks)); // Set max based on item.Marks
+            reportingValidators.push(Validators.max(item.Marks))
+            reviewingValidators.push(Validators.max(item.Marks))
           }
 
           const decimalValidator = (control: FormControl) => {
-              if (control.value === null || control.value === '') return null;
-              return /^\d+(\.\d{1,2})?$/.test(control.value) ? null : { invalidDecimal: true };
+            if (control.value === null || control.value === '') return null;
+            return /^\d+(\.\d{1,2})?$/.test(control.value) ? null : { invalidDecimal: true };
           };
 
           formGroup.addControl(`${item.MasterId}_TaskId`, this.fb.control(item.TaskId));
           formGroup.addControl(`${item.MasterId}_ApplicableOrNot`, this.fb.control(item.ApplicableOrNot));
-          formGroup.addControl(`${item.MasterId}_Target`, this.fb.control(item.Target,  [decimalValidator]));
-          formGroup.addControl(`${item.MasterId}_Achieved`, this.fb.control(item.Achieved,  [decimalValidator]));
-          formGroup.addControl(`${item.MasterId}_ReportingOfficerGrade`, this.fb.control(item.ReportingOfficerGrade,  [...validators, decimalValidator]));
-          formGroup.addControl(`${item.MasterId}_ReviewingOfficerGrade`, this.fb.control(item.ReviewingOfficerGrade,  [...validators, decimalValidator]));
+
+
+          const targetControl = this.fb.control(item.Target, [...targetAchievedValidators, decimalValidator]);
+          const achievedControl = this.fb.control(item.Achieved, [...targetAchievedValidators, decimalValidator]);
+
+          targetControl.valueChanges.subscribe((newTargetValue) => {
+            if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
+              achievedControl.setValidators([
+                ...targetAchievedValidators,
+                decimalValidator,
+                this.achievedLessThanTargetValidator(newTargetValue),
+              ]);
+              achievedControl.updateValueAndValidity(); // Refresh validation
+            }
+          });
+
+          // formGroup.addControl(`${item.MasterId}_Target`, this.fb.control(item.Target,  [...targetAchievedValidators,decimalValidator]));
+          // formGroup.addControl(`${item.MasterId}_Achieved`, this.fb.control(item.Achieved,  [...targetAchievedValidators,decimalValidator]));
+          formGroup.addControl(`${item.MasterId}_Target`, targetControl);
+          formGroup.addControl(`${item.MasterId}_Achieved`, achievedControl);
+          formGroup.addControl(`${item.MasterId}_ReportingOfficerGrade`, this.fb.control(item.ReportingOfficerGrade, [...reportingValidators, decimalValidator]));
+          formGroup.addControl(`${item.MasterId}_ReviewingOfficerGrade`, this.fb.control(item.ReviewingOfficerGrade, [...reviewingValidators, decimalValidator]));
         });
       }
       if (key == 'TargetAchievedOtherDetails') {
@@ -164,6 +197,14 @@ export class AppraisalReportComponent implements OnInit {
     this.bindDataToFormGroups();
 
   }
+
+  achievedLessThanTargetValidator(targetValue: any) {
+    return (control: AbstractControl) => {
+      if (control.value === null || control.value === '' || targetValue === null || targetValue === '') return null;
+      return control.value > targetValue ? { achievedExceedsTarget: true } : null;
+    };
+  }
+
   bindDataToFormGroups(): void {
     const dataModel = this.TargetAndAchievedDetails.TargetAchievedData;
 
@@ -301,7 +342,7 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.TaskDetailsData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('TaskDetailsData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['TaskDetailsData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['TaskDetailsData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['TaskDetailsData_' + item.MasterId] = false; // Set "No"
         }
@@ -310,7 +351,7 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.HorticultureData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('HorticultureData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['HorticultureData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['HorticultureData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['HorticultureData_' + item.MasterId] = false; // Set "No"
         }
@@ -319,7 +360,7 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.SoilConservationData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('SoilConservationData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['SoilConservationData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['SoilConservationData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['SoilConservationData_' + item.MasterId] = false; // Set "No"
         }
@@ -328,7 +369,7 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.SoulData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('SoulData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['SoulData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['SoulData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['SoulData_' + item.MasterId] = false; // Set "No"
         }
@@ -337,7 +378,7 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.AgriculturalData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('AgriculturalData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['AgriculturalData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['AgriculturalData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['AgriculturalData_' + item.MasterId] = false; // Set "No"
         }
@@ -402,7 +443,7 @@ export class AppraisalReportComponent implements OnInit {
     reviewingControl?.setValue(item.ReviewingOfficerGrade, { emitEvent: false });
 
     // Disable/enable controls based on RoleId
-    if (this.RoleId === 1 || this.RoleId === 2) {
+    if (this.RoleId === Roles.Assistant || this.RoleId === Roles.Superwiser) {
       // Enable only specific controls for RoleId 1 and 2
       taskControl?.enable({ emitEvent: false });
       applicableControl?.enable({ emitEvent: false });
@@ -412,7 +453,7 @@ export class AppraisalReportComponent implements OnInit {
       // Disable Reporting and Reviewing controls
       reportingControl?.disable({ emitEvent: false });
       reviewingControl?.disable({ emitEvent: false });
-    } else if (this.RoleId === 3) {
+    } else if (this.RoleId === Roles.CAO) {
       // Enable only ReportingOfficerGrade for RoleId 3
       reportingControl?.enable({ emitEvent: false });
 
@@ -422,7 +463,7 @@ export class AppraisalReportComponent implements OnInit {
       targetControl?.disable({ emitEvent: false });
       achievedControl?.disable({ emitEvent: false });
       reviewingControl?.disable({ emitEvent: false });
-    } else if (this.RoleId === 4) {
+    } else if (this.RoleId === Roles.TAO) {
       // Enable only ReviewingOfficerGrade for RoleId 4
       reviewingControl?.enable({ emitEvent: false });
 
@@ -650,10 +691,10 @@ export class AppraisalReportComponent implements OnInit {
       MasterId: item.MasterId,
       TaskId: formGroup.get(`${item.MasterId}_TaskId`)?.value || null,
       ApplicableOrNot: formGroup.get(`${item.MasterId}_ApplicableOrNot`)?.value,
-      Target: formGroup.get(`${item.MasterId}_Target`)?.value || null,
-      Achieved: formGroup.get(`${item.MasterId}_Achieved`)?.value || null,
-      ReportingOfficerGrade: formGroup.get(`${item.MasterId}_ReportingOfficerGrade`)?.value || null,
-      ReviewingOfficerGrade: formGroup.get(`${item.MasterId}_ReviewingOfficerGrade`)?.value || null
+      Target: parseFloat(formGroup.get(`${item.MasterId}_Target`)?.value) || null,
+      Achieved: parseFloat(formGroup.get(`${item.MasterId}_Achieved`)?.value) || null,
+      ReportingOfficerGrade: parseFloat(formGroup.get(`${item.MasterId}_ReportingOfficerGrade`)?.value) || null,
+      ReviewingOfficerGrade: parseFloat(formGroup.get(`${item.MasterId}_ReviewingOfficerGrade`)?.value) || null
     }));
   }
 
@@ -675,7 +716,29 @@ export class AppraisalReportComponent implements OnInit {
   async onSaveAndDraft() {
 
     if (this.WorkDurationId == null) {
-      this.toastr.error("Please Select Work Duration")
+      this.toastr.error("Please Select Work Duration");
+      return;
+    }
+
+    if (!this.Date) {
+      this.toastr.error("Please select a Date.");
+    }
+    if (!this.Place) {
+      this.toastr.error("Please enter the Place.");
+    }
+    if (!this.Signature) {
+      this.toastr.error("Please enter your Signature.");
+    }
+
+    if (this.targetAndAchievedForm.invalid || (!this.Date || !this.Place || !this.Signature)) {
+      this.targetAndAchievedForm.markAllAsTouched();
+
+      const errorMessages = this.getFormValidationErrors();
+      errorMessages.forEach((error) => {
+        // this.toastr.error(`Enter valid data in ${error.formName} - Row No.${error.rowNo} ${error.controlName}`);
+        this.toastr.error(`Invalid data in Table: ${error.formName} | Row: ${error.rowNo} | Column: ${error.controlName}`);
+      });
+  
       return;
     }
 
@@ -724,21 +787,21 @@ export class AppraisalReportComponent implements OnInit {
 
   // }
 
-    async SubmitAndForwardDetail() {
-        this.onSaveAndDraft();
+  async SubmitAndForwardDetail() {
+    this.onSaveAndDraft();
 
-        var tabVal = null;
-        if (this.RoleId == 1 || this.RoleId == 2) {
-            tabVal = 3;
-        }
-        else if (this.RoleId == 3) {
-            tabVal = 4;
-        }
-        else if (this.RoleId == 4) {
-            tabVal = 5;
-        }
-        this.changeActiveTab.emit(tabVal);
+    var tabVal = null;
+    if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
+      tabVal = 3;
     }
+    else if (this.RoleId == Roles.CAO) {
+      tabVal = 4;
+    }
+    else if (this.RoleId == Roles.TAO) {
+      tabVal = 5;
+    }
+    this.changeActiveTab.emit(tabVal);
+  }
 
 
   onWorkDurationChange(id: any) {
@@ -748,14 +811,73 @@ export class AppraisalReportComponent implements OnInit {
 
   restrictDecimalInput(event: any): void {
     let value = event.target.value;
-  
+
     value = value
-                .replace(/[^0-9.]/g, '')  // Remove non-numeric characters except "."
-                 .replace(/(\..*?)\./g, '$1') // Prevent multiple dots
-                 .replace(/^(\d*\.\d{2}).*/, '$1'); // Allow only two decimal places
-  
+      .replace(/[^0-9.]/g, '')  // Remove non-numeric characters except "."
+      .replace(/(\..*?)\./g, '$1') // Prevent multiple dots
+      .replace(/^(\d*\.\d{2}).*/, '$1'); // Allow only two decimal places
+
     event.target.value = value;
   }
-  
 
+  onInputChange(event: any, formGroup: any,controlName: any): void {
+    let value = event.target.value;
+
+    // Remove non-numeric characters except "."
+    value = value.replace(/[^0-9.]/g, '');
+
+    // Prevent multiple dots
+    value = value.replace(/(\..*?)\./g, '$1');
+
+    // Restrict to two decimal places
+    value = value.replace(/^(\d*\.\d{2}).*/, '$1');
+
+    event.target.value = value;
+
+    if (controlName) {
+      const control = this.getFormGroup(formGroup).get(controlName);
+      if (control) {
+        control.setValue(value, { emitEvent: false });
+        control.updateValueAndValidity(); 
+      }
+    }
+  }
+
+  getFormValidationErrors() {
+    const errors: any[] = [];
+  
+    Object.keys(this.targetAndAchievedForm.controls).forEach((formName) => {
+      const formGroup = this.targetAndAchievedForm.get(formName);
+  
+      const localizedFormName = FormNames[formName as keyof typeof FormNames] || formName;
+      
+      if (formGroup instanceof FormGroup) {
+        Object.keys(formGroup.controls).forEach((controlName) => {
+          const control = formGroup.get(controlName);
+          if (control && control.invalid) {
+            
+            errors.push({
+              formName: localizedFormName,
+              rowNo: this.getSrNumber(formName,controlName.split('_')[0]),
+              controlName: controlName.split('_')[1],
+              // controlName: controlName.replace(/_/g, ' '), 
+            });
+          }
+        });
+      } else if (formGroup && formGroup.invalid) {
+        errors.push({
+          formName: 'Main Form',
+          rowNo: formName.split('_')[0],
+          controlName: formName.replace(/_/g, ' '),
+        });
+      }
+    });
+  
+    return errors;
+  }
+  
+  getSrNumber(formName:any,MasterId: any){
+    const dataModel = this.TargetAndAchievedDetails.TargetAchievedData[formName];
+    return dataModel.find(x=>x.MasterId == MasterId)?.SrNo;
+  }
 }
