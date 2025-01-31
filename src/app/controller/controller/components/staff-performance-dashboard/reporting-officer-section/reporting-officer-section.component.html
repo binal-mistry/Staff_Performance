@@ -23,16 +23,17 @@
           <div>(Whether you agree with self-assessment recorded in
           part two? If not, then state factual position):- <sup class="text-danger">*</sup></div>
         </kendo-label>
-        <div class="d-flex w-100 mb-2">
-          <label class="custom-control-label ml-5 me-2 lightsuccess" for="isreviewingofficerworkagree">   <input id="isreviewingofficerworkagree" type="radio" class="custom-control-input me-2" value="true"
-            name="isreportingofficerworkagree" formControlName="isreportingofficerworkagree">
+         <div class="d-flex w-100 mb-2">
+         <label class="custom-control-label ml-5 me-2 lightsuccess" for="isreviewingofficerworkagree">  
+            <input id="isreviewingofficerworkagree" type="radio" class="custom-control-input me-2" value="true"
+            name="isreportingofficerworkagree" formControlName="isreportingofficerworkagree" (change)="handleRadioChange($event)">
          I agree</label>
          <label class="custom-control-label ml-5 lightsuccess" for="isreviewingofficerworknotagree"> <input id="isreviewingofficerworknotagree" type="radio" class="custom-control-input ml-5 me-2" value="false"
-            name="isreportingofficerworkagree" formControlName="isreportingofficerworkagree">
+            name="isreportingofficerworkagree" formControlName="isreportingofficerworkagree" (change)="handleRadioChange($event)">
          I do not agree</label>
         </div>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="opiniondetailsandreason" rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" formControlName="opiniondetailsandreason" rows="3" [readOnly]="isrdbdisabled" placeholder="Enter Reason"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -42,7 +43,7 @@
             class="text-danger">*</sup></div> 
         </kendo-label>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="overallassessment" rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" id="overallassessment" formControlName="overallassessment" rows="3" placeholder="Enter Remark"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -53,15 +54,17 @@
           failures in respect of his work ? If yes, please furnish factual details) :-<sup class="text-danger">*</sup></div>
         </kendo-label>
         <div class="d-flex w-100 mb-2">
-          <label class="custom-control-label ml-5 me-2 lightsuccess" for="isfurnishfactualdetailsYes">  <input id="isfurnishfactualdetailsYes" type="radio" class="custom-control-input me-2" value="true"
-            name="isfurnishfactualdetails" formControlName="isfurnishfactualdetails">
+          <label class="custom-control-label ml-5 me-2 lightsuccess" for="isfurnishfactualdetailsYes">  
+            <input id="isfurnishfactualdetailsYes" type="radio" class="custom-control-input me-2" value="true"
+            name="isfurnishfactualdetails" formControlName="isfurnishfactualdetails" (change)="handleYesNoRadioChange($event)">
          Yes</label>
-         <label class="custom-control-label ml-5 lightsuccess" for="isfurnishfactualdetailsNo"> <input id="isfurnishfactualdetailsNo" type="radio" class="custom-control-input ml-5 me-2" value="false"
-            name="isfurnishfactualdetails" formControlName="isfurnishfactualdetails">
+         <label class="custom-control-label ml-5 lightsuccess" for="isfurnishfactualdetailsNo"> 
+           <input id="isfurnishfactualdetailsNo" type="radio" class="custom-control-input ml-5 me-2" value="false"
+            name="isfurnishfactualdetails" formControlName="isfurnishfactualdetails" (change)="handleYesNoRadioChange($event)">
          No</label>
         </div>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="furnishfactualdetailsRemarks" rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" id="furnishfactualdetailsRemarks" formControlName="furnishfactualdetailsRemarks" rows="3" placeholder="Enter Reason"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -72,15 +75,17 @@
             class="text-danger">*</sup></div>
         </kendo-label>
         <div class="d-flex w-100 mb-2">
-          <label class="custom-control-label ml-5 me-2 lightsuccess" for="isskillupgradationYes">  <input id="isskillupgradationYes" type="radio" class="custom-control-input me-2" value="true"
-            name="isskillupgradation" formControlName="isskillupgradation">
+          <label class="custom-control-label ml-5 me-2 lightsuccess" for="isskillupgradationYes">  
+            <input id="isskillupgradationYes" type="radio" class="custom-control-input me-2" value="true"
+            name="isskillupgradation" formControlName="isskillupgradation" >
           Yes</label>
-          <label class="custom-control-label ml-5 lightsuccess" for="isskillupgradationNo"> <input id="isskillupgradationNo" type="radio" class="custom-control-input ml-5 me-2" value="false"
-            name="isskillupgradation" formControlName="isskillupgradation">
+          <label class="custom-control-label ml-5 lightsuccess" for="isskillupgradationNo"> 
+            <input id="isskillupgradationNo" type="radio" class="custom-control-input ml-5 me-2" value="false"
+            name="isskillupgradation" formControlName="isskillupgradation" >
           No</label>
         </div>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="skillupgradationRemark" rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" id="skillupgradationRemark" formControlName="skillupgradationRemark" rows="3" placeholder="Enter Reason"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -279,8 +284,8 @@
           integrity (if remarks are negative, then mention instances) :-<sup class="text-danger">*</sup></div>
         </kendo-label>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="characterandintegrityRemarks"
-            rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" id="characterandintegrityRemarks" formControlName="characterandintegrityRemarks"
+            rows="3" placeholder="Enter Remark"></textarea>
         </div>
       </div>
       <div class="form-group w-100">
@@ -293,8 +298,8 @@
           disabled persons, women and Backward classes) :-<sup class="text-danger">*</sup></div>
         </kendo-label>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="StrengthsRemark"
-            rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" id="StrengthsRemark" formControlName="StrengthsRemark"
+            rows="3" placeholder="Overall Assessment of officer/employee"></textarea>
         </div>
       </div>
       <div class="form-group w-100">

@@ -81,7 +81,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   getReviewingOfficerDetail(){
     let obj={
      // userid: this.userid,
-      employeeid: this.SelectedOfficerData != undefined && this.SelectedOfficerData.id > 0 ? this.SelectedOfficerData.id : this.userid,
+      employeeid: this.EmployeeId,
       workdurationid: this.WorkDurationId 
     }
      this.staffPerformanceDashboardService.getReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
@@ -121,7 +121,10 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
-    if(this.WorkDurationId == null){
+    if(this.WorkDurationId == null || this.reviewingOfficerForm.invalid){
+      Object.values(this.reviewingOfficerForm.controls).forEach(control => {
+        control.markAsTouched();  // ✅ Mark fields as touched to show validation errors
+      });
        this.toastr.error("Please Select Duration", "Error");
        return;
     }
@@ -129,7 +132,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     let obj={
       ReviewingOfficerData: this.reviewingOfficerForm.value,
       userid: this.userid,
-      employeeid: this.SelectedOfficerData?.id,
+      employeeid: this.EmployeeId,
       workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
@@ -235,27 +238,33 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   }
 
   numberOnly(event: any): boolean {
-    const charCode = (event.which) ? event.which : event.keyCode;
-    const inputValue = event.target.value;
-    // if (charCode > 31 && (charCode < 48 || charCode > 57)) {
-    //   return false;
-    // }
-    if ((charCode >= 48 && charCode <= 57) || charCode === 46) {
-      // Ensure only one decimal point (.)
-      if (charCode === 46 && event.target.value.includes('.')) {
-        return false;
-      }
+    const charCode = event.which ? event.which : event.keyCode;
+    const inputValue: string = event.target.value;
 
-       // Ensure only up to 2 decimal places
-    if (inputValue.includes('.')) {
-      const decimalPart = inputValue.split('.')[1];
-      if (decimalPart && decimalPart.length >= 2) {
-        return false;
-      }
+    // Allow: Backspace (8), Delete (46), Arrow keys (37-40), Tab (9), Enter (13)
+    if ([8, 9, 13, 37, 39, 46].includes(charCode)) {
+        return true;
     }
-      return true;
+
+    // Allow: Digits (0-9) and one decimal point (.)
+    if ((charCode >= 48 && charCode <= 57) || charCode === 46) {
+
+        // Ensure only one decimal point (.)
+        if (charCode === 46 && inputValue.includes('.')) {
+            return false;
+        }
+
+        // Ensure only up to 2 decimal places
+        if (inputValue.includes('.')) {
+            const decimalPart = inputValue.split('.')[1];
+            if (decimalPart && decimalPart.length >= 2) {
+                return false;
+            }
+        }
+        return true;
     }
-    return true;
+
+    return false;
   }
 
   onWorkDurationChange(id:any){
@@ -277,5 +286,16 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         this.workDurationLst = JSON.parse(result.Data);
       }
     });
+  }
+
+  handleRadioChange(event){
+    if(event.target.value == "false"){
+       this.reviewingOfficerForm.controls['opiniondetailsandreason'].setValidators([Validators.required]);
+       this.reviewingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+    }
+    else{
+      this.reviewingOfficerForm.controls['opiniondetailsandreason'].clearValidators();
+      this.reviewingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+    }
   }
 }

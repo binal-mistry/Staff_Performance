@@ -56,7 +56,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
       isfurnishfactualdetails: new FormControl(null, [Validators.required]),
       furnishfactualdetailsRemarks: new FormControl(null, [Validators.required]),
       isskillupgradation: new FormControl(null, [Validators.required]),
-      skillupgradationRemark: new FormControl(null, [Validators.required]),
+      skillupgradationRemark: new FormControl(null),
       workaccomplishmentreportingofficer: new FormControl(null, [Validators.required]),
       qualityoutputreportingofficer: new FormControl(null, [Validators.required]),
       exceptionalworkreportingofficer: new FormControl(null, [Validators.required]),
@@ -85,27 +85,33 @@ export class ReportingOfficerSectionComponent implements OnInit {
   }
 
   numberOnly(event: any): boolean {
-    const charCode = (event.which) ? event.which : event.keyCode;
-    const inputValue = event.target.value;
-    // if (charCode > 31 && (charCode < 48 || charCode > 57)) {
-    //   return false;
-    // }
-    if ((charCode >= 48 && charCode <= 57) || charCode === 46) {
-      // Ensure only one decimal point (.)
-      if (charCode === 46 && event.target.value.includes('.')) {
-        return false;
-      }
+    const charCode = event.which ? event.which : event.keyCode;
+    const inputValue: string = event.target.value;
 
-       // Ensure only up to 2 decimal places
-    if (inputValue.includes('.')) {
-      const decimalPart = inputValue.split('.')[1];
-      if (decimalPart && decimalPart.length >= 2) {
-        return false;
-      }
+    // Allow: Backspace (8), Delete (46), Arrow keys (37-40), Tab (9), Enter (13)
+    if ([8, 9, 13, 37, 39, 46].includes(charCode)) {
+        return true;
     }
-      return true;
+
+    // Allow: Digits (0-9) and one decimal point (.)
+    if ((charCode >= 48 && charCode <= 57) || charCode === 46) {
+
+        // Ensure only one decimal point (.)
+        if (charCode === 46 && inputValue.includes('.')) {
+            return false;
+        }
+
+        // Ensure only up to 2 decimal places
+        if (inputValue.includes('.')) {
+            const decimalPart = inputValue.split('.')[1];
+            if (decimalPart && decimalPart.length >= 2) {
+                return false;
+            }
+        }
+        return true;
     }
-    return true;
+
+    return false;
   }
 
   async forwardReportingOfficerData(){
@@ -146,7 +152,8 @@ export class ReportingOfficerSectionComponent implements OnInit {
   SaveDraftDetail(){
     if (this.reportingOfficerForm.invalid) {
       this.toastr.error("Enter Valid details.","Error");
-      return;
+        return;
+      
     }
     let obj={
       ReportingOfficerData: this.reportingOfficerForm.value,
@@ -305,5 +312,31 @@ export class ReportingOfficerSectionComponent implements OnInit {
       }
     });
   }
-
+  isrdbdisabled: boolean = false;
+  handleRadioChange(event){
+    debugger
+    if(event.target.value == "false"){
+      this.isrdbdisabled = false;      
+       this.reportingOfficerForm.controls['opiniondetailsandreason'].setValidators([Validators.required]);
+       this.reportingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+    }
+    else{
+      this.reportingOfficerForm.patchValue({
+        opiniondetailsandreason: null
+      })
+      this.isrdbdisabled = true;
+      this.reportingOfficerForm.controls['opiniondetailsandreason'].clearValidators();
+      this.reportingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+    }
+  }
+  handleYesNoRadioChange(event){
+    if(event.target.value == "true"){
+       this.reportingOfficerForm.controls['furnishfactualdetailsRemarks'].setValidators([Validators.required]);
+       this.reportingOfficerForm.controls['furnishfactualdetailsRemarks'].updateValueAndValidity();   
+    }
+    else{
+      this.reportingOfficerForm.controls['furnishfactualdetailsRemarks'].clearValidators();
+      this.reportingOfficerForm.controls['furnishfactualdetailsRemarks'].updateValueAndValidity();   
+    }
+  }
 }

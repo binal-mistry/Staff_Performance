@@ -29,12 +29,12 @@
         <label class="custom-control-label ml-5 me-2 lightsuccess" for="isreprotingofficerworkdoneYes">
            <input id="isreprotingofficerworkdoneYes" type="radio" class="custom-control-input me-2"
         value="true" name="isreprotingofficerworkdone"
-        formControlName="isreprotingofficerworkdone" (keypress)="notallowsspace($event)">
+        formControlName="isreprotingofficerworkdone" (keypress)="notallowsspace($event)" (change)="handleRadioChange($event)">
         Yes</label>
         <label class="custom-control-label ml-5 lightsuccess" for="isreprotingofficerworkdoneNo">
           <input id="isreprotingofficerworkdoneNo" type="radio" class="custom-control-input ml-5 me-2"
             value="false" name="isreprotingofficerworkdone"
-            formControlName="isreprotingofficerworkdone" (keypress)="notallowsspace($event)">
+            formControlName="isreprotingofficerworkdone" (keypress)="notallowsspace($event)" (change)="handleRadioChange($event)">
        No</label>
       </div>
     </div>
@@ -43,7 +43,7 @@
         the same may be given) :-<sup class="text-danger">*</sup>
       </kendo-label>
       <div class="d-flex flex-column me-2">
-        <textarea kendoTextArea class="w-100" formControlName="opiniondetailsandreason"
+        <textarea kendoTextArea class="w-100" id="opiniondetailsandreason" formControlName="opiniondetailsandreason" placeholder="Overall Assessment of officer / employee"
         rows="3"></textarea>
       </div>
       

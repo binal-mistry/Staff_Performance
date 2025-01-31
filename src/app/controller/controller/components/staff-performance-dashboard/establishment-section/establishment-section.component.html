@@ -230,7 +230,7 @@
                     *ngIf="isEditLeave">Edit</button> 
                     <button kendoButton kendoGridSaveCommand (click)="saveLeaveData(dataItem, grid3)"
                     *ngIf="isUpdateLeave">Update</button> 
-                    <button kendoButton (click)="OnDeleteLeaveData(dataItem)">Remove</button>
+                    <button kendoButton (click)="OnDeleteLeaveData(dataItem, grid3)">Remove</button>
                 </ng-template>
             </kendo-grid-command-column>
         </kendo-grid>
@@ -671,7 +671,7 @@
                               *ngIf="isEdittraining">Edit</button> 
                               <button kendoButton kendoGridSaveCommand (click)="saveTrainingData(dataItem, grid4)"
                               *ngIf="isUpdateTraining">Update</button> 
-                              <button kendoButton (click)="OnDeleteTrainingData(dataItem)">Remove</button>
+                              <button kendoButton (click)="OnDeleteTrainingData(dataItem, grid4)">Remove</button>
                           </ng-template>
                       </kendo-grid-command-column>
                   </kendo-grid>

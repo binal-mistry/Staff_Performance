@@ -296,12 +296,19 @@ export class EstablishmentSectionComponent implements OnInit {
     }    
     }
   }
-  OnDeleteLeaveData(data){
-    var actualdata = this.LeaveData.find((x: any) => x.id === data.id);
-    if (actualdata) {
-      this.LeaveData = this.LeaveData.filter(x => x.id !== actualdata.id);
-      this.toastr.success("Leave Detail Deleted successfully", 'Success');
+  OnDeleteLeaveData(data, grid3){
+    if(this.isNewLeaveDetail == false){
+      var actualdata = this.LeaveData.find((x: any) => x.id === data.id);
+      if (actualdata) {
+        this.LeaveData = this.LeaveData.filter(x => x.id !== actualdata.id);
+        this.toastr.success("Leave Detail Deleted successfully", 'Success');
+      }
     }
+    else{
+      this.isNewLeaveDetail = false;
+      grid3.closeRow(undefined);
+    }
+   
   }
 
   TrainingData: any = [];
@@ -358,12 +365,19 @@ export class EstablishmentSectionComponent implements OnInit {
         trainingsubject: data.trainingsubject    
     })
   }
-  OnDeleteTrainingData(data){
-    var actualdata = this.TrainingData.find((x: any) => x.id === data.id);
-    if (actualdata) {
-      this.TrainingData = this.TrainingData.filter(x => x.id !== actualdata.id);
-      this.toastr.success("Training Detail Deleted successfully", 'Success');
+  OnDeleteTrainingData(data,grid4: GridComponent){
+    if(this.isNewTrainingDetail == false){
+      var actualdata = this.TrainingData.find((x: any) => x.id === data.id);
+      if (actualdata) {
+        this.TrainingData = this.TrainingData.filter(x => x.id !== actualdata.id);
+        this.toastr.success("Training Detail Deleted successfully", 'Success');
+      }
     }
+    else{
+      this.isNewTrainingDetail = false;
+      grid4.closeRow(undefined);
+    }
+    
   }
 
   getEstablishmentDetail(){
