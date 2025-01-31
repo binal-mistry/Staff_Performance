@@ -76,6 +76,11 @@ textarea{
     background-color: rgb(25 135 84 / 12%) !important;
     border: 1px solid rgb(0 174 92) !important;
 }
+textarea.ng-invalid.ng-touched, 
+textarea.is-invalid {
+  background-color: rgba(255, 0, 0, 0.1) !important; /* Light Red BG */
+  border: 2px solid red !important; /* Red Border */
+}
 .customtables tbody tr:nth-last-child(1) td, .customtables tbody tr:nth-last-child(1) th{
     background-color: #ffffff !important;
     font-weight: bold !important;

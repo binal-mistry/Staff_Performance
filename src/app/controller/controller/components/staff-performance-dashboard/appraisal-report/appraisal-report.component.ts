@@ -776,7 +776,7 @@ export class AppraisalReportComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
-      this.toastr.success("Forwarded successfully");
+      this.toastr.success("Details Reverted successfully");
     }
   }
 

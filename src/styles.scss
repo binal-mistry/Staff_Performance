@@ -688,8 +688,40 @@ kendo-label>.k-label {
 {
     max-width:95%!important;
 }
+.nav-pills {
+    cursor: pointer;
+}
+
+
 // .k-grid .k-grid-header, .k-grid .k-grid-footer tr.k-footer-template {
 //     background-color: #056839;
 //     color: #ffffff;
 //     border-radius: 10px;
 // }
+.orderdetailtable table
+{
+    border-spacing: 0px!important;
+}
+.orderdetailtable tbody tr {
+    // background-color: #ffffff !important;
+    color: #000 !important;
+  
+}
+// .orderdetailtable tbody tr td
+// {
+// border-bottom: 3px solid #c6c6c6!important;
+// }
+.k-pager-numbers .k-link.k-selected {
+    border-color: #fdc344!important;
+    color: white;
+    background-color: #fdc344!important;
+}
+
+
+.orderdetailtable .k-grid .k-grid-header, .orderdetailtable .k-grid .k-grid-footer tr.k-footer-template {
+    background-color: #05683A !important;
+    color: #ffffff;
+   border-top-left-radius: 20px;
+   border-top-right-radius: 20px;
+}
+
