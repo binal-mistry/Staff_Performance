@@ -6,7 +6,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status } from 'src/app/core/enums/enums';
+import { Status, Roles } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
 
 
@@ -26,6 +26,7 @@ export class SelfAppraisalComponent implements OnInit {
   EmployeeId: any = null;
   WorkDurationId: number = null;
   workDurationLst: any;
+  Roles:any;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -34,6 +35,8 @@ export class SelfAppraisalComponent implements OnInit {
     private staffPerformanceDashboardService: StaffPerformanceDashboardService) {
     this.userid = this.loginService.currentUserSubject.value.id;
     this.roleid = this.loginService.currentUserSubject.value.role_id;
+    this.Roles = Roles;
+
   }
 
   ngOnInit() {
