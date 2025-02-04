@@ -23,8 +23,8 @@
         <kendo-datepicker format="dd/MM/yyyy" class="form-control" id="aprraisaltodate" formControlName="aprraisaltodate" (valueChange)="checkDateValidation($event, null)">
       </kendo-datepicker>
       </div>
-      <div>
-        <kendo-dropdownlist [(ngModel)]="WorkDurationId" class="form-control"
+      <div class="ms-auto w-25">
+        <kendo-dropdownlist [(ngModel)]="WorkDurationId" class="form-control "
           [defaultItem]="{ id: null, duration: 'Select duration' }"
           [data]="workDurationLst" textField="duration" valueField="id"
           (valueChange)="onWorkDurationChange($event)"
@@ -177,7 +177,7 @@
                     {{dataItem.leavetodate | date:'dd-MM-yyyy'}}
                 </ng-template>                               
 
-                <ng-template kendoGridEditTemplate let-dataItem [width]="100">
+                <ng-template kendoGridEditTemplate let-dataItem >
                   <kendo-datepicker format="dd/MM/yyyy" id="leavetodate" formControlName="leavetodate" (valueChange)="checkDateValidation($event, 8)">
                   </kendo-datepicker>
                 </ng-template>
@@ -700,7 +700,7 @@
 
           <div class="pull-right w-25 centered-input">
             <input name="signature" class="centered-input" kendoTextBox formControlName="signature">
-            <kendo-label class="mt-2 product_labelinput">आस्थापना / संस्करि अधिकारी यांचे नाव, पदनाम व स्वाक्षरी <br>
+            <kendo-label class="mt-2 product_labelinput">आस्थापना / संस्करण अधिकारी यांचे नाव, पदनाम व स्वाक्षरी <br>
               Name, Designation and signature of <br> Establishment /Processing officer
             </kendo-label>
         <div class="mt-3" *ngIf="roleid == Roles.TAO">

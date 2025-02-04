@@ -11,6 +11,14 @@ export enum Roles {
     TAO = 4,
 }
 
+export enum Forms {
+    EstablishmentForm = 1,
+    TargetAchievedForm = 2,
+    SelfAppraisalForm = 3,
+    ReportingForm = 4,
+    ReviewingForm = 5
+}
+
 export enum FormNames {
     TaskDetailsData = "कृषी सहाय्यक",
     HorticultureData = "फलोत्पादन",

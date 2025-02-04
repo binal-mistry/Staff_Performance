@@ -10,7 +10,7 @@ import { TileLayoutResizeHandleDirective } from '@progress/kendo-angular-layout'
 import { FormBuilder, FormGroup, Validators, FormControl, AbstractControl } from '@angular/forms';
 import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboard.component';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status, Roles, FormNames } from 'src/app/core/enums/enums';
+import { Status, Roles, FormNames, Forms } from 'src/app/core/enums/enums';
 import { first } from 'rxjs/operators';
 
 
@@ -103,7 +103,7 @@ export class AppraisalReportComponent implements OnInit {
   async GetWorkDurationDetail() {
     let obj = {
       employeeid: this.EmployeeId,
-      formid: 3 // 3 for considering परिशिष्ट-ब status
+      formid: Forms.SelfAppraisalForm // 3 for considering परिशिष्ट-ब status
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {
@@ -762,10 +762,19 @@ export class AppraisalReportComponent implements OnInit {
     }
   }
 
+  getFormIdforRevert(){
+    if(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser){
+      return Forms.EstablishmentForm;
+    }else if(this.RoleId == Roles.CAO){
+      return Forms.SelfAppraisalForm;
+    }else if(this.RoleId == Roles.TAO){
+      return Forms.ReportingForm
+    }
+  }
   async Revert() {
     const obj = {
       employeeid: this.EmployeeId,
-      formid: 1,
+      formid: this.getFormIdforRevert(),
       workdurationid: this.WorkDurationId,
       statusid: Status.Revert,
       assignedby: this.loginService.currentUserValue()?.id,
@@ -791,13 +800,13 @@ export class AppraisalReportComponent implements OnInit {
 
     var tabVal = null;
     if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
-      tabVal = 3;
+      tabVal = Forms.SelfAppraisalForm;
     }
     else if (this.RoleId == Roles.CAO) {
-      tabVal = 4;
+      tabVal = Forms.ReportingForm;
     }
     else if (this.RoleId == Roles.TAO) {
-      tabVal = 5;
+      tabVal = Forms.ReviewingForm;
     }
     this.changeActiveTab.emit(tabVal);
   }
