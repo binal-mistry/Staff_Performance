@@ -469,6 +469,7 @@ export class EstablishmentSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
+      this.GetWorkDurationDetail();
       this.toastr.success("Details Forwarded successfully");
     }
   }
@@ -687,7 +688,8 @@ export class EstablishmentSectionComponent implements OnInit {
     let obj={
       // employeeid: this.OfficerData != undefined && this.OfficerData.id > 0 ? this.OfficerData.id : this.userid
       employeeid: this.EmployeeId,
-      formid: this.activeFormId
+      formid: this.activeFormId,
+      roleid: this.roleid
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {

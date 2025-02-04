@@ -103,11 +103,23 @@ export class AppraisalReportComponent implements OnInit {
   async GetWorkDurationDetail() {
     let obj = {
       employeeid: this.EmployeeId,
-      formid: Forms.SelfAppraisalForm // 3 for considering परिशिष्ट-ब status
+      formid: this.getFormIdforWorkDuration(),
+      // formid: Forms.SelfAppraisalForm, // 3 for considering परिशिष्ट-ब status
+      roleid: this.RoleId
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {
       this.workDurationLst = JSON.parse(result.Data);
+    }
+  }
+
+  getFormIdforWorkDuration(){
+    if(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser){
+      return Forms.SelfAppraisalForm;
+    }else if(this.RoleId == Roles.CAO){
+      return Forms.ReportingForm;
+    }else if(this.RoleId == Roles.TAO){
+      return Forms.ReviewingForm
     }
   }
 
@@ -784,6 +796,7 @@ export class AppraisalReportComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
+      this.GetWorkDurationDetail();
       this.toastr.success("Details Reverted successfully");
     }
   }

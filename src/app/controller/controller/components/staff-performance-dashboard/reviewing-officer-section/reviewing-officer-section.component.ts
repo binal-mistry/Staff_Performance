@@ -166,6 +166,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
       const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
       if (result.Data[0].flag === 1) {
+        this.GetWorkDurationDetail();
         this.toastr.success("Details Submitted successfully");
       }
   }
@@ -183,6 +184,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
+      this.GetWorkDurationDetail();
       this.toastr.success("Details Reverted successfully");
     }
   }
@@ -282,7 +284,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   GetWorkDurationDetail(){
     let obj={
       employeeid:  this.EmployeeId,
-      formid: this.activeFormId
+      formid: this.activeFormId,
+      roleid: this.roleid
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {

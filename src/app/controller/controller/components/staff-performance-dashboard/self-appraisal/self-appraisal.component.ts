@@ -71,7 +71,8 @@ export class SelfAppraisalComponent implements OnInit {
   async GetWorkDurationDetail() {
     let obj = {
       employeeid: this.EmployeeId,
-      formid: this.activeFormId
+      formid: this.activeFormId,
+      roleid: this.roleid
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {
@@ -154,6 +155,7 @@ export class SelfAppraisalComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
+      this.GetWorkDurationDetail();
       this.toastr.success("Reverted successfully");
     }
   }
@@ -171,6 +173,7 @@ export class SelfAppraisalComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
+      this.GetWorkDurationDetail();
       this.toastr.success("Forwarded successfully");
     }
   }
