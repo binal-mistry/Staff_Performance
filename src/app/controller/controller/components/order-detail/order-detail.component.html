@@ -41,13 +41,13 @@
                             <ng-template kendoGridCellTemplate let-dataItem>
                                 <!-- Show "Pending" if statusDetails is empty -->
                                 <div class="status-container">
-                                    <span *ngIf="dataItem.statusDetails.length === 0" class="status-pill pending-pill">
+                                    <span *ngIf="dataItem.statusDetails?.length === 0" class="status-pill pending-pill">
                                         <span class="status-dot"></span> Pending
                                     </span>
                                     
                                     <!-- Show dropdown if statusDetails has values -->
                                     <kendo-dropdownlist 
-                                        *ngIf="dataItem.statusDetails.length > 0"
+                                        *ngIf="dataItem.statusDetails?.length > 0"
                                         [data]="dataItem.statusDetails" 
                                         [value]="dataItem.statusDetails[0]"
                                         [textField]="'duration'" 
