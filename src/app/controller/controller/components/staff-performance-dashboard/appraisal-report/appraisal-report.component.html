@@ -50,7 +50,7 @@
               <td class="text-center">
                 {{item.SrNo}}
               </td>
-              <td title="{{item.DescriptionLocal}}">
+              <td >
                 <ng-container *ngIf="shouldShowTaskList('TaskDetailsData_' + item.MasterId)">
                   <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }" [data]="TaskDetailsTaskList"
                     textField="taskname" valueField="id" [valuePrimitive]="true"
@@ -61,7 +61,11 @@
                 </ng-container>
                 <ng-container *ngIf="!shouldShowTaskList('TaskDetailsData_' + item.MasterId)">
                   <span [ngClass]="{'total-font': item?.SectionId == 2}">
-                    {{ item.Description }}
+                    {{ item.Description }} 
+                    <span *ngIf="item.DescriptionLocal" class="custom-tooltip">
+                      <i class="ms-2 fa fa-info-circle text-secondary"></i>
+                      <span class="tooltip-text">{{ item.DescriptionLocal }}</span>
+                    </span>
                   </span>
                 </ng-container>
               </td>
@@ -137,7 +141,7 @@
               <td class="text-center">
                 {{item.SrNo}}
               </td>
-              <td title="{{item.DescriptionLocal}}">
+              <td >
                 <ng-container *ngIf="shouldShowTaskList('HorticultureData_' + item.MasterId)">
                   <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }" [data]="HorticultureTaskList"
                     [formControlName]="item.MasterId + '_TaskId'" textField="taskname" valueField="id"
@@ -148,6 +152,10 @@
                 <ng-container *ngIf="!shouldShowTaskList('HorticultureData_' + item.MasterId)">
                   <span [ngClass]="{'total-font': item?.SectionId == 2}">
                     {{ item.Description }}
+                    <span *ngIf="item.DescriptionLocal" class="custom-tooltip">
+                      <i class="ms-2 fa fa-info-circle text-secondary"></i>
+                      <span class="tooltip-text">{{ item.DescriptionLocal }}</span>
+                    </span>
                   </span>
                 </ng-container>
               </td>
@@ -226,7 +234,7 @@
               <td class="text-center">
                 {{item.SrNo}}
               </td>
-              <td title="{{item.DescriptionLocal}}">
+              <td >
                 <ng-container *ngIf="shouldShowTaskList('SoilConservationData_' + item.MasterId)">
                   <!-- [data]="getFilteredTaskList('SoilConservationData', item.MasterId)"  -->
                   <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }"
@@ -240,6 +248,10 @@
                 <ng-container *ngIf="!shouldShowTaskList('SoilConservationData_' + item.MasterId)">
                   <span [ngClass]="{'total-font': item?.SectionId == 2}">
                     {{ item.Description }}
+                    <span *ngIf="item.DescriptionLocal" class="custom-tooltip">
+                      <i class="ms-2 fa fa-info-circle text-secondary"></i>
+                      <span class="tooltip-text">{{ item.DescriptionLocal }}</span>
+                    </span>
                   </span>
                 </ng-container>
               </td>
@@ -317,7 +329,7 @@
               <td class="text-center">
                 {{item.SrNo}}
               </td>
-              <td title="{{item.DescriptionLocal}}">
+              <td >
                 <ng-container *ngIf="shouldShowTaskList('SoulData_' + item.MasterId)">
                   <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }" [data]="TaskList"
                     [formControlName]="item.MasterId + '_TaskId'" textField="taskname" valueField="id"
@@ -327,6 +339,10 @@
                 <ng-container *ngIf="!shouldShowTaskList('SoulData_' + item.MasterId)">
                   <span [ngClass]="{'total-font': item?.SectionId == 2}">
                     {{ item.Description }}
+                    <span *ngIf="item.DescriptionLocal" class="custom-tooltip">
+                      <i class="ms-2 fa fa-info-circle text-secondary"></i>
+                      <span class="tooltip-text">{{ item.DescriptionLocal }}</span>
+                    </span>
                   </span>
                 </ng-container>
               </td>
@@ -404,7 +420,7 @@
               <td class="text-center">
                 {{item.SrNo}}
               </td>
-              <td title="{{item.DescriptionLocal}}">
+              <td >
                 <ng-container *ngIf="shouldShowTaskList('AgriculturalData_' + item.MasterId)">
                   <kendo-dropdownlist [defaultItem]="{ id: null, taskname: 'Select Task' }" [data]="TaskList"
                     [formControlName]="item.MasterId + '_TaskId'" textField="taskname" valueField="id"
@@ -414,6 +430,10 @@
                 <ng-container *ngIf="!shouldShowTaskList('AgriculturalData_' + item.MasterId)">
                   <span [ngClass]="{'total-font': item?.SectionId == 2}">
                     {{ item.Description }}
+                    <span *ngIf="item.DescriptionLocal" class="custom-tooltip">
+                      <i class="ms-2 fa fa-info-circle text-secondary"></i>
+                      <span class="tooltip-text">{{ item.DescriptionLocal }}</span>
+                    </span>
                   </span>
                 </ng-container>
               </td>

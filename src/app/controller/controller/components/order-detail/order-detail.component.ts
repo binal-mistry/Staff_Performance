@@ -8,6 +8,7 @@ import { firstValueFrom } from 'rxjs';
 import { RoleLocationModel } from 'src/app/core/models/UserModels';
 import { Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-order-detail',
@@ -34,6 +35,7 @@ export class OrderDetailComponent implements OnInit {
   constructor(
     private loginService: LoginService,
     private router: Router,
+    private spinner: NgxSpinnerService,
     private encryptionService: EncryptionService,
     private OrderDetailsService: OrderDetailsService
   ) { }
@@ -52,13 +54,13 @@ export class OrderDetailComponent implements OnInit {
       role_id: this.loginService.currentUserValue().role_id || null,
       location_id: this.loginService.currentUserValue().work_location[0]?.work_location_id || null,
     }
-    
+    // this.spinner.show();
     const result: any = await firstValueFrom(this.OrderDetailsService.GetDetailsOfOrder(obj));
       
       if (result) {
         this.OrderData = JSON.parse(result.Data);
         this.gridData = process(this.OrderData, this.pageState);
-
+        // this.spinner.hide()
         console.log(this.OrderData);
       }
   }

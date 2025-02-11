@@ -274,6 +274,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   onWorkDurationChange(id:any){
     this.WorkDurationId = id;
+    this.reviewingOfficerForm.reset();
     this.setupCalculations();
     this.getReviewingOfficerDetail();
   }

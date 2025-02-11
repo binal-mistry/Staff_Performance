@@ -213,7 +213,7 @@ export class AppraisalReportComponent implements OnInit {
   achievedLessThanTargetValidator(targetValue: any) {
     return (control: AbstractControl) => {
       if (control.value === null || control.value === '' || targetValue === null || targetValue === '') return null;
-      return control.value > targetValue ? { achievedExceedsTarget: true } : null;
+      return parseFloat(control.value) > parseFloat(targetValue) ? { achievedExceedsTarget: true } : null;
     };
   }
 
@@ -394,6 +394,7 @@ export class AppraisalReportComponent implements OnInit {
           this.applicableSelections['AgriculturalData_' + item.MasterId] = false; // Set "No"
         }
       });
+      this.calculateAverageAndTotal()
     }
   }
 
@@ -662,15 +663,20 @@ export class AppraisalReportComponent implements OnInit {
     const reportingOfficerInnovativeAvg = countInnovative > 0 ? totalReportingOfficerInnovativeGrade / countInnovative : 0;
     const reviewingOfficerInnovativeAvg = countInnovative > 0 ? totalReviewingOfficerInnovativeGrade / countInnovative : 0;
 
-    this.ReportingInnovativeAvg = reportingOfficerInnovativeAvg
-    this.ReviewingInnovativeAvg = reviewingOfficerInnovativeAvg;
+    // this.ReportingInnovativeAvg = reportingOfficerInnovativeAvg
+    // this.ReviewingInnovativeAvg = reviewingOfficerInnovativeAvg;
+    this.ReportingInnovativeAvg = parseFloat(reportingOfficerInnovativeAvg.toFixed(2));
+    this.ReviewingInnovativeAvg = parseFloat(reviewingOfficerInnovativeAvg.toFixed(2));
+
 
 
     const reportingOfficerQualityAvg = countQuality > 0 ? totalReportingOfficerQualityGrade / countQuality : 0;
     const reviewingOfficerQualityAvg = countQuality > 0 ? totalReviewingOfficerQualityGrade / countQuality : 0;
 
-    this.ReportingQualityAvg = reportingOfficerQualityAvg;
-    this.ReviewingQualityAvg = reviewingOfficerQualityAvg;
+    // this.ReportingQualityAvg = reportingOfficerQualityAvg;
+    // this.ReviewingQualityAvg = reviewingOfficerQualityAvg;
+    this.ReportingQualityAvg = parseFloat(reportingOfficerQualityAvg.toFixed(2));
+    this.ReviewingQualityAvg = parseFloat(reviewingOfficerQualityAvg.toFixed(2));
 
     this.TotalReportingGrade = parseFloat(parseFloat((totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg)).toFixed(2));
     this.TotalReviewingGrade = parseFloat(parseFloat((totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg)).toFixed(2));
@@ -680,6 +686,17 @@ export class AppraisalReportComponent implements OnInit {
     if (!this.targetAndAchievedForm.valid) {
       this.targetAndAchievedForm.markAllAsTouched();
       // return null; // Return null if any form control is invalid
+    }
+
+    const isPendingForm = this.workDurationLst.some(x=>x.id == this.WorkDurationId 
+                                                    && x.statusid == null 
+                                                    && (x.statusid != Status.Forward 
+                                                        || x.statusid != Status.Revert 
+                                                        || x.statusid != Status.Submitted)
+                                                    );
+
+    if(this.RoleId == Roles.CAO && isPendingForm){
+      this.copyReportingValueToReviewing();
     }
 
     const dataModel: TargetAndAchievedDataModel = {
@@ -709,6 +726,36 @@ export class AppraisalReportComponent implements OnInit {
     }));
   }
 
+  copyReportingValueToReviewing(): void {
+
+    Object.keys(this.targetAndAchievedForm.controls).forEach((formGroupKey) => {
+      const formGroup = this.targetAndAchievedForm.get(formGroupKey) as FormGroup;
+  
+      if (formGroup) {
+        Object.keys(formGroup.controls).forEach((controlKey) => {
+          if (controlKey.endsWith('_ReportingOfficerGrade')) {
+            const masterId = controlKey.split('_')[0];
+            const reportingValue = formGroup.get(controlKey)?.value;
+            const reviewingKey = `${masterId}_ReviewingOfficerGrade`; 
+  
+            const control = formGroup.get(reviewingKey);
+
+            if (control?.disabled) {
+              control.enable({ emitEvent: false }); 
+            }
+
+            control?.setValue(reportingValue, { emitEvent: false });
+          
+            if (control?.disabled) {
+              control.disable({ emitEvent: false });
+            }
+
+          }
+        });
+      }
+    });
+  }
+  
   private collectTargetAchievedOtherDetails(): TargetAchievedOtherDetails {
     const targetAchievedOtherDetails: TargetAchievedOtherDetails = {
       ReportingInnovativeAvg: this.ReportingInnovativeAvg,
@@ -770,7 +817,9 @@ export class AppraisalReportComponent implements OnInit {
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveTargetAndAchievedDetails(obj));
     if (result) {
       this.toastr.success("Details saved successfully");
-      console.log(result);
+      this.WorkDurationId = null;
+      this.GetWorkDurationDetail();
+      this.GetTargetAndAchievedDetails()
     }
   }
 

@@ -33,6 +33,7 @@
               "node_modules/@progress/kendo-theme-bootstrap/dist/all.css",
               "node_modules/font-awesome/css/font-awesome.min.css",
               "node_modules/ngx-toastr/toastr.css",
+              "node_modules/ngx-spinner/animations/ball-spin-clockwise.css",
               "node_modules/@progress/kendo-theme-default/dist/all.css"
             ],
             "scripts": []
