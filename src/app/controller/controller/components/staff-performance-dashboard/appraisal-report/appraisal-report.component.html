@@ -82,11 +82,14 @@
                   <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
                     compulsory task
                   </span>
-                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="hide-in-pdf"
                     [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
                     (valueChange)="onApplicableChange('TaskDetailsData_' + item.MasterId, $event,'TaskDetailsData',item.MasterId + '_TaskId' )"
                     valueField="value" [valuePrimitive]="true">
                   </kendo-dropdownlist>
+                  <div *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">
+                    {{ getApplicableText('TaskDetailsData', item.MasterId + '_ApplicableOrNot') }}
+                  </div>
                 </td>
                 <td class="text-center">
                   <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
@@ -108,16 +111,25 @@
 
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
                     [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_Achieved')">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_Achieved')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReportingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReviewingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
               </tr>
             </ng-container>
@@ -179,37 +191,53 @@
                   <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
                     compulsory task
                   </span>
-                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="hide-in-pdf"
                     [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
                     [(value)]="applicableSelections['HorticultureData_' + item.MasterId]"
                     (valueChange)="onApplicableChange('HorticultureData_' + item.MasterId, $event,'HorticultureData',item.MasterId + '_ApplicableOrNot')"
                     valueField="value" [valuePrimitive]="true">
                   </kendo-dropdownlist>
+                  <div *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">
+                    {{ getApplicableText('HorticultureData', item.MasterId + '_ApplicableOrNot') }}
+                  </div>
                 </td>
                 <td class="text-center">
                   <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
-                    disabled class="centered-input">
+                    disabled class="centered-input hide-in-pdf">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">{{ item?.Marks?.toString() || '0' }}</div>
                   <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}"  class="fw-bold">
                     {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.HorticultureData) }}
                   </span>
                   <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
                     [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_Target')">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('HorticultureData')?.get(item?.MasterId + '_Target')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
                     [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_Achieved')">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('HorticultureData')?.get(item?.MasterId + '_Achieved')?.value || '0' }}
+                  </div>
                 </td>
   
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReportingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('HorticultureData')?.get(item.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReviewingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('HorticultureData')?.get(item.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
               </tr>
             </ng-container>
@@ -275,37 +303,53 @@
                   <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
                     compulsory task
                   </span>
-                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="hide-in-pdf"
                     [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
                     [(value)]="applicableSelections['SoilConservationData_' + item.MasterId]"
                     (valueChange)="onApplicableChange('SoilConservationData_' + item.MasterId, $event,'SoilConservationData',item.MasterId + '_ApplicableOrNot')"
                     valueField="value" [valuePrimitive]="true">
                   </kendo-dropdownlist>
+                  <div *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">
+                    {{ getApplicableText('SoilConservationData', item.MasterId + '_ApplicableOrNot') }}
+                  </div>
                 </td>
                 <td class="text-center">
                   <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
-                    disabled class="centered-input">
+                    disabled class="centered-input hide-in-pdf">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">{{ item?.Marks?.toString() || '0' }}</div>
                   <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}"  class="fw-bold">
                     {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.SoilConservationData) }}
                   </span>
                   <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
                     [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_Target')">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('SoilConservationData')?.get(item?.MasterId + '_Target')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
                     [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_Achieved')">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('SoilConservationData')?.get(item?.MasterId + '_Achieved')?.value || '0' }}
+                  </div>
                 </td>
   
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReportingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('SoilConservationData')?.get(item.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReviewingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('SoilConservationData')?.get(item.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
               </tr>
             </ng-container>
@@ -366,37 +410,53 @@
                   <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
                     compulsory task
                   </span>
-                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="hide-in-pdf"
                     [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
                     [(value)]="applicableSelections['SoulData_' + item.MasterId]"
                     (valueChange)="onApplicableChange('SoulData_' + item.MasterId, $event,'SoulData',item.MasterId + '_ApplicableOrNot')"
                     valueField="value" [valuePrimitive]="true">
                   </kendo-dropdownlist>
+                  <div *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">
+                    {{ getApplicableText('SoulData', item.MasterId + '_ApplicableOrNot') }}
+                  </div>
                 </td>
                 <td class="text-center">
                   <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
-                    disabled class="centered-input">
+                    disabled class="centered-input hide-in-pdf">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">{{ item?.Marks?.toString() || '0' }}</div>
                   <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}"  class="fw-bold">
                     {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.SoulData) }}
                   </span>
                   <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
                     [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_Target')">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('SoulData')?.get(item?.MasterId + '_Target')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
                     [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_Achieved')">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('SoulData')?.get(item?.MasterId + '_Achieved')?.value || '0' }}
+                  </div>
                 </td>
   
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReportingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('SoulData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReviewingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('SoulData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
               </tr>
             </ng-container>
@@ -457,37 +517,53 @@
                   <span *ngIf="item?.IsCompulsory && item?.SectionId == 1" class="text-danger">
                     compulsory task
                   </span>
-                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class=""
+                  <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="hide-in-pdf"
                     [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
                     [(value)]="applicableSelections['AgriculturalData_' + item.MasterId]"
                     (valueChange)="onApplicableChange('AgriculturalData_' + item.MasterId, $event,'AgriculturalData',item.MasterId + '_ApplicableOrNot')"
                     valueField="value" [valuePrimitive]="true">
                   </kendo-dropdownlist>
+                  <div *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">
+                    {{ getApplicableText('AgriculturalData', item.MasterId + '_ApplicableOrNot') }}
+                  </div>
                 </td>
                 <td class="text-center">
                   <input *ngIf="item?.SectionId == 1" [value]="item?.Marks?.toString()" kendoTextBox type="number"
-                    disabled class="centered-input">
+                    disabled class="centered-input hide-in-pdf">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">{{ item?.Marks?.toString() || '0' }}</div>
                   <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}"  class="fw-bold">
                     {{ getTaskDetailsTotalMarks(TargetAndAchievedDetails?.TargetAchievedData?.AgriculturalData) }}
                   </span>
                   <span *ngIf="item?.SectionId == 3 || item?.SectionId == 4">{{item?.Marks}}</span>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
                     [formControlName]="item.MasterId + '_Target'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_Target')">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('AgriculturalData')?.get(item?.MasterId + '_Target')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" *ngIf="item?.SectionId == 1" kendoTextBox type="text"
                     [formControlName]="item.MasterId + '_Achieved'" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_Achieved')">
+                  <div *ngIf="item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('AgriculturalData')?.get(item?.MasterId + '_Achieved')?.value || '0' }}
+                  </div>
                 </td>
   
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReportingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('AgriculturalData')?.get(item.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
                 <td>
-                  <input placeholder="Enter Value" class="centered-input" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
+                  <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                     kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReviewingOfficerGrade')">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ getFormGroup('AgriculturalData')?.get(item.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                  </div>
                 </td>
               </tr>
             </ng-container>

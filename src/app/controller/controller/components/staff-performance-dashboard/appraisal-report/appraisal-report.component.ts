@@ -971,4 +971,11 @@ export class AppraisalReportComponent implements OnInit {
     return selected ? selected.duration : 'N/A';
   }
   
+  getApplicableText(formGroupName: string, controlName: string): string {
+    const formGroup = this.getFormGroup(formGroupName);
+    const value = formGroup?.get(controlName)?.value;
+    const match = this.ddlApplicableOrNot.find(opt => opt.value === value);
+    return match?.text || '-';
+  }
+  
 }

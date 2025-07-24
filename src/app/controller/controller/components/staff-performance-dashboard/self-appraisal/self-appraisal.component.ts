@@ -193,4 +193,9 @@ export class SelfAppraisalComponent implements OnInit {
       quality: 0.9
     });
   }
+
+  get selectedWorkDuration(): string {
+    const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
+    return selected ? selected.duration : 'N/A';
+  }
 }

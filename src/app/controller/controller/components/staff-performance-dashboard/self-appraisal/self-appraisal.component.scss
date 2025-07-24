@@ -103,9 +103,17 @@ textarea.is-invalid {
     display: none;
   }
 .pdf-mode .pdf-only {
-    display: table-cell;
+    display: block;
   }
   
 .pdf-mode .hide-in-pdf{ 
     display: none;
   }
+
+.pdf-mode {
+    font-size: 21px!important;
+}
+
+.pdf-mode .header-text {
+    font-size: 30px!important;
+}

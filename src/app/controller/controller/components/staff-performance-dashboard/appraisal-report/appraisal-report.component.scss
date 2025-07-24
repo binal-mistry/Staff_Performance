@@ -149,11 +149,21 @@ tr.border.bg-highlight-4 td {
   padding: 15px 12px !important;
 }
 
+.pdf-mode .fontsizes {
+  font-size: 27px !important;
+  padding: 18px 14px !important;
+}
+
+
 .total-font{
   font-size: 18px;
   font-weight: 700;
 }
 
+.pdf-mode .total-font {
+  font-size: 29px !important;
+  font-weight: 700;
+}
 
 
 .custom-tooltip {
@@ -184,13 +194,13 @@ tr.border.bg-highlight-4 td {
 
 .pdf-mode table td,
 .pdf-mode table th {
-  font-size: 19px!important;
+  font-size: 21px!important;
   padding: 8px;
   line-height: 1.5;
 }
 
 .pdf-mode {
-  font-size: 19px!important;
+  font-size: 21px!important;
 }
 .pdf-only {
   display: none;

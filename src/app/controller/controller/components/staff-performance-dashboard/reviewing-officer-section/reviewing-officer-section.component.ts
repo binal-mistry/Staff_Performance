@@ -316,4 +316,9 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       quality: 0.9
     });
   }
+
+  getSelectedWorkDurationText(): string {
+    const selected = this.workDurationLst?.find(x => x.id === this.WorkDurationId);
+    return selected ? selected.duration : 'N/A';
+  }
 }
