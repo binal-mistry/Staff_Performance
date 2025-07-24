@@ -1,10 +1,16 @@
-<div class="mt-0 pt-0">
-  <div class="fw-bold">
+<div class="mt-0 " id="reportingofficersection">
+  <div class="fw-bold header-text">
     <div class="text-center" style="color: darkgreen;">प्रतिवेदन अधिकाऱ्याने लिहावयाचा मूल्यमापन अहवाल</div>
     <div class="text-center mt-2" style="color: darkgreen;">Performance Appraisal Report prepared by reporting officer
     </div>
     <div class="text-center mt-2">भाग-3 (Section-3)</div>
-    <div class="d-flex justify-content-end">
+    <div class="d-flex justify-content-end pb-2">
+      <div class="download-btn-container hide-in-pdf">
+        <button class="btn btn-success" (click)="onDownloadPDF()">
+          <span class="k-icon k-i-download"></span>
+          PDF डाउनलोड करा
+        </button>
+      </div>
       <!-- formControlName="workdurationid" -->
       <kendo-dropdownlist  class="form-control w-25 mb-1"
         [defaultItem]="{ id: null, duration: 'Select duration' }"
@@ -333,7 +339,9 @@
       </div>
 
       <div class="form-group mt-4 w-100 d-flex">
-        <kendo-label text="5. एकंदरीत गुणांकन (Overall Gradation) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+        <kendo-label class="d-block mt-2 product_labelinput">
+          5. एकंदरीत गुणांकन (Overall Gradation) :-
+          <sup class="text-danger">*</sup>
         </kendo-label>
         <div class="d-flex flex-column me-2 ms-2 w-25">
           <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control"  [readOnly]="true">
@@ -342,14 +350,16 @@
       </div>
 
       <div class="form-group mt-2 d-flex gap-2 w-50">
-        <kendo-label text="ठिकाण (Place) :-" class="mt-2 product_labelinput w-50" style="margin-left: 16px;"><sup
+        <kendo-label text="" class="mt-2 product_labelinput w-50" style="margin-left: 16px;">
+          ठिकाण (Place) :-<sup
             class="text-danger">*</sup>
         </kendo-label>
         <input name="place" kendoTextBox class="form-control" formControlName="place">
       </div>
       <div class="d-flex justify-content-between mt-2">
         <div class="form-group d-flex gap-2 w-50">
-          <kendo-label text="दिनांक (Date) :-" class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
+          <kendo-label class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
+            दिनांक (Date) :-
             <sup class="text-danger w-100">*</sup>
           </kendo-label>
           <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="date">

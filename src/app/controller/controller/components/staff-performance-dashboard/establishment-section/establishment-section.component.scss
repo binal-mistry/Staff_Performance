@@ -68,3 +68,55 @@ form .k-grid tfoot tr td {
 .centered-input {
     text-align: center;
 }
+
+
+
+.pdf-mode .k-grid,
+.pdf-mode .k-grid td,
+.pdf-mode .k-grid th,
+.pdf-mode kendo-label,
+.pdf-mode kendo-label *,
+.pdf-mode kendo-grid-column,
+.pdf-mode kendo-grid-column *,
+.pdf-mode textarea {
+  font-size: 25px !important;
+  line-height: 2.5!important;
+  padding: 8px;
+}
+
+.pdf-mode .form-group {
+    font-size: 19px !important;
+}
+
+  .pdf-mode table td,
+  .pdf-mode table th {
+    font-size: 19px!important;
+    padding: 8px;
+    line-height: 1.5;
+  }
+
+  .pdf-mode .header-text {
+    font-size: 30px!important;
+  }
+
+  .pdf-mode {
+    font-size: 19px!important;
+  }
+  .pdf-only {
+    display: none;
+  }
+  
+  .pdf-mode .pdf-only {
+    display: table-cell;
+  }
+  .pdf-only {
+    display: none;
+  }
+  .pdf-mode .hide-in-pdf{
+    display: none;
+  }
+
+  .pdf-mode .k-grid .k-cell * {
+    font-size: 25px !important;
+ }
+ 

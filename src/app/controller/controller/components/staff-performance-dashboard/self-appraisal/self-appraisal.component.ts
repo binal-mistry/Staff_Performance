@@ -8,6 +8,7 @@ import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status, Roles } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
+import { PdfService } from '../../../../../core/services/pdf.service';
 
 
 @Component({
@@ -31,6 +32,7 @@ export class SelfAppraisalComponent implements OnInit {
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
+    private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService: StaffPerformanceDashboardService) {
     this.userid = this.loginService.currentUserSubject.value.id;
@@ -182,5 +184,13 @@ export class SelfAppraisalComponent implements OnInit {
     this.WorkDurationId = id;
     this.selfAppraisalReportForm.reset();
     this.getSelfAppraisalReportDetail();
+  }
+  onDownloadPDF() {
+    this.pdfService.downloadPDF({
+      elementId: 'selfappraisal',
+      fileName: 'self-appraisal.pdf',
+      scale: 1,
+      quality: 0.9
+    });
   }
 }

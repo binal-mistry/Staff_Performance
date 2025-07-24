@@ -133,3 +133,43 @@ textarea.is-invalid {
 .centered-input {
   text-align: center;
 }
+
+
+.pdf-mode kendo-label,
+.pdf-mode kendo-datepicker,
+.pdf-mode kendo-label *,
+.pdf-mode kendo-datepicker *,
+.pdf-mode textarea,
+.pdf-mode input {
+  font-size: 25px !important;
+  line-height: 1.5!important;
+  padding: 8px!important;
+}
+.pdf-mode .form-group {
+    font-size: 19px !important;
+}
+
+.pdf-mode table td,
+.pdf-mode table th {
+  font-size: 19px!important;
+  padding: 8px;
+  line-height: 1.5;
+}
+
+.pdf-mode .header-text {
+  font-size: 30px!important;
+}
+
+.pdf-mode {
+  font-size: 19px!important;
+}
+.pdf-only {
+  display: none;
+}
+.pdf-mode .pdf-only {
+  display: table-cell;
+}
+
+.pdf-mode .hide-in-pdf{
+  display: none;
+}

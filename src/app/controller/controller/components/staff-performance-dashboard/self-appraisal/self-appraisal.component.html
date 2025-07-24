@@ -1,4 +1,4 @@
-<div class="mt-0 pt-0">
+<div class="mt-0" id="selfappraisal">
   <div class="mb-4 fw-bold">
     <div class="text-center" style="color: darkgreen;">स्वयंमूल्यनिर्धारण अहवाल</div>
     <div class="text-center mt-2" style="color: darkgreen;">(Self-Appraisal Report)</div>
@@ -7,6 +7,12 @@
     <div class="text-center mt-2">(To be filled in by officer / employee reported upon and reviewed)</div> 
   </div>
   <div class="text-end my-2">
+    <div class="download-btn-container hide-in-pdf">
+      <button class="btn btn-success" (click)="onDownloadPDF()">
+        <span class="k-icon k-i-download"></span>
+        PDF डाउनलोड करा
+      </button>
+    </div>
     <kendo-dropdownlist class="form-control w-25"
       [(ngModel)]="WorkDurationId"
       [defaultItem]="{ id: null, duration: 'Select duration' }"
@@ -18,8 +24,10 @@
   <form [formGroup]="selfAppraisalReportForm">
   <div class="bg-white p-4 rounded-3" >
     <div class="form-group w-100  mt-4">
-      <kendo-label text="1. धारण केलेल्या पदावरून करणे अपेक्षित असलेल्या कामाचे थोडक्यात विवरण (Brief description of tasks
-      required to be performed while holding the post.) (50 शब्द) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      <kendo-label class="d-block mt-2 product_labelinput">
+        1. धारण केलेल्या पदावरून करणे अपेक्षित असलेल्या कामाचे थोडक्यात विवरण (Brief description of tasks
+      required to be performed while holding the post.) (50 शब्द) :-
+      <sup class="text-danger">*</sup>
       </kendo-label>
       <div class="d-flex flex-column me-2">
         <textarea kendoTextArea class="w-100" formControlName="taskdescription"
@@ -27,8 +35,10 @@
       </div>
     </div>
     <div class="form-group w-100  mt-4">
-      <kendo-label text=" 2. वार्षिक / प्रतिवेदनाच्या कालावधी करिता नेमून दिलेल्या कामाची उद्दीष्टे (असल्यास)
-      (Allocated Tasks (if any) for the year or period reported upon) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      <kendo-label class="d-block mt-2 product_labelinput">
+        2. वार्षिक / प्रतिवेदनाच्या कालावधी करिता नेमून दिलेल्या कामाची उद्दीष्टे (असल्यास)
+      (Allocated Tasks (if any) for the year or period reported upon) :-
+      <sup class="text-danger">*</sup>
       </kendo-label>
       <div class="d-flex flex-column me-2">
         <textarea kendoTextArea class="w-100" formControlName="taskallocateperiod" rows="3"></textarea>
@@ -36,8 +46,10 @@
       
     </div>
     <div class="form-group w-100  mt-4">
-      <kendo-label text="3. वर्षभरात / सदर कालावधीत पार पाडलेल्या 4-5 महत्वाच्या व उल्लेखनीय कामांचे संक्षिप्त वर्णन
-      (List 4-5 important and noteworthy works done during the period) (100 शब्दात) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      <kendo-label class="d-block mt-2 product_labelinput">
+        3. वर्षभरात / सदर कालावधीत पार पाडलेल्या 4-5 महत्वाच्या व उल्लेखनीय कामांचे संक्षिप्त वर्णन
+      (List 4-5 important and noteworthy works done during the period) (100 शब्दात) :-
+      <sup class="text-danger">*</sup>
       </kendo-label>
       <div class="d-flex flex-column me-2">
         <textarea kendoTextArea class="w-100" formControlName="importantworkperiod"
@@ -46,8 +58,10 @@
       
     </div>
     <div class="form-group w-100  mt-4">
-      <kendo-label text="4. जे उद्दीष्टे पूर्ण होऊ शकली नाहीत, त्याकरीता आलेल्या अडचणी (Difficulties faced in not achieving
-      certain targets) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      <kendo-label class="d-block mt-2 product_labelinput">
+        4. जे उद्दीष्टे पूर्ण होऊ शकली नाहीत, त्याकरीता आलेल्या अडचणी (Difficulties faced in not achieving
+      certain targets) :-
+      <sup class="text-danger">*</sup>
       </kendo-label>
       <div class="d-flex flex-column me-2">
         <textarea kendoTextArea class="w-100" formControlName="difficultiesfaced"
@@ -56,8 +70,10 @@
       
     </div>
     <div class="form-group w-100  mt-4">
-      <kendo-label text="5.कार्यक्षमता वाढविण्याकरीता स्वत:स आवश्यक वाटते असे प्रशिक्षणाचे क्षेत्र (Mention areas of required
-      training which you feel necessary for higher efficiency) :-" class="d-block mt-2 product_labelinput"><sup class="text-danger">*</sup>
+      <kendo-label class="d-block mt-2 product_labelinput">
+        5.कार्यक्षमता वाढविण्याकरीता स्वत:स आवश्यक वाटते असे प्रशिक्षणाचे क्षेत्र (Mention areas of required
+      training which you feel necessary for higher efficiency) :-
+        <sup class="text-danger">*</sup>
       </kendo-label>
       <div class="d-flex flex-column me-2">
         <textarea kendoTextArea class="w-100" formControlName="areaofrequiredtraining"
@@ -96,13 +112,16 @@
    
     <div class="form-group mt-2 d-flex gap-2 w-50">
     
-      <kendo-label text="ठिकाण (Place) :-" class="mt-2 product_labelinput w-50" style="margin-left: 16px;"><sup class="text-danger">*</sup>
+      <kendo-label class="mt-2 product_labelinput w-50" style="margin-left: 16px;">
+        ठिकाण (Place) :-<sup class="text-danger">*</sup>
       </kendo-label>
         <input name="place" kendoTextBox class="form-control" formControlName="place">
     </div>
     <div class="d-flex justify-content-between mt-2">
       <div class="form-group d-flex gap-2 w-50">
-        <kendo-label text="दिनांक (Date) :-" class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;"><sup class="text-danger w-100">*</sup>
+        <kendo-label  class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
+          दिनांक (Date) :-
+          <sup class="text-danger w-100">*</sup>
         </kendo-label>
         <!-- <div class="d-flex flex-column me-2 mt-2"> -->
           <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="date">

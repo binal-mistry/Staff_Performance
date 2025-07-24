@@ -8,6 +8,7 @@ import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
+import { PdfService } from '../../../../../core/services/pdf.service';
 
 @Component({
   selector: 'app-reviewing-officer-section',
@@ -28,6 +29,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
+    private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
@@ -304,5 +306,14 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       this.reviewingOfficerForm.controls['opiniondetailsandreason'].clearValidators();
       this.reviewingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
     }
+  }
+
+  onDownloadPDF() {
+    this.pdfService.downloadPDF({
+      elementId: 'reviewingofficersection',
+      fileName: 'reviewing-officer-section.pdf',
+      scale: 1,
+      quality: 0.9
+    });
   }
 }

@@ -12,6 +12,7 @@ import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboa
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status, Roles, FormNames, Forms } from 'src/app/core/enums/enums';
 import { first } from 'rxjs/operators';
+import { PdfService } from '../../../../../core/services/pdf.service';
 
 
 @Component({
@@ -39,6 +40,7 @@ export class AppraisalReportComponent implements OnInit {
     private route: ActivatedRoute,
     private toastr: ToastrService,
     private loginService: LoginService,
+    private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService: StaffPerformanceDashboardService,
     private fb: FormBuilder) {
@@ -954,4 +956,19 @@ export class AppraisalReportComponent implements OnInit {
   isOtherDetailsDisabled(): boolean {
     return !(this.RoleId == Roles.Assistant || this.RoleId == Roles.Assistant); 
   }
+
+  onDownloadPDF() {
+    this.pdfService.downloadPDF({
+      elementId: 'appraisalreport',
+      fileName: 'appraisal-report.pdf',
+      scale: 1,
+      quality: 0.9
+    });
+  }
+
+  get selectedWorkDuration(): string {
+    const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
+    return selected ? selected.duration : 'N/A';
+  }
+  
 }

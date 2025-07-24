@@ -84,3 +84,28 @@ textarea.is-invalid {
     text-align: center;
 }
 
+.pdf-mode kendo-label,
+.pdf-mode kendo-label *,
+.pdf-mode textarea {
+  font-size: 25px !important;
+  line-height: 1.5;
+  padding: 8px;
+}
+.pdf-mode .form-group {
+    font-size: 19px !important;
+}
+  
+.pdf-mode ,
+.pdf-mode {
+  font-size: 29px!important;
+}
+.pdf-only {
+    display: none;
+  }
+.pdf-mode .pdf-only {
+    display: table-cell;
+  }
+  
+.pdf-mode .hide-in-pdf{ 
+    display: none;
+  }

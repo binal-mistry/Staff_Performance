@@ -10,6 +10,9 @@ import { first } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status, Roles } from 'src/app/core/enums/enums';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+import { PdfService } from '../../../../../core/services/pdf.service';
 
 @Component({
   selector: 'app-establishment-section',
@@ -56,6 +59,7 @@ export class EstablishmentSectionComponent implements OnInit {
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
+    private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
@@ -771,4 +775,25 @@ export class EstablishmentSectionComponent implements OnInit {
         document.getElementById('trainingtodate').style.border = 'gray';
     }
   }
+
+  onDownloadPDF() {
+    this.pdfService.downloadPDF({
+      elementId: 'establishmentSectionForm',
+      fileName: 'establishment-section.pdf',
+      scale: 2,
+      quality: 0.9
+    });
+  }
+
+  get selectedWorkDuration(): string {
+    const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
+    return selected ? selected.duration : 'N/A';
+  }
+  
+  get selectedDepartment(): string {
+    const id = this.establishmentSectionForm.get('agriculturedepartment')?.value;
+    const dept = this.AgricultureDeptList.find(x => x.id === id);
+    return dept ? dept.department : 'N/A';
+  }
+  
 }

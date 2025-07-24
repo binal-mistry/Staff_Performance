@@ -181,3 +181,32 @@ tr.border.bg-highlight-4 td {
 .custom-tooltip:hover .tooltip-text {
   visibility: visible;
 }
+
+.pdf-mode table td,
+.pdf-mode table th {
+  font-size: 19px!important;
+  padding: 8px;
+  line-height: 1.5;
+}
+
+.pdf-mode {
+  font-size: 19px!important;
+}
+.pdf-only {
+  display: none;
+}
+.pdf-mode .header-text {
+  font-size: 30px!important;
+}
+.pdf-mode .inner-header-text {
+  font-size: 25px!important;
+  margin-top: 20px!important;
+}
+
+.pdf-mode .pdf-only {
+  display: block;
+}
+
+.pdf-mode .hide-in-pdf{
+  display: none;
+}
