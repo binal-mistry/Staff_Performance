@@ -119,4 +119,18 @@ form .k-grid tfoot tr td {
   .pdf-mode .k-grid .k-cell * {
     font-size: 25px !important;
  }
- 
+
+ .pdf-mode .k-grid,
+ .pdf-mode .k-grid td,
+ .pdf-mode .k-grid th {
+   font-size: 21px !important;
+ }
+
+ table, tr, td, th {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+.pdf-mode#establishmentSection8 .k-grid-footer {
+  display: none !important;
+}

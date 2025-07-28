@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild, Input } from '@angular/core';
+import { Component, OnInit,ViewChild, Input, ViewEncapsulation, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LeaveDetail, TrainingDetail,ReportingOfficerDetail, ReviewingOfficerDetail } from '../staff-performance-dashboard';
 import { GridComponent, CellClickEvent, CreateFormGroupArgs, NumericFilterCellComponent } from '@progress/kendo-angular-grid';
@@ -13,6 +13,7 @@ import { Status, Roles } from 'src/app/core/enums/enums';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { PdfService } from '../../../../../core/services/pdf.service';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-establishment-section',
@@ -55,10 +56,12 @@ export class EstablishmentSectionComponent implements OnInit {
   isUpdateReportingOfficer: boolean = false;
   myStateData: any;
   Roles:any;
+  isPDFMode = false;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
+    private spinner: NgxSpinnerService,
     private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
@@ -776,8 +779,125 @@ export class EstablishmentSectionComponent implements OnInit {
     }
   }
 
+  async downloadPDF(options: {
+    elementId: string;
+    fileName?: string;
+    scale?: number;
+    quality?: number;
+    pdfModeClass?: string;
+  }) {
+    this.spinner.show();
+    const {
+      fileName = 'document.pdf',
+      scale = 1,
+      quality = 1,
+      pdfModeClass = 'pdf-mode'
+    } = options;
+
+    // List all section IDs in order
+    const sectionIds = [
+      'establishmentHeader',
+      'establishmentDuration',
+      'Section1to6',
+      'establishmentSection7', // special handling
+      'establishmentSection8', // special handling
+      'establishmentSection9', // special handling
+      'establishmentSection10'
+    ];
+
+    // Sections that should not be split
+    const noSplitSections = [
+      'establishmentSection7',
+      'establishmentSection8',
+      'establishmentSection9'
+    ];
+    
+
+    try {
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      let currentY = 0;
+
+      for (const sectionId of sectionIds) {
+        const section = document.getElementById(sectionId);
+        if (!section) continue;
+
+        // Add PDF mode class for styling
+        section.classList.add(pdfModeClass);
+
+        if (sectionId === 'establishmentSection8' || sectionId === 'establishmentSection9') {
+          const grid = section.querySelector('.k-grid');
+          if (grid) (grid as HTMLElement).style.fontSize = '21px';
+          // Optionally, set font size for all cells
+          section.querySelectorAll('.k-grid td, .k-grid th, .k-grid .k-cell *').forEach(el => {
+            (el as HTMLElement).style.fontSize = '21px';
+          });
+
+          const gridFooterRow = section.querySelector('.k-grid-footer');
+          if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'none';
+        }
+      
+        // Render section to canvas
+        const canvas = await html2canvas(section, { scale, scrollY: 0 });
+        const imgData = canvas.toDataURL('image/jpeg', quality);
+        const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        const paddingTop = 6;
+        const paddingLeft = 3;
+        const paddingRight = 3;
+
+        const availableWidth = pdfWidth - paddingLeft - paddingRight;
+
+        // Calculate proportional height for the scaled width
+        const scaledHeight = (canvas.height * availableWidth) / canvas.width;
+
+        // For page break logic, use availableHeight
+        const availableHeight = pdfHeight - paddingTop; // bottom padding can be added if needed
+
+        // For no-split sections:
+        if (noSplitSections.includes(sectionId)) {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        } else {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        }
+
+        // Remove PDF mode class after rendering
+        section.classList.remove(pdfModeClass);
+        if (sectionId === 'establishmentSection8' || sectionId === 'establishmentSection9') {
+          const grid = section.querySelector('.k-grid');
+          if (grid) (grid as HTMLElement).style.fontSize = '13px';
+          // Optionally, set font size for all cells
+          section.querySelectorAll('.k-grid td, .k-grid th, .k-grid .k-cell *').forEach(el => {
+            (el as HTMLElement).style.fontSize = '13px';
+          });
+
+          const gridFooterRow = section.querySelector('.k-grid-footer');
+          if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'block';
+        }
+      }
+
+      pdf.save(fileName);
+      this.spinner.hide();
+    } catch (error) {
+      this.spinner.hide();
+      console.error('PDF generation error:', error);
+    }
+  }
+  
+  
   onDownloadPDF() {
-    this.pdfService.downloadPDF({
+    this.downloadPDF({
       elementId: 'establishmentSectionForm',
       fileName: 'establishment-section.pdf',
       scale: 2,

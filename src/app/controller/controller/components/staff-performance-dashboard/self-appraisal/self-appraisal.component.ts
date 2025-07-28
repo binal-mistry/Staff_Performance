@@ -9,7 +9,9 @@ import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status, Roles } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
 import { PdfService } from '../../../../../core/services/pdf.service';
-
+import { NgxSpinnerService } from 'ngx-spinner';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-self-appraisal',
@@ -32,6 +34,7 @@ export class SelfAppraisalComponent implements OnInit {
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
+    private spinner: NgxSpinnerService,
     private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService: StaffPerformanceDashboardService) {
@@ -180,13 +183,150 @@ export class SelfAppraisalComponent implements OnInit {
     }
   }
 
+  async downloadPDF(options: {
+    elementId: string;
+    fileName?: string;
+    scale?: number;
+    quality?: number;
+    pdfModeClass?: string;
+  }) {
+    this.spinner.show();
+    const {
+      fileName = 'document.pdf',
+      scale = 1,
+      quality = 1,
+      pdfModeClass = 'pdf-mode'
+    } = options;
+
+    // List all section IDs in order
+    const sectionIds = [
+      'headerSection',
+      'section1',
+      'footerSection'
+    ];
+
+    // Sections that should not be split
+    const noSplitSections = [
+      'Section1',
+      'footerSection'
+    ];
+    
+
+    try {
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      let currentY = 0;
+
+      for (const sectionId of sectionIds) {
+        const section = document.getElementById(sectionId);
+        if (!section) continue;
+
+        // Add PDF mode class for styling
+        section.classList.add(pdfModeClass);
+
+        // Render section to canvas
+        const canvas = await html2canvas(section, { scale, scrollY: 0 });
+        const imgData = canvas.toDataURL('image/jpeg', quality);
+        const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        const paddingTop = 6;
+        const paddingBottom = 6;
+        const paddingLeft = 3;
+        const paddingRight = 3;
+
+        const availableWidth = pdfWidth - paddingLeft - paddingRight;
+
+        // Calculate proportional height for the scaled width
+        const scaledHeight = (canvas.height * availableWidth) / canvas.width;
+
+        // For page break logic, use availableHeight
+        const availableHeight = pdfHeight - paddingTop - paddingBottom; // bottom padding can be added if needed
+
+        // For no-split sections:
+        if (noSplitSections.includes(sectionId)) {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        } else {
+          // if (currentY + scaledHeight > availableHeight) {
+          //   pdf.addPage();
+          //   currentY = 0;
+          // }
+          // pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          // currentY += scaledHeight;
+
+          let remainingHeight = scaledHeight;
+          let sourceY = 0;
+
+          while (remainingHeight > 0) {
+            const chunkHeight = Math.min(availableHeight - currentY, remainingHeight);
+
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = chunkHeight * (canvas.height / scaledHeight);
+            
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            // Copy only the required part of the main canvas
+            tempCtx.drawImage(
+              canvas,
+              0, (sourceY * canvas.height) / scaledHeight, // sourceX, sourceY
+              canvas.width, (chunkHeight * canvas.height) / scaledHeight, // sourceWidth, sourceHeight
+              0, 0, // destX, destY
+              canvas.width, (chunkHeight * canvas.height) / scaledHeight // destWidth, destHeight
+            );
+            
+            // Get image data from cropped canvas
+            const chunkImgData = tempCanvas.toDataURL('image/jpeg', 1.0);
+            
+            // Now add this cropped image to the PDF
+            pdf.addImage(
+              chunkImgData,
+              'JPEG',
+              paddingLeft,
+              paddingTop + currentY,
+              availableWidth,
+              chunkHeight
+            );
+            
+
+            currentY += chunkHeight;
+            remainingHeight -= chunkHeight;
+            sourceY += chunkHeight;
+
+            if (remainingHeight > 0) {
+              pdf.addPage();
+              currentY = 0;
+            }
+          }
+
+        }
+
+        // Remove PDF mode class after rendering
+        section.classList.remove(pdfModeClass);
+        
+      }
+
+      pdf.save(fileName);
+      this.spinner.hide();
+    } catch (error) {
+      this.spinner.hide();
+      console.error('PDF generation error:', error);
+    }
+  }
+
+
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
     this.selfAppraisalReportForm.reset();
     this.getSelfAppraisalReportDetail();
   }
   onDownloadPDF() {
-    this.pdfService.downloadPDF({
+    this.downloadPDF({
       elementId: 'selfappraisal',
       fileName: 'self-appraisal.pdf',
       scale: 1,

@@ -104,21 +104,23 @@ textarea.is-invalid {
   background-color: rgba(255, 0, 0, 0.1) !important; /* Light Red BG */
   border: 2px solid red !important; /* Red Border */
 }
-.customtables {
-  tbody {
-    tr:nth-last-child(1) {
-      td, th {
-        background-color: #ffffff !important;
-        font-weight: bold !important;
-      }
+// .customtables {
+//   tbody {
+//     tr:nth-last-child(1) {
+//       td, th {
+//         background-color: #ffffff !important;
+//         font-weight: bold !important;
+//       }
 
-      label {
-        font-size: 18px !important;
-      }
-    }
-  }
+//       label {
+//         font-size: 18px !important;
+//       }
+//     }
+//   }
+// }
+.customtables-border{
+  border: 1px solid #d3a646;
 }
-
 .lasttabletbody {
   th {
     background-color: #fff0d0 !important;
