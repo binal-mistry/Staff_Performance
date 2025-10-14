@@ -9,6 +9,7 @@ export enum Roles {
     Superwiser = 2,
     CAO = 3,
     TAO = 4,
+    Establishment = 23,
 }
 
 export enum Forms {

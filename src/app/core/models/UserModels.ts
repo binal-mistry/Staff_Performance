@@ -31,7 +31,10 @@ export interface LoginData {
     subtopic_name_eng: string | null;
     work_location: WorkLocation[];
     count_location: number;
-    villages_location: VillageLocation[];
+    office_id?: number;
+    office_level?: string;
+    session_token?: string;
+    // villages_location: VillageLocation[];
 }
 
 export interface WorkLocation {
@@ -58,5 +61,6 @@ export interface VillageLocation {
 
 export class RoleLocationModel {
     role_id: number;
+    office_id?: number;
     location_id: number;
 }

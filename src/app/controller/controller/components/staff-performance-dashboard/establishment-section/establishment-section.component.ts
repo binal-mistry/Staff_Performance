@@ -42,6 +42,7 @@ export class EstablishmentSectionComponent implements OnInit {
 
   OfficerData: any;
   reportingOfficerName: any;
+  reviewingOfficerName: any;
   defaultItem: any = "Select";
   userid: any;
   roleid: any;
@@ -70,7 +71,7 @@ export class EstablishmentSectionComponent implements OnInit {
       this.Roles = Roles;
     }
   ngOnInit() {
-   // this.OfficerData = history.state.data;
+    // this.OfficerData = history.state.data;
     const storedData = localStorage.getItem('myData');
     if (storedData) {
       this.OfficerData = JSON.parse(storedData);
@@ -94,6 +95,7 @@ export class EstablishmentSectionComponent implements OnInit {
     //this.buildReViewingOfficerForm();
     this.GetWorkDurationDetail();
     this.getReportingOfficerDetail();
+    this.getReviewingOfficerDetail();
     this.getLeaveType();
     this.getInstituteList();
     this.getAgricultureDepartmentList();
@@ -185,12 +187,35 @@ export class EstablishmentSectionComponent implements OnInit {
       this.ReportingOfficerData = JSON.parse(result.Data);
       var reportingOfficerObj = this.ReportingOfficerData.find(x=> x.circle_name == this.OfficerData?.circle_name);
       //this.gridData = process(this.OrderData, this.pageState);
-      this.reportingOfficerName = reportingOfficerObj?.first_name + " " + reportingOfficerObj?.middle_name + " " + reportingOfficerObj?.last_name;
+      this.reportingOfficerName = reportingOfficerObj?.first_name ? reportingOfficerObj?.first_name: 'N/A' + " " 
+                                  + reportingOfficerObj?.middle_name ? reportingOfficerObj?.middle_name: 'N/A' + " "
+                                  + reportingOfficerObj?.last_name ? reportingOfficerObj?.last_name: 'N/A';
       //console.log(this.OrderData);
       this.establishmentSectionForm.patchValue({
         reportingofficername: this.reportingOfficerName,
         reportingofficerdesignation: reportingOfficerObj?.name
       })
+    }
+  }
+
+  async getReviewingOfficerDetail() {
+    const user = this.loginService.currentUserValue?.() ?? this.loginService.currentUserSubject?.value;
+    let obj = {
+      role_id: user?.role_id || null,
+      location_id: user?.work_location?.[0]?.work_location_id || null
+    };
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReviewingOfficerDetail(obj));
+
+    if (result && result.Data) {
+      debugger
+      this.ReviewingOfficerData = JSON.parse(result.Data);
+      const reviewingOfficerObj = this.ReviewingOfficerData.find(x => x.taluka_name == this.OfficerData?.taluka_name);
+      this.reviewingOfficerName = reviewingOfficerObj?.first_name + " " + reviewingOfficerObj?.middle_name + " " + reviewingOfficerObj?.last_name;
+      this.establishmentSectionForm.patchValue({
+        reviewingofficername: this.reviewingOfficerName,
+        reviewingofficerdesignation: reviewingOfficerObj?.role_name
+      });
     }
   }
 

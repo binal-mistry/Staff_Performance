@@ -52,6 +52,7 @@ export class OrderDetailComponent implements OnInit {
 
     const obj:RoleLocationModel = {
       role_id: this.loginService.currentUserValue().role_id || null,
+      office_id: this.loginService.currentUserValue().office_id || null,
       location_id: this.loginService.currentUserValue().work_location[0]?.work_location_id || null,
     }
     // this.spinner.show();

@@ -90,7 +90,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       employeeid: this.EmployeeId,
       workdurationid: this.WorkDurationId 
     }
-     this.staffPerformanceDashboardService.getReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
+     this.staffPerformanceDashboardService.getReviewingOfficerDetails(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (JSON.parse(result.Data).length > 0) {
           var appraisalRepotDetail = JSON.parse(result.Data);
@@ -416,6 +416,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   getSelectedWorkDurationText(): string {
     const selected = this.workDurationLst?.find(x => x.id === this.WorkDurationId);
+    console.log(selected);
+    
     return selected ? selected.duration : 'N/A';
   }
 }
