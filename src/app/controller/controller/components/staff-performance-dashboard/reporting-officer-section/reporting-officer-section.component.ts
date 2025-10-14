@@ -8,6 +8,10 @@ import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
+import { PdfService } from '../../../../../core/services/pdf.service';
+import { NgxSpinnerService } from 'ngx-spinner';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-reporting-officer-section',
@@ -26,7 +30,9 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
+    private spinner: NgxSpinnerService,
     private route: ActivatedRoute,
+    private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserValue().id;
@@ -56,7 +62,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
       isfurnishfactualdetails: new FormControl(null, [Validators.required]),
       furnishfactualdetailsRemarks: new FormControl(null, [Validators.required]),
       isskillupgradation: new FormControl(null, [Validators.required]),
-      skillupgradationRemark: new FormControl(null, [Validators.required]),
+      skillupgradationRemark: new FormControl(null),
       workaccomplishmentreportingofficer: new FormControl(null, [Validators.required]),
       qualityoutputreportingofficer: new FormControl(null, [Validators.required]),
       exceptionalworkreportingofficer: new FormControl(null, [Validators.required]),
@@ -85,11 +91,33 @@ export class ReportingOfficerSectionComponent implements OnInit {
   }
 
   numberOnly(event: any): boolean {
-    const charCode = (event.which) ? event.which : event.keyCode;
-    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
-      return false;
+    const charCode = event.which ? event.which : event.keyCode;
+    const inputValue: string = event.target.value;
+
+    // Allow: Backspace (8), Delete (46), Arrow keys (37-40), Tab (9), Enter (13)
+    if ([8, 9, 13, 37, 39, 46].includes(charCode)) {
+        return true;
     }
-    return true;
+
+    // Allow: Digits (0-9) and one decimal point (.)
+    if ((charCode >= 48 && charCode <= 57) || charCode === 46) {
+
+        // Ensure only one decimal point (.)
+        if (charCode === 46 && inputValue.includes('.')) {
+            return false;
+        }
+
+        // Ensure only up to 2 decimal places
+        if (inputValue.includes('.')) {
+            const decimalPart = inputValue.split('.')[1];
+            if (decimalPart && decimalPart.length >= 2) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    return false;
   }
 
   async forwardReportingOfficerData(){
@@ -106,7 +134,8 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
-      this.toastr.success("Forwarded successfully");
+      this.GetWorkDurationDetail()
+      this.toastr.success("Details Forwarded successfully");
     }
   }
 
@@ -123,19 +152,27 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
-      this.toastr.success("Reverted successfully");
+      this.GetWorkDurationDetail();
+      this.toastr.success("Details Reverted successfully");
     }
   }
 
   SaveDraftDetail(){
-    if (this.reportingOfficerForm.invalid) {
-      this.toastr.error("Enter Valid details.","Error");
+
+    if(this.WorkDurationId == null){
+      this.toastr.error("Please Select Duration", "Error");
       return;
-    }
+   }
+
+   if (this.reportingOfficerForm.invalid) {
+    this.toastr.error("Enter Valid details.","Error");
+      return;
+  }
+
     let obj={
       ReportingOfficerData: this.reportingOfficerForm.value,
       userid: this.userid,
-      employeeid: this.SelectedOfficerData?.id,
+      employeeid: this.EmployeeId,
       workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveReportingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
@@ -268,8 +305,8 @@ export class ReportingOfficerSectionComponent implements OnInit {
   }
 
   onWorkDurationChange(id:any){
-    debugger
     this.WorkDurationId = id;
+    this.reportingOfficerForm.reset();
     this.GetWorkCompletionDetails();
     this.GetReportingofficerDetails();
   }
@@ -279,7 +316,9 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
   GetWorkDurationDetail(){
     let obj={
-      employeeid: this.EmployeeId
+      employeeid: this.EmployeeId,
+      formid: this.activeFormId,
+      roleid: this.roleid
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
@@ -287,5 +326,138 @@ export class ReportingOfficerSectionComponent implements OnInit {
       }
     });
   }
+  isrdbdisabled: boolean = false;
+  handleRadioChange(event){
+    if(event.target.value == "false"){
+      this.isrdbdisabled = false;      
+       this.reportingOfficerForm.controls['opiniondetailsandreason'].setValidators([Validators.required]);
+       this.reportingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+    }
+    else{
+      this.reportingOfficerForm.patchValue({
+        opiniondetailsandreason: null
+      })
+      this.isrdbdisabled = true;
+      this.reportingOfficerForm.controls['opiniondetailsandreason'].clearValidators();
+      this.reportingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+    }
+  }
+  handleYesNoRadioChange(event){
+    if(event.target.value == "true"){
+       this.reportingOfficerForm.controls['furnishfactualdetailsRemarks'].setValidators([Validators.required]);
+       this.reportingOfficerForm.controls['furnishfactualdetailsRemarks'].updateValueAndValidity();   
+    }
+    else{
+      this.reportingOfficerForm.controls['furnishfactualdetailsRemarks'].clearValidators();
+      this.reportingOfficerForm.controls['furnishfactualdetailsRemarks'].updateValueAndValidity();   
+    }
+  }
 
+  
+  async downloadPDF(options: {
+    elementId: string;
+    fileName?: string;
+    scale?: number;
+    quality?: number;
+    pdfModeClass?: string;
+  }) {
+    this.spinner.show();
+    const {
+      fileName = 'document.pdf',
+      scale = 1,
+      quality = 1,
+      pdfModeClass = 'pdf-mode'
+    } = options;
+
+    // List all section IDs in order
+    const sectionIds = [
+      'headerSection',
+      'section1',
+      'tableA', // special handling
+      'tableB', // special handling
+      'tableC', // special handling
+      'restSections'
+    ];
+
+    // Sections that should not be split
+    const noSplitSections = [
+      'tableA', 
+      'tableB', 
+      'tableC'
+    ];
+    
+
+    try {
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      let currentY = 0;
+
+      for (const sectionId of sectionIds) {
+        const section = document.getElementById(sectionId);
+        if (!section) continue;
+
+        // Add PDF mode class for styling
+        section.classList.add(pdfModeClass);
+
+        // Render section to canvas
+        const canvas = await html2canvas(section, { scale, scrollY: 0 });
+        const imgData = canvas.toDataURL('image/jpeg', quality);
+        const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        const paddingTop = 6;
+        const paddingLeft = 3;
+        const paddingRight = 3;
+
+        const availableWidth = pdfWidth - paddingLeft - paddingRight;
+
+        // Calculate proportional height for the scaled width
+        const scaledHeight = (canvas.height * availableWidth) / canvas.width;
+
+        // For page break logic, use availableHeight
+        const availableHeight = pdfHeight - paddingTop; // bottom padding can be added if needed
+
+        // For no-split sections:
+        if (noSplitSections.includes(sectionId)) {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        } else {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        }
+
+        // Remove PDF mode class after rendering
+        section.classList.remove(pdfModeClass);
+
+      }
+
+      pdf.save(fileName);
+      this.spinner.hide();
+    } catch (error) {
+      this.spinner.hide();
+      console.error('PDF generation error:', error);
+    }
+  }
+
+  onDownloadPDF() {
+    this.downloadPDF({
+      elementId: 'reportingofficersection',
+      fileName: 'reporting-officer-section.pdf',
+      scale: 1,
+      quality: 0.9
+    });
+  }
+
+  getSelectedWorkDurationText(): string {
+    const selected = this.workDurationLst?.find(x => x.id === this.WorkDurationId);
+    return selected ? selected.duration : 'N/A';
+  }
 }

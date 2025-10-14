@@ -116,11 +116,11 @@ tbody tr td:nth-child(6) {
 }
 
 tbody tr td:nth-child(7) {
-  background-color: #fce0c9;
+  background-color: #edceb4;
 }
 
 tbody tr td:nth-child(8) {
-  background-color: #ccffcc;
+  background-color: #b4e0b6;
 }
 
 input.k-input:disabled,
@@ -147,4 +147,76 @@ tr.border.bg-highlight-4 td {
 .fontsizes {
   font-size: 14px !important;
   padding: 15px 12px !important;
+}
+
+.pdf-mode .fontsizes {
+  font-size: 27px !important;
+  padding: 18px 14px !important;
+}
+
+
+.total-font{
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pdf-mode .total-font {
+  font-size: 29px !important;
+  font-weight: 700;
+}
+
+
+.custom-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  background-color: #056739;
+  // background-color: #777777;
+  color: #fff;
+  // text-align: center;
+  border-radius: 5px;
+  padding: 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: pre;
+  box-shadow: 7px 7px 15px rgb(70, 117, 74);
+}
+
+.custom-tooltip:hover .tooltip-text {
+  visibility: visible;
+}
+
+.pdf-mode table td,
+.pdf-mode table th {
+  font-size: 21px!important;
+  padding: 8px;
+  line-height: 1.5;
+}
+
+.pdf-mode {
+  font-size: 21px!important;
+}
+.pdf-only {
+  display: none;
+}
+.pdf-mode .header-text {
+  font-size: 30px!important;
+}
+.pdf-mode .inner-header-text {
+  font-size: 25px!important;
+  margin-top: 20px!important;
+}
+
+.pdf-mode .pdf-only {
+  display: block;
+}
+
+.pdf-mode .hide-in-pdf{
+  display: none;
 }

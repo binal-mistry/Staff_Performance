@@ -14,7 +14,7 @@ import { IndicatorsModule } from '@progress/kendo-angular-indicators';
 import { LabelModule, FloatingLabelModule } from '@progress/kendo-angular-label';
 import { ListViewModule } from '@progress/kendo-angular-listview';
 import { LayoutModule } from '@progress/kendo-angular-layout';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { UploadsModule } from '@progress/kendo-angular-upload';
 import { TooltipModule } from '@progress/kendo-angular-tooltip';
 import { TreeViewModule } from '@progress/kendo-angular-treeview';
@@ -23,6 +23,8 @@ import { TreeListModule } from '@progress/kendo-angular-treelist';
 import { LoginService } from 'src/app/core/services/login.service';
 import { OrderDetailsService } from 'src/app/core/services/order-details.service';
 import { TabStripModule } from '@progress/kendo-angular-layout';
+import { NgxSpinnerModule } from 'ngx-spinner';
+import { SpinnerInterceptor } from 'src/app/core/interceptors/spinner.interceptor';
 
 @NgModule({
   declarations: [],
@@ -93,7 +95,8 @@ import { TabStripModule } from '@progress/kendo-angular-layout';
   ],
   providers: [
     LoginService,
-    OrderDetailsService
+    OrderDetailsService,
+    { provide: HTTP_INTERCEPTORS, useClass: SpinnerInterceptor, multi: true }
   ]
 })
 export class AllLibrariesModule { }

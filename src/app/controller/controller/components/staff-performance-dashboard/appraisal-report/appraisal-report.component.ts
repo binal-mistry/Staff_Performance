@@ -7,11 +7,15 @@ import { firstValueFrom } from 'rxjs';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TargetAndAchievedModel, TargetAndAchievedData, TargetAchievedDetails, TargetAndAchievedDataModel, TargetAchievedOtherDetails } from 'src/app/core/models/target-achieved-models';
 import { TileLayoutResizeHandleDirective } from '@progress/kendo-angular-layout';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormControl, AbstractControl } from '@angular/forms';
 import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboard.component';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status } from 'src/app/core/enums/enums';
+import { Status, Roles, FormNames, Forms } from 'src/app/core/enums/enums';
 import { first } from 'rxjs/operators';
+import { PdfService } from '../../../../../core/services/pdf.service';
+import { NgxSpinnerService } from 'ngx-spinner';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 
 @Component({
@@ -27,8 +31,8 @@ export class AppraisalReportComponent implements OnInit {
   ReviewingInnovativeAvg: any = 0;
   ReportingQualityAvg: any = 0;
   ReviewingQualityAvg: any = 0;
-  TotalReportingGrade: any = 0;
-  TotalReviewingGrade: any = 0;
+  TotalReportingGrade: number = 0;
+  TotalReviewingGrade: number = 0;
   Date: Date = new Date();
   Place: any = 0;
   Signature: any = 0;
@@ -39,6 +43,8 @@ export class AppraisalReportComponent implements OnInit {
     private route: ActivatedRoute,
     private toastr: ToastrService,
     private loginService: LoginService,
+    private spinner: NgxSpinnerService,
+    private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService: StaffPerformanceDashboardService,
     private fb: FormBuilder) {
@@ -83,7 +89,7 @@ export class AppraisalReportComponent implements OnInit {
       }
     });
 
-    if (this.RoleId == 1 || this.RoleId == 2) {
+    if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
       this.EmployeeId = this.loginService.currentUserValue()?.id;
     }
     // else{
@@ -102,11 +108,24 @@ export class AppraisalReportComponent implements OnInit {
 
   async GetWorkDurationDetail() {
     let obj = {
-      employeeid: this.EmployeeId
+      employeeid: this.EmployeeId,
+      formid: this.getFormIdforWorkDuration(),
+      // formid: Forms.SelfAppraisalForm, // 3 for considering परिशिष्ट-ब status
+      roleid: this.RoleId
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {
       this.workDurationLst = JSON.parse(result.Data);
+    }
+  }
+
+  getFormIdforWorkDuration(){
+    if(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser){
+      return Forms.SelfAppraisalForm;
+    }else if(this.RoleId == Roles.CAO){
+      return Forms.ReportingForm;
+    }else if(this.RoleId == Roles.TAO){
+      return Forms.ReviewingForm
     }
   }
 
@@ -125,21 +144,59 @@ export class AppraisalReportComponent implements OnInit {
 
         dataModel[key].forEach((item: any) => {
 
-          const validators = [
-            // Validators.required
-          ];
+          const targetAchievedValidators = []
+          const reportingValidators = []
+          const reviewingValidators = []
+          const validators = [];
+
+          if ((this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) && item.SectionId == 1) {
+            targetAchievedValidators.push(Validators.required)
+            targetAchievedValidators.push(Validators.max(item.Target))
+          }
+
+          if (this.RoleId == Roles.CAO) {
+            reportingValidators.push(Validators.required)
+          }
+
+          if (this.RoleId == Roles.TAO) {
+            reviewingValidators.push(Validators.required)
+          }
 
           if (item.SectionId === 1 || item.SectionId === 3) {
-            // validators.push(Validators.min(0));
             validators.push(Validators.max(item.Marks)); // Set max based on item.Marks
+            reportingValidators.push(Validators.max(item.Marks))
+            reviewingValidators.push(Validators.max(item.Marks))
           }
+
+          const decimalValidator = (control: FormControl) => {
+            if (control.value === null || control.value === '') return null;
+            return /^\d+(\.\d{1,2})?$/.test(control.value) ? null : { invalidDecimal: true };
+          };
 
           formGroup.addControl(`${item.MasterId}_TaskId`, this.fb.control(item.TaskId));
           formGroup.addControl(`${item.MasterId}_ApplicableOrNot`, this.fb.control(item.ApplicableOrNot));
-          formGroup.addControl(`${item.MasterId}_Target`, this.fb.control(item.Target, validators));
-          formGroup.addControl(`${item.MasterId}_Achieved`, this.fb.control(item.Achieved, validators));
-          formGroup.addControl(`${item.MasterId}_ReportingOfficerGrade`, this.fb.control(item.ReportingOfficerGrade, validators));
-          formGroup.addControl(`${item.MasterId}_ReviewingOfficerGrade`, this.fb.control(item.ReviewingOfficerGrade, validators));
+
+
+          const targetControl = this.fb.control(item.Target, [...targetAchievedValidators, decimalValidator]);
+          const achievedControl = this.fb.control(item.Achieved, [...targetAchievedValidators, decimalValidator]);
+
+          targetControl.valueChanges.subscribe((newTargetValue) => {
+            if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
+              achievedControl.setValidators([
+                ...targetAchievedValidators,
+                decimalValidator,
+                this.achievedLessThanTargetValidator(newTargetValue),
+              ]);
+              achievedControl.updateValueAndValidity(); // Refresh validation
+            }
+          });
+
+          // formGroup.addControl(`${item.MasterId}_Target`, this.fb.control(item.Target,  [...targetAchievedValidators,decimalValidator]));
+          // formGroup.addControl(`${item.MasterId}_Achieved`, this.fb.control(item.Achieved,  [...targetAchievedValidators,decimalValidator]));
+          formGroup.addControl(`${item.MasterId}_Target`, targetControl);
+          formGroup.addControl(`${item.MasterId}_Achieved`, achievedControl);
+          formGroup.addControl(`${item.MasterId}_ReportingOfficerGrade`, this.fb.control(item.ReportingOfficerGrade, [...reportingValidators, decimalValidator]));
+          formGroup.addControl(`${item.MasterId}_ReviewingOfficerGrade`, this.fb.control(item.ReviewingOfficerGrade, [...reviewingValidators, decimalValidator]));
         });
       }
       if (key == 'TargetAchievedOtherDetails') {
@@ -158,6 +215,14 @@ export class AppraisalReportComponent implements OnInit {
     this.bindDataToFormGroups();
 
   }
+
+  achievedLessThanTargetValidator(targetValue: any) {
+    return (control: AbstractControl) => {
+      if (control.value === null || control.value === '' || targetValue === null || targetValue === '') return null;
+      return parseFloat(control.value) > parseFloat(targetValue) ? { achievedExceedsTarget: true } : null;
+    };
+  }
+
   bindDataToFormGroups(): void {
     const dataModel = this.TargetAndAchievedDetails.TargetAchievedData;
 
@@ -192,15 +257,15 @@ export class AppraisalReportComponent implements OnInit {
       // Handle TargetAchievedOtherDetails separately
       if (key === 'TargetAchievedOtherDetails' && dataModel[key]) {
         const details = dataModel[key] as TargetAchievedOtherDetails;
-        this.ReportingInnovativeAvg = details.ReportingInnovativeAvg;
-        this.ReviewingInnovativeAvg = details.ReviewingInnovativeAvg;
-        this.ReportingQualityAvg = details.ReportingQualityAvg;
-        this.ReviewingQualityAvg = details.ReviewingQualityAvg;
-        this.TotalReportingGrade = details.TotalReportingGrade;
-        this.TotalReviewingGrade = details.TotalReviewingGrade;
-        this.Date = details.Date ? new Date(details.Date) : new Date();
-        this.Place = details.Place;
-        this.Signature = details.Signature;
+        this.ReportingInnovativeAvg = details[0]?.ReportingInnovativeAvg;
+        this.ReviewingInnovativeAvg = details[0]?.ReviewingInnovativeAvg;
+        this.ReportingQualityAvg = details[0]?.ReportingQualityAvg;
+        this.ReviewingQualityAvg = details[0]?.ReviewingQualityAvg;
+        this.TotalReportingGrade = details[0]?.TotalReportingGrade;
+        this.TotalReviewingGrade = details[0]?.TotalReviewingGrade;
+        this.Date = details[0]?.Date ? new Date(details[0]?.Date) : new Date();
+        this.Place = details[0]?.Place;
+        this.Signature = details[0]?.Signature;
       }
     });
 
@@ -294,7 +359,7 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.TaskDetailsData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('TaskDetailsData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['TaskDetailsData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['TaskDetailsData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['TaskDetailsData_' + item.MasterId] = false; // Set "No"
         }
@@ -303,7 +368,7 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.HorticultureData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('HorticultureData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['HorticultureData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['HorticultureData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['HorticultureData_' + item.MasterId] = false; // Set "No"
         }
@@ -312,7 +377,7 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.SoilConservationData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('SoilConservationData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['SoilConservationData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['SoilConservationData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['SoilConservationData_' + item.MasterId] = false; // Set "No"
         }
@@ -321,7 +386,7 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.SoulData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('SoulData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['SoulData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['SoulData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['SoulData_' + item.MasterId] = false; // Set "No"
         }
@@ -330,11 +395,12 @@ export class AppraisalReportComponent implements OnInit {
       this.TargetAndAchievedDetails?.TargetAchievedData?.AgriculturalData?.forEach(item => {
         if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId == null) {
           this.getFormGroup('AgriculturalData').get(item.MasterId + '_ApplicableOrNot').setValue(true, { emitEvent: false });
-          // this.applicableSelections['AgriculturalData_' + item.MasterId] = true; // Default to "Yes"
+          this.applicableSelections['AgriculturalData_' + item.MasterId] = true; // Default to "Yes"
         } else if (!item.IsCompulsory && item.SectionId === 1 && item.TaskId != null) {
           this.applicableSelections['AgriculturalData_' + item.MasterId] = false; // Set "No"
         }
       });
+      this.calculateAverageAndTotal()
     }
   }
 
@@ -395,7 +461,7 @@ export class AppraisalReportComponent implements OnInit {
     reviewingControl?.setValue(item.ReviewingOfficerGrade, { emitEvent: false });
 
     // Disable/enable controls based on RoleId
-    if (this.RoleId === 1 || this.RoleId === 2) {
+    if (this.RoleId === Roles.Assistant || this.RoleId === Roles.Superwiser) {
       // Enable only specific controls for RoleId 1 and 2
       taskControl?.enable({ emitEvent: false });
       applicableControl?.enable({ emitEvent: false });
@@ -405,7 +471,7 @@ export class AppraisalReportComponent implements OnInit {
       // Disable Reporting and Reviewing controls
       reportingControl?.disable({ emitEvent: false });
       reviewingControl?.disable({ emitEvent: false });
-    } else if (this.RoleId === 3) {
+    } else if (this.RoleId === Roles.CAO) {
       // Enable only ReportingOfficerGrade for RoleId 3
       reportingControl?.enable({ emitEvent: false });
 
@@ -415,7 +481,7 @@ export class AppraisalReportComponent implements OnInit {
       targetControl?.disable({ emitEvent: false });
       achievedControl?.disable({ emitEvent: false });
       reviewingControl?.disable({ emitEvent: false });
-    } else if (this.RoleId === 4) {
+    } else if (this.RoleId === Roles.TAO) {
       // Enable only ReviewingOfficerGrade for RoleId 4
       reviewingControl?.enable({ emitEvent: false });
 
@@ -603,24 +669,40 @@ export class AppraisalReportComponent implements OnInit {
     const reportingOfficerInnovativeAvg = countInnovative > 0 ? totalReportingOfficerInnovativeGrade / countInnovative : 0;
     const reviewingOfficerInnovativeAvg = countInnovative > 0 ? totalReviewingOfficerInnovativeGrade / countInnovative : 0;
 
-    this.ReportingInnovativeAvg = reportingOfficerInnovativeAvg
-    this.ReviewingInnovativeAvg = reviewingOfficerInnovativeAvg
+    // this.ReportingInnovativeAvg = reportingOfficerInnovativeAvg
+    // this.ReviewingInnovativeAvg = reviewingOfficerInnovativeAvg;
+    this.ReportingInnovativeAvg = parseFloat(reportingOfficerInnovativeAvg.toFixed(2));
+    this.ReviewingInnovativeAvg = parseFloat(reviewingOfficerInnovativeAvg.toFixed(2));
+
 
 
     const reportingOfficerQualityAvg = countQuality > 0 ? totalReportingOfficerQualityGrade / countQuality : 0;
     const reviewingOfficerQualityAvg = countQuality > 0 ? totalReviewingOfficerQualityGrade / countQuality : 0;
 
-    this.ReportingQualityAvg = reportingOfficerQualityAvg;
-    this.ReviewingQualityAvg = reviewingOfficerQualityAvg;
+    // this.ReportingQualityAvg = reportingOfficerQualityAvg;
+    // this.ReviewingQualityAvg = reviewingOfficerQualityAvg;
+    this.ReportingQualityAvg = parseFloat(reportingOfficerQualityAvg.toFixed(2));
+    this.ReviewingQualityAvg = parseFloat(reviewingOfficerQualityAvg.toFixed(2));
 
-    this.TotalReportingGrade = totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg;
-    this.TotalReviewingGrade = totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg;
+    this.TotalReportingGrade = parseFloat(parseFloat((totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg)).toFixed(2));
+    this.TotalReviewingGrade = parseFloat(parseFloat((totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg)).toFixed(2));
   }
 
   getTargetAndAchievedData(): TargetAndAchievedDataModel | null {
     if (!this.targetAndAchievedForm.valid) {
       this.targetAndAchievedForm.markAllAsTouched();
       // return null; // Return null if any form control is invalid
+    }
+
+    const isPendingForm = this.workDurationLst.some(x=>x.id == this.WorkDurationId 
+                                                    && x.statusid == null 
+                                                    && (x.statusid != Status.Forward 
+                                                        || x.statusid != Status.Revert 
+                                                        || x.statusid != Status.Submitted)
+                                                    );
+
+    if(this.RoleId == Roles.CAO && isPendingForm){
+      this.copyReportingValueToReviewing();
     }
 
     const dataModel: TargetAndAchievedDataModel = {
@@ -643,13 +725,43 @@ export class AppraisalReportComponent implements OnInit {
       MasterId: item.MasterId,
       TaskId: formGroup.get(`${item.MasterId}_TaskId`)?.value || null,
       ApplicableOrNot: formGroup.get(`${item.MasterId}_ApplicableOrNot`)?.value,
-      Target: formGroup.get(`${item.MasterId}_Target`)?.value || null,
-      Achieved: formGroup.get(`${item.MasterId}_Achieved`)?.value || null,
-      ReportingOfficerGrade: formGroup.get(`${item.MasterId}_ReportingOfficerGrade`)?.value || null,
-      ReviewingOfficerGrade: formGroup.get(`${item.MasterId}_ReviewingOfficerGrade`)?.value || null
+      Target: parseFloat(formGroup.get(`${item.MasterId}_Target`)?.value) || null,
+      Achieved: parseFloat(formGroup.get(`${item.MasterId}_Achieved`)?.value) || null,
+      ReportingOfficerGrade: parseFloat(formGroup.get(`${item.MasterId}_ReportingOfficerGrade`)?.value) || null,
+      ReviewingOfficerGrade: parseFloat(formGroup.get(`${item.MasterId}_ReviewingOfficerGrade`)?.value) || null
     }));
   }
 
+  copyReportingValueToReviewing(): void {
+
+    Object.keys(this.targetAndAchievedForm.controls).forEach((formGroupKey) => {
+      const formGroup = this.targetAndAchievedForm.get(formGroupKey) as FormGroup;
+  
+      if (formGroup) {
+        Object.keys(formGroup.controls).forEach((controlKey) => {
+          if (controlKey.endsWith('_ReportingOfficerGrade')) {
+            const masterId = controlKey.split('_')[0];
+            const reportingValue = formGroup.get(controlKey)?.value;
+            const reviewingKey = `${masterId}_ReviewingOfficerGrade`; 
+  
+            const control = formGroup.get(reviewingKey);
+
+            if (control?.disabled) {
+              control.enable({ emitEvent: false }); 
+            }
+
+            control?.setValue(reportingValue, { emitEvent: false });
+          
+            if (control?.disabled) {
+              control.disable({ emitEvent: false });
+            }
+
+          }
+        });
+      }
+    });
+  }
+  
   private collectTargetAchievedOtherDetails(): TargetAchievedOtherDetails {
     const targetAchievedOtherDetails: TargetAchievedOtherDetails = {
       ReportingInnovativeAvg: this.ReportingInnovativeAvg,
@@ -668,7 +780,29 @@ export class AppraisalReportComponent implements OnInit {
   async onSaveAndDraft() {
 
     if (this.WorkDurationId == null) {
-      this.toastr.error("Please Select Work Duration")
+      this.toastr.error("Please Select Work Duration");
+      return;
+    }
+
+    if (!this.Date) {
+      this.toastr.error("Please select a Date.");
+    }
+    if (!this.Place) {
+      this.toastr.error("Please enter the Place.");
+    }
+    if (!this.Signature) {
+      this.toastr.error("Please enter your Signature.");
+    }
+
+    if (this.targetAndAchievedForm.invalid || (!this.Date || !this.Place || !this.Signature)) {
+      this.targetAndAchievedForm.markAllAsTouched();
+
+      const errorMessages = this.getFormValidationErrors();
+      errorMessages.forEach((error) => {
+        // this.toastr.error(`Enter valid data in ${error.formName} - Row No.${error.rowNo} ${error.controlName}`);
+        this.toastr.error(`Invalid data in Table: ${error.formName} | Row: ${error.rowNo} | Column: ${error.controlName}`);
+      });
+  
       return;
     }
 
@@ -689,14 +823,25 @@ export class AppraisalReportComponent implements OnInit {
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveTargetAndAchievedDetails(obj));
     if (result) {
       this.toastr.success("Details saved successfully");
-      console.log(result);
+      this.WorkDurationId = null;
+      this.GetWorkDurationDetail();
+      this.GetTargetAndAchievedDetails()
     }
   }
 
+  getFormIdforRevert(){
+    if(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser){
+      return Forms.EstablishmentForm;
+    }else if(this.RoleId == Roles.CAO){
+      return Forms.SelfAppraisalForm;
+    }else if(this.RoleId == Roles.TAO){
+      return Forms.ReportingForm
+    }
+  }
   async Revert() {
     const obj = {
       employeeid: this.EmployeeId,
-      formid: 1,
+      formid: this.getFormIdforRevert(),
       workdurationid: this.WorkDurationId,
       statusid: Status.Revert,
       assignedby: this.loginService.currentUserValue()?.id,
@@ -706,7 +851,8 @@ export class AppraisalReportComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
-      this.toastr.success("Forwarded successfully");
+      this.GetWorkDurationDetail();
+      this.toastr.success("Details Reverted successfully");
     }
   }
 
@@ -717,21 +863,21 @@ export class AppraisalReportComponent implements OnInit {
 
   // }
 
-    async SubmitAndForwardDetail() {
-        var tabVal = null;
-        if (this.RoleId == 1 || this.RoleId == 2) {
-            tabVal = 3;
-        }
-        else if (this.RoleId == 3) {
-            tabVal = 4;
-        }
-        else if (this.RoleId == 4) {
-            tabVal = 5;
-        }
-        this.onSaveAndDraft()
+  async SubmitAndForwardDetail() {
+    this.onSaveAndDraft();
 
-        this.changeActiveTab.emit(tabVal);
+    var tabVal = null;
+    if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
+      tabVal = Forms.SelfAppraisalForm;
     }
+    else if (this.RoleId == Roles.CAO) {
+      tabVal = Forms.ReportingForm;
+    }
+    else if (this.RoleId == Roles.TAO) {
+      tabVal = Forms.ReviewingForm;
+    }
+    this.changeActiveTab.emit(tabVal);
+  }
 
 
   onWorkDurationChange(id: any) {
@@ -739,4 +885,245 @@ export class AppraisalReportComponent implements OnInit {
     this.GetTargetAndAchievedDetails();
   }
 
+  restrictDecimalInput(event: any): void {
+    let value = event.target.value;
+
+    value = value
+      .replace(/[^0-9.]/g, '')  // Remove non-numeric characters except "."
+      .replace(/(\..*?)\./g, '$1') // Prevent multiple dots
+      .replace(/^(\d*\.\d{2}).*/, '$1'); // Allow only two decimal places
+
+    event.target.value = value;
+  }
+
+  onInputChange(event: any, formGroup: any,controlName: any): void {
+    let value = event.target.value;
+
+    // Remove non-numeric characters except "."
+    value = value.replace(/[^0-9.]/g, '');
+
+    // Prevent multiple dots
+    value = value.replace(/(\..*?)\./g, '$1');
+
+    // Restrict to two decimal places
+    value = value.replace(/^(\d*\.\d{2}).*/, '$1');
+
+    event.target.value = value;
+
+    if (controlName) {
+      const control = this.getFormGroup(formGroup).get(controlName);
+      if (control) {
+        control.setValue(value, { emitEvent: false });
+        control.updateValueAndValidity(); 
+      }
+    }
+  }
+
+  getFormValidationErrors() {
+    const errors: any[] = [];
+  
+    Object.keys(this.targetAndAchievedForm.controls).forEach((formName) => {
+      const formGroup = this.targetAndAchievedForm.get(formName);
+  
+      const localizedFormName = FormNames[formName as keyof typeof FormNames] || formName;
+      
+      if (formGroup instanceof FormGroup) {
+        Object.keys(formGroup.controls).forEach((controlName) => {
+          const control = formGroup.get(controlName);
+          if (control && control.invalid) {
+            
+            errors.push({
+              formName: localizedFormName,
+              rowNo: this.getSrNumber(formName,controlName.split('_')[0]),
+              controlName: controlName.split('_')[1],
+              // controlName: controlName.replace(/_/g, ' '), 
+            });
+          }
+        });
+      } else if (formGroup && formGroup.invalid) {
+        errors.push({
+          formName: 'Main Form',
+          rowNo: formName.split('_')[0],
+          controlName: formName.replace(/_/g, ' '),
+        });
+      }
+    });
+  
+    return errors;
+  }
+  
+  getSrNumber(formName:any,MasterId: any){
+    const dataModel = this.TargetAndAchievedDetails.TargetAchievedData[formName];
+    return dataModel.find(x=>x.MasterId == MasterId)?.SrNo;
+  }
+
+  isOtherDetailsDisabled(): boolean {
+    return !(this.RoleId == Roles.Assistant || this.RoleId == Roles.Assistant); 
+  }
+
+  async downloadPDF(options: {
+    elementId: string;
+    fileName?: string;
+    scale?: number;
+    quality?: number;
+    pdfModeClass?: string;
+  }) {
+    this.spinner.show();
+    const {
+      fileName = 'document.pdf',
+      scale = 1,
+      quality = 1,
+      pdfModeClass = 'pdf-mode'
+    } = options;
+
+    // List all section IDs in order
+    const sectionIds = [
+      'headerSection',
+      'Table1',
+      'Table2',
+      'Table3',
+      'Table4',
+      'Table5',
+      'footerSection'
+    ];
+
+    // Sections that should not be split
+    const noSplitSections = [
+      // 'Table1',
+      'Table2',
+      'Table3',
+      'Table4',
+      'Table5',
+      'footerSection'
+    ];
+    
+
+    try {
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      let currentY = 0;
+
+      for (const sectionId of sectionIds) {
+        const section = document.getElementById(sectionId);
+        if (!section) continue;
+
+        // Add PDF mode class for styling
+        section.classList.add(pdfModeClass);
+
+        // Render section to canvas
+        const canvas = await html2canvas(section, { scale, scrollY: 0 });
+        const imgData = canvas.toDataURL('image/jpeg', quality);
+        const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        const paddingTop = 6;
+        const paddingBottom = 6;
+        const paddingLeft = 3;
+        const paddingRight = 3;
+
+        const availableWidth = pdfWidth - paddingLeft - paddingRight;
+
+        // Calculate proportional height for the scaled width
+        const scaledHeight = (canvas.height * availableWidth) / canvas.width;
+
+        // For page break logic, use availableHeight
+        const availableHeight = pdfHeight - paddingTop - paddingBottom; // bottom padding can be added if needed
+
+        // For no-split sections:
+        if (noSplitSections.includes(sectionId)) {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        } else {
+          // if (currentY + scaledHeight > availableHeight) {
+          //   pdf.addPage();
+          //   currentY = 0;
+          // }
+          // pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          // currentY += scaledHeight;
+
+          let remainingHeight = scaledHeight;
+          let sourceY = 0;
+
+          while (remainingHeight > 0) {
+            const chunkHeight = Math.min(availableHeight - currentY, remainingHeight);
+
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = chunkHeight * (canvas.height / scaledHeight);
+            
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            // Copy only the required part of the main canvas
+            tempCtx.drawImage(
+              canvas,
+              0, (sourceY * canvas.height) / scaledHeight, // sourceX, sourceY
+              canvas.width, (chunkHeight * canvas.height) / scaledHeight, // sourceWidth, sourceHeight
+              0, 0, // destX, destY
+              canvas.width, (chunkHeight * canvas.height) / scaledHeight // destWidth, destHeight
+            );
+            
+            // Get image data from cropped canvas
+            const chunkImgData = tempCanvas.toDataURL('image/jpeg', 1.0);
+            
+            // Now add this cropped image to the PDF
+            pdf.addImage(
+              chunkImgData,
+              'JPEG',
+              paddingLeft,
+              paddingTop + currentY,
+              availableWidth,
+              chunkHeight
+            );
+            
+
+            currentY += chunkHeight;
+            remainingHeight -= chunkHeight;
+            sourceY += chunkHeight;
+
+            if (remainingHeight > 0) {
+              pdf.addPage();
+              currentY = 0;
+            }
+          }
+
+        }
+
+        // Remove PDF mode class after rendering
+        section.classList.remove(pdfModeClass);
+        
+      }
+
+      pdf.save(fileName);
+      this.spinner.hide();
+    } catch (error) {
+      this.spinner.hide();
+      console.error('PDF generation error:', error);
+    }
+  }
+
+  onDownloadPDF() {
+    this.downloadPDF({
+      elementId: 'appraisalreport',
+      fileName: 'appraisal-report.pdf',
+      scale: 1,
+      quality: 0.9
+    });
+  }
+
+  get selectedWorkDuration(): string {
+    const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
+    return selected ? selected.duration : 'N/A';
+  }
+  
+  getApplicableText(formGroupName: string, controlName: string): string {
+    const formGroup = this.getFormGroup(formGroupName);
+    const value = formGroup?.get(controlName)?.value;
+    const match = this.ddlApplicableOrNot.find(opt => opt.value === value);
+    return match?.text || '-';
+  }
+  
 }

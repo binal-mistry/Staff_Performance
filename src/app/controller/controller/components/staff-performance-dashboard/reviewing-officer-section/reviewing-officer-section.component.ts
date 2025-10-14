@@ -8,6 +8,10 @@ import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
+import { PdfService } from '../../../../../core/services/pdf.service';
+import { NgxSpinnerService } from 'ngx-spinner';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-reviewing-officer-section',
@@ -28,6 +32,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
+    private pdfService: PdfService,
+    private spinner: NgxSpinnerService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
@@ -58,41 +64,22 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       date: new FormControl(null, [Validators.required]),
       place: new FormControl(null, [Validators.required]),
       signature: new FormControl(null, [Validators.required]),
-     // workaccomplishmentreportingofficer: new FormControl(null, [Validators.required]),
       workaccomplishmentreviewingofficer: new FormControl(null, [Validators.required]),
-     // qualityoutputreportingofficer: new FormControl(null, [Validators.required]),
       qualityoutputreviewingofficer: new FormControl(null, [Validators.required]),
-     // exceptionalworkreportingofficer: new FormControl(null, [Validators.required]),
       exceptionalworkreviewingofficer: new FormControl(null, [Validators.required]),
-     // avggradationreportingofficer: new FormControl(null, [Validators.required]),
       avggradationreviewingofficer: new FormControl(null, [Validators.required]),
-     // personalattrreportingofficer: new FormControl(null, [Validators.required]),
-    //  personalattrreviewingofficer: new FormControl(null, [Validators.required]),
-     // workattrreportingofficer: new FormControl(null, [Validators.required]),
       workattrreviewingofficer: new FormControl(null, [Validators.required]),
-     // reportingofficerresponsibility: new FormControl(null, [Validators.required]),
       reviewingofficerresponsibility: new FormControl(null, [Validators.required]),
-     // overallbearingreportingofficer: new FormControl(null, [Validators.required]),
       overallbearingreviewingofficer: new FormControl(null, [Validators.required]),
-     // emontionalstabilityreportingofficer: new FormControl(null, [Validators.required]),
       emontionalstabilityreviewingofficer: new FormControl(null, [Validators.required]),
-     // communicationskillreportingofficer: new FormControl(null, [Validators.required]),
       communicationskillreviewingofficer: new FormControl(null, [Validators.required]),
-     // workcapacityreportingofficer: new FormControl(null, [Validators.required]),
       workcapacityreviewingofficer: new FormControl(null, [Validators.required]),
-     // avgpersonalgradationreportingofficer: new FormControl(null, [Validators.required]),
       avgpersonalgradationreviewingofficer: new FormControl(null, [Validators.required]),
-      //knowledgeofreportingofficer: new FormControl(null, [Validators.required]),
       knowledgeofreviewingofficer: new FormControl(null, [Validators.required]),
-     // stratergicplanningreportingofficer: new FormControl(null, [Validators.required]),
       stratergicplanningreviewingofficer: new FormControl(null, [Validators.required]),
-     // decisionabilityreportingofficer: new FormControl(null, [Validators.required]),
       decisionabilityreviewingofficer: new FormControl(null, [Validators.required]),
-     // initiativereportingofficer: new FormControl(null, [Validators.required]),
       initiativereviewingofficer: new FormControl(null, [Validators.required]),
-     // coordinationabilityreportingofficer: new FormControl(null, [Validators.required]),
       coordinationabilityreviewingofficer: new FormControl(null, [Validators.required]),
-      //efficiencyavggradationreportingofficer: new FormControl(null, [Validators.required]),
       efficiencyavggradationreviewingofficer: new FormControl(null, [Validators.required])
     });
   }
@@ -100,7 +87,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   getReviewingOfficerDetail(){
     let obj={
      // userid: this.userid,
-      employeeid: this.SelectedOfficerData != undefined && this.SelectedOfficerData.id > 0 ? this.SelectedOfficerData.id : this.userid,
+      employeeid: this.EmployeeId,
       workdurationid: this.WorkDurationId 
     }
      this.staffPerformanceDashboardService.getReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
@@ -144,11 +131,17 @@ export class ReviewingOfficerSectionComponent implements OnInit {
        this.toastr.error("Please Select Duration", "Error");
        return;
     }
+
+    if (this.reviewingOfficerForm.invalid) {
+      this.reviewingOfficerForm.markAllAsTouched();
+      this.toastr.error("Enter Valid details.","Error");
+        return;
+    }
     
     let obj={
       ReviewingOfficerData: this.reviewingOfficerForm.value,
       userid: this.userid,
-      employeeid: this.SelectedOfficerData?.id,
+      employeeid: this.EmployeeId,
       workdurationid: this.WorkDurationId
      }
      this.staffPerformanceDashboardService.saveReviewingOfficerDetail(obj).pipe(first()).subscribe((result: any) => {
@@ -160,7 +153,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
           this.getReviewingOfficerDetail();
           this.setupCalculations();
           
-          this.toastr.success("Reviewing Officer Detail Save Successfully","Success");
+          this.toastr.success("Reviewing Officer Details Save Successfully","Success");
         }
       }
     });
@@ -179,7 +172,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
       const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
       if (result.Data[0].flag === 1) {
-        this.toastr.success("Submitted successfully");
+        this.GetWorkDurationDetail();
+        this.toastr.success("Details Submitted successfully");
       }
   }
   async RevertReviewingDetail(){
@@ -196,7 +190,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
-      this.toastr.success("Reverted successfully");
+      this.GetWorkDurationDetail();
+      this.toastr.success("Details Reverted successfully");
     }
   }
   setupCalculations() {
@@ -223,7 +218,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const workaccomplishval = parseFloat(this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').value) || 0; 
     const qualityoutputval = parseFloat(this.reviewingOfficerForm.get('qualityoutputreviewingofficer').value) || 0; 
     const exceptionalworkval = parseFloat(this.reviewingOfficerForm.get('exceptionalworkreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue((workaccomplishval + qualityoutputval + exceptionalworkval).toString(), { emitEvent: false });
+    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue((workaccomplishval + qualityoutputval + exceptionalworkval).toFixed(2).toString(), { emitEvent: false });
 
     const workattributeval = parseInt(this.reviewingOfficerForm.get('workattrreviewingofficer').value) || 0; 
     const responsibilityval = parseInt(this.reviewingOfficerForm.get('reviewingofficerresponsibility').value) || 0; 
@@ -231,14 +226,14 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const emotinalstabilityval = parseInt(this.reviewingOfficerForm.get('emontionalstabilityreviewingofficer').value) || 0; 
     const communicationskillval = parseInt(this.reviewingOfficerForm.get('communicationskillreviewingofficer').value) || 0; 
     const workcapacityval = parseInt(this.reviewingOfficerForm.get('workcapacityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(((workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval)/6).toString(), { emitEvent: false });
+    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(((workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval)/6).toFixed(2).toString(), { emitEvent: false });
 
     const knowledgeval = parseInt(this.reviewingOfficerForm.get('knowledgeofreviewingofficer').value) || 0; 
     const stratergicval = parseInt(this.reviewingOfficerForm.get('stratergicplanningreviewingofficer').value) || 0; 
     const decisionabilityval = parseInt(this.reviewingOfficerForm.get('decisionabilityreviewingofficer').value) || 0; 
     const initiativeval = parseInt(this.reviewingOfficerForm.get('initiativereviewingofficer').value) || 0; 
     const coordinationabilityval = parseInt(this.reviewingOfficerForm.get('coordinationabilityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(((knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval)/5).toString(), { emitEvent: false });
+    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(((knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval)/5).toFixed(2).toString(), { emitEvent: false });
   
     const overallgradationval = (parseInt(this.reviewingOfficerForm.get('avggradationreviewingofficer').value) * 4 + 
                              parseInt(this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').value) * 3 + 
@@ -254,15 +249,38 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   }
 
   numberOnly(event: any): boolean {
-    const charCode = (event.which) ? event.which : event.keyCode;
-    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
-      return false;
+    const charCode = event.which ? event.which : event.keyCode;
+    const inputValue: string = event.target.value;
+
+    // Allow: Backspace (8), Delete (46), Arrow keys (37-40), Tab (9), Enter (13)
+    if ([8, 9, 13, 37, 39, 46].includes(charCode)) {
+        return true;
     }
-    return true;
+
+    // Allow: Digits (0-9) and one decimal point (.)
+    if ((charCode >= 48 && charCode <= 57) || charCode === 46) {
+
+        // Ensure only one decimal point (.)
+        if (charCode === 46 && inputValue.includes('.')) {
+            return false;
+        }
+
+        // Ensure only up to 2 decimal places
+        if (inputValue.includes('.')) {
+            const decimalPart = inputValue.split('.')[1];
+            if (decimalPart && decimalPart.length >= 2) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    return false;
   }
 
   onWorkDurationChange(id:any){
     this.WorkDurationId = id;
+    this.reviewingOfficerForm.reset();
     this.setupCalculations();
     this.getReviewingOfficerDetail();
   }
@@ -272,12 +290,132 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   GetWorkDurationDetail(){
     let obj={
-      employeeid:  this.EmployeeId
+      employeeid:  this.EmployeeId,
+      formid: this.activeFormId,
+      roleid: this.roleid
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         this.workDurationLst = JSON.parse(result.Data);
       }
     });
+  }
+
+  handleRadioChange(event){
+    if(event.target.value == "false"){
+       this.reviewingOfficerForm.controls['opiniondetailsandreason'].setValidators([Validators.required]);
+       this.reviewingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+    }
+    else{
+      this.reviewingOfficerForm.controls['opiniondetailsandreason'].clearValidators();
+      this.reviewingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+    }
+  }
+
+  async downloadPDF(options: {
+    elementId: string;
+    fileName?: string;
+    scale?: number;
+    quality?: number;
+    pdfModeClass?: string;
+  }) {
+    this.spinner.show();
+    const {
+      fileName = 'document.pdf',
+      scale = 1,
+      quality = 1,
+      pdfModeClass = 'pdf-mode'
+    } = options;
+
+    // List all section IDs in order
+    const sectionIds = [
+      'headerSection',
+      'section1',
+      'tableA', // special handling
+      'tableB', // special handling
+      'tableC', // special handling
+      'restSections'
+    ];
+
+    // Sections that should not be split
+    const noSplitSections = [
+      'tableA', 
+      'tableB', 
+      'tableC'
+    ];
+    
+
+    try {
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      let currentY = 0;
+
+      for (const sectionId of sectionIds) {
+        const section = document.getElementById(sectionId);
+        if (!section) continue;
+
+        // Add PDF mode class for styling
+        section.classList.add(pdfModeClass);
+
+        // Render section to canvas
+        const canvas = await html2canvas(section, { scale, scrollY: 0 });
+        const imgData = canvas.toDataURL('image/jpeg', quality);
+        const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        const paddingTop = 6;
+        const paddingLeft = 3;
+        const paddingRight = 3;
+
+        const availableWidth = pdfWidth - paddingLeft - paddingRight;
+
+        // Calculate proportional height for the scaled width
+        const scaledHeight = (canvas.height * availableWidth) / canvas.width;
+
+        // For page break logic, use availableHeight
+        const availableHeight = pdfHeight - paddingTop; // bottom padding can be added if needed
+
+        // For no-split sections:
+        if (noSplitSections.includes(sectionId)) {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        } else {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        }
+
+        // Remove PDF mode class after rendering
+        section.classList.remove(pdfModeClass);
+
+      }
+
+      pdf.save(fileName);
+      this.spinner.hide();
+    } catch (error) {
+      this.spinner.hide();
+      console.error('PDF generation error:', error);
+    }
+  }
+
+  onDownloadPDF() {
+    this.downloadPDF({
+      elementId: 'reviewingofficersection',
+      fileName: 'reviewing-officer-section.pdf',
+      scale: 1,
+      quality: 0.9
+    });
+  }
+
+  getSelectedWorkDurationText(): string {
+    const selected = this.workDurationLst?.find(x => x.id === this.WorkDurationId);
+    return selected ? selected.duration : 'N/A';
   }
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild, Input } from '@angular/core';
+import { Component, OnInit,ViewChild, Input, ViewEncapsulation, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LeaveDetail, TrainingDetail,ReportingOfficerDetail, ReviewingOfficerDetail } from '../staff-performance-dashboard';
 import { GridComponent, CellClickEvent, CreateFormGroupArgs, NumericFilterCellComponent } from '@progress/kendo-angular-grid';
@@ -9,7 +9,11 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status } from 'src/app/core/enums/enums';
+import { Status, Roles } from 'src/app/core/enums/enums';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+import { PdfService } from '../../../../../core/services/pdf.service';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-establishment-section',
@@ -51,16 +55,20 @@ export class EstablishmentSectionComponent implements OnInit {
   isEditReportingOfficer: boolean = false;
   isUpdateReportingOfficer: boolean = false;
   myStateData: any;
+  Roles:any;
+  isPDFMode = false;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
+    private spinner: NgxSpinnerService,
+    private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
       this.roleid = this.loginService.currentUserSubject.value.role_id;
+      this.Roles = Roles;
     }
-
   ngOnInit() {
    // this.OfficerData = history.state.data;
     const storedData = localStorage.getItem('myData');
@@ -296,12 +304,19 @@ export class EstablishmentSectionComponent implements OnInit {
     }    
     }
   }
-  OnDeleteLeaveData(data){
-    var actualdata = this.LeaveData.find((x: any) => x.id === data.id);
-    if (actualdata) {
-      this.LeaveData = this.LeaveData.filter(x => x.id !== actualdata.id);
-      this.toastr.success("Leave Detail Deleted successfully", 'Success');
+  OnDeleteLeaveData(data, grid3){
+    if(this.isNewLeaveDetail == false){
+      var actualdata = this.LeaveData.find((x: any) => x.id === data.id);
+      if (actualdata) {
+        this.LeaveData = this.LeaveData.filter(x => x.id !== actualdata.id);
+        this.toastr.success("Leave Detail Deleted successfully", 'Success');
+      }
     }
+    else{
+      this.isNewLeaveDetail = false;
+      grid3.closeRow(undefined);
+    }
+   
   }
 
   TrainingData: any = [];
@@ -358,12 +373,19 @@ export class EstablishmentSectionComponent implements OnInit {
         trainingsubject: data.trainingsubject    
     })
   }
-  OnDeleteTrainingData(data){
-    var actualdata = this.TrainingData.find((x: any) => x.id === data.id);
-    if (actualdata) {
-      this.TrainingData = this.TrainingData.filter(x => x.id !== actualdata.id);
-      this.toastr.success("Training Detail Deleted successfully", 'Success');
+  OnDeleteTrainingData(data,grid4: GridComponent){
+    if(this.isNewTrainingDetail == false){
+      var actualdata = this.TrainingData.find((x: any) => x.id === data.id);
+      if (actualdata) {
+        this.TrainingData = this.TrainingData.filter(x => x.id !== actualdata.id);
+        this.toastr.success("Training Detail Deleted successfully", 'Success');
+      }
     }
+    else{
+      this.isNewTrainingDetail = false;
+      grid4.closeRow(undefined);
+    }
+    
   }
 
   getEstablishmentDetail(){
@@ -454,13 +476,20 @@ export class EstablishmentSectionComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
-      this.toastr.success("Forwarded successfully");
+      this.GetWorkDurationDetail();
+      this.toastr.success("Details Forwarded successfully");
     }
   }
 
   SaveDraftDetail(){
-    
-    if (this.WorkDurationId == null) {
+    if (this.WorkDurationId == null 
+      && ((this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
+      && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
+      || (this.establishmentSectionForm.get('aprraisalfromdate')?.value != null
+      && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
+      || (this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
+      && this.establishmentSectionForm.get('aprraisaltodate')?.value != null))
+      ) {
       this.toastr.error("Please Select Work Duration")
       return;
     }
@@ -502,7 +531,6 @@ export class EstablishmentSectionComponent implements OnInit {
     //this.cropDetailsMapFlage = false;
   }
   onLeaveTabSelect(tab){
-    debugger
    if(tab.index == 0)
    { 
      this.establishmentLeaveForm.controls['otherreasonfromdate'].clearValidators();
@@ -665,8 +693,10 @@ export class EstablishmentSectionComponent implements OnInit {
 
   GetWorkDurationDetail(){
     let obj={
-      employeeid: this.OfficerData != undefined && this.OfficerData.id > 0 ? this.OfficerData.id : this.userid
-      // employeeid: this.EmployeeId
+      // employeeid: this.OfficerData != undefined && this.OfficerData.id > 0 ? this.OfficerData.id : this.userid
+      employeeid: this.EmployeeId,
+      formid: this.activeFormId,
+      roleid: this.roleid
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
@@ -676,7 +706,6 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   onWorkDurationChange(id:any){
-    debugger
     this.WorkDurationId = id;
     this.getEstablishmentDetail();
   }
@@ -698,6 +727,14 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   checkDateValidation(date, id){
+    if(id == null){
+      if (date && this.establishmentSectionForm.get('aprraisalfromdate').value > date) {
+        document.getElementById('aprraisaltodate').style.border = 'solid 1px red';
+        this.toastr.error("To date should be grater than from date","Error");
+     }
+     else
+       document.getElementById('aprraisaltodate').style.border = 'gray';
+    }
     if(id == 7){
       if (date && this.establishmentSectionForm.get('reportingofficerfromate').value > date) {
         document.getElementById('reportingofficerto').style.border = 'solid 1px red';
@@ -712,9 +749,8 @@ export class EstablishmentSectionComponent implements OnInit {
       }
       else
         document.getElementById('reviewingofficerto').style.border = 'gray';
-  
- 
     }
+
     //table no 8
     if(id == 8){
       if (date && this.establishmentLeaveForm.get('otherreasonfromdate').value > date) {
@@ -742,4 +778,142 @@ export class EstablishmentSectionComponent implements OnInit {
         document.getElementById('trainingtodate').style.border = 'gray';
     }
   }
+
+  async downloadPDF(options: {
+    elementId: string;
+    fileName?: string;
+    scale?: number;
+    quality?: number;
+    pdfModeClass?: string;
+  }) {
+    this.spinner.show();
+    const {
+      fileName = 'document.pdf',
+      scale = 1,
+      quality = 1,
+      pdfModeClass = 'pdf-mode'
+    } = options;
+
+    // List all section IDs in order
+    const sectionIds = [
+      'establishmentHeader',
+      'establishmentDuration',
+      'Section1to6',
+      'establishmentSection7', // special handling
+      'establishmentSection8', // special handling
+      'establishmentSection9', // special handling
+      'establishmentSection10'
+    ];
+
+    // Sections that should not be split
+    const noSplitSections = [
+      'establishmentSection7',
+      'establishmentSection8',
+      'establishmentSection9'
+    ];
+    
+
+    try {
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      let currentY = 0;
+
+      for (const sectionId of sectionIds) {
+        const section = document.getElementById(sectionId);
+        if (!section) continue;
+
+        // Add PDF mode class for styling
+        section.classList.add(pdfModeClass);
+
+        if (sectionId === 'establishmentSection8' || sectionId === 'establishmentSection9') {
+          const grid = section.querySelector('.k-grid');
+          if (grid) (grid as HTMLElement).style.fontSize = '21px';
+          // Optionally, set font size for all cells
+          section.querySelectorAll('.k-grid td, .k-grid th, .k-grid .k-cell *').forEach(el => {
+            (el as HTMLElement).style.fontSize = '21px';
+          });
+
+          const gridFooterRow = section.querySelector('.k-grid-footer');
+          if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'none';
+        }
+      
+        // Render section to canvas
+        const canvas = await html2canvas(section, { scale, scrollY: 0 });
+        const imgData = canvas.toDataURL('image/jpeg', quality);
+        const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        const paddingTop = 6;
+        const paddingLeft = 3;
+        const paddingRight = 3;
+
+        const availableWidth = pdfWidth - paddingLeft - paddingRight;
+
+        // Calculate proportional height for the scaled width
+        const scaledHeight = (canvas.height * availableWidth) / canvas.width;
+
+        // For page break logic, use availableHeight
+        const availableHeight = pdfHeight - paddingTop; // bottom padding can be added if needed
+
+        // For no-split sections:
+        if (noSplitSections.includes(sectionId)) {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        } else {
+          if (currentY + scaledHeight > availableHeight) {
+            pdf.addPage();
+            currentY = 0;
+          }
+          pdf.addImage(imgData, 'JPEG', paddingLeft, paddingTop + currentY, availableWidth, scaledHeight);
+          currentY += scaledHeight;
+        }
+
+        // Remove PDF mode class after rendering
+        section.classList.remove(pdfModeClass);
+        if (sectionId === 'establishmentSection8' || sectionId === 'establishmentSection9') {
+          const grid = section.querySelector('.k-grid');
+          if (grid) (grid as HTMLElement).style.fontSize = '13px';
+          // Optionally, set font size for all cells
+          section.querySelectorAll('.k-grid td, .k-grid th, .k-grid .k-cell *').forEach(el => {
+            (el as HTMLElement).style.fontSize = '13px';
+          });
+
+          const gridFooterRow = section.querySelector('.k-grid-footer');
+          if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'block';
+        }
+      }
+
+      pdf.save(fileName);
+      this.spinner.hide();
+    } catch (error) {
+      this.spinner.hide();
+      console.error('PDF generation error:', error);
+    }
+  }
+  
+  
+  onDownloadPDF() {
+    this.downloadPDF({
+      elementId: 'establishmentSectionForm',
+      fileName: 'establishment-section.pdf',
+      scale: 2,
+      quality: 0.9
+    });
+  }
+
+  get selectedWorkDuration(): string {
+    const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
+    return selected ? selected.duration : 'N/A';
+  }
+  
+  get selectedDepartment(): string {
+    const id = this.establishmentSectionForm.get('agriculturedepartment')?.value;
+    const dept = this.AgricultureDeptList.find(x => x.id === id);
+    return dept ? dept.department : 'N/A';
+  }
+  
 }

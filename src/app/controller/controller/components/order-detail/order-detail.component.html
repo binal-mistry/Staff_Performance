@@ -4,12 +4,12 @@
 <div class="content">
     <div class="content-box bg-transparent">
         <div class="detail-box">
-            <div class="detail main mt-0">
-                <div class="detail-box">
-                    <kendo-grid [data]="gridData" class="h-100 theads" [pageSize]="pageState.take" [skip]="pageState.skip"
+            <div class="">
+                <div class="detail-box orderdetailtable">
+                    <kendo-grid [data]="gridData" class="theads p-2" [pageSize]="pageState.take" [skip]="pageState.skip"
                         [pageable]="true" [pageable]="{ pageSizes: pageSizes }" [sortable]="true"
                         (dataStateChange)="dataStateChange($event)">
-                        <kendo-grid-column title="Sr No." [width]="50">
+                        <kendo-grid-column  title="Sr No." [width]="50">
                             <ng-template kendoGridCellTemplate let-rowIndex="rowIndex">
                                 {{rowIndex+1}}
                             </ng-template>
@@ -22,7 +22,40 @@
                         </kendo-grid-column>
                         <kendo-grid-column field="mobile" title="Mobile No" [width]="100">
                         </kendo-grid-column>
-                        <kendo-grid-column field="" title="Status" [width]="100">
+                        <!-- <kendo-grid-column field="" title="Status" [width]="100">
+                        </kendo-grid-column> -->
+                        <!-- <kendo-grid-column field="status" title="Status" [width]="150">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <span *ngIf="dataItem.statusDetails.length = 0">
+                                    pending
+                                </span>
+                                <kendo-dropdownlist 
+                                    *ngIf="dataItem.statusDetails.length > 0"
+                                    [data]="dataItem.statusDetails" 
+                                    [textField]="'duration'" 
+                                    [valueField]="'id'">
+                                </kendo-dropdownlist>
+                            </ng-template>
+                        </kendo-grid-column> -->
+                        <kendo-grid-column field="status" title="Status" [width]="150">
+                            <ng-template kendoGridCellTemplate let-dataItem>
+                                <!-- Show "Pending" if statusDetails is empty -->
+                                <div class="status-container">
+                                    <span *ngIf="dataItem.statusDetails?.length === 0" class="status-pill pending-pill">
+                                        <span class="status-dot"></span> Pending
+                                    </span>
+                                    
+                                    <!-- Show dropdown if statusDetails has values -->
+                                    <kendo-dropdownlist 
+                                        *ngIf="dataItem.statusDetails?.length > 0"
+                                        [data]="dataItem.statusDetails" 
+                                        [value]="dataItem.statusDetails[0]"
+                                        [textField]="'duration'" 
+                                        class="custom-dropdown w-75"
+                                        [valueField]="'id'">
+                                    </kendo-dropdownlist>
+                                </div>
+                            </ng-template>
                         </kendo-grid-column>
                         <kendo-grid-column class="cursor-pointer text-center" title="View Detail" [width]="50">
                             <ng-template kendoGridCellTemplate let-dataItem>

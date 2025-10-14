@@ -5,6 +5,7 @@ import { LoginService } from 'src/app/core/services/login.service';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { firstValueFrom } from 'rxjs';
 import { StaffPerformanceDashboardService } from './staff-performace-dashboard.service';
+import { Roles } from 'src/app/core/enums/enums';
 
 @Component({
   selector: 'app-staff-performance-dashboard',
@@ -36,7 +37,7 @@ export class StaffPerformanceDashboardComponent implements OnInit {
   ngOnInit() {
     this.SelectedOfficerData = history.state.data;
 
-    if(this.RoleId == 4){
+    if(this.RoleId == Roles.TAO){
       this.activeChartTab = 1
     }
     this.getFormList()

@@ -64,6 +64,13 @@ textarea{
     background-color: rgb(25 135 84 / 12%) !important;
     border: 1px solid rgb(0 174 92) !important;
 }
+
+textarea.ng-invalid.ng-touched, 
+textarea.is-invalid {
+  background-color: rgba(255, 0, 0, 0.1) !important; /* Light Red BG */
+  border: 2px solid red !important; /* Red Border */
+}
+
 .lightsuccess  {
     background-color: rgba(25, 135, 84, 0.12) !important;
     border: 1px solid rgb(0, 174, 92) !important;
@@ -75,4 +82,38 @@ textarea{
 
 .centered-input {
     text-align: center;
+}
+
+.pdf-mode kendo-label,
+.pdf-mode kendo-label *,
+.pdf-mode textarea {
+  font-size: 25px !important;
+  line-height: 1.5;
+  padding: 8px;
+}
+.pdf-mode .form-group {
+    font-size: 19px !important;
+}
+  
+.pdf-mode ,
+.pdf-mode {
+  font-size: 29px!important;
+}
+.pdf-only {
+    display: none;
+  }
+.pdf-mode .pdf-only {
+    display: block;
+  }
+  
+.pdf-mode .hide-in-pdf{ 
+    display: none;
+  }
+
+.pdf-mode {
+    font-size: 21px!important;
+}
+
+.pdf-mode .header-text {
+    font-size: 30px!important;
 }

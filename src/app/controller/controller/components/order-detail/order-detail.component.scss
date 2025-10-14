@@ -1,0 +1,42 @@
+.k-grid {
+   
+    background-color: #eaeaea!important;
+    border: 0px;
+}
+.k-grid .k-alt {
+    background-color: rgb(210, 210, 210) !important;
+    border: 1px solid #000000 !important;
+    border-radius: 20px!important;
+}
+
+/* Centering container for the grid cell */
+.status-container {
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    height: 100%;
+}
+
+/* Common pill style */
+.status-pill {
+    font-weight: bold;
+    color: #333; /* Dark text */
+    background-color: #f5f0eb; /* Light beige background */
+    padding: 4px 10px;
+    border-radius: 6px; /* Makes it pill-shaped */
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Space between dot and text */
+    min-width: 90px;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Small dot indicator */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ff7b00; /* Orange color */
+    border-radius: 50%;
+    display: inline-block;
+}

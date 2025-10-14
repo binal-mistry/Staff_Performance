@@ -3,6 +3,7 @@ import { ActivatedRouteSnapshot, CanActivate, RouterStateSnapshot, UrlTree, Rout
 import { Observable } from 'rxjs';
 import { LoginService } from '../services/login.service';
 import { EncryptionService } from '../services/encryption.service';
+import { Roles } from '../enums/enums';
 
 @Injectable({
   providedIn: 'root'
@@ -31,7 +32,7 @@ export class AuthGuard implements CanActivate {
     //   this.router.navigate(['/login']);
     //   return false;
     // }
-    if (userRoleId == 1 || userRoleId == 2 ) {
+    if (userRoleId == Roles.Assistant || userRoleId == Roles.Superwiser ) {
       const encryptedId = this.encryptionService.encrypt(userId.toString());
 
       this.router.navigate([`/controller/staff-performance-dashboard/${encryptedId}`]);
