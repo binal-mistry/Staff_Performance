@@ -81,7 +81,9 @@
           3. जन्म दिनांक (Date of Birth) <sup class="text-danger">*</sup>
         </kendo-label>
         <kendo-datepicker id="birthdate" format="dd/MM/yyyy" formControlName="birthdate" class="form-control hide-in-pdf"></kendo-datepicker>
-        <div class="pdf-only p-2 bg-light w-100 rounded">{{ establishmentSectionForm.get('birthdate')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+        <div class="pdf-only p-2 bg-light w-100 rounded">
+          {{ establishmentSectionForm.get('birthdate')?.value ? (establishmentSectionForm.get('birthdate')?.value | date:'dd/MM/yyyy') : 'N/A' }}
+        </div>
       </div>
       
       <div class="form-group mt-2 d-flex justify-content-between" id="establishmentSection4">
@@ -98,7 +100,9 @@
         </kendo-label>
           <!-- <input name="appointmentdate" kendoTextBox formControlName="appointmentdate" [readOnly]="true"/> -->
         <kendo-datepicker id="appointmentdate" format="dd/MM/yyyy" formControlName="appointmentdate" class="form-control hide-in-pdf"></kendo-datepicker>
-        <div class="pdf-only p-2 bg-light w-100 rounded">{{ establishmentSectionForm.get('appointmentdate')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+        <div class="pdf-only p-2 bg-light w-100 rounded">
+          {{ establishmentSectionForm.get('appointmentdate')?.value ? (establishmentSectionForm.get('appointmentdate')?.value | date:'dd/MM/yyyy') : 'N/A' }}
+        </div>
       </div>
       
       <div class="form-group mt-2 d-flex justify-content-between" id="establishmentSection6">
@@ -161,11 +165,11 @@
             </td>
             <td>
               <kendo-datepicker format="dd/MM/yyyy" formControlName="reportingofficerfromate" class="form-control hide-in-pdf"></kendo-datepicker>
-              <div class="pdf-only">{{ establishmentSectionForm.get('reportingofficerfromate')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+              <div class="pdf-only">{{ (establishmentSectionForm.get('reportingofficerfromate')?.value | date:'dd/MM/yyyy') ?? 'N/A' }}</div>
             </td>
             <td>
               <kendo-datepicker format="dd/MM/yyyy" id="reportingofficerto" formControlName="reportingofficerto" class="form-control hide-in-pdf"  (valueChange)="checkDateValidation($event, 7)"></kendo-datepicker>
-              <div class="pdf-only">{{ establishmentSectionForm.get('reportingofficerto')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+              <div class="pdf-only">{{ establishmentSectionForm.get('reportingofficerto')?.value ? (establishmentSectionForm.get('reportingofficerto')?.value | date:'dd/MM/yyyy') : 'N/A' }}</div>
             </td>
           </tr>
           <tr>
@@ -180,11 +184,13 @@
             </td>
             <td>
               <kendo-datepicker format="dd/MM/yyyy" formControlName="reviewingofficerfromate" class="form-control hide-in-pdf"></kendo-datepicker>
-              <div class="pdf-only">{{ establishmentSectionForm.get('reviewingofficerfromate')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+              <div class="pdf-only">
+                {{ establishmentSectionForm.get('reviewingofficerfromate')?.value ? (establishmentSectionForm.get('reviewingofficerfromate')?.value | date:'dd/MM/yyyy') : 'N/A' }}
+              </div>
             </td>
             <td>
               <kendo-datepicker format="dd/MM/yyyy" id="reviewingofficerto" formControlName="reviewingofficerto" class="form-control hide-in-pdf" (valueChange)="checkDateValidation($event, 7)"></kendo-datepicker>
-              <div class="pdf-only">{{ establishmentSectionForm.get('reviewingofficerto')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+              <div class="pdf-only">{{ establishmentSectionForm.get('reviewingofficerto')?.value ? (establishmentSectionForm.get('reviewingofficerto')?.value | date:'dd/MM/yyyy') : 'N/A' }}</div>
             </td>
           </tr>
         </tbody>
@@ -388,7 +394,9 @@
         </kendo-label>&nbsp;
         <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf"   formControlName="date">
         </kendo-datepicker>
-        <div class="pdf-only p-2 bg-light w-100 rounded">{{ establishmentSectionForm.get('date')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+        <div class="pdf-only p-2 bg-light w-100 rounded">
+          {{ establishmentSectionForm.get('date')?.value ? (establishmentSectionForm.get('date')?.value | date:'dd/MM/yyyy') : 'N/A' }}
+        </div>
   
       </div>
   
