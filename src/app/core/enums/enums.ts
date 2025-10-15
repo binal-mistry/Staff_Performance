@@ -12,6 +12,11 @@ export enum Roles {
     Establishment = 23,
 }
 
+export enum OfficeLevel {
+    EstablishmentTaluka = 6,
+    EstablishmentDivision = 2
+}
+
 export enum Forms {
     EstablishmentForm = 1,
     TargetAchievedForm = 2,

@@ -9,7 +9,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status, Roles } from 'src/app/core/enums/enums';
+import { Status, Roles, OfficeLevel } from 'src/app/core/enums/enums';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { PdfService } from '../../../../../core/services/pdf.service';
@@ -34,6 +34,7 @@ export class EstablishmentSectionComponent implements OnInit {
   public reportingOfficerForm: FormGroup = new FormGroup({});
   public reviewingOfficerForm: FormGroup = new FormGroup({});
 
+  AgriAssistanceSupervisorDetail: any = [];
   ReportingOfficerData: any = [];
   ReviewingOfficerData: any = [];
   LeaveDataLst: any =[];
@@ -46,6 +47,7 @@ export class EstablishmentSectionComponent implements OnInit {
   defaultItem: any = "Select";
   userid: any;
   roleid: any;
+  officeId: any;
   EmployeeId: any = null;
   WorkDurationId: any = null;
 
@@ -57,6 +59,7 @@ export class EstablishmentSectionComponent implements OnInit {
   isUpdateReportingOfficer: boolean = false;
   myStateData: any;
   Roles:any;
+  OfficeLevel:any;
   isPDFMode = false;
 
   constructor(private toastr: ToastrService,
@@ -69,7 +72,9 @@ export class EstablishmentSectionComponent implements OnInit {
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
       this.roleid = this.loginService.currentUserSubject.value.role_id;
+      this.officeId = this.loginService.currentUserSubject.value.office_id;
       this.Roles = Roles;
+      this.OfficeLevel = OfficeLevel;
     }
   ngOnInit() {
     // this.OfficerData = history.state.data;
@@ -94,9 +99,14 @@ export class EstablishmentSectionComponent implements OnInit {
       }
     });
 
+    this.intializecomponent();
     // if (this.roleid == 1 || this.roleid == 2) {
     //   this.EmployeeId = this.loginService.currentUserValue()?.id;
     // }
+  }
+
+  async intializecomponent(){
+    await this.GetAgriAssistanceSupervisorDetail();
 
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
@@ -104,13 +114,14 @@ export class EstablishmentSectionComponent implements OnInit {
     //this.buildReportingOfficerForm();
     //this.buildReViewingOfficerForm();
     this.GetWorkDurationDetail();
-    this.getReportingOfficerDetail();
-    this.getReviewingOfficerDetail();
+    await this.getReportingOfficerDetail();
+    await this.getReviewingOfficerDetail();
     this.getLeaveType();
     this.getInstituteList();
     this.getAgricultureDepartmentList();
     this.getEstablishmentDetail();
   }
+
   buildEstablishmentSectionForm(){
     var empName = this.OfficerData?.first_name + " " + this.OfficerData?.middle_name + " " + this.OfficerData?.last_name;
     this.establishmentSectionForm = new FormGroup({
@@ -185,22 +196,77 @@ export class EstablishmentSectionComponent implements OnInit {
     });
   }
 
+  // async getReportingOfficerDetail(){
+  //   let obj= {
+  //     role_id: this.loginService.currentUserValue().role_id || null,
+  //     office_id: this.loginService.currentUserValue().office_id || null,
+  //     location_id: this.loginService.currentUserValue().work_location[0]?.work_location_id || null
+  //   }
+
+  //   const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReportingOfficerDetail(obj));
+  //     debugger
+  //   if (result) {
+  //     this.ReportingOfficerData = JSON.parse(result.Data);
+  //     var reportingOfficerObj = this.ReportingOfficerData.find(x=> x.circle_name == this.OfficerData?.circle_name);
+  //     //this.gridData = process(this.OrderData, this.pageState);
+  //     this.reportingOfficerName = reportingOfficerObj?.first_name ? reportingOfficerObj?.first_name: 'N/A' + " " 
+  //                                 + reportingOfficerObj?.middle_name ? reportingOfficerObj?.middle_name: 'N/A' + " "
+  //                                 + reportingOfficerObj?.last_name ? reportingOfficerObj?.last_name: 'N/A';
+  //     //console.log(this.OrderData);
+  //     this.establishmentSectionForm.patchValue({
+  //       reportingofficername: this.reportingOfficerName,
+  //       reportingofficerdesignation: reportingOfficerObj?.name
+  //     })
+  //   }
+  // }
+  // async getReviewingOfficerDetail() {
+  //   const user = this.loginService.currentUserValue?.() ?? this.loginService.currentUserSubject?.value;
+  //   let obj = {
+  //     role_id: user?.role_id || null,
+  //     location_id: user?.work_location?.[0]?.work_location_id || null
+  //   };
+
+  //   const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReviewingOfficerDetail(obj));
+
+  //   if (result && result.Data) {
+  //     debugger
+  //     this.ReviewingOfficerData = JSON.parse(result.Data);
+  //     const reviewingOfficerObj = this.ReviewingOfficerData.find(x => x.taluka_name == this.OfficerData?.taluka_name);
+  //     const sdfsdfdsf = this.ReviewingOfficerData.filter(x => x.taluka_name == this.OfficerData?.taluka_name);
+  //     this.reviewingOfficerName = reviewingOfficerObj?.first_name + " " + reviewingOfficerObj?.middle_name + " " + reviewingOfficerObj?.last_name;
+  //     this.establishmentSectionForm.patchValue({
+  //       reviewingofficername: this.reviewingOfficerName,
+  //       reviewingofficerdesignation: reviewingOfficerObj?.role_name
+  //     });
+  //   }
+  // }
+
+  async GetAgriAssistanceSupervisorDetail(){
+    let obj= {
+      employeeId: this.EmployeeId
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetAgriAssistanceSupervisorDetail(obj));
+    if (result) {
+      var AgriAssistanceSupervisorDetailData = JSON.parse(result.Data);
+      this.AgriAssistanceSupervisorDetail  = AgriAssistanceSupervisorDetailData[0];
+    }
+  }
+
+
   async getReportingOfficerDetail(){
     let obj= {
-      role_id: this.loginService.currentUserValue().role_id || null,
-      location_id: this.loginService.currentUserValue().work_location[0]?.work_location_id || null
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
     }
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReportingOfficerDetail(obj));
-      
     if (result) {
       this.ReportingOfficerData = JSON.parse(result.Data);
-      var reportingOfficerObj = this.ReportingOfficerData.find(x=> x.circle_name == this.OfficerData?.circle_name);
-      //this.gridData = process(this.OrderData, this.pageState);
+      var reportingOfficerObj = this.ReportingOfficerData[0];
       this.reportingOfficerName = reportingOfficerObj?.first_name ? reportingOfficerObj?.first_name: 'N/A' + " " 
                                   + reportingOfficerObj?.middle_name ? reportingOfficerObj?.middle_name: 'N/A' + " "
                                   + reportingOfficerObj?.last_name ? reportingOfficerObj?.last_name: 'N/A';
-      //console.log(this.OrderData);
       this.establishmentSectionForm.patchValue({
         reportingofficername: this.reportingOfficerName,
         reportingofficerdesignation: reportingOfficerObj?.name
@@ -209,18 +275,15 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   async getReviewingOfficerDetail() {
-    const user = this.loginService.currentUserValue?.() ?? this.loginService.currentUserSubject?.value;
-    let obj = {
-      role_id: user?.role_id || null,
-      location_id: user?.work_location?.[0]?.work_location_id || null
-    };
-
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReviewingOfficerDetail(obj));
 
     if (result && result.Data) {
-      debugger
       this.ReviewingOfficerData = JSON.parse(result.Data);
-      const reviewingOfficerObj = this.ReviewingOfficerData.find(x => x.taluka_name == this.OfficerData?.taluka_name);
+      const reviewingOfficerObj = this.ReviewingOfficerData[0];
       this.reviewingOfficerName = reviewingOfficerObj?.first_name + " " + reviewingOfficerObj?.middle_name + " " + reviewingOfficerObj?.last_name;
       this.establishmentSectionForm.patchValue({
         reviewingofficername: this.reviewingOfficerName,
@@ -228,6 +291,7 @@ export class EstablishmentSectionComponent implements OnInit {
       });
     }
   }
+  
 
   getLeaveType(){
     let obj={
@@ -503,7 +567,7 @@ export class EstablishmentSectionComponent implements OnInit {
           });
         }
       }else{
-        this.ResetForms();
+        // this.ResetForms();
       }
     });
   }
@@ -763,14 +827,14 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   ResetForms(){
-    this.establishmentSectionForm.reset();
+    // this.establishmentSectionForm.reset();
     this.establishmentLeaveForm.reset();
     this.establishmentTrainingForm.reset();
     this.reportingOfficerForm.reset();
     this.reviewingOfficerForm.reset();
     this.LeaveData = [];
     this.TrainingData = [];
-    this.buildEstablishmentSectionForm();
+    // this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
     this.buildReportingOfficerForm();

@@ -1,7 +1,7 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { RoleLocationModel } from '../../../../core/models/UserModels';// '../models/UserModels';
+import { OfficerParams, RoleLocationModel } from '../../../../core/models/UserModels';// '../models/UserModels';
 import { environment } from '../../../../../environments/environment';// 'src/environments/environment';
 
 @Injectable({
@@ -12,6 +12,7 @@ export class StaffPerformanceDashboardService {
 
   constructor(public http: HttpClient) { }
 
+  private AgriAssistanceSupervisorDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetAgriAssistanceSupervisorDetail';
   private reportingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReportingOfficerDetail';
   private reviewingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReviewingOfficerDetail';
   private dropdownData: string = environment.StaffPerformanceUrl + 'Establishment/GetDropDownList';
@@ -37,7 +38,18 @@ export class StaffPerformanceDashboardService {
   private getWorkDurationUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetWorkDurationList';
   private getSaveForwardFormDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveForwardFormDetail';
 
-  GetReportingOfficerDetail(data: RoleLocationModel){
+  GetAgriAssistanceSupervisorDetail(data: OfficerParams){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.AgriAssistanceSupervisorDetailUrl, body, { headers: header.headers })
+  }
+  
+  GetReportingOfficerDetail(data: OfficerParams){
     const body = JSON.stringify(data);
     const header = {
       headers: new HttpHeaders(
@@ -49,7 +61,7 @@ export class StaffPerformanceDashboardService {
     // return 0;
     return this.http.post(this.reportingOfficerDetailUrl, body, { headers: header.headers })
   }
-  GetReviewingOfficerDetail(data: RoleLocationModel){
+  GetReviewingOfficerDetail(data: OfficerParams){
     const body = JSON.stringify(data);
     const header = {
       headers: new HttpHeaders(

@@ -64,3 +64,8 @@ export class RoleLocationModel {
     office_id?: number;
     location_id: number;
 }
+
+export interface OfficerParams {
+  employeeId?: number;
+  role_id?: number;
+}
