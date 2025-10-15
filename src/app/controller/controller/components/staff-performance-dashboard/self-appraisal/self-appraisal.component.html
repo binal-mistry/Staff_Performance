@@ -136,7 +136,9 @@
         </kendo-label>
         <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="dateofsubmission">
         </kendo-datepicker>
-        <div class="pdf-only p-2 bg-light w-100 rounded">{{ selfAppraisalReportForm.get('dateofsubmission')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+        <div class="pdf-only p-2 bg-light w-100 rounded">
+          {{ selfAppraisalReportForm.get('dateofsubmission')?.value ? (selfAppraisalReportForm.get('dateofsubmission')?.value | date:'dd/MM/yyyy') : 'N/A' }}
+        </div>
         <hr/>
       </div>
      
@@ -158,7 +160,9 @@
           <!-- <div class="d-flex flex-column me-2 mt-2"> -->
             <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date">
             </kendo-datepicker>
-            <div class="pdf-only p-2 bg-light w-100 rounded">{{ selfAppraisalReportForm.get('date')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+            <div class="pdf-only p-2 bg-light w-100 rounded">
+              {{ selfAppraisalReportForm.get('date')?.value ? (selfAppraisalReportForm.get('date')?.value | date:'dd/MM/yyyy') : 'N/A' }}
+            </div>
           <!-- </div>     -->
         </div>
         <div class="pull-right w-25 centered-input">

@@ -368,7 +368,7 @@
             <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date">
             </kendo-datepicker>
             <div class="pdf-only p-2 bg-light w-100 rounded">
-              {{ reviewingOfficerForm.get('date')?.value | date:'dd/MM/yyyy' || 'N/A' }}
+              {{ reviewingOfficerForm.get('date')?.value ? (reviewingOfficerForm.get('date')?.value | date:'dd/MM/yyyy') : 'N/A' }}
             </div>
           <!-- </div>     -->
         </div>
