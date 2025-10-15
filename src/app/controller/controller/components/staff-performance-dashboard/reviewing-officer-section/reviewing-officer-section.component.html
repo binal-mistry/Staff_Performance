@@ -3,6 +3,15 @@
     <div class="text-center header-text" style="color: darkgreen;">पुनर्विलोकन (Review)</div>
     <div class="text-center mt-2 header-text" style="color: darkgreen;">पुनर्विलोकन अधिकाऱ्याचे अभिप्राय (Remarks of Reviewing Officer)</div>
     <div class="text-center mt-2 header-text">भाग-4 (Section-4)</div>
+     <!-- Message displayed when WorkDurationId is not selected -->
+     <div
+     class="w-100 mb-2 justify-content-center alert alert-warning compact-alert"
+     *ngIf="!WorkDurationId"
+     role="alert"
+     style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+     <span class="me-2" style="font-size: 1.3rem;">⚠️</span>
+     <strong>Please select a work duration.</strong>
+   </div>
     <div class=" d-flex justify-content-end pb-2">
       <div class="download-btn-container hide-in-pdf">
         <button class="btn btn-success" (click)="onDownloadPDF()">
@@ -347,30 +356,30 @@
         </div>
         
       </div>
-      
-      <div class="form-group mt-2 d-flex gap-2 w-50">
-        <kendo-label class="mt-2 product_labelinput w-50" style="margin-left: 16px;">
-          ठिकाण (Place) :-
-          <sup class="text-danger">*</sup>
+      <div class="form-group d-flex gap-2 w-50 mt-2">
+        <kendo-label class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
+          दिनांक (Date) :-
+          <sup class="text-danger w-100">*</sup>
         </kendo-label>
-          <input name="place" class="form-control hide-in-pdf" formControlName="place">
+        <!-- <div class="d-flex flex-column me-2 mt-2"> -->
+          <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date" [readonly]="true">
+          </kendo-datepicker>
           <div class="pdf-only p-2 bg-light w-100 rounded">
-            {{ reviewingOfficerForm.get('place')?.value || 'N/A' }}
+            {{ reviewingOfficerForm.get('date')?.value | date:'dd/MM/yyyy' || 'N/A' }}
           </div>
+        <!-- </div>     -->
       </div>
+     
       <div class="d-flex justify-content-between mt-2">
-        <div class="form-group d-flex gap-2 w-50">
-          <kendo-label class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
-            दिनांक (Date) :-
-            <sup class="text-danger w-100">*</sup>
+        <div class="form-group mt-2 d-flex gap-2 w-50">
+          <kendo-label class="mt-2 product_labelinput w-50" style="margin-left: 16px;">
+            ठिकाण (Place) :-
+            <sup class="text-danger">*</sup>
           </kendo-label>
-          <!-- <div class="d-flex flex-column me-2 mt-2"> -->
-            <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date">
-            </kendo-datepicker>
+            <input name="place" class="form-control hide-in-pdf" formControlName="place">
             <div class="pdf-only p-2 bg-light w-100 rounded">
-              {{ reviewingOfficerForm.get('date')?.value | date:'dd/MM/yyyy' || 'N/A' }}
+              {{ reviewingOfficerForm.get('place')?.value || 'N/A' }}
             </div>
-          <!-- </div>     -->
         </div>
         <div class="pull-right w-35 centered-input">
             <input class="centered-input form-control hide-in-pdf" name="signature"  formControlName="signature">

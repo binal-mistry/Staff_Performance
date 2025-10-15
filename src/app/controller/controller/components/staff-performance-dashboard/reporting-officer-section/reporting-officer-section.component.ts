@@ -85,7 +85,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
       isStateofHealth: new FormControl(null, [Validators.required]),
       overallgradation: new FormControl(null, [Validators.required]),
       place: new FormControl(null, [Validators.required]),
-      date: new FormControl(null, [Validators.required]),
+      date: new FormControl(new Date(), [Validators.required]),
       signature: new FormControl(null, [Validators.required])
     })
   }
@@ -209,7 +209,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
            })
          }
          else{
-           this.reportingOfficerForm.reset();
+           //this.reportingOfficerForm.reset();
          }
          this.OverallGradation();
        }

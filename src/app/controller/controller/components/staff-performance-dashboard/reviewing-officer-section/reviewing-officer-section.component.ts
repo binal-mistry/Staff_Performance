@@ -61,7 +61,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       opiniondetailsandreason: new FormControl(null, [Validators.required]),
       overallassessment: new FormControl(null, [Validators.required]),
       overallgradation: new FormControl(null, [Validators.required]),
-      date: new FormControl(null, [Validators.required]),
+      date: new FormControl(new Date(), [Validators.required]),
       place: new FormControl(null, [Validators.required]),
       signature: new FormControl(null, [Validators.required]),
       workaccomplishmentreviewingofficer: new FormControl(null, [Validators.required]),

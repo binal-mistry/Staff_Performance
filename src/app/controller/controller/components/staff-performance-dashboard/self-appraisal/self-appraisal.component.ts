@@ -30,6 +30,7 @@ export class SelfAppraisalComponent implements OnInit {
   WorkDurationId: number = null;
   workDurationLst: any;
   Roles:any;
+isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -56,6 +57,16 @@ export class SelfAppraisalComponent implements OnInit {
     this.buildSelfAppraisalForm();
     this.getSelfAppraisalReportDetail();
 
+// Add dynamic validation for 'dateofsubmission' based on 'assetsliabilitystatement'
+    this.selfAppraisalReportForm.get('assetsliabilitystatement')?.valueChanges.subscribe((value) => {
+      const dateOfSubmissionControl = this.selfAppraisalReportForm.get('dateofsubmission');
+      if (value === 'true') {
+        dateOfSubmissionControl?.setValidators([Validators.required]);
+      } else {
+        dateOfSubmissionControl?.clearValidators();
+      }
+      dateOfSubmissionControl?.updateValueAndValidity();
+    });
   }
   buildSelfAppraisalForm() {
     this.selfAppraisalReportForm = new FormGroup({
@@ -66,10 +77,10 @@ export class SelfAppraisalComponent implements OnInit {
       difficultiesfaced: new FormControl(null, [Validators.required]),
       areaofrequiredtraining: new FormControl(null, [Validators.required]),
       assetsliabilitystatement: new FormControl(null, [Validators.required]),
-      date: new FormControl(null, [Validators.required]),
+      date: new FormControl(new Date(), [Validators.required]),
       place: new FormControl(null, [Validators.required]),
       signature: new FormControl(null, [Validators.required]),
-      dateofsubmission: new FormControl(null, [Validators.required])
+      dateofsubmission: new FormControl(null)
     });
   }
 
@@ -81,6 +92,7 @@ export class SelfAppraisalComponent implements OnInit {
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {
+      this.WorkDurationId = null;
       this.workDurationLst = JSON.parse(result.Data);
       console.log(this.workDurationLst);
 
@@ -141,6 +153,8 @@ export class SelfAppraisalComponent implements OnInit {
     this.staffPerformanceDashboardService.saveSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
+          this.GetWorkDurationDetail();
+          this.selfAppraisalReportForm.reset();
           this.toastr.success("Selft Appraisal Detail Save Successfully", "Success");
         }
       }
@@ -160,7 +174,8 @@ export class SelfAppraisalComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
-      this.GetWorkDurationDetail();
+        this.selfAppraisalReportForm.reset();
+        this.GetWorkDurationDetail();
       this.toastr.success("Reverted successfully");
     }
   }
@@ -178,6 +193,7 @@ export class SelfAppraisalComponent implements OnInit {
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
+      this.selfAppraisalReportForm.reset();
       this.GetWorkDurationDetail();
       this.toastr.success("Forwarded successfully");
     }
@@ -322,7 +338,13 @@ export class SelfAppraisalComponent implements OnInit {
 
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
-    this.selfAppraisalReportForm.reset();
+const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
+    if (selectedWorkDuration) {
+      const statusId = selectedWorkDuration.statusid;
+      this.isSubmitAndForwardVisible = statusId === null; // Show button if statusid is 1 or 2
+    } else {
+      this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
+    }
     this.getSelfAppraisalReportDetail();
   }
   onDownloadPDF() {
