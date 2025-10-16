@@ -30,6 +30,9 @@ export class SelfAppraisalComponent implements OnInit {
   WorkDurationId: number = null;
   workDurationLst: any;
   Roles:any;
+  AgriAssistanceSupervisorDetail: any;
+  ReportingOfficerData: any;
+  ReportingOfficerObj: any;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -41,6 +44,8 @@ export class SelfAppraisalComponent implements OnInit {
     this.userid = this.loginService.currentUserSubject.value.id;
     this.roleid = this.loginService.currentUserSubject.value.role_id;
     this.Roles = Roles;
+    this.buildSelfAppraisalForm();
+
 
   }
 
@@ -51,12 +56,17 @@ export class SelfAppraisalComponent implements OnInit {
         this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
       }
     });
+    this.initializeComponent();
+  }
+
+  async initializeComponent() {
+    await this.GetAgriAssistanceSupervisorDetail();
+    await this.getReportingOfficerDetail();
 
     this.GetWorkDurationDetail();
-    this.buildSelfAppraisalForm();
     this.getSelfAppraisalReportDetail();
-
   }
+
   buildSelfAppraisalForm() {
     this.selfAppraisalReportForm = new FormGroup({
       id: new FormControl(null),
@@ -71,6 +81,33 @@ export class SelfAppraisalComponent implements OnInit {
       signature: new FormControl(null, [Validators.required]),
       dateofsubmission: new FormControl(null, [Validators.required])
     });
+  }
+
+
+  async GetAgriAssistanceSupervisorDetail(){
+    let obj= {
+      employeeId: this.EmployeeId
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetAgriAssistanceSupervisorDetail(obj));
+    if (result) {
+      var AgriAssistanceSupervisorDetailData = JSON.parse(result.Data);
+      this.AgriAssistanceSupervisorDetail  = AgriAssistanceSupervisorDetailData[0];
+    }
+  }
+
+
+  async getReportingOfficerDetail(){
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReportingOfficerDetail(obj));
+    if (result) {
+      this.ReportingOfficerData = JSON.parse(result.Data);
+      this.ReportingOfficerObj = this.ReportingOfficerData[0];
+    }
   }
 
   async GetWorkDurationDetail() {
@@ -166,13 +203,17 @@ export class SelfAppraisalComponent implements OnInit {
   }
 
   async forwardSelfAppraisalReportData() {
+    if(this.ReportingOfficerObj.id == null || this.ReportingOfficerObj?.id == undefined){
+      this.toastr.error("No Reporting Officer Assigned","Error");
+      return;
+    }
     const obj = {
       employeeid: this.EmployeeId,
       formid: this.activeFormId,
       workdurationid: this.WorkDurationId,
       statusid: Status.Forward,
       assignedby: this.loginService.currentUserValue()?.id,
-      assigneduserid: 13376,
+      assigneduserid: this.ReportingOfficerObj?.id || null,
       userid: this.loginService.currentUserValue()?.id
     }
 
@@ -335,7 +376,7 @@ export class SelfAppraisalComponent implements OnInit {
   }
 
   get selectedWorkDuration(): string {
-    const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
+    const selected = this.workDurationLst?.find(x => x.id === this.WorkDurationId);
     return selected ? selected.duration : 'N/A';
   }
 }
