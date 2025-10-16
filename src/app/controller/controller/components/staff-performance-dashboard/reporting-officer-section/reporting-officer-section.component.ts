@@ -27,6 +27,10 @@ export class ReportingOfficerSectionComponent implements OnInit {
   EmployeeId: any;
   WorkDurationId: any = null;
   public reportingOfficerForm: FormGroup = new FormGroup({});
+  AgriAssistanceSupervisorDetail: any = [];
+  ReportingOfficerData: any = [];
+  ReviewingOfficerData: any = [];
+  ReviewingOfficerObj: any;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -37,6 +41,8 @@ export class ReportingOfficerSectionComponent implements OnInit {
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserValue().id;
       this.roleid = this.loginService.currentUserValue().role_id;
+      this.buildReportingOfficerForm();
+
     }
 
 
@@ -47,7 +53,13 @@ export class ReportingOfficerSectionComponent implements OnInit {
         this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
       }
     });
-    this.buildReportingOfficerForm();
+    this.InitializeComponent();
+    
+  }
+
+  async InitializeComponent(){
+    await this.GetAgriAssistanceSupervisorDetail();
+    await this.getReviewingOfficerDetail();
     this.GetWorkDurationDetail();
     this.GetWorkCompletionDetails();
     this.GetReportingofficerDetails();
@@ -120,15 +132,46 @@ export class ReportingOfficerSectionComponent implements OnInit {
     return false;
   }
 
+  async GetAgriAssistanceSupervisorDetail(){
+    let obj= {
+      employeeId: this.EmployeeId
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetAgriAssistanceSupervisorDetail(obj));
+    if (result) {
+      var AgriAssistanceSupervisorDetailData = JSON.parse(result.Data);
+      this.AgriAssistanceSupervisorDetail  = AgriAssistanceSupervisorDetailData[0];
+    }
+  }
+
+  async getReviewingOfficerDetail() {
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReviewingOfficerDetail(obj));
+
+    if (result && result.Data) {
+      this.ReviewingOfficerData = JSON.parse(result.Data);
+      this.ReviewingOfficerObj = this.ReviewingOfficerData[0];
+    }
+    
+  }
+
   async forwardReportingOfficerData(){
     this.SaveDraftDetail();
+
+    if(this.ReviewingOfficerObj?.id == null || this.ReviewingOfficerObj?.id == undefined){
+      this.toastr.error("No Reviewing Officer Assigned","Error");
+      return;
+    }
     const obj = {
       employeeid:this.EmployeeId,
       formid:this.activeFormId,
       workdurationid:this.WorkDurationId,
       statusid: Status.Forward,
       assignedby: this.loginService.currentUserValue()?.id, //13376
-      assigneduserid: 11817,// this.EmployeeId,
+      assigneduserid: this.ReviewingOfficerObj?.id || null,
       userid:this.loginService.currentUserValue()?.id
     }
 

@@ -30,6 +30,9 @@ export class SelfAppraisalComponent implements OnInit {
   WorkDurationId: number = null;
   workDurationLst: any;
   Roles:any;
+  AgriAssistanceSupervisorDetail: any;
+  ReportingOfficerData: any;
+  ReportingOfficerObj: any;
 isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
 
   constructor(private toastr: ToastrService,
@@ -42,6 +45,8 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
     this.userid = this.loginService.currentUserSubject.value.id;
     this.roleid = this.loginService.currentUserSubject.value.role_id;
     this.Roles = Roles;
+    this.buildSelfAppraisalForm();
+
 
   }
 
@@ -52,10 +57,16 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
         this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
       }
     });
+    this.initializeComponent();
+  }
+
+  async initializeComponent() {
+    await this.GetAgriAssistanceSupervisorDetail();
+    await this.getReportingOfficerDetail();
 
     this.GetWorkDurationDetail();
-    this.buildSelfAppraisalForm();
     this.getSelfAppraisalReportDetail();
+  }
 
 // Add dynamic validation for 'dateofsubmission' based on 'assetsliabilitystatement'
     this.selfAppraisalReportForm.get('assetsliabilitystatement')?.valueChanges.subscribe((value) => {
@@ -82,6 +93,33 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
       signature: new FormControl(null, [Validators.required]),
       dateofsubmission: new FormControl(null)
     });
+  }
+
+
+  async GetAgriAssistanceSupervisorDetail(){
+    let obj= {
+      employeeId: this.EmployeeId
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetAgriAssistanceSupervisorDetail(obj));
+    if (result) {
+      var AgriAssistanceSupervisorDetailData = JSON.parse(result.Data);
+      this.AgriAssistanceSupervisorDetail  = AgriAssistanceSupervisorDetailData[0];
+    }
+  }
+
+
+  async getReportingOfficerDetail(){
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReportingOfficerDetail(obj));
+    if (result) {
+      this.ReportingOfficerData = JSON.parse(result.Data);
+      this.ReportingOfficerObj = this.ReportingOfficerData[0];
+    }
   }
 
   async GetWorkDurationDetail() {
@@ -181,13 +219,17 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
   }
 
   async forwardSelfAppraisalReportData() {
+    if(this.ReportingOfficerObj.id == null || this.ReportingOfficerObj?.id == undefined){
+      this.toastr.error("No Reporting Officer Assigned","Error");
+      return;
+    }
     const obj = {
       employeeid: this.EmployeeId,
       formid: this.activeFormId,
       workdurationid: this.WorkDurationId,
       statusid: Status.Forward,
       assignedby: this.loginService.currentUserValue()?.id,
-      assigneduserid: 13376,
+      assigneduserid: this.ReportingOfficerObj?.id || null,
       userid: this.loginService.currentUserValue()?.id
     }
 
