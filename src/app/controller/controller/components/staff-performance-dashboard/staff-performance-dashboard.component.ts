@@ -37,7 +37,10 @@ export class StaffPerformanceDashboardComponent implements OnInit {
   ngOnInit() {
     this.SelectedOfficerData = history.state.data;
 
-    if(this.RoleId == Roles.TAO){
+    if(this.RoleId == Roles.TAO || this.RoleId == Roles.CAO || this.RoleId == Roles.Superwiser || this.RoleId == Roles.Assistant){
+      this.activeChartTab = 2
+    }
+    if(this.RoleId == Roles.Establishment){
       this.activeChartTab = 1
     }
     this.getFormList()

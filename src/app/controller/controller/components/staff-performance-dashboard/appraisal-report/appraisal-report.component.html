@@ -655,7 +655,7 @@
               <div class="col-3"><strong>दिनांक(Date):</strong></div>
               <div class="col-6">
                 <kendo-datepicker format="dd/MM/yyyy" class="forn-control hide-in-pdf" 
-                  [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Date"></kendo-datepicker>
+                  [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Date" [readonly]="true"></kendo-datepicker>
                 <div class="pdf-only p-2 bg-light w-100 rounded">{{ Date | date:'dd/MM/yyyy' || 'N/A' }}</div>
               </div>
             </div>

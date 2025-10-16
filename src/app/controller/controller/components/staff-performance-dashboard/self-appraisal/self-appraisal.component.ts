@@ -357,7 +357,12 @@ const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
   }
 
   get selectedWorkDuration(): string {
+    if (!this.workDurationLst || !Array.isArray(this.workDurationLst)) {
+      return 'N/A';
+    }
+  
     const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
     return selected ? selected.duration : 'N/A';
   }
+
 }

@@ -61,6 +61,8 @@ export class EstablishmentSectionComponent implements OnInit {
   Roles:any;
   OfficeLevel:any;
   isPDFMode = false;
+  ReportingOfficerList: any = [];
+  ReviewingOfficerList: any = [];
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -99,27 +101,37 @@ export class EstablishmentSectionComponent implements OnInit {
       }
     });
 
-    this.intializecomponent();
-    // if (this.roleid == 1 || this.roleid == 2) {
-    //   this.EmployeeId = this.loginService.currentUserValue()?.id;
-    // }
-  }
-
-  async intializecomponent(){
-    await this.GetAgriAssistanceSupervisorDetail();
-
+   this.GetReportingOfficerList();
+   this.GetReviewingOfficerList();
+    this.GetAgriAssistanceSupervisorDetail();
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
-    //this.buildReportingOfficerForm();
-    //this.buildReViewingOfficerForm();
     this.GetWorkDurationDetail();
-    await this.getReportingOfficerDetail();
-    await this.getReviewingOfficerDetail();
     this.getLeaveType();
     this.getInstituteList();
     this.getAgricultureDepartmentList();
     this.getEstablishmentDetail();
+  }
+
+  GetReportingOfficerList(){
+    this.staffPerformanceDashboardService.GetReportingOfficerList().pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          this.ReportingOfficerList = JSON.parse(result.Data);
+        }
+      }
+    });
+  }
+
+  GetReviewingOfficerList(){
+    this.staffPerformanceDashboardService.GetReviewingOfficerList().pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          this.ReviewingOfficerList = JSON.parse(result.Data);
+        }
+      }
+    });
   }
 
   buildEstablishmentSectionForm(){
@@ -250,6 +262,8 @@ export class EstablishmentSectionComponent implements OnInit {
     if (result) {
       var AgriAssistanceSupervisorDetailData = JSON.parse(result.Data);
       this.AgriAssistanceSupervisorDetail  = AgriAssistanceSupervisorDetailData[0];
+      await this.getReportingOfficerDetail();
+      await this.getReviewingOfficerDetail();
     }
   }
 
@@ -264,9 +278,8 @@ export class EstablishmentSectionComponent implements OnInit {
     if (result) {
       this.ReportingOfficerData = JSON.parse(result.Data);
       var reportingOfficerObj = this.ReportingOfficerData[0];
-      this.reportingOfficerName = reportingOfficerObj?.first_name ? reportingOfficerObj?.first_name: 'N/A' + " " 
-                                  + reportingOfficerObj?.middle_name ? reportingOfficerObj?.middle_name: 'N/A' + " "
-                                  + reportingOfficerObj?.last_name ? reportingOfficerObj?.last_name: 'N/A';
+      this.reportingOfficerName = reportingOfficerObj?.first_name  + " " + reportingOfficerObj?.middle_name  + " " + reportingOfficerObj?.last_name ;
+      
       this.establishmentSectionForm.patchValue({
         reportingofficername: this.reportingOfficerName,
         reportingofficerdesignation: reportingOfficerObj?.name
@@ -548,8 +561,8 @@ export class EstablishmentSectionComponent implements OnInit {
                 this.LeaveData = JSON.parse(result.Data);
 
               this.establishmentLeaveForm.patchValue({
-                otherreasonfromdate: new Date(this.LeaveData[0].otherreasonfromdate),
-                otherreasontodate: new Date(this.LeaveData[0].otherreasontodate),
+                otherreasonfromdate: this.LeaveData[0].otherreasonfromdate != null ? new Date(this.LeaveData[0].otherreasonfromdate) : null,
+                otherreasontodate: this.LeaveData[0].otherreasontodate != null ? new Date(this.LeaveData[0].otherreasontodate) : null,
                 otherreasonleavetype: this.LeaveData[0].otherreasonleavetype,
                 otherreasonremark: this.LeaveData[0].otherreasonremark
            });
@@ -827,14 +840,14 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   ResetForms(){
-    // this.establishmentSectionForm.reset();
+  // this.establishmentSectionForm.reset();
     this.establishmentLeaveForm.reset();
     this.establishmentTrainingForm.reset();
     this.reportingOfficerForm.reset();
     this.reviewingOfficerForm.reset();
     this.LeaveData = [];
     this.TrainingData = [];
-    // this.buildEstablishmentSectionForm();
+   // this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
     this.buildReportingOfficerForm();
@@ -1022,6 +1035,10 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   get selectedWorkDuration(): string {
+    if (!this.workDurationLst || !Array.isArray(this.workDurationLst)) {
+      return 'N/A';
+    }
+  
     const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
     return selected ? selected.duration : 'N/A';
   }
@@ -1031,5 +1048,7 @@ export class EstablishmentSectionComponent implements OnInit {
     const dept = this.AgricultureDeptList.find(x => x.id === id);
     return dept ? dept.department : 'N/A';
   }
+
+
   
 }

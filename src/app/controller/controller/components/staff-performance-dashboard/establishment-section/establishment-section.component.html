@@ -49,7 +49,7 @@
             PDF डाउनलोड करा
           </button>
         </div>
-        <kendo-dropdownlist [(ngModel)]="WorkDurationId" class="form-control hide-in-pdf"
+        <kendo-dropdownlist class="form-control hide-in-pdf"
           [defaultItem]="{ id: null, duration: 'Select duration' }"
           [data]="workDurationLst" textField="duration" valueField="id"
           (valueChange)="onWorkDurationChange($event)"
@@ -165,7 +165,9 @@
           <tr>
             <th>अ) प्रतिवेदन अधिकारी (Reporting officer)</th>
             <td>
-              <input name="reportingofficername" kendoTextBox formControlName="reportingofficername" class="form-control hide-in-pdf" [readOnly]="true">
+              <kendo-dropdownlist class="form-control hide-in-pdf" formControlName="reportingofficername" [data]="ReportingOfficerList" textField="name" valueField="name"
+                  [valuePrimitive]="true" [defaultItem]="{ id: null, name: 'Select' }" >
+              </kendo-dropdownlist>
               <div class="pdf-only">{{ establishmentSectionForm.get('reportingofficername')?.value || 'N/A' }}</div>
             </td>
             <td>
@@ -186,7 +188,9 @@
           <tr>
             <th>ब) पुनर्विलोकन अधिकारी (Reviewing officer)</th>
             <td>
-              <input name="reviewingofficername" kendoTextBox formControlName="reviewingofficername" class="form-control hide-in-pdf" [readOnly]="true">
+              <kendo-dropdownlist class="form-control hide-in-pdf" formControlName="reviewingofficername" [data]="ReviewingOfficerList" textField="name" valueField="name"
+                [valuePrimitive]="true" [defaultItem]="{ id: null, name: 'Select' }" >
+              </kendo-dropdownlist>
               <div class="pdf-only">{{ establishmentSectionForm.get('reviewingofficername')?.value || 'N/A' }}</div>
             </td>
             <td>
