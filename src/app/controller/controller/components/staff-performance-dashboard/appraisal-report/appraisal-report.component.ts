@@ -36,6 +36,11 @@ export class AppraisalReportComponent implements OnInit {
   Date: Date = new Date();
   Place: any = 0;
   Signature: any = 0;
+  AgriAssistanceSupervisorDetail: any = [];
+  ReportingOfficerData: any = [];
+  ReviewingOfficerData: any = [];
+  ReportingOfficerObj: any = {};
+  ReviewingOfficerObj: any = {};
 
   selectedTasks: { [formGroupKey: string]: Set<number> } = {};
 
@@ -103,6 +108,9 @@ export class AppraisalReportComponent implements OnInit {
     };
     await this.GetWorkDurationDetail();
     await this.getTaskList();
+    await this.GetAgriAssistanceSupervisorDetail();
+    await this.getReportingOfficerDetail();
+    await this.getReviewingOfficerDetail();
     await this.GetTargetAndAchievedDetails();
   }
 
@@ -130,10 +138,63 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   getEstablishmentId(id: number): number | null {
+    debugger
     const item = this.workDurationLst.find(work => work.id === id);
     return item ? item.createdby : null;
   }
 
+  getRevertToUserId(): number | null {
+    if(this.RoleId == Roles.CAO){
+      return this.EmployeeId || null;
+    }else if(this.RoleId == Roles.TAO){
+      return this.ReportingOfficerObj.id || null;
+    }else if(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser){
+      return this.getEstablishmentId(this.WorkDurationId);
+    }else{
+      return null;
+    }
+  }
+
+  
+  async GetAgriAssistanceSupervisorDetail(){
+    let obj= {
+      employeeId: this.EmployeeId
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetAgriAssistanceSupervisorDetail(obj));
+    if (result) {
+      var AgriAssistanceSupervisorDetailData = JSON.parse(result.Data);
+      this.AgriAssistanceSupervisorDetail  = AgriAssistanceSupervisorDetailData[0];
+    }
+  }
+
+  
+  async getReportingOfficerDetail(){
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReportingOfficerDetail(obj));
+    if (result) {
+      this.ReportingOfficerData = JSON.parse(result.Data);
+      this.ReportingOfficerObj = this.ReportingOfficerData[0];
+    }
+  }
+
+  async getReviewingOfficerDetail() {
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReviewingOfficerDetail(obj));
+
+    if (result && result.Data) {
+      this.ReviewingOfficerData = JSON.parse(result.Data);
+      this.ReviewingOfficerObj = this.ReviewingOfficerData[0];
+    }
+    
+  }
   initializeFormGroups(): void {
     const dataModel = this.TargetAndAchievedDetails.TargetAchievedData;
 
@@ -845,7 +906,8 @@ export class AppraisalReportComponent implements OnInit {
       workdurationid: this.WorkDurationId,
       statusid: Status.Revert,
       assignedby: this.loginService.currentUserValue()?.id,
-      assigneduserid: this.getEstablishmentId(this.WorkDurationId),
+      assigneduserid: this.getRevertToUserId(),
+      // assigneduserid: this.getEstablishmentId(this.WorkDurationId),
       userid: this.loginService.currentUserValue()?.id
     }
 
