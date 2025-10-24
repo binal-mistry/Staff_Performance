@@ -54,6 +54,7 @@ export class OrderDetailComponent implements OnInit {
       role_id: this.loginService.currentUserValue().role_id || null,
       office_id: this.loginService.currentUserValue().office_id || null,
       location_id: this.loginService.currentUserValue().work_location[0]?.work_location_id || null,
+      employeeid: this.loginService.currentUserValue().id || null
     }
     // this.spinner.show();
     const result: any = await firstValueFrom(this.OrderDetailsService.GetDetailsOfOrder(obj));

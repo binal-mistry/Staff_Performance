@@ -762,7 +762,7 @@ export class AppraisalReportComponent implements OnInit {
                                                         || x.statusid != Status.Submitted)
                                                     );
 
-    if(this.RoleId == Roles.CAO && isPendingForm){
+    if(this.RoleId == Roles.TAO && isPendingForm){
       this.copyReportingValueToReviewing();
     }
 

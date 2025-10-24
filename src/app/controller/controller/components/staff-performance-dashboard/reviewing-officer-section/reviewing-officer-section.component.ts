@@ -4,7 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { first } from 'rxjs/operators';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
@@ -37,6 +37,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     private loginService: LoginService,
     private route: ActivatedRoute,
     private pdfService: PdfService,
+    private router: Router,
     private spinner: NgxSpinnerService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
@@ -209,6 +210,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       if (result.Data[0].flag === 1) {
         this.GetWorkDurationDetail();
         this.toastr.success("Details Submitted successfully");
+        this.router.navigate([`/controller/order-detail`]);
       }
   }
   async RevertReviewingDetail(){
@@ -232,6 +234,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     if (result.Data[0].flag === 1) {
       this.GetWorkDurationDetail();
       this.toastr.success("Details Reverted successfully");
+      this.router.navigate([`/controller/order-detail`]);
     }
   }
   setupCalculations() {

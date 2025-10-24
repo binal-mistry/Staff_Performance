@@ -33,7 +33,8 @@ export class SelfAppraisalComponent implements OnInit {
   AgriAssistanceSupervisorDetail: any;
   ReportingOfficerData: any;
   ReportingOfficerObj: any;
-isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
+  isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
+
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -58,6 +59,18 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
       }
     });
     this.initializeComponent();
+
+    // Add dynamic validation for 'dateofsubmission' based on 'assetsliabilitystatement'
+    this.selfAppraisalReportForm.get('assetsliabilitystatement')?.valueChanges.subscribe((value) => {
+      const dateOfSubmissionControl = this.selfAppraisalReportForm.get('dateofsubmission');
+      if (value === 'true') {
+        dateOfSubmissionControl?.setValidators([Validators.required]);
+      } else {
+        dateOfSubmissionControl?.clearValidators();
+      }
+      dateOfSubmissionControl?.updateValueAndValidity();
+    });
+  
   }
 
   async initializeComponent() {
@@ -68,17 +81,6 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
     this.getSelfAppraisalReportDetail();
   }
 
-// Add dynamic validation for 'dateofsubmission' based on 'assetsliabilitystatement'
-    this.selfAppraisalReportForm.get('assetsliabilitystatement')?.valueChanges.subscribe((value) => {
-      const dateOfSubmissionControl = this.selfAppraisalReportForm.get('dateofsubmission');
-      if (value === 'true') {
-        dateOfSubmissionControl?.setValidators([Validators.required]);
-      } else {
-        dateOfSubmissionControl?.clearValidators();
-      }
-      dateOfSubmissionControl?.updateValueAndValidity();
-    });
-  }
   buildSelfAppraisalForm() {
     this.selfAppraisalReportForm = new FormGroup({
       id: new FormControl(null),
@@ -191,8 +193,6 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
     this.staffPerformanceDashboardService.saveSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
-          this.GetWorkDurationDetail();
-          this.selfAppraisalReportForm.reset();
           this.toastr.success("Selft Appraisal Detail Save Successfully", "Success");
         }
       }
@@ -212,8 +212,7 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
-        this.selfAppraisalReportForm.reset();
-        this.GetWorkDurationDetail();
+      this.GetWorkDurationDetail();
       this.toastr.success("Reverted successfully");
     }
   }
@@ -235,7 +234,6 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
-      this.selfAppraisalReportForm.reset();
       this.GetWorkDurationDetail();
       this.toastr.success("Forwarded successfully");
     }
@@ -380,7 +378,7 @@ isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
 
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
-const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
+    const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
     if (selectedWorkDuration) {
       const statusId = selectedWorkDuration.statusid;
       this.isSubmitAndForwardVisible = statusId === null; // Show button if statusid is 1 or 2

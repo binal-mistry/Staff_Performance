@@ -4,7 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { first } from 'rxjs/operators';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
@@ -37,6 +37,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private route: ActivatedRoute,
     private pdfService: PdfService,
+    private router: Router,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserValue().id;
@@ -179,6 +180,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     if (result.Data[0].flag === 1) {
       this.GetWorkDurationDetail()
       this.toastr.success("Details Forwarded successfully");
+      this.router.navigate([`/controller/order-detail`]);
     }
   }
 
@@ -197,6 +199,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     if (result.Data[0].flag === 1) {
       this.GetWorkDurationDetail();
       this.toastr.success("Details Reverted successfully");
+      this.router.navigate([`/controller/order-detail`]);
     }
   }
 
@@ -245,7 +248,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
            var workCompletionDetails = JSON.parse(result.Data);
 
            this.reportingOfficerForm.patchValue({
-            workaccomplishmentreportingofficer: (workCompletionDetails[0].totalreportinggrade - (workCompletionDetails[0].reportingqualityavg + workCompletionDetails[0].reportinginnovativeavg)).toString(),
+            workaccomplishmentreportingofficer: ((workCompletionDetails[0].totalreportinggrade - (workCompletionDetails[0].reportingqualityavg + workCompletionDetails[0].reportinginnovativeavg))).toFixed(2),
             qualityoutputreportingofficer : workCompletionDetails[0].reportingqualityavg.toString(),
             exceptionalworkreportingofficer : workCompletionDetails[0].reportinginnovativeavg.toString(),
             avggradationreportingofficer : workCompletionDetails[0].totalreportinggrade?.toFixed(2).toString(),
@@ -279,7 +282,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
             furnishfactualdetailsRemarks: ReportingOfficerDetails[0].furnishfactualdetailsremarks,
             isskillupgradation: ReportingOfficerDetails[0].isskillupgradation,
             skillupgradationRemark: ReportingOfficerDetails[0].skillupgradationremark,
-            workaccomplishmentreportingofficer: ReportingOfficerDetails[0].workaccomplishmentreportingofficer.toString(),
+            workaccomplishmentreportingofficer: ReportingOfficerDetails[0].workaccomplishmentreportingofficer.toFixed(2),
             qualityoutputreportingofficer: ReportingOfficerDetails[0].qualityoutputreportingofficer.toString(),
             exceptionalworkreportingofficer: ReportingOfficerDetails[0].exceptionalworkreportingofficer.toString(),
             avggradationreportingofficer: ReportingOfficerDetails[0].avggradationreportingofficer.toString(),
