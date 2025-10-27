@@ -88,17 +88,19 @@ export class StaffPerformanceDashboardService {
     return this.http.post(this.dropdownData, body, { headers: header.headers })
   }
 
-  GetFormList(){
-    // const body = JSON.stringify(data);
+  GetFormList(data: any) {
+    const body = JSON.stringify({
+      employeeId: data.employeeId,
+      role_id: data.role_id,
+      workDurationId: data.workDurationId
+    });
     const header = {
       headers: new HttpHeaders(
         {
-          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
           'Content-Type': 'application/json'
         })
-    }
-    // return 0;
-    return this.http.post(this.getFormListUrl, { headers: header.headers })
+    };
+    return this.http.post(this.getFormListUrl, body, { headers: header.headers });
   }
 
   GetTargetAndAchievedDetails(data:any){

@@ -6,7 +6,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status } from 'src/app/core/enums/enums';
+import { OfficeLevel, Roles, Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -193,6 +193,12 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       }
     });
   }
+
+  getEstablishmentId(id: number): number | null {
+    const item = this.workDurationLst.find(work => work.id === id);
+    return item ? item.createdby : null;
+  }
+
   async forwardReviewingOfficerData(){
     this.SaveDraftDetail();
     const obj = {
@@ -201,7 +207,11 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         workdurationid:this.WorkDurationId,
         statusid: Status.Submitted,
         assignedby:this.loginService.currentUserValue()?.id,
-        assigneduserid: this.loginService.currentUserValue()?.id,// this.EmployeeId,
+        assigneduserid: this.getEstablishmentId(this.WorkDurationId),
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.Establishment,
+        assignedbyofficelevel: null, // N/A for forward
+        assignedtoofficelevel: OfficeLevel.EstablishmentTaluka, 
         userid:this.loginService.currentUserValue()?.id
       }
 
@@ -225,6 +235,10 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       statusid: Status.Revert,
       assignedby:this.loginService.currentUserValue()?.id,
       assigneduserid: this.ReportingOfficerObj.id || null,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.ReportingOfficerObj?.role_id || null,
+      assignedbyofficelevel: null, // N/A for revert
+      assignedtoofficelevel: null, // N/A for revert
       userid:this.loginService.currentUserValue()?.id
     }
 

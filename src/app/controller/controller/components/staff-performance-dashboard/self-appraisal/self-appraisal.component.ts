@@ -6,7 +6,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status, Roles } from 'src/app/core/enums/enums';
+import { Status, Roles, OfficeLevel } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -192,6 +192,10 @@ export class SelfAppraisalComponent implements OnInit {
       statusid: Status.Revert,
       assignedby: this.loginService.currentUserValue()?.id,
       assigneduserid: this.getEstablishmentId(this.WorkDurationId),
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: Roles.Establishment,
+      assignedbyofficelevel: null, // N/A for revert
+      assignedtoofficelevel: OfficeLevel.EstablishmentTaluka, 
       userid: this.loginService.currentUserValue()?.id
     }
 
@@ -214,6 +218,10 @@ export class SelfAppraisalComponent implements OnInit {
       statusid: Status.Forward,
       assignedby: this.loginService.currentUserValue()?.id,
       assigneduserid: this.ReportingOfficerObj?.id || null,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      assignedbyofficelevel: null, // N/A for forward
+      assignedtoofficelevel: null, // N/A for forward
       userid: this.loginService.currentUserValue()?.id
     }
 

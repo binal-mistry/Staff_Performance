@@ -3,14 +3,14 @@ import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { RoleLocationModel } from 'src/app/core/models/UserModels';
 import { ToastrService } from 'ngx-toastr';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TargetAndAchievedModel, TargetAndAchievedData, TargetAchievedDetails, TargetAndAchievedDataModel, TargetAchievedOtherDetails } from 'src/app/core/models/target-achieved-models';
 import { TileLayoutResizeHandleDirective } from '@progress/kendo-angular-layout';
 import { FormBuilder, FormGroup, Validators, FormControl, AbstractControl } from '@angular/forms';
 import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboard.component';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status, Roles, FormNames, Forms } from 'src/app/core/enums/enums';
+import { Status, Roles, FormNames, Forms, OfficeLevel } from 'src/app/core/enums/enums';
 import { first } from 'rxjs/operators';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -138,7 +138,6 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   getEstablishmentId(id: number): number | null {
-    debugger
     const item = this.workDurationLst.find(work => work.id === id);
     return item ? item.createdby : null;
   }
@@ -155,7 +154,26 @@ export class AppraisalReportComponent implements OnInit {
     }
   }
 
-  
+  getRevertToRoleId(): number | null {
+    if(this.RoleId == Roles.CAO){
+      return this.AgriAssistanceSupervisorDetail?.role_id || null;
+    }else if(this.RoleId == Roles.TAO){
+      return this.ReportingOfficerObj?.role_id || Roles.CAO;
+    }else if(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser){
+      return Roles.Establishment;
+    }else{
+      return null;
+    }
+  }
+
+  getOfficeLevelId(): number | null {
+    if(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser){
+      return OfficeLevel.EstablishmentTaluka;
+    }else{
+      return null;
+    }
+  }
+
   async GetAgriAssistanceSupervisorDetail(){
     let obj= {
       employeeId: this.EmployeeId
@@ -907,6 +925,10 @@ export class AppraisalReportComponent implements OnInit {
       statusid: Status.Revert,
       assignedby: this.loginService.currentUserValue()?.id,
       assigneduserid: this.getRevertToUserId(),
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.getRevertToRoleId(),
+      assignedbyofficelevel: null, // N/A for revert
+      assignedtoofficelevel: this.getOfficeLevelId(),
       // assigneduserid: this.getEstablishmentId(this.WorkDurationId),
       userid: this.loginService.currentUserValue()?.id
     }

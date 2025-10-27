@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild, Input, ViewEncapsulation, ElementRef } from '@angular/core';
+import { Component, OnInit,ViewChild, Input, Output, EventEmitter, ViewEncapsulation, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LeaveDetail, TrainingDetail,ReportingOfficerDetail, ReviewingOfficerDetail } from '../staff-performance-dashboard';
 import { GridComponent, CellClickEvent, CreateFormGroupArgs, NumericFilterCellComponent } from '@progress/kendo-angular-grid';
@@ -27,6 +27,7 @@ export class EstablishmentSectionComponent implements OnInit {
   @ViewChild(GridComponent) private grid4!: GridComponent;
 
   @Input() activeFormId!: number;
+  @Output() workDurationChange = new EventEmitter<any>();
   
   public establishmentSectionForm: FormGroup = new FormGroup({});
   public establishmentLeaveForm: FormGroup = new FormGroup({});
@@ -61,6 +62,7 @@ export class EstablishmentSectionComponent implements OnInit {
   Roles:any;
   OfficeLevel:any;
   isPDFMode = false;
+  isDisclose: boolean = false;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -560,6 +562,10 @@ export class EstablishmentSectionComponent implements OnInit {
       statusid: Status.Forward,
       assignedby:this.loginService.currentUserValue()?.id,
       assigneduserid:this.EmployeeId,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      assignedbyofficelevel: OfficeLevel.EstablishmentTaluka,
+      assignedtoofficelevel: null, // N/A for forward
       userid:this.loginService.currentUserValue()?.id
     }
 
@@ -794,8 +800,9 @@ export class EstablishmentSectionComponent implements OnInit {
     });
   }
 
-  onWorkDurationChange(id:any){
+  onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
+    this.workDurationChange.emit(id);
     this.getEstablishmentDetail();
   }
 

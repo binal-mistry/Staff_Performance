@@ -172,6 +172,10 @@ export class ReportingOfficerSectionComponent implements OnInit {
       statusid: Status.Forward,
       assignedby: this.loginService.currentUserValue()?.id, //13376
       assigneduserid: this.ReviewingOfficerObj?.id || null,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.ReviewingOfficerObj?.role_id || null,
+      assignedbyofficelevel: null, // N/A for forward
+      assignedtoofficelevel: null, // N/A for forward
       userid:this.loginService.currentUserValue()?.id
     }
 
@@ -190,6 +194,10 @@ export class ReportingOfficerSectionComponent implements OnInit {
       statusid: Status.Revert,
       assignedby:this.loginService.currentUserValue()?.id,
       assigneduserid: this.EmployeeId,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      assignedbyofficelevel: null, // N/A for revert
+      assignedtoofficelevel: null, // N/A for revert
       userid:this.loginService.currentUserValue()?.id
     }
 

@@ -24,7 +24,10 @@
   </div>
   <div *ngIf="activeChartTab == 1" >
     <div class="container">
-      <app-establishment-section [activeFormId]="activeChartTab"></app-establishment-section>
+      <app-establishment-section 
+        [activeFormId]="activeChartTab"
+        (workDurationChange)="onWorkDurationChange($event)">
+      </app-establishment-section>
     </div>
   </div>
   <div *ngIf="activeChartTab == 2">
