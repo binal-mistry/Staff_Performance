@@ -19,6 +19,7 @@ export class StaffPerformanceDashboardService {
   private targetAndAchievedDetailsUrl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/GetTargetAndAchievedDetails';
   private saveTargetAndAchievedDetailsUrl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/SaveTargetAndAchievedDetails';
   private saveEstablishmentUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveEstablishmentSectionDetail';
+  private saveDiscloseDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveDiscloseDetail';
   private getEstablishmentDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentSectionDetail';
   private getEstablishmentLeaveDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentLeaveDetail';
   private getEstablishmentTrainingDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentTrainingDetail';
@@ -163,6 +164,18 @@ export class StaffPerformanceDashboardService {
     }
     // return 0;
     return this.http.post(this.saveEstablishmentUrl, body, { headers: header.headers })
+  }
+  SaveDiscloseDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.saveDiscloseDetailUrl, body, { headers: header.headers })
   }
 
   getEstablishmentLeaveDetail(data:any){

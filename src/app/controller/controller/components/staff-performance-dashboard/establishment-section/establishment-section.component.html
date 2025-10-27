@@ -1,3 +1,5 @@
+<div kendoDialogContainer></div>
+
 <div class="mt-0" id="establishmentSectionForm">
   <div class="" id="establishmentHeader">
     <div class="mb-4 fw-bold header-text">
@@ -34,9 +36,9 @@
           </span>
         </div>
         <div class="ms-auto w-50 d-flex">
-          <div class="d-flex align-items-center me-3">
+          <div class="d-flex align-items-center me-3" *ngIf="(roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka) && WorkDurationId != null">
             <label class="disclose-switch">
-              <input type="checkbox" [(ngModel)]="isDisclose" class="disclose-checkbox">
+              <input type="checkbox" [(ngModel)]="isDisclose" class="disclose-checkbox"  [checked]="isDisclose" (change)="SaveDiscloseDetail($event)">
               <span class="disclose-label">Disclose</span>
             </label>
           </div>

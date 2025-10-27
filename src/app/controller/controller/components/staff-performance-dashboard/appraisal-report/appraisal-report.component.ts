@@ -24,6 +24,10 @@ import html2canvas from 'html2canvas';
   styleUrls: ['./appraisal-report.component.scss']
 })
 export class AppraisalReportComponent implements OnInit {
+  public showReportingOfficerGrade = true;
+  public showReviewingOfficerGrade = true;
+
+  @Output() workDurationChange = new EventEmitter<any>();
 
   targetAndAchievedForm: FormGroup;
 
@@ -43,6 +47,8 @@ export class AppraisalReportComponent implements OnInit {
   ReviewingOfficerObj: any = {};
 
   selectedTasks: { [formGroupKey: string]: Set<number> } = {};
+  selectedFormId: any;
+  FormList: any;
 
   constructor(private router: Router,
     private route: ActivatedRoute,
@@ -86,6 +92,46 @@ export class AppraisalReportComponent implements OnInit {
     this.InitializeComponent();
   }
 
+  async getFormList(workDurationId?: any) {
+    // Store previous selected form
+    const prevSelectedFormId = this.selectedFormId;
+    const params = {
+      employeeId: this.loginService.currentUserValue()?.id,
+      role_id: this.RoleId,
+      workDurationId: workDurationId || this.WorkDurationId
+    };
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetFormList(params));
+    if (result) {
+      this.FormList = JSON.parse(result.Data).filter((item: any) => item.isdisclose === true);
+      // Restore previous selection if exists
+      if (prevSelectedFormId) {
+        const found = this.FormList.find((item: any) => item.id === prevSelectedFormId);
+        if (found) {
+          this.selectedFormId = prevSelectedFormId;
+        } else if (this.FormList.length > 0) {
+          this.selectedFormId = this.FormList[0].id;
+        }
+      } else if (this.FormList.length > 0) {
+        this.selectedFormId = this.FormList[0].id;
+      }
+      this.setDiscloseFlags();
+    }
+  }
+
+  setDiscloseFlags() {
+    // Only manage hide/show for Assistant and Superwiser
+    if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
+      // let formList = (window as any).FormList || [];
+      const form4 = this.FormList.find((f: any) => f.id === 4);
+      const form5 = this.FormList.find((f: any) => f.id === 5);
+      this.showReportingOfficerGrade = !!(form4 && form4.isdisclose);
+      this.showReviewingOfficerGrade = !!(form5 && form5.isdisclose);
+    } else {
+      this.showReportingOfficerGrade = true;
+      this.showReviewingOfficerGrade = true;
+    }
+  }
+
   async InitializeComponent() {
     this.route.paramMap.subscribe((params) => {
       const encryptedId = params.get('id');
@@ -112,6 +158,9 @@ export class AppraisalReportComponent implements OnInit {
     await this.getReportingOfficerDetail();
     await this.getReviewingOfficerDetail();
     await this.GetTargetAndAchievedDetails();
+    await this.getFormList(this.WorkDurationId);
+    this.setDiscloseFlags();
+
   }
 
   async GetWorkDurationDetail() {
@@ -964,9 +1013,11 @@ export class AppraisalReportComponent implements OnInit {
   }
 
 
-  onWorkDurationChange(id: any) {
+  async onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
     this.GetTargetAndAchievedDetails();
+    this.workDurationChange.emit(id);
+    await this.getFormList(this.WorkDurationId);
   }
 
   restrictDecimalInput(event: any): void {

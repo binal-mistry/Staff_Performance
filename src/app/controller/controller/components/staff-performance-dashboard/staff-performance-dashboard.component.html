@@ -32,25 +32,25 @@
   </div>
   <div *ngIf="activeChartTab == 2">
     <div class="container">
-      <app-appraisal-report [activeFormId]="activeChartTab" (changeActiveTab)="updateActiveChartTab($event)"></app-appraisal-report>
+  <app-appraisal-report [activeFormId]="activeChartTab" (changeActiveTab)="updateActiveChartTab($event)" (workDurationChange)="onWorkDurationChange($event)"></app-appraisal-report>
    </div>
   </div>
 
   <div *ngIf="activeChartTab == 3">
     <div class="container">
-        <app-self-appraisal [activeFormId]="activeChartTab" [SelectedOfficerData]="SelectedOfficerData"></app-self-appraisal>
+  <app-self-appraisal [activeFormId]="activeChartTab" [SelectedOfficerData]="SelectedOfficerData" (workDurationChange)="onWorkDurationChange($event)"></app-self-appraisal>
     </div>
   </div>
 
   <div *ngIf="activeChartTab == 4">
     <div class="container">
-        <app-reporting-officer-section [SelectedOfficerData]="SelectedOfficerData" [activeFormId]="activeChartTab"></app-reporting-officer-section>
+  <app-reporting-officer-section [SelectedOfficerData]="SelectedOfficerData" [activeFormId]="activeChartTab" (workDurationChange)="onWorkDurationChange($event)"></app-reporting-officer-section>
     </div>
   </div>
 
   <div *ngIf="activeChartTab == 5">
     <div class="container">
-        <app-reviewing-officer-section [SelectedOfficerData]="SelectedOfficerData" [activeFormId]="activeChartTab"></app-reviewing-officer-section>
+  <app-reviewing-officer-section [SelectedOfficerData]="SelectedOfficerData" [activeFormId]="activeChartTab" (workDurationChange)="onWorkDurationChange($event)"></app-reviewing-officer-section>
     </div>
   </div>
   

@@ -70,3 +70,7 @@ export interface OfficerParams {
   role_id?: number;
   workdurationid?: number;
 }
+
+export class OutputDialog {
+    text: any;
+}

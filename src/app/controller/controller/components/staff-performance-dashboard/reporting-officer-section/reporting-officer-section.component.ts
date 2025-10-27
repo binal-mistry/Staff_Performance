@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
@@ -21,6 +21,7 @@ import html2canvas from 'html2canvas';
 export class ReportingOfficerSectionComponent implements OnInit {
   @Input() SelectedOfficerData: any;
   @Input() activeFormId!: number;
+  @Output() workDurationChange = new EventEmitter<any>();
 
   userid: any;
   roleid: any;
@@ -356,10 +357,11 @@ export class ReportingOfficerSectionComponent implements OnInit {
   }
 
   onWorkDurationChange(id:any){
-    this.WorkDurationId = id;
-    this.reportingOfficerForm.reset();
-    this.GetWorkCompletionDetails();
-    this.GetReportingofficerDetails();
+  this.WorkDurationId = id;
+  this.reportingOfficerForm.reset();
+  this.GetWorkCompletionDetails();
+  this.GetReportingofficerDetails();
+  this.workDurationChange.emit(id);
   }
 
   workDurationLst:any;

@@ -43,8 +43,8 @@
                 <th style="width: 8%;" class="">गुण <br/>(Marks)</th>
                 <th style="width: 13%;" class="">लक्षांक <br/>(Target)</th>
                 <th style="width: 13%;" class="">साध्य <br/>(Achieved)</th>
-                <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
-                <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReviewingOfficerGrade">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
               </tr>
             </thead>
     
@@ -118,14 +118,14 @@
                       {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_Achieved')?.value || '0' }}
                     </div>
                   </td>
-                  <td>
+                  <td *ngIf="showReportingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReportingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                       {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                     </div>
                   </td>
-                  <td>
+                  <td *ngIf="showReviewingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReviewingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
@@ -158,8 +158,8 @@
                 <th style="width: 8%;" class="">गुण (Marks)</th>
                 <th style="width: 13%;" class="">लक्षांक (Target)</th>
                 <th style="width: 13%;" class="">साध्य (Achieved)</th>
-                <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
-                <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReviewingOfficerGrade">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
               </tr>
             </thead>
     
@@ -228,14 +228,14 @@
                     </div>
                   </td>
     
-                  <td>
+                  <td *ngIf="showReportingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReportingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                       {{ getFormGroup('HorticultureData')?.get(item.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                     </div>
                   </td>
-                  <td>
+                  <td *ngIf="showReviewingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReviewingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
@@ -268,8 +268,8 @@
                 <th style="width: 8%;" class="">गुण (Marks)</th>
                 <th style="width: 13%;" class="">लक्षांक (Target)</th>
                 <th style="width: 13%;" class="">साध्य (Achieved)</th>
-                <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
-                <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReviewingOfficerGrade">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
               </tr>
             </thead>
     
@@ -341,14 +341,14 @@
                     </div>
                   </td>
     
-                  <td>
+                  <td *ngIf="showReportingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReportingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                       {{ getFormGroup('SoilConservationData')?.get(item.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                     </div>
                   </td>
-                  <td>
+                  <td *ngIf="showReviewingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReviewingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
@@ -382,8 +382,8 @@
                 <th style="width: 8%;" class="">गुण (Marks)</th>
                 <th style="width: 13%;" class="">लक्षांक (Target)</th>
                 <th style="width: 13%;" class="">साध्य (Achieved)</th>
-                <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
-                <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReviewingOfficerGrade">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
               </tr>
             </thead>
     
@@ -450,14 +450,14 @@
                     </div>
                   </td>
     
-                  <td>
+                  <td *ngIf="showReportingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReportingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                       {{ getFormGroup('SoulData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                     </div>
                   </td>
-                  <td>
+                  <td *ngIf="showReviewingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReviewingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
@@ -490,8 +490,8 @@
                 <th style="width: 8%;" class="">गुण (Marks)</th>
                 <th style="width: 13%;" class="">लक्षांक (Target)</th>
                 <th style="width: 13%;" class="">साध्य (Achieved)</th>
-                <th style="width: 13%;" class="">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
-                <th style="width: 13%;" class="">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                <th style="width: 13%;" *ngIf="showReviewingOfficerGrade">पुनर्विलो कन गुण (Reviewing Officer's Grade)</th>
               </tr>
             </thead>
     
@@ -559,14 +559,14 @@
                     </div>
                   </td>
     
-                  <td>
+                  <td *ngIf="showReportingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReportingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                       {{ getFormGroup('AgriculturalData')?.get(item.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                     </div>
                   </td>
-                  <td>
+                  <td *ngIf="showReviewingOfficerGrade">
                     <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'"
                       kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReviewingOfficerGrade')">
                     <div class="pdf-only p-2 bg-light w-100 rounded centered-input">

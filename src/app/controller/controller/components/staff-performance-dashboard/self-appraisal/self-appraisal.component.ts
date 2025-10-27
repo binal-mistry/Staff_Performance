@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
@@ -21,6 +21,7 @@ import html2canvas from 'html2canvas';
 export class SelfAppraisalComponent implements OnInit {
   @Input() SelectedOfficerData: any;
   @Input() activeFormId!: number;
+  @Output() workDurationChange = new EventEmitter<any>();
 
   userid: any;
   roleid: any;
@@ -370,9 +371,10 @@ export class SelfAppraisalComponent implements OnInit {
 
 
   onWorkDurationChange(id: any) {
-    this.WorkDurationId = id;
-    this.selfAppraisalReportForm.reset();
-    this.getSelfAppraisalReportDetail();
+  this.WorkDurationId = id;
+  this.selfAppraisalReportForm.reset();
+  this.getSelfAppraisalReportDetail();
+  this.workDurationChange.emit(id);
   }
   onDownloadPDF() {
     this.downloadPDF({

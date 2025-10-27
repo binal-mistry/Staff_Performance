@@ -14,6 +14,8 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { DialogRef, DialogService } from '@progress/kendo-angular-dialog';
+import { OutputDialog } from 'src/app/core/models/UserModels';
 
 @Component({
   selector: 'app-establishment-section',
@@ -67,6 +69,7 @@ export class EstablishmentSectionComponent implements OnInit {
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
+    private dialogService: DialogService,
     private spinner: NgxSpinnerService,
     private pdfService: PdfService,
     private encryptionService: EncryptionService,
@@ -514,7 +517,9 @@ export class EstablishmentSectionComponent implements OnInit {
             signature: establishmentDetail[0].signature,
             agriculturedepartment: establishmentDetail[0].agriculturedepartment
           });
-
+          
+          this.isDisclose =  establishmentDetail[0].isdisclose;
+          
           var leaveObj = {
             employeeid: establishmentDetail[0].id            
           }
@@ -574,6 +579,45 @@ export class EstablishmentSectionComponent implements OnInit {
       this.GetWorkDurationDetail();
       this.toastr.success("Details Forwarded successfully");
     }
+  }
+
+  async SaveDiscloseDetail(value: Event){
+
+    const input = value.target as HTMLInputElement;
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Delete Confirmation',
+      content: 'Are you sure you want to disclose details? Once disclosed, you cannot change it.',
+      actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe(async (resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Yes') {
+
+        
+        this.isDisclose = input.checked;
+
+        let obj = {
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          isdisclose: this.isDisclose
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveDiscloseDetail(obj));
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("Details Disclosed successfully");
+        }
+
+      }else {
+        this.isDisclose = this.isDisclose;
+      }
+    });
+    
+   
   }
 
   SaveDraftDetail(){
