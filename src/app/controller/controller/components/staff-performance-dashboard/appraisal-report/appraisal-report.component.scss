@@ -220,3 +220,14 @@ tr.border.bg-highlight-4 td {
 .pdf-mode .hide-in-pdf{
   display: none;
 }
+.compact-alert {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  border-radius: 4px;
+  padding: 4px 10px; /* 🔧 Reduced padding */
+  font-size: 0.95rem;
+  min-height: 32px; /* Optional: controls height directly */
+  line-height: 1.2;
+  text-align: center;
+}

@@ -24,7 +24,15 @@
       </kendo-dropdownlist>
       <div class="pdf-only p-2 bg-light w-25 rounded pull-right">{{ selectedWorkDuration }}</div>
     </div> -->
-  
+   <!-- Message displayed when WorkDurationId is not selected -->
+   <div
+   class="w-100 mb-2 justify-content-center alert alert-warning compact-alert"
+   *ngIf="!WorkDurationId"
+   role="alert"
+   style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+   <span class="me-2" style="font-size: 1.3rem;">⚠️</span>
+   <strong>Please select a work duration.</strong>
+ </div>
     <div class="text-end my-2 d-flex justify-content-end align-items-center" style="gap: 1rem;">
       <div class="" *ngIf="(roleid == Roles.Assistant || roleid == Roles.Supervisor) && isDisclose">
         <button class="btn btn-success ms-2" (click)="ApproveOrRejectCRDetailByAAorAS()" [attr.disabled]="isApproved">Approve</button>
@@ -164,28 +172,27 @@
         <hr/>
       </div>
      
-      <div class="form-group mt-2 d-flex gap-2 w-50">
-      
-        <kendo-label class="mt-2 product_labelinput w-50" style="margin-left: 16px;">
-          ठिकाण (Place) :-<sup class="text-danger">*</sup>
+      <div class="form-group d-flex gap-2 w-50">
+        <kendo-label  class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
+          दिनांक (Date) :-
+          <sup class="text-danger w-100">*</sup>
         </kendo-label>
-          <input name="place" kendoTextBox class="form-control hide-in-pdf" formControlName="place">
-          <div class="pdf-only p-2 bg-light w-100 rounded">{{ selfAppraisalReportForm.get('place')?.value || 'N/A' }}</div>
-  
+        <!-- <div class="d-flex flex-column me-2 mt-2"> -->
+          <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date" [readonly]="true">
+          </kendo-datepicker>
+          <div class="pdf-only p-2 bg-light w-100 rounded">{{ selfAppraisalReportForm.get('date')?.value | date:'dd/MM/yyyy' || 'N/A' }}</div>
+        <!-- </div>     -->
       </div>
+
       <div class="d-flex justify-content-between mt-2">
-        <div class="form-group d-flex gap-2 w-50">
-          <kendo-label  class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
-            दिनांक (Date) :-
-            <sup class="text-danger w-100">*</sup>
+        <div class="form-group mt-2 d-flex gap-2 w-50">
+      
+          <kendo-label class="mt-2 product_labelinput w-50" style="margin-left: 16px;">
+            ठिकाण (Place) :-<sup class="text-danger">*</sup>
           </kendo-label>
-          <!-- <div class="d-flex flex-column me-2 mt-2"> -->
-            <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date">
-            </kendo-datepicker>
-            <div class="pdf-only p-2 bg-light w-100 rounded">
-              {{ selfAppraisalReportForm.get('date')?.value ? (selfAppraisalReportForm.get('date')?.value | date:'dd/MM/yyyy') : 'N/A' }}
-            </div>
-          <!-- </div>     -->
+            <input name="place" kendoTextBox class="form-control hide-in-pdf" formControlName="place">
+            <div class="pdf-only p-2 bg-light w-100 rounded">{{ selfAppraisalReportForm.get('place')?.value || 'N/A' }}</div>
+    
         </div>
         <div class="pull-right w-25 centered-input">
             <input name="signature" class="centered-input hide-in-pdf" kendoTextBox  formControlName="signature">
@@ -196,9 +203,11 @@
               Signature, Name and Designation of officer/ employee
             </kendo-label>
             <div class="mt-3 hide-in-pdf" *ngIf="roleid == Roles.Assistant || roleid == Roles.Superwiser">
-                <button kendoButton  class="me-2 btn-outline" style="color: white;" (click)="RevertSelfAppraisalReportDetail()">Revert Back</button>
-                <button kendoButton  class="me-2 btn-outline" style="color: white;"  (click)="SaveDraftDetail()" >Save As Draft</button>
-                <button kendoButton themeColor="success" class="me-2" (click)="forwardSelfAppraisalReportData()" style="color: white;">Submit & Forward</button>
+                <button kendoButton  class="me-2 btn-outline" style="color: white;" (click)="RevertSelfAppraisalReportDetail()" *ngIf="isSubmitAndForwardVisible">Revert Back</button>
+                <button kendoButton  class="me-2 btn-outline" style="color: white;"  (click)="SaveDraftDetail()" *ngIf="isSubmitAndForwardVisible">Save As Draft</button>
+                <button kendoButton themeColor="success" class="me-2" (click)="forwardSelfAppraisalReportData()" style="color: white;" *ngIf="isSubmitAndForwardVisible">
+                  Submit & Forward
+                </button>
             </div>
         </div>
       </div>  

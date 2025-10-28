@@ -44,6 +44,8 @@ export class SelfAppraisalComponent implements OnInit {
   AgriAssistanceSupervisorDetail: any;
   ReportingOfficerData: any;
   ReportingOfficerObj: any;
+  isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
+
 
   constructor(private toastr: ToastrService,
   // ...existing code...
@@ -70,6 +72,18 @@ export class SelfAppraisalComponent implements OnInit {
       }
     });
     this.initializeComponent();
+
+    // Add dynamic validation for 'dateofsubmission' based on 'assetsliabilitystatement'
+    this.selfAppraisalReportForm.get('assetsliabilitystatement')?.valueChanges.subscribe((value) => {
+      const dateOfSubmissionControl = this.selfAppraisalReportForm.get('dateofsubmission');
+      if (value === 'true') {
+        dateOfSubmissionControl?.setValidators([Validators.required]);
+      } else {
+        dateOfSubmissionControl?.clearValidators();
+      }
+      dateOfSubmissionControl?.updateValueAndValidity();
+    });
+  
   }
 
   async initializeComponent() {
@@ -89,10 +103,10 @@ export class SelfAppraisalComponent implements OnInit {
       difficultiesfaced: new FormControl(null, [Validators.required]),
       areaofrequiredtraining: new FormControl(null, [Validators.required]),
       assetsliabilitystatement: new FormControl(null, [Validators.required]),
-      date: new FormControl(null, [Validators.required]),
+      date: new FormControl(new Date(), [Validators.required]),
       place: new FormControl(null, [Validators.required]),
       signature: new FormControl(null, [Validators.required]),
-      dateofsubmission: new FormControl(null, [Validators.required])
+      dateofsubmission: new FormControl(null)
     });
   }
 
@@ -131,6 +145,7 @@ export class SelfAppraisalComponent implements OnInit {
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {
+      this.WorkDurationId = null;
       this.workDurationLst = JSON.parse(result.Data);
       console.log(this.workDurationLst);
 
@@ -472,9 +487,16 @@ export class SelfAppraisalComponent implements OnInit {
 
 
   onWorkDurationChange(id: any) {
-  this.WorkDurationId = id;
+    this.WorkDurationId = id;
+    const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
+    if (selectedWorkDuration) {
+      const statusId = selectedWorkDuration.statusid;
+      this.isSubmitAndForwardVisible = statusId === null; // Show button if statusid is 1 or 2
+    } else {
+      this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
+    }
+    this.getSelfAppraisalReportDetail();
   this.selfAppraisalReportForm.reset();
-  this.getSelfAppraisalReportDetail();
   this.workDurationChange.emit(id);
   }
   onDownloadPDF() {
@@ -487,7 +509,12 @@ export class SelfAppraisalComponent implements OnInit {
   }
 
   get selectedWorkDuration(): string {
-    const selected = this.workDurationLst?.find(x => x.id === this.WorkDurationId);
+    if (!this.workDurationLst || !Array.isArray(this.workDurationLst)) {
+      return 'N/A';
+    }
+  
+    const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
     return selected ? selected.duration : 'N/A';
   }
+
 }

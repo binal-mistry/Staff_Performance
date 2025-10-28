@@ -829,7 +829,7 @@ export class AppraisalReportComponent implements OnInit {
                                                         || x.statusid != Status.Submitted)
                                                     );
 
-    if(this.RoleId == Roles.CAO && isPendingForm){
+    if(this.RoleId == Roles.TAO && isPendingForm){
       this.copyReportingValueToReviewing();
     }
 
@@ -1250,6 +1250,10 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   get selectedWorkDuration(): string {
+    if (!this.workDurationLst || !Array.isArray(this.workDurationLst)) {
+      return 'N/A';
+    }
+  
     const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
     return selected ? selected.duration : 'N/A';
   }

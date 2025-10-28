@@ -7,7 +7,7 @@ import { LoginService } from 'src/app/core/services/login.service';
 import { firstValueFrom } from 'rxjs';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { first } from 'rxjs/operators';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status, Roles, OfficeLevel } from 'src/app/core/enums/enums';
 import jsPDF from 'jspdf';
@@ -65,6 +65,8 @@ export class EstablishmentSectionComponent implements OnInit {
   Roles:any;
   OfficeLevel:any;
   isPDFMode = false;
+  ReportingOfficerList: any = [];
+  ReviewingOfficerList: any = [];
   isDisclose: boolean = false;
   isApproved: boolean = false;
   isClosed: boolean = false;
@@ -73,6 +75,7 @@ export class EstablishmentSectionComponent implements OnInit {
     private loginService: LoginService,
     private route: ActivatedRoute,
     private dialogService: DialogService,
+    private router: Router,
     private spinner: NgxSpinnerService,
     private pdfService: PdfService,
     private encryptionService: EncryptionService,
@@ -89,6 +92,15 @@ export class EstablishmentSectionComponent implements OnInit {
     if (storedData) {
       this.OfficerData = JSON.parse(storedData);
     }
+
+    if(this.roleid == Roles.Assistant || this.roleid == Roles.Superwiser){
+      this.OfficerData = {
+        first_name: this.loginService.currentUserValue()?.first_name,
+        middle_name: this.loginService.currentUserValue()?.middle_name,
+        last_name: this.loginService.currentUserValue()?.last_name,
+        designation: this.loginService.currentUserValue()?.role_desg,
+      }
+    }
     
     this.route.paramMap.subscribe((params) => {
       const encryptedId = params.get('id');
@@ -97,20 +109,12 @@ export class EstablishmentSectionComponent implements OnInit {
       }
     });
 
-    this.intializecomponent();
-    // if (this.roleid == 1 || this.roleid == 2) {
-    //   this.EmployeeId = this.loginService.currentUserValue()?.id;
-    // }
-  }
-
-  async intializecomponent(){
-    await this.GetAgriAssistanceSupervisorDetail();
-
+   this.GetReportingOfficerList();
+   this.GetReviewingOfficerList();
+    this.GetAgriAssistanceSupervisorDetail();
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
-    //this.buildReportingOfficerForm();
-    //this.buildReViewingOfficerForm();
     this.GetWorkDurationDetail();
     await this.getReportingOfficerDetail();
     await this.getReviewingOfficerDetail();
@@ -119,6 +123,26 @@ export class EstablishmentSectionComponent implements OnInit {
     this.getInstituteList();
     this.getAgricultureDepartmentList();
     this.getEstablishmentDetail();
+  }
+
+  GetReportingOfficerList(){
+    this.staffPerformanceDashboardService.GetReportingOfficerList().pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          this.ReportingOfficerList = JSON.parse(result.Data);
+        }
+      }
+    });
+  }
+
+  GetReviewingOfficerList(){
+    this.staffPerformanceDashboardService.GetReviewingOfficerList().pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          this.ReviewingOfficerList = JSON.parse(result.Data);
+        }
+      }
+    });
   }
 
   buildEstablishmentSectionForm(){
@@ -143,7 +167,7 @@ export class EstablishmentSectionComponent implements OnInit {
       reviewingofficerdesignation: new FormControl(null),
       reviewingofficerfromate: new FormControl(null),
       reviewingofficerto: new FormControl(null),
-      date: new FormControl(null, [Validators.required]),
+      date: new FormControl(new Date(), [Validators.required]),
       place: new FormControl(null, [Validators.required]),
       signature: new FormControl(null, [Validators.required])
     });
@@ -152,11 +176,11 @@ export class EstablishmentSectionComponent implements OnInit {
   buildLeaveForm(){
     this.establishmentLeaveForm = new FormGroup({
     id: new FormControl(null),
-    leavefromdate :new FormControl(null),
-    leavetodate: new FormControl(null),
-    leavetype: new FormControl(null),
+    leavefromdate :new FormControl(null, [Validators.required]),
+    leavetodate: new FormControl(null, [Validators.required]),
+    leavetype: new FormControl(null, [Validators.required]),
     leavename: new FormControl(null),
-    leaveremark: new FormControl(null),
+    leaveremark: new FormControl(null, [Validators.required]),
     //otherreason: new FormControl(null, [Validators.required]),
     otherreasonfromdate: new FormControl(null),
     otherreasontodate: new FormControl(null),
@@ -164,14 +188,14 @@ export class EstablishmentSectionComponent implements OnInit {
     otherreasonremark: new FormControl(null)
   });
   }
-  buildTrainingForm(){
+  buildTrainingForm() {
     this.establishmentTrainingForm = new FormGroup({
       id: new FormControl(null),
-      trainingfromdate :new FormControl(null),
-      trainingtodate: new FormControl(null),
-      traininginstitution: new FormControl(null),
+      trainingfromdate: new FormControl(null, [Validators.required]),
+      trainingtodate: new FormControl(null, [Validators.required]),
+      traininginstitution: new FormControl(null, [Validators.required]),
       institutename: new FormControl(null),
-      trainingsubject: new FormControl(null)      
+      trainingsubject: new FormControl(null, [Validators.required])
     });
   }
 
@@ -249,6 +273,8 @@ export class EstablishmentSectionComponent implements OnInit {
     if (result) {
       var AgriAssistanceSupervisorDetailData = JSON.parse(result.Data);
       this.AgriAssistanceSupervisorDetail  = AgriAssistanceSupervisorDetailData[0];
+      await this.getReportingOfficerDetail();
+      await this.getReviewingOfficerDetail();
     }
   }
 
@@ -263,9 +289,8 @@ export class EstablishmentSectionComponent implements OnInit {
     if (result) {
       this.ReportingOfficerData = JSON.parse(result.Data);
       var reportingOfficerObj = this.ReportingOfficerData[0];
-      this.reportingOfficerName = reportingOfficerObj?.first_name ? reportingOfficerObj?.first_name: 'N/A' + " " 
-                                  + reportingOfficerObj?.middle_name ? reportingOfficerObj?.middle_name: 'N/A' + " "
-                                  + reportingOfficerObj?.last_name ? reportingOfficerObj?.last_name: 'N/A';
+      this.reportingOfficerName = reportingOfficerObj?.first_name  + " " + reportingOfficerObj?.middle_name  + " " + reportingOfficerObj?.last_name ;
+      
       this.establishmentSectionForm.patchValue({
         reportingofficername: this.reportingOfficerName,
         reportingofficerdesignation: reportingOfficerObj?.name
@@ -374,45 +399,53 @@ export class EstablishmentSectionComponent implements OnInit {
     })
   }
 
-  saveLeaveData(data, grid3: GridComponent){
-    if (this.establishmentLeaveForm.valid) {
-      if(this.establishmentLeaveForm.value.id == null){
-      var LeaveObj = {
-        id: this.LeaveData.length + 1,
-        leavefromdate: this.establishmentLeaveForm.value.leavefromdate,
-        otherreasonfromdate: this.establishmentLeaveForm.value.otherreasonfromdate,
-        leavetodate: this.establishmentLeaveForm.value.leavetodate,
-        otherreasontodate: this.establishmentLeaveForm.value.otherreasontodate,
-        leavetype: this.establishmentLeaveForm.value.leavetype,
-        otherreasonleavetype: this.establishmentLeaveForm.value.otherreasonleavetype,
-        leaveremark: this.establishmentLeaveForm.value.leaveremark,
-        otherreasonremark: this.establishmentLeaveForm.value.otherreasonremark,
-        leavename : this.LeaveDataLst.find(x=>x.id == this.establishmentLeaveForm.value.leavetype).name,
-        isactive: true
+  saveLeaveData(data, grid3: GridComponent) {
+    // Mark all form controls as touched to trigger validation messages
+    Object.keys(this.establishmentLeaveForm.controls).forEach((key) => {
+      const control = this.establishmentLeaveForm.get(key);
+      if (control) {
+        control.markAsTouched();
+        control.markAsDirty();
       }
-      this.LeaveData.push(LeaveObj);
-      this.isNewLeaveDetail = false;
-      grid3.closeRow(undefined);
-     // this.toastr.success("Trading Quantity Details Save successfully", 'Success');
-      this.isEditLeave = true;
-    }
-    else{
-      var actualData=this.LeaveData.findIndex(x=>x.id == this.establishmentLeaveForm.value.id);
-      if(actualData != null){
-        this.LeaveData[actualData].id = this.establishmentLeaveForm.value.id;
-        this.LeaveData[actualData].leavefromdate =  this.establishmentLeaveForm.value.leavefromdate,
-        this.LeaveData[actualData].otherreasonfromdate = this.establishmentLeaveForm.value.otherreasonfromdate,
-        this.LeaveData[actualData].leavetodate =  this.establishmentLeaveForm.value.leavetodate,
-        this.LeaveData[actualData].otherreasontodate =  this.establishmentLeaveForm.value.otherreasontodate,
-        this.LeaveData[actualData].leavetype = this.establishmentLeaveForm.value.leavetype,
-        this.LeaveData[actualData].otherreasonleavetype =  this.establishmentLeaveForm.value.otherreasonleavetype,
-        this.LeaveData[actualData].leaveremark =  this.establishmentLeaveForm.value.leaveremark,    
-        this.LeaveData[actualData].otherreasonremark =  this.establishmentLeaveForm.value.otherreasonremark          
-       }
-     this.LeaveData = this.LeaveData;
-    }    
+    });
+
+    if (this.establishmentLeaveForm.valid) {
+      if (this.establishmentLeaveForm.value.id == null) {
+        const LeaveObj = {
+          id: this.LeaveData.length + 1,
+          leavefromdate: this.establishmentLeaveForm.value.leavefromdate,
+          otherreasonfromdate: this.establishmentLeaveForm.value.otherreasonfromdate,
+          leavetodate: this.establishmentLeaveForm.value.leavetodate,
+          otherreasontodate: this.establishmentLeaveForm.value.otherreasontodate,
+          leavetype: this.establishmentLeaveForm.value.leavetype,
+          otherreasonleavetype: this.establishmentLeaveForm.value.otherreasonleavetype,
+          leaveremark: this.establishmentLeaveForm.value.leaveremark,
+          otherreasonremark: this.establishmentLeaveForm.value.otherreasonremark,
+          leavename: this.LeaveDataLst.find(x => x.id == this.establishmentLeaveForm.value.leavetype)?.name,
+          isactive: true
+        };
+        this.LeaveData.push(LeaveObj);
+        this.isNewLeaveDetail = false;
+        grid3.closeRow(undefined);
+        this.isEditLeave = true;
+      } else {
+        const actualData = this.LeaveData.findIndex(x => x.id == this.establishmentLeaveForm.value.id);
+        if (actualData != null) {
+          this.LeaveData[actualData].id = this.establishmentLeaveForm.value.id;
+          this.LeaveData[actualData].leavefromdate = this.establishmentLeaveForm.value.leavefromdate;
+          this.LeaveData[actualData].otherreasonfromdate = this.establishmentLeaveForm.value.otherreasonfromdate;
+          this.LeaveData[actualData].leavetodate = this.establishmentLeaveForm.value.leavetodate;
+          this.LeaveData[actualData].otherreasontodate = this.establishmentLeaveForm.value.otherreasontodate;
+          this.LeaveData[actualData].leavetype = this.establishmentLeaveForm.value.leavetype;
+          this.LeaveData[actualData].otherreasonleavetype = this.establishmentLeaveForm.value.otherreasonleavetype;
+          this.LeaveData[actualData].leaveremark = this.establishmentLeaveForm.value.leaveremark;
+          this.LeaveData[actualData].otherreasonremark = this.establishmentLeaveForm.value.otherreasonremark;
+        }
+        this.LeaveData = this.LeaveData;
+      }
     }
   }
+
   OnDeleteLeaveData(data, grid3){
     if(this.isNewLeaveDetail == false){
       var actualdata = this.LeaveData.find((x: any) => x.id === data.id);
@@ -441,37 +474,45 @@ export class EstablishmentSectionComponent implements OnInit {
     this.establishmentTrainingForm.reset();
   }
 
-  saveTrainingData(data, grid4: GridComponent){
-    if (this.establishmentTrainingForm.valid) {
-      if(this.establishmentTrainingForm.value.id == null){
-      var TrainingObj = {
-        id: this.TrainingData.length + 1,
-        trainingfromdate: this.establishmentTrainingForm.value.trainingfromdate,
-        trainingtodate: this.establishmentTrainingForm.value.trainingtodate,
-        traininginstitution: this.establishmentTrainingForm.value.traininginstitution,
-        trainingsubject: this.establishmentTrainingForm.value.trainingsubject, 
-        institutename: this.InstituteDataLst.find(x=>x.id == this.establishmentTrainingForm.value.traininginstitution).name,      
-        isactive: true
+  saveTrainingData(data, grid4: GridComponent) {
+    // Mark all form controls as touched to trigger validation messages
+    Object.keys(this.establishmentTrainingForm.controls).forEach((key) => {
+      const control = this.establishmentTrainingForm.get(key);
+      if (control) {
+        control.markAsTouched();
+        control.markAsDirty();
       }
-      this.TrainingData.push(TrainingObj);
-      this.isNewTrainingDetail = false;
-      grid4.closeRow(undefined);
-     // this.toastr.success("Trading Quantity Details Save successfully", 'Success');
-      this.isEdittraining = true;
-    }
-    else{
-      var actualData=this.TrainingData.findIndex(x=>x.id == this.establishmentTrainingForm.value.id);
-      if(actualData != null){
-        this.TrainingData[actualData].id = this.establishmentTrainingForm.value.id;
-        this.TrainingData[actualData].trainingfromdate =  this.establishmentTrainingForm.value.trainingfromdate,
-        this.TrainingData[actualData].trainingtodate = this.establishmentTrainingForm.value.trainingtodate,
-        this.TrainingData[actualData].traininginstitution =  this.establishmentTrainingForm.value.traininginstitution,
-        this.TrainingData[actualData].trainingsubject =  this.establishmentTrainingForm.value.trainingsubject
-       }
-     this.TrainingData = this.TrainingData;
-    }    
+    });
+
+    if (this.establishmentTrainingForm.valid) {
+      if (this.establishmentTrainingForm.value.id == null) {
+        const TrainingObj = {
+          id: this.TrainingData.length + 1,
+          trainingfromdate: this.establishmentTrainingForm.value.trainingfromdate,
+          trainingtodate: this.establishmentTrainingForm.value.trainingtodate,
+          traininginstitution: this.establishmentTrainingForm.value.traininginstitution,
+          trainingsubject: this.establishmentTrainingForm.value.trainingsubject,
+          institutename: this.InstituteDataLst.find(x => x.id == this.establishmentTrainingForm.value.traininginstitution)?.name,
+          isactive: true
+        };
+        this.TrainingData.push(TrainingObj);
+        this.isNewTrainingDetail = false;
+        grid4.closeRow(undefined);
+        this.isEdittraining = true;
+      } else {
+        const actualData = this.TrainingData.findIndex(x => x.id == this.establishmentTrainingForm.value.id);
+        if (actualData != null) {
+          this.TrainingData[actualData].id = this.establishmentTrainingForm.value.id;
+          this.TrainingData[actualData].trainingfromdate = this.establishmentTrainingForm.value.trainingfromdate;
+          this.TrainingData[actualData].trainingtodate = this.establishmentTrainingForm.value.trainingtodate;
+          this.TrainingData[actualData].traininginstitution = this.establishmentTrainingForm.value.traininginstitution;
+          this.TrainingData[actualData].trainingsubject = this.establishmentTrainingForm.value.trainingsubject;
+        }
+        this.TrainingData = this.TrainingData;
+      }
     }
   }
+
   EditHandlerTraining(data){
     this.isUpdateTraining = true;
     this.establishmentTrainingForm.patchValue({
@@ -547,8 +588,8 @@ export class EstablishmentSectionComponent implements OnInit {
                 this.LeaveData = JSON.parse(result.Data);
 
               this.establishmentLeaveForm.patchValue({
-                otherreasonfromdate: new Date(this.LeaveData[0].otherreasonfromdate),
-                otherreasontodate: new Date(this.LeaveData[0].otherreasontodate),
+                otherreasonfromdate: this.LeaveData[0].otherreasonfromdate != null ? new Date(this.LeaveData[0].otherreasonfromdate) : null,
+                otherreasontodate: this.LeaveData[0].otherreasontodate != null ? new Date(this.LeaveData[0].otherreasontodate) : null,
                 otherreasonleavetype: this.LeaveData[0].otherreasonleavetype,
                 otherreasonremark: this.LeaveData[0].otherreasonremark
            });
@@ -596,6 +637,7 @@ export class EstablishmentSectionComponent implements OnInit {
     if (result.Data[0].flag === 1) {
       this.GetWorkDurationDetail();
       this.toastr.success("Details Forwarded successfully");
+      this.router.navigate([`/controller/order-detail`]);
     }
   }
 
@@ -962,14 +1004,14 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   ResetForms(){
-    // this.establishmentSectionForm.reset();
+  // this.establishmentSectionForm.reset();
     this.establishmentLeaveForm.reset();
     this.establishmentTrainingForm.reset();
     this.reportingOfficerForm.reset();
     this.reviewingOfficerForm.reset();
     this.LeaveData = [];
     this.TrainingData = [];
-    // this.buildEstablishmentSectionForm();
+   // this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
     this.buildReportingOfficerForm();
@@ -1157,6 +1199,10 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   get selectedWorkDuration(): string {
+    if (!this.workDurationLst || !Array.isArray(this.workDurationLst)) {
+      return 'N/A';
+    }
+  
     const selected = this.workDurationLst.find(x => x.id === this.WorkDurationId);
     return selected ? selected.duration : 'N/A';
   }
@@ -1166,5 +1212,7 @@ export class EstablishmentSectionComponent implements OnInit {
     const dept = this.AgricultureDeptList.find(x => x.id === id);
     return dept ? dept.department : 'N/A';
   }
+
+
   
 }

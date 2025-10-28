@@ -43,6 +43,9 @@ export class StaffPerformanceDashboardService {
   private getSaveForwardFormDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveForwardFormDetail';
   private saveCRStatusDetails: string = environment.StaffPerformanceUrl + 'Establishment/SaveCRStatusDetails';
 
+  private getReportingOfficerListUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReportingOfficerList';
+  private getReviewingOfficerListUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReviewingOfficerList';
+
   GetAgriAssistanceSupervisorDetail(data: OfficerParams){
     const body = JSON.stringify(data);
     const header = {
@@ -357,5 +360,25 @@ export class StaffPerformanceDashboardService {
     }
     // return 0;
     return this.http.post(this.getWorkDurationUrl, body, { headers: header.headers })
+  }
+
+  GetReportingOfficerList(){
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.get(this.getReportingOfficerListUrl, { headers: header.headers })
+  }
+
+  GetReviewingOfficerList(){
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.get(this.getReviewingOfficerListUrl, { headers: header.headers })
   }
 }

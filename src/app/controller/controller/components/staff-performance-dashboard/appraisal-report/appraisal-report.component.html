@@ -4,6 +4,15 @@
     <div class="text-center mt-2 header-text" style="color: darkgreen;">Performance Appraisal Report prepared by {{roleName}} </div>
     <div class="text-center mt-2 header-text">भाग -3 (Section-3)</div>
     <div class="fw-normal fw-bold row">
+       <!-- Message displayed when WorkDurationId is not selected -->
+       <div
+       class="w-100 mb-2 justify-content-center alert alert-warning compact-alert"
+       *ngIf="!WorkDurationId"
+       role="alert"
+       style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+       <span class="me-2" style="font-size: 1.3rem;">⚠️</span>
+       <strong>Please select a work duration.</strong>
+     </div>
       <div class="col-6 inner-header-text" style="color: darkgreen;">
         (I) कृषी सहाय्यक यांच्‍या मूल्‍यमापनासाठी गुणांकन प्रपत्र
       </div>
@@ -646,8 +655,8 @@
               <div class="col-3"><strong>दिनांक(Date):</strong></div>
               <div class="col-6">
                 <kendo-datepicker format="dd/MM/yyyy" class="forn-control hide-in-pdf" 
-                  [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Date"></kendo-datepicker>
-                <div class="pdf-only p-2 bg-light w-100 rounded">{{ Date ? (Date | date:'dd/MM/yyyy') : 'N/A' }}</div>
+                  [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Date" [readonly]="true"></kendo-datepicker>
+                <div class="pdf-only p-2 bg-light w-100 rounded">{{ Date | date:'dd/MM/yyyy' || 'N/A' }}</div>
               </div>
             </div>
           </div>
@@ -687,7 +696,7 @@
     <div class="text-end my-3 hide-in-pdf">
       <button class="btn btn-sm btn-outline-success" (click)="Revert()">Revert Back</button>
       <button type="submit" class="mx-3 btn btn-sm btn-outline-success" (click)="onSaveAndDraft()">Save as Draft</button>
-      <button type="submit" class="btn btn-sm btn-success" (click)="SubmitAndForwardDetail()" >Submit and forward</button>
+      <button type="submit" class="btn btn-sm btn-success" (click)="SubmitAndForwardDetail()" >Submit and Processed to Next</button>
     </div>
   
   </div>
