@@ -109,12 +109,33 @@ export class EstablishmentSectionComponent implements OnInit {
       }
     });
 
-   this.GetReportingOfficerList();
-   this.GetReviewingOfficerList();
-    this.GetAgriAssistanceSupervisorDetail();
+  //  this.GetReportingOfficerList();
+  //  this.GetReviewingOfficerList();
+  //   this.GetAgriAssistanceSupervisorDetail();
+  //   this.buildEstablishmentSectionForm();
+  //   this.buildLeaveForm();
+  //   this.buildTrainingForm();
+  //   this.GetWorkDurationDetail();
+  //   await this.getReportingOfficerDetail();
+  //   await this.getReviewingOfficerDetail();
+  //   await this.getDJDAOfficerDetail();
+  //   this.getLeaveType();
+  //   this.getInstituteList();
+  //   this.getAgricultureDepartmentList();
+  //   this.getEstablishmentDetail();
+
+  this.intializecomponent();
+  }
+
+  
+  async intializecomponent(){
+    await this.GetAgriAssistanceSupervisorDetail();
+
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
+    //this.buildReportingOfficerForm();
+    //this.buildReViewingOfficerForm();
     this.GetWorkDurationDetail();
     await this.getReportingOfficerDetail();
     await this.getReviewingOfficerDetail();
@@ -124,7 +145,6 @@ export class EstablishmentSectionComponent implements OnInit {
     this.getAgricultureDepartmentList();
     this.getEstablishmentDetail();
   }
-
   GetReportingOfficerList(){
     this.staffPerformanceDashboardService.GetReportingOfficerList().pipe(first()).subscribe((result: any) => {
       if (result) {
