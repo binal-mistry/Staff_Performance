@@ -45,6 +45,7 @@ export class EstablishmentSectionComponent implements OnInit {
   AgricultureDeptList: any = [];
 
   OfficerData: any;
+  DJDAOfficerData: any = [];
   reportingOfficerName: any;
   reviewingOfficerName: any;
   defaultItem: any = "Select";
@@ -65,6 +66,8 @@ export class EstablishmentSectionComponent implements OnInit {
   OfficeLevel:any;
   isPDFMode = false;
   isDisclose: boolean = false;
+  isApproved: boolean = false;
+  isClosed: boolean = false;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -111,6 +114,7 @@ export class EstablishmentSectionComponent implements OnInit {
     this.GetWorkDurationDetail();
     await this.getReportingOfficerDetail();
     await this.getReviewingOfficerDetail();
+    await this.getDJDAOfficerDetail();
     this.getLeaveType();
     this.getInstituteList();
     this.getAgricultureDepartmentList();
@@ -286,7 +290,18 @@ export class EstablishmentSectionComponent implements OnInit {
       });
     }
   }
-  
+
+  async getDJDAOfficerDetail() {
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetDJDAOfficerDetail(obj));
+
+    if (result && result.Data) {
+      this.DJDAOfficerData = JSON.parse(result.Data);
+    }
+  }
 
   getLeaveType(){
     let obj={
@@ -519,7 +534,10 @@ export class EstablishmentSectionComponent implements OnInit {
           });
           
           this.isDisclose =  establishmentDetail[0].isdisclose;
-          
+          this.isClosed = establishmentDetail[0].isclosed;
+          if(this.isDisclose){
+            this.getSelfAppraisalReportDetail();
+          }
           var leaveObj = {
             employeeid: establishmentDetail[0].id            
           }
@@ -586,7 +604,7 @@ export class EstablishmentSectionComponent implements OnInit {
     const input = value.target as HTMLInputElement;
 
     const dialog: DialogRef = this.dialogService.open({
-      title: 'Delete Confirmation',
+      title: 'Disclose Confirmation',
       content: 'Are you sure you want to disclose details? Once disclosed, you cannot change it.',
       actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
       width: 450,
@@ -610,14 +628,107 @@ export class EstablishmentSectionComponent implements OnInit {
         let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveDiscloseDetail(obj));
         if (result.Data[0].flag === 1) {
           this.toastr.success("Details Disclosed successfully");
+          this.SaveCRStatusDetails('Disclose');
         }
 
       }else {
         this.isDisclose = this.isDisclose;
       }
     });
-    
-   
+  }
+
+  
+  async SaveCloseDetail(){
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Close CR Confirmation',
+      content: 'Are you sure you want to close this CR?',
+      actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe(async (resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Yes') {
+
+        
+        this.isClosed = true;
+
+        let obj = {
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          isclose: this.isClosed
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveCloseDetail(obj));
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("CR Closed successfully");
+          this.SaveCRStatusDetails('Close');
+        }
+
+      }else {
+        this.isClosed = this.isClosed;
+      }
+    });
+  }
+
+
+  async SaveCRStatusDetails(CRName: string){
+
+    let obj: any = {};
+
+    if(CRName == 'Close'){
+      obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid:  Status.Closed,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.DJDAOfficerData[0]?.id || null,
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.Establishment,
+        assignedbyofficelevel: OfficeLevel.EstablishmentTaluka, // N/A for forward
+        assignedtoofficelevel: OfficeLevel.EstablishmentDivision,
+        userid: this.loginService.currentUserValue()?.id
+      }
+    }
+    else if(CRName == 'Disclose'){
+       obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid:  Status.Disclosed,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.AgriAssistanceSupervisorDetail?.id || null,
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: this.AgriAssistanceSupervisorDetail?.role_id || null,
+        assignedbyofficelevel: OfficeLevel.EstablishmentTaluka, // N/A for forward
+        assignedtoofficelevel: OfficeLevel.EstablishmentDivision,
+        userid: this.loginService.currentUserValue()?.id
+      }
+    }
+
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveCRStatusDetails(obj));
+    if (result) {
+      this.toastr.success("CR status updated");
+    }
+  }
+
+  getSelfAppraisalReportDetail() {
+    let obj = {
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId
+    }
+    this.staffPerformanceDashboardService.getSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          var appraisalRptDetail = JSON.parse(result.Data);
+          
+          this.isApproved = appraisalRptDetail[0].isapproved;
+        }
+      }
+    });
   }
 
   SaveDraftDetail(){

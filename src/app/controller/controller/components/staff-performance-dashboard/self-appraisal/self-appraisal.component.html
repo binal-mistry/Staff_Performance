@@ -26,13 +26,17 @@
     </div> -->
   
     <div class="text-end my-2 d-flex justify-content-end align-items-center" style="gap: 1rem;">
+      <div class="" *ngIf="(roleid == Roles.Assistant || roleid == Roles.Supervisor) && isDisclose">
+        <button class="btn btn-success ms-2" (click)="ApproveOrRejectCRDetailByAAorAS()" [attr.disabled]="isApproved">Approve</button>
+        <button class="btn btn-danger ms-2" (click)="showRejectDialog = true">Reject</button>
+      </div>
       <div class="download-btn-container hide-in-pdf">
         <button class="btn btn-success" (click)="onDownloadPDF()">
           <span class="k-icon k-i-download"></span>
           PDF डाउनलोड करा
         </button>
       </div>
-    
+      
       <kendo-dropdownlist class="form-control w-25 hide-in-pdf"
         [(ngModel)]="WorkDurationId"
         [defaultItem]="{ id: null, duration: 'Select duration' }"
@@ -40,9 +44,27 @@
         (valueChange)="onWorkDurationChange($event)"
         [valuePrimitive]="true">
       </kendo-dropdownlist>
-    
       <div class="pdf-only p-2 bg-light w-25 rounded">{{ selectedWorkDuration }}</div>
     </div>
+  <kendo-dialog *ngIf="showRejectDialog">
+    <kendo-dialog-titlebar>
+      Reject Self-Appraisal
+    </kendo-dialog-titlebar>
+    <form [formGroup]="rejectForm">
+      <div class="mb-3">
+        <label for="reason">Reason</label>
+        <textarea id="reason" class="form-control" formControlName="reason" rows="3"></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="fileUpload">File Upload</label>
+        <input id="fileUpload" type="file" class="form-control" (change)="onFileChange($event)">
+      </div>
+    </form>
+    <kendo-dialog-actions>
+      <button kendoButton (click)="confirmReject()" themeColor="primary">Submit</button>
+      <button kendoButton (click)="cancelReject()">Cancel</button>
+    </kendo-dialog-actions>
+  </kendo-dialog>
   </div>
   
 
@@ -186,3 +208,4 @@
   </div>
 </form>
 </div>
+<div kendoDialogContainer></div>

@@ -1,3 +1,4 @@
+
 @import '../../../../common.scss';
 
 $color-greeen: #047704;
@@ -167,4 +168,27 @@ form .k-grid tfoot tr td {
   font-size: 1.15em;
   letter-spacing: 1px;
   text-shadow: 0 1px 4px #095e35cc;
+}
+
+/* Close CR button styles */
+.close-cr-btn {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 0 18px;
+  height: 42px;
+  min-width: 50%;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.close-switch {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #5e0909 0%, #770404 100%);
+  border-radius: 20px;
+  padding: 6px 18px;
+  box-shadow: 0 2px 8px rgba(94, 9, 9, 0.15);
 }

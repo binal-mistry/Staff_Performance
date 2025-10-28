@@ -12,6 +12,8 @@ import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { DialogRef, DialogService } from '@progress/kendo-angular-dialog';
+import { OutputDialog } from 'src/app/core/models/UserModels';
 
 @Component({
   selector: 'app-self-appraisal',
@@ -19,6 +21,14 @@ import html2canvas from 'html2canvas';
   styleUrls: ['./self-appraisal.component.scss']
 })
 export class SelfAppraisalComponent implements OnInit {
+  showRejectDialog = false;
+  rejectForm: FormGroup = new FormGroup({
+    reason: new FormControl('', Validators.required),
+    file: new FormControl(null)
+  });
+  isDisclose: boolean = false;
+  isApproved: boolean = false;
+  uploadedFile: File | null = null;
   @Input() SelectedOfficerData: any;
   @Input() activeFormId!: number;
   @Output() workDurationChange = new EventEmitter<any>();
@@ -36,12 +46,14 @@ export class SelfAppraisalComponent implements OnInit {
   ReportingOfficerObj: any;
 
   constructor(private toastr: ToastrService,
+  // ...existing code...
     private loginService: LoginService,
     private route: ActivatedRoute,
     private spinner: NgxSpinnerService,
     private pdfService: PdfService,
     private encryptionService: EncryptionService,
-    private staffPerformanceDashboardService: StaffPerformanceDashboardService) {
+    private staffPerformanceDashboardService: StaffPerformanceDashboardService,
+    private dialogService: DialogService) {
     this.userid = this.loginService.currentUserSubject.value.id;
     this.roleid = this.loginService.currentUserSubject.value.role_id;
     this.Roles = Roles;
@@ -154,10 +166,99 @@ export class SelfAppraisalComponent implements OnInit {
             signature: appraisalRptDetail[0].signature,
             dateofsubmission: new Date(appraisalRptDetail[0].dateofsubmission)
           })
+          this.isDisclose = appraisalRptDetail[0].isdisclose;
+          this.isApproved = appraisalRptDetail[0].isapproved;
         }
+      }
+      else {
+        this.isDisclose = false;
       }
     });
   }
+
+  async ApproveOrRejectCRDetailByAAorAS(){
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Approve Confirmation',
+      content: 'Are you sure you want to Approve CR?',
+      actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe(async (resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Yes') {
+        this.isApproved = true;
+
+        let obj = {
+          check: 3,
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          isapproved: this.isApproved
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.ApproveOrRejectCRDetailByAAorAS(obj));
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("CR Approved successfully");
+          await this.SaveCRStatusDetails();
+        }
+      }else {
+        this.isApproved = this.isApproved;
+      }
+    });
+  }
+
+  async SaveCRStatusDetails(){
+    const obj = {
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId,
+      statusid: this.isApproved ? Status.Approved : Status.Rejected,
+      assignedby: this.loginService.currentUserValue()?.id,
+      assigneduserid: this.getEstablishmentId(this.WorkDurationId),
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: Roles.Establishment,
+      assignedbyofficelevel: null, // N/A for forward
+      assignedtoofficelevel: OfficeLevel.EstablishmentTaluka, // N/A for forward
+      userid: this.loginService.currentUserValue()?.id
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveCRStatusDetails(obj));
+    if (result) {
+      this.toastr.success("Forwarded successfully");
+    }
+  }
+
+  onFileChange(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.uploadedFile = file;
+      this.rejectForm.get('file')?.setValue(file);
+    }
+  }
+
+  confirmReject() {
+    if (this.rejectForm.invalid) {
+      this.toastr.error('Please provide a reason and upload a file.');
+      return;
+    }
+    // Prepare data for API call
+    const reason = this.rejectForm.get('reason')?.value;
+    const file = this.uploadedFile;
+    // TODO: Implement API call for rejection, including file upload
+    this.toastr.success('Self-Appraisal Rejected');
+    this.showRejectDialog = false;
+    this.rejectForm.reset();
+    this.uploadedFile = null;
+  }
+
+  cancelReject() {
+    this.showRejectDialog = false;
+    this.rejectForm.reset();
+    this.uploadedFile = null;
+  }
+
   SaveDraftDetail() {
 
     if (this.WorkDurationId == null) {
