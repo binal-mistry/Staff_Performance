@@ -65,7 +65,8 @@
         </kendo-dropdownlist>
       </div> -->
     </div>
-  <div class="bg-white p-4 rounded-3">
+  <app-ninety-days-cr *ngIf="isLessthenNinetyDays" [WorkDurationId]="WorkDurationId" [EmployeeId]="EmployeeId" [FromDate]="establishmentSectionForm.get('aprraisalfromdate')?.value" [ToDate]="establishmentSectionForm.get('aprraisaltodate')?.value" [EmployeeName]="establishmentSectionForm.get('employeename')?.value" ></app-ninety-days-cr>
+  <div class="bg-white p-4 rounded-3" *ngIf="!isLessthenNinetyDays">
 
     <div class="" id="Section1to6">
       <div class="form-group mt-2 d-flex justify-content-between" id="establishmentSection1">

@@ -37,7 +37,8 @@
       </div>
     </div>
   </div>
-  <div class="">
+  <app-ninety-days-cr *ngIf="isLessthenNinetyDays" [WorkDurationId]="WorkDurationId" [EmployeeId]="EmployeeId" [FromDate]="targetAndAchievedForm.get('aprraisalfromdate')?.value" [ToDate]="targetAndAchievedForm.get('aprraisaltodate')?.value" [EmployeeName]="targetAndAchievedForm.get('employeename')?.value" ></app-ninety-days-cr>
+  <div class=""  *ngIf="!isLessthenNinetyDays">
     <!-- {{TargetAndAchievedDetails?.TargetAchievedData?.TargetAchievedOtherDetails | json}} -->
     <!-- {{getFormGroup('TaskDetailsData').getRawValue() | json}} -->
     <div id="Table1">

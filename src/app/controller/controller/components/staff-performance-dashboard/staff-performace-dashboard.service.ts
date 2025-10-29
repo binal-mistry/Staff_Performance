@@ -41,6 +41,9 @@ export class StaffPerformanceDashboardService {
   private getReportingOfficerListUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReportingOfficerList';
   private getReviewingOfficerListUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReviewingOfficerList';
 
+  private saveNinetyDaysUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveNinetyDaysDetail';
+  private getNinetyDaysDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetNinetyDaysDetail';
+ 
   GetAgriAssistanceSupervisorDetail(data: OfficerParams){
     const body = JSON.stringify(data);
     const header = {
@@ -310,5 +313,27 @@ export class StaffPerformanceDashboardService {
         })
     }
     return this.http.get(this.getReviewingOfficerListUrl, { headers: header.headers })
+  }
+
+  saveNinetyDaysDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.saveNinetyDaysUrl, body, { headers: header.headers })
+  }
+
+  getNinetyDaysDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.getNinetyDaysDetailUrl, body, { headers: header.headers })
   }
 }
