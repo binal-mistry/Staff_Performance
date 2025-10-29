@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild, Input, ViewEncapsulation, ElementRef } from '@angular/core';
+import { Component, OnInit,ViewChild, Input, Output, EventEmitter, ViewEncapsulation, ElementRef } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { LeaveDetail, TrainingDetail,ReportingOfficerDetail, ReviewingOfficerDetail } from '../staff-performance-dashboard';
 import { GridComponent, CellClickEvent, CreateFormGroupArgs, NumericFilterCellComponent } from '@progress/kendo-angular-grid';
@@ -14,6 +14,8 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { DialogRef, DialogService } from '@progress/kendo-angular-dialog';
+import { OutputDialog } from 'src/app/core/models/UserModels';
 
 @Component({
   selector: 'app-establishment-section',
@@ -27,6 +29,7 @@ export class EstablishmentSectionComponent implements OnInit {
   @ViewChild(GridComponent) private grid4!: GridComponent;
 
   @Input() activeFormId!: number;
+  @Output() workDurationChange = new EventEmitter<any>();
   
   public establishmentSectionForm: FormGroup = new FormGroup({});
   public establishmentLeaveForm: FormGroup = new FormGroup({});
@@ -42,6 +45,7 @@ export class EstablishmentSectionComponent implements OnInit {
   AgricultureDeptList: any = [];
 
   OfficerData: any;
+  DJDAOfficerData: any = [];
   reportingOfficerName: any;
   reviewingOfficerName: any;
   defaultItem: any = "Select";
@@ -63,11 +67,15 @@ export class EstablishmentSectionComponent implements OnInit {
   isPDFMode = false;
   ReportingOfficerList: any = [];
   ReviewingOfficerList: any = [];
+  isDisclose: boolean = false;
+  isApproved: boolean = false;
+  isClosed: boolean = false;
   isLessthenNinetyDays: boolean = false;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
+    private dialogService: DialogService,
     private router: Router,
     private spinner: NgxSpinnerService,
     private pdfService: PdfService,
@@ -102,19 +110,42 @@ export class EstablishmentSectionComponent implements OnInit {
       }
     });
 
-   this.GetReportingOfficerList();
-   this.GetReviewingOfficerList();
-    this.GetAgriAssistanceSupervisorDetail();
+  //  this.GetReportingOfficerList();
+  //  this.GetReviewingOfficerList();
+  //   this.GetAgriAssistanceSupervisorDetail();
+  //   this.buildEstablishmentSectionForm();
+  //   this.buildLeaveForm();
+  //   this.buildTrainingForm();
+  //   this.GetWorkDurationDetail();
+  //   await this.getReportingOfficerDetail();
+  //   await this.getReviewingOfficerDetail();
+  //   await this.getDJDAOfficerDetail();
+  //   this.getLeaveType();
+  //   this.getInstituteList();
+  //   this.getAgricultureDepartmentList();
+  //   this.getEstablishmentDetail();
+
+  this.intializecomponent();
+  }
+
+  
+  async intializecomponent(){
+    await this.GetAgriAssistanceSupervisorDetail();
+
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
+    //this.buildReportingOfficerForm();
+    //this.buildReViewingOfficerForm();
     this.GetWorkDurationDetail();
+    await this.getReportingOfficerDetail();
+    await this.getReviewingOfficerDetail();
+    await this.getDJDAOfficerDetail();
     this.getLeaveType();
     this.getInstituteList();
     this.getAgricultureDepartmentList();
     this.getEstablishmentDetail();
   }
-
   GetReportingOfficerList(){
     this.staffPerformanceDashboardService.GetReportingOfficerList().pipe(first()).subscribe((result: any) => {
       if (result) {
@@ -305,7 +336,18 @@ export class EstablishmentSectionComponent implements OnInit {
       });
     }
   }
-  
+
+  async getDJDAOfficerDetail() {
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetDJDAOfficerDetail(obj));
+
+    if (result && result.Data) {
+      this.DJDAOfficerData = JSON.parse(result.Data);
+    }
+  }
 
   getLeaveType(){
     let obj={
@@ -553,6 +595,11 @@ export class EstablishmentSectionComponent implements OnInit {
             agriculturedepartment: establishmentDetail[0].agriculturedepartment
           });
           
+          this.isDisclose =  establishmentDetail[0].isdisclose;
+          this.isClosed = establishmentDetail[0].isclosed;
+          if(this.isDisclose){
+            this.getSelfAppraisalReportDetail();
+          }
           var leaveObj = {
             employeeid: establishmentDetail[0].id            
           }
@@ -601,6 +648,10 @@ export class EstablishmentSectionComponent implements OnInit {
       statusid: Status.Forward,
       assignedby:this.loginService.currentUserValue()?.id,
       assigneduserid:this.EmployeeId,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      assignedbyofficelevel: OfficeLevel.EstablishmentTaluka,
+      assignedtoofficelevel: null, // N/A for forward
       userid:this.loginService.currentUserValue()?.id
     }
 
@@ -610,6 +661,138 @@ export class EstablishmentSectionComponent implements OnInit {
       this.toastr.success("Details Forwarded successfully");
       this.router.navigate([`/controller/order-detail`]);
     }
+  }
+
+  async SaveDiscloseDetail(value: Event){
+
+    const input = value.target as HTMLInputElement;
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Disclose Confirmation',
+      content: 'Are you sure you want to disclose details? Once disclosed, you cannot change it.',
+      actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe(async (resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Yes') {
+
+        
+        this.isDisclose = input.checked;
+
+        let obj = {
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          isdisclose: this.isDisclose
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveDiscloseDetail(obj));
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("Details Disclosed successfully");
+          this.SaveCRStatusDetails('Disclose');
+        }
+
+      }else {
+        this.isDisclose = this.isDisclose;
+      }
+    });
+  }
+
+  
+  async SaveCloseDetail(){
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Close CR Confirmation',
+      content: 'Are you sure you want to close this CR?',
+      actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe(async (resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Yes') {
+
+        
+        this.isClosed = true;
+
+        let obj = {
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          isclose: this.isClosed
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveCloseDetail(obj));
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("CR Closed successfully");
+          this.SaveCRStatusDetails('Close');
+        }
+
+      }else {
+        this.isClosed = this.isClosed;
+      }
+    });
+  }
+
+
+  async SaveCRStatusDetails(CRName: string){
+
+    let obj: any = {};
+
+    if(CRName == 'Close'){
+      obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid:  Status.Closed,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.DJDAOfficerData[0]?.id || null,
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.Establishment,
+        assignedbyofficelevel: OfficeLevel.EstablishmentTaluka, // N/A for forward
+        assignedtoofficelevel: OfficeLevel.EstablishmentDivision,
+        userid: this.loginService.currentUserValue()?.id
+      }
+    }
+    else if(CRName == 'Disclose'){
+       obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid:  Status.Disclosed,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.AgriAssistanceSupervisorDetail?.id || null,
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: this.AgriAssistanceSupervisorDetail?.role_id || null,
+        assignedbyofficelevel: OfficeLevel.EstablishmentTaluka, // N/A for forward
+        assignedtoofficelevel: OfficeLevel.EstablishmentDivision,
+        userid: this.loginService.currentUserValue()?.id
+      }
+    }
+
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveCRStatusDetails(obj));
+    if (result) {
+      this.toastr.success("CR status updated");
+    }
+  }
+
+  getSelfAppraisalReportDetail() {
+    let obj = {
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId
+    }
+    this.staffPerformanceDashboardService.getSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          var appraisalRptDetail = JSON.parse(result.Data);
+          
+          this.isApproved = appraisalRptDetail[0].isapproved;
+        }
+      }
+    });
   }
 
   SaveDraftDetail(){
@@ -836,7 +1019,7 @@ export class EstablishmentSectionComponent implements OnInit {
     });
   }
 
-  onWorkDurationChange(id:any){
+  onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
 
     const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
@@ -848,6 +1031,7 @@ export class EstablishmentSectionComponent implements OnInit {
       aprraisaltodate: this.convertToDate(toDate)
     });
 
+    this.workDurationChange.emit(id);
     this.getEstablishmentDetail();
   }
 

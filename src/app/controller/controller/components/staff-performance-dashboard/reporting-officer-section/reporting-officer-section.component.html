@@ -451,26 +451,26 @@
           </div>
         </div>
   
-        <div class="form-group d-flex gap-2 w-50 mt-2">
-          <kendo-label class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
-            दिनांक (Date) :-
-            <sup class="text-danger w-100">*</sup>
+        <div class="form-group mt-2 d-flex gap-2 w-50">
+          <kendo-label text="" class="mt-2 product_labelinput w-50" style="margin-left: 16px;">
+            ठिकाण (Place) :-<sup
+              class="text-danger">*</sup>
           </kendo-label>
-          <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date" [readonly]="true">
-          </kendo-datepicker>
+          <input name="place" kendoTextBox class="form-control hide-in-pdf" formControlName="place">
           <div class="pdf-only p-2 bg-light w-100 rounded">
-            {{ reportingOfficerForm.get('date')?.value | date:'dd/MM/yyyy' || 'N/A' }}
+            {{ reportingOfficerForm.get('place')?.value || 'N/A' }}
           </div>
         </div>
         <div class="d-flex justify-content-between mt-2">
-          <div class="form-group mt-2 d-flex gap-2 w-50">
-            <kendo-label text="" class="mt-2 product_labelinput w-50" style="margin-left: 16px;">
-              ठिकाण (Place) :-<sup
-                class="text-danger">*</sup>
+          <div class="form-group d-flex gap-2 w-50">
+            <kendo-label class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
+              दिनांक (Date) :-
+              <sup class="text-danger w-100">*</sup>
             </kendo-label>
-            <input name="place" kendoTextBox class="form-control hide-in-pdf" formControlName="place">
+            <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date">
+            </kendo-datepicker>
             <div class="pdf-only p-2 bg-light w-100 rounded">
-              {{ reportingOfficerForm.get('place')?.value || 'N/A' }}
+              {{ reportingOfficerForm.get('date')?.value ? (reportingOfficerForm.get('date')?.value | date:'dd/MM/yyyy') : 'N/A' }}
             </div>
           </div>
           <div class="pull-right w-35 centered-input">

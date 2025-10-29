@@ -15,10 +15,14 @@ export class StaffPerformanceDashboardService {
   private AgriAssistanceSupervisorDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetAgriAssistanceSupervisorDetail';
   private reportingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReportingOfficerDetail';
   private reviewingOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReviewingOfficerDetail';
+  private djdaOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetDJDAOfficerDetail';
   private dropdownData: string = environment.StaffPerformanceUrl + 'Establishment/GetDropDownList';
   private targetAndAchievedDetailsUrl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/GetTargetAndAchievedDetails';
   private saveTargetAndAchievedDetailsUrl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/SaveTargetAndAchievedDetails';
   private saveEstablishmentUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveEstablishmentSectionDetail';
+  private saveDiscloseDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveDiscloseDetail';
+  private saveCloseDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveCloseDetail';
+  private approveOrRejectCRDetailByAAorASUrl: string = environment.StaffPerformanceUrl + 'SelfAppraisalReport/ApproveOrRejectCRDetailByAAorAS';
   private getEstablishmentDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentSectionDetail';
   private getEstablishmentLeaveDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentLeaveDetail';
   private getEstablishmentTrainingDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentTrainingDetail';
@@ -37,6 +41,7 @@ export class StaffPerformanceDashboardService {
 
   private getWorkDurationUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetWorkDurationList';
   private getSaveForwardFormDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveForwardFormDetail';
+  private saveCRStatusDetails: string = environment.StaffPerformanceUrl + 'Establishment/SaveCRStatusDetails';
 
   private getReportingOfficerListUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReportingOfficerList';
   private getReviewingOfficerListUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetReviewingOfficerList';
@@ -80,6 +85,19 @@ export class StaffPerformanceDashboardService {
     return this.http.post(this.reviewingOfficerDetailUrl, body, { headers: header.headers })
   }
 
+  GetDJDAOfficerDetail(data: OfficerParams){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.djdaOfficerDetailUrl, body, { headers: header.headers })
+  }
+
   
   GetDropDownData(data:any){
     const body = JSON.stringify(data);
@@ -94,17 +112,19 @@ export class StaffPerformanceDashboardService {
     return this.http.post(this.dropdownData, body, { headers: header.headers })
   }
 
-  GetFormList(){
-    // const body = JSON.stringify(data);
+  GetFormList(data: any) {
+    const body = JSON.stringify({
+      employeeId: data.employeeId,
+      role_id: data.role_id,
+      workDurationId: data.workDurationId
+    });
     const header = {
       headers: new HttpHeaders(
         {
-          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
           'Content-Type': 'application/json'
         })
-    }
-    // return 0;
-    return this.http.post(this.getFormListUrl, { headers: header.headers })
+    };
+    return this.http.post(this.getFormListUrl, body, { headers: header.headers });
   }
 
   GetTargetAndAchievedDetails(data:any){
@@ -129,6 +149,18 @@ export class StaffPerformanceDashboardService {
         })
     }
     return this.http.post(this.getSaveForwardFormDetailUrl, body, { headers: header.headers })
+  }
+  
+  SaveCRStatusDetails(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.saveCRStatusDetails, body, { headers: header.headers })
   }
 
   SaveTargetAndAchievedDetails(data:any){
@@ -167,6 +199,44 @@ export class StaffPerformanceDashboardService {
     }
     // return 0;
     return this.http.post(this.saveEstablishmentUrl, body, { headers: header.headers })
+  }
+  SaveDiscloseDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.saveDiscloseDetailUrl, body, { headers: header.headers })
+  }
+  
+  SaveCloseDetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.saveCloseDetailUrl, body, { headers: header.headers })
+  }
+
+  ApproveOrRejectCRDetailByAAorAS(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.approveOrRejectCRDetailByAAorASUrl, body, { headers: header.headers })
   }
 
   getEstablishmentLeaveDetail(data:any){

@@ -69,4 +69,9 @@ export class RoleLocationModel {
 export interface OfficerParams {
   employeeId?: number;
   role_id?: number;
+  workdurationid?: number;
+}
+
+export class OutputDialog {
+    text: any;
 }

@@ -1,3 +1,4 @@
+
 @import '../../../../common.scss';
 
 $color-greeen: #047704;
@@ -134,6 +135,64 @@ form .k-grid tfoot tr td {
 .pdf-mode#establishmentSection8 .k-grid-footer {
   display: none !important;
 }
+
+.disclose-switch-container {
+  display: flex;
+  align-items: center;
+  margin-right: 16px;
+}
+
+.disclose-switch {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #095e35 0%, #047704 100%);
+  border-radius: 20px;
+  padding: 6px 18px;
+  box-shadow: 0 2px 8px rgba(9, 94, 53, 0.15);
+}
+
+.disclose-checkbox {
+  width: 22px;
+  height: 22px;
+  accent-color: #ffc107;
+  color: #095e35;
+  margin-right: 10px;
+  border-radius: 50%;
+  border: 2px solid #ffc107;
+  box-shadow: 0 0 4px #095e3533;
+}
+
+.disclose-label {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.15em;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 4px #095e35cc;
+}
+
+/* Close CR button styles */
+.close-cr-btn {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 0 18px;
+  height: 42px;
+  min-width: 50%;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.close-switch {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #5e0909 0%, #770404 100%);
+  border-radius: 20px;
+  padding: 6px 18px;
+  box-shadow: 0 2px 8px rgba(94, 9, 9, 0.15);
+}
+
 .compact-alert {
   background-color: #fff3cd;
   color: #856404;

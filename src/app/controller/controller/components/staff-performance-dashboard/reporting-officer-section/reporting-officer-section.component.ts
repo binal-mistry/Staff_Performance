@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
@@ -21,6 +21,7 @@ import html2canvas from 'html2canvas';
 export class ReportingOfficerSectionComponent implements OnInit {
   @Input() SelectedOfficerData: any;
   @Input() activeFormId!: number;
+  @Output() workDurationChange = new EventEmitter<any>();
 
   userid: any;
   roleid: any;
@@ -176,6 +177,10 @@ export class ReportingOfficerSectionComponent implements OnInit {
       statusid: Status.Forward,
       assignedby: this.loginService.currentUserValue()?.id, //13376
       assigneduserid: this.ReviewingOfficerObj?.id || null,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.ReviewingOfficerObj?.role_id || null,
+      assignedbyofficelevel: null, // N/A for forward
+      assignedtoofficelevel: null, // N/A for forward
       userid:this.loginService.currentUserValue()?.id
     }
 
@@ -195,6 +200,10 @@ export class ReportingOfficerSectionComponent implements OnInit {
       statusid: Status.Revert,
       assignedby:this.loginService.currentUserValue()?.id,
       assigneduserid: this.EmployeeId,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      assignedbyofficelevel: null, // N/A for revert
+      assignedtoofficelevel: null, // N/A for revert
       userid:this.loginService.currentUserValue()?.id
     }
 
@@ -368,6 +377,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     this.reportingOfficerForm.reset();
     this.GetWorkCompletionDetails();
     this.GetReportingofficerDetails();
+    this.workDurationChange.emit(id);
   }
 
   convertToDate(dateStr: string): Date | null {

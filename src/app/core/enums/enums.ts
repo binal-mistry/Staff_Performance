@@ -1,7 +1,13 @@
 export enum Status {
     Forward = 1,
     Revert = 2,
-    Submitted = 3
+    Submitted = 3,
+    Disclosed = 4,
+    Approved = 5,
+    Rejected = 6,
+    Closed = 7,
+    Recheck = 8,
+    Updated = 9
 }
 
 export enum Roles {

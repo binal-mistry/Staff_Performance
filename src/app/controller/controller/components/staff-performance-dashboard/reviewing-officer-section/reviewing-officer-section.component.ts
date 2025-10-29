@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
@@ -6,7 +6,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status } from 'src/app/core/enums/enums';
+import { OfficeLevel, Roles, Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -21,6 +21,7 @@ import html2canvas from 'html2canvas';
 export class ReviewingOfficerSectionComponent implements OnInit {
   @Input() SelectedOfficerData: any;
   @Input() activeFormId!: number;
+  @Output() workDurationChange = new EventEmitter<any>();
 
   userid: any;
   roleid: any;
@@ -198,6 +199,12 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       }
     });
   }
+
+  getEstablishmentId(id: number): number | null {
+    const item = this.workDurationLst.find(work => work.id === id);
+    return item ? item.createdby : null;
+  }
+
   async forwardReviewingOfficerData(){
     this.SaveDraftDetail();
     const obj = {
@@ -206,7 +213,11 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         workdurationid:this.WorkDurationId,
         statusid: Status.Submitted,
         assignedby:this.loginService.currentUserValue()?.id,
-        assigneduserid: this.loginService.currentUserValue()?.id,// this.EmployeeId,
+        assigneduserid: this.getEstablishmentId(this.WorkDurationId),
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.Establishment,
+        assignedbyofficelevel: null, // N/A for forward
+        assignedtoofficelevel: OfficeLevel.EstablishmentTaluka, 
         userid:this.loginService.currentUserValue()?.id
       }
 
@@ -231,6 +242,10 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       statusid: Status.Revert,
       assignedby:this.loginService.currentUserValue()?.id,
       assigneduserid: this.ReportingOfficerObj.id || null,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.ReportingOfficerObj?.role_id || null,
+      assignedbyofficelevel: null, // N/A for revert
+      assignedtoofficelevel: null, // N/A for revert
       userid:this.loginService.currentUserValue()?.id
     }
 
@@ -339,6 +354,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     this.reviewingOfficerForm.reset();
     this.setupCalculations();
     this.getReviewingOfficerDetail();
+    this.workDurationChange.emit(id);
   }
 
   convertToDate(dateStr: string): Date | null {

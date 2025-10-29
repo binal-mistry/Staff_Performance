@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { SelectEvent } from '@progress/kendo-angular-layout';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { LoginService } from 'src/app/core/services/login.service';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { firstValueFrom } from 'rxjs';
@@ -21,36 +21,79 @@ export class StaffPerformanceDashboardComponent implements OnInit {
     { name: "परिशिष्ठ-क", id: 4 },
     { name: "परिशिष्ठ-ड", id: 5 },
   ];
-    activeChartTab: any = 2;
-    SelectedOfficerData: any;
 
-    RoleId: any = null;
-    FormList: any = [];
+  activeChartTab: any = 2;
+  SelectedOfficerData: any;
+  RoleId: any = null;
+  EmployeeId: any = null;
+  FormList: any = [];
+  WorkDurationId: any = null;
+  selectedFormId: any = null;
 
-  constructor(private router: Router,
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService: StaffPerformanceDashboardService,
-    private loginService: LoginService) { 
-      this.RoleId = this.loginService.currentUserValue()?.role_id;
-    }
+    private loginService: LoginService
+  ) {
+    this.RoleId = this.loginService.currentUserValue()?.role_id;
+  }
 
   ngOnInit() {
     this.SelectedOfficerData = history.state.data;
 
-    if(this.RoleId == Roles.TAO || this.RoleId == Roles.CAO || this.RoleId == Roles.Superwiser || this.RoleId == Roles.Assistant){
-      this.activeChartTab = 2
+    this.route.paramMap.subscribe((params) => {
+      const encryptedId = params.get('id');
+      if (encryptedId) {
+        this.EmployeeId = parseInt(this.encryptionService.decrypt(encryptedId));
+      } else {
+        this.EmployeeId = this.loginService.currentUserValue()?.id;
+      }
+    });
+
+    this.RoleId = this.loginService.currentUserValue()?.role_id;
+
+      //if (this.RoleId == Roles.TAO || this.RoleId == Roles.CAO || this.RoleId == Roles.Superwiser || this.RoleId == Roles.Assistant) {
+      //    this.activeChartTab = 2
+      //}
+      //if (this.RoleId == Roles.Establishment) {
+      //    this.activeChartTab = 1
+      //}
+    if (this.RoleId == Roles.TAO) {
+      this.activeChartTab = 1;
     }
-    if(this.RoleId == Roles.Establishment){
-      this.activeChartTab = 1
-    }
-    this.getFormList()
+    this.getFormList();
   }
 
-  async getFormList() {
-    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetFormList());
+  async getFormList(workDurationId?: any) {
+    // Store previous selected form
+    const prevSelectedFormId = this.selectedFormId;
+    const params = {
+      employeeId: this.loginService.currentUserValue()?.id,
+      role_id: this.RoleId,
+      workDurationId: workDurationId || this.WorkDurationId
+    };
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetFormList(params));
     if (result) {
-      this.FormList = JSON.parse(result.Data);
+      this.FormList = JSON.parse(result.Data).filter((item: any) => item.isdisclose === true);
+      // Restore previous selection if exists
+      if (prevSelectedFormId) {
+        const found = this.FormList.find((item: any) => item.id === prevSelectedFormId);
+        if (found) {
+          this.selectedFormId = prevSelectedFormId;
+        } else if (this.FormList.length > 0) {
+          this.selectedFormId = this.FormList[0].id;
+        }
+      } else if (this.FormList.length > 0) {
+        this.selectedFormId = this.FormList[0].id;
+      }
     }
+  }
+
+  onWorkDurationChange(workDurationId: any) {
+    this.WorkDurationId = workDurationId;
+    this.getFormList(workDurationId);
   }
 
   public onTabSelect(tabid: SelectEvent): void{

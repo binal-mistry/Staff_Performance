@@ -3,14 +3,14 @@ import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { RoleLocationModel } from 'src/app/core/models/UserModels';
 import { ToastrService } from 'ngx-toastr';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TargetAndAchievedModel, TargetAndAchievedData, TargetAchievedDetails, TargetAndAchievedDataModel, TargetAchievedOtherDetails } from 'src/app/core/models/target-achieved-models';
 import { TileLayoutResizeHandleDirective } from '@progress/kendo-angular-layout';
 import { FormBuilder, FormGroup, Validators, FormControl, AbstractControl } from '@angular/forms';
 import { StaffPerformanceDashboardComponent } from '../staff-performance-dashboard.component';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status, Roles, FormNames, Forms } from 'src/app/core/enums/enums';
+import { Status, Roles, FormNames, Forms, OfficeLevel } from 'src/app/core/enums/enums';
 import { first } from 'rxjs/operators';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -24,6 +24,10 @@ import html2canvas from 'html2canvas';
   styleUrls: ['./appraisal-report.component.scss']
 })
 export class AppraisalReportComponent implements OnInit {
+  public showReportingOfficerGrade = true;
+  public showReviewingOfficerGrade = true;
+
+  @Output() workDurationChange = new EventEmitter<any>();
 
   targetAndAchievedForm: FormGroup;
 
@@ -45,6 +49,8 @@ export class AppraisalReportComponent implements OnInit {
   ToDate:any;
 
   selectedTasks: { [formGroupKey: string]: Set<number> } = {};
+  selectedFormId: any;
+  FormList: any;
 
   constructor(private router: Router,
     private route: ActivatedRoute,
@@ -89,6 +95,46 @@ export class AppraisalReportComponent implements OnInit {
     this.InitializeComponent();
   }
 
+  async getFormList(workDurationId?: any) {
+    // Store previous selected form
+    const prevSelectedFormId = this.selectedFormId;
+    const params = {
+      employeeId: this.loginService.currentUserValue()?.id,
+      role_id: this.RoleId,
+      workDurationId: workDurationId || this.WorkDurationId
+    };
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetFormList(params));
+    if (result) {
+      this.FormList = JSON.parse(result.Data).filter((item: any) => item.isdisclose === true);
+      // Restore previous selection if exists
+      if (prevSelectedFormId) {
+        const found = this.FormList.find((item: any) => item.id === prevSelectedFormId);
+        if (found) {
+          this.selectedFormId = prevSelectedFormId;
+        } else if (this.FormList.length > 0) {
+          this.selectedFormId = this.FormList[0].id;
+        }
+      } else if (this.FormList.length > 0) {
+        this.selectedFormId = this.FormList[0].id;
+      }
+      this.setDiscloseFlags();
+    }
+  }
+
+  setDiscloseFlags() {
+    // Only manage hide/show for Assistant and Superwiser
+    if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
+      // let formList = (window as any).FormList || [];
+      const form4 = this.FormList.find((f: any) => f.id === 4);
+      const form5 = this.FormList.find((f: any) => f.id === 5);
+      this.showReportingOfficerGrade = !!(form4 && form4.isdisclose);
+      this.showReviewingOfficerGrade = !!(form5 && form5.isdisclose);
+    } else {
+      this.showReportingOfficerGrade = true;
+      this.showReviewingOfficerGrade = true;
+    }
+  }
+
   async InitializeComponent() {
     this.route.paramMap.subscribe((params) => {
       const encryptedId = params.get('id');
@@ -115,6 +161,9 @@ export class AppraisalReportComponent implements OnInit {
     await this.getReportingOfficerDetail();
     await this.getReviewingOfficerDetail();
     await this.GetTargetAndAchievedDetails();
+    await this.getFormList(this.WorkDurationId);
+    this.setDiscloseFlags();
+
   }
 
   async GetWorkDurationDetail() {
@@ -141,7 +190,6 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   getEstablishmentId(id: number): number | null {
-    debugger
     const item = this.workDurationLst.find(work => work.id === id);
     return item ? item.createdby : null;
   }
@@ -158,7 +206,26 @@ export class AppraisalReportComponent implements OnInit {
     }
   }
 
-  
+  getRevertToRoleId(): number | null {
+    if(this.RoleId == Roles.CAO){
+      return this.AgriAssistanceSupervisorDetail?.role_id || null;
+    }else if(this.RoleId == Roles.TAO){
+      return this.ReportingOfficerObj?.role_id || Roles.CAO;
+    }else if(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser){
+      return Roles.Establishment;
+    }else{
+      return null;
+    }
+  }
+
+  getOfficeLevelId(): number | null {
+    if(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser){
+      return OfficeLevel.EstablishmentTaluka;
+    }else{
+      return null;
+    }
+  }
+
   async GetAgriAssistanceSupervisorDetail(){
     let obj= {
       employeeId: this.EmployeeId
@@ -912,6 +979,10 @@ export class AppraisalReportComponent implements OnInit {
       statusid: Status.Revert,
       assignedby: this.loginService.currentUserValue()?.id,
       assigneduserid: this.getRevertToUserId(),
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: this.getRevertToRoleId(),
+      assignedbyofficelevel: null, // N/A for revert
+      assignedtoofficelevel: this.getOfficeLevelId(),
       // assigneduserid: this.getEstablishmentId(this.WorkDurationId),
       userid: this.loginService.currentUserValue()?.id
     }
@@ -947,7 +1018,7 @@ export class AppraisalReportComponent implements OnInit {
   }
 
 
-  onWorkDurationChange(id: any) {
+  async onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
 
     const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
@@ -959,6 +1030,8 @@ export class AppraisalReportComponent implements OnInit {
     this.ToDate = this.convertToDate(toDate),
 
     this.GetTargetAndAchievedDetails();
+    this.workDurationChange.emit(id);
+    await this.getFormList(this.WorkDurationId);
   }
 
   convertToDate(dateStr: string): Date | null {
