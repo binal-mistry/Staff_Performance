@@ -32,7 +32,8 @@
       </div>
     </div>
   </div>
-  <form [formGroup]="reportingOfficerForm">
+  <app-ninety-days-cr *ngIf="isLessthenNinetyDays" [WorkDurationId]="WorkDurationId" [EmployeeId]="EmployeeId" [FromDate]="reportingOfficerForm.get('aprraisalfromdate')?.value" [ToDate]="reportingOfficerForm.get('aprraisaltodate')?.value" [EmployeeName]="reportingOfficerForm.get('employeename')?.value" ></app-ninety-days-cr>
+  <form [formGroup]="reportingOfficerForm" *ngIf="!isLessthenNinetyDays">
     <div class="bg-white p-4 rounded-3">
       <div class="" id="section1">
         <div class="form-group w-100">

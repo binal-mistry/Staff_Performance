@@ -33,6 +33,9 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   AgriAssistanceSupervisorDetail: any = [];
   ReportingOfficerData: any = [];
   ReportingOfficerObj: any;
+  FromDate:any;
+  ToDate:any;
+  isLessthenNinetyDays: boolean = false;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -160,6 +163,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
           })
         }
       }
+      this.checkAppraisalPeriod();
     });
   }
 
@@ -337,11 +341,30 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   }
 
   onWorkDurationChange(id:any){
-  this.WorkDurationId = id;
-  this.reviewingOfficerForm.reset();
-  this.setupCalculations();
-  this.getReviewingOfficerDetail();
-  this.workDurationChange.emit(id);
+    this.WorkDurationId = id;
+
+    const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
+    const parts = selectedDurationObj.duration.split('-');
+    const fromDate = parts[0].trim();
+    const toDate = parts[1].replace(/\(.*?\)/, '').trim();
+   
+    this.FromDate = this.convertToDate(fromDate);
+    this.ToDate = this.convertToDate(toDate);
+
+    this.reviewingOfficerForm.reset();
+    this.setupCalculations();
+    this.getReviewingOfficerDetail();
+    this.workDurationChange.emit(id);
+  }
+
+  convertToDate(dateStr: string): Date | null {
+    if (!dateStr) return null;
+  
+    // Expecting format: DD/MM/YYYY
+    const [day, month, year] = dateStr.split('/').map(Number);
+  
+    // Create a JS Date object (month is 0-based)
+    return new Date(year, month - 1, day);
   }
 
   workDurationLst:any;
@@ -478,5 +501,29 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     console.log(selected);
     
     return selected ? selected.duration : 'N/A';
+  }
+
+  checkAppraisalPeriod() {
+  
+    if (this.FromDate && this.ToDate) {
+      // Convert to Date objects
+      const start = new Date(this.FromDate);
+      const end = new Date(this.ToDate);
+  
+      // Calculate difference in milliseconds
+      const diffTime = Math.abs(end.getTime() - start.getTime());
+  
+      // Convert to days
+      const diffDays = diffTime / (1000 * 60 * 60 * 24);
+  
+      // Check if less than 90 days
+      if (diffDays < 90) {
+        this.isLessthenNinetyDays = true;
+      }
+      else{
+        this.isLessthenNinetyDays = false;
+      }
+    }
+  
   }
 }

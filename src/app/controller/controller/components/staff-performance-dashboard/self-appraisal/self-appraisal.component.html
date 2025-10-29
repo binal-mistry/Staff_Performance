@@ -74,9 +74,8 @@
     </kendo-dialog-actions>
   </kendo-dialog>
   </div>
-  
-
-  <form [formGroup]="selfAppraisalReportForm">
+  <app-ninety-days-cr *ngIf="isLessthenNinetyDays" [WorkDurationId]="WorkDurationId" [EmployeeId]="EmployeeId" [FromDate]="selfAppraisalReportForm.get('aprraisalfromdate')?.value" [ToDate]="selfAppraisalReportForm.get('aprraisaltodate')?.value" [EmployeeName]="selfAppraisalReportForm.get('employeename')?.value" ></app-ninety-days-cr>
+  <form [formGroup]="selfAppraisalReportForm" *ngIf="!isLessthenNinetyDays">
   <div class="bg-white p-4 rounded-3" >
     <div id="section1">
       <div class="form-group w-100  mt-4">

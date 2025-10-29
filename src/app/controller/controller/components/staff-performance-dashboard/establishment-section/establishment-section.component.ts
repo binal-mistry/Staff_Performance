@@ -70,6 +70,7 @@ export class EstablishmentSectionComponent implements OnInit {
   isDisclose: boolean = false;
   isApproved: boolean = false;
   isClosed: boolean = false;
+  isLessthenNinetyDays: boolean = false;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -630,6 +631,7 @@ export class EstablishmentSectionComponent implements OnInit {
         // this.ResetForms();
       }
     });
+    this.checkAppraisalPeriod();
   }
  
   async SubmitAndForwardDetail(){
@@ -1019,9 +1021,30 @@ export class EstablishmentSectionComponent implements OnInit {
 
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
+
+    const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
+    const parts = selectedDurationObj.duration.split('-');
+    const fromDate = parts[0].trim();
+    const toDate = parts[1].replace(/\(.*?\)/, '').trim();
+    this.establishmentSectionForm.patchValue({
+      aprraisalfromdate: this.convertToDate(fromDate),
+      aprraisaltodate: this.convertToDate(toDate)
+    });
+
     this.workDurationChange.emit(id);
     this.getEstablishmentDetail();
   }
+
+  convertToDate(dateStr: string): Date | null {
+    if (!dateStr) return null;
+  
+    // Expecting format: DD/MM/YYYY
+    const [day, month, year] = dateStr.split('/').map(Number);
+  
+    // Create a JS Date object (month is 0-based)
+    return new Date(year, month - 1, day);
+  }
+  
 
   ResetForms(){
   // this.establishmentSectionForm.reset();
@@ -1047,6 +1070,7 @@ export class EstablishmentSectionComponent implements OnInit {
      }
      else
        document.getElementById('aprraisaltodate').style.border = 'gray';
+       this.checkAppraisalPeriod();
     }
     if(id == 7){
       if (date && this.establishmentSectionForm.get('reportingofficerfromate').value > date) {
@@ -1092,6 +1116,31 @@ export class EstablishmentSectionComponent implements OnInit {
     }
   }
 
+  checkAppraisalPeriod() {
+    const fromDate = this.establishmentSectionForm.get('aprraisalfromdate')?.value;
+    const toDate = this.establishmentSectionForm.get('aprraisaltodate')?.value;
+  
+    if (fromDate && toDate) {
+      // Convert to Date objects
+      const start = new Date(fromDate);
+      const end = new Date(toDate);
+  
+      // Calculate difference in milliseconds
+      const diffTime = Math.abs(end.getTime() - start.getTime());
+  
+      // Convert to days
+      const diffDays = diffTime / (1000 * 60 * 60 * 24);
+  
+      // Check if less than 90 days
+      if (diffDays < 90) {
+        this.isLessthenNinetyDays = true;
+      }
+      else{
+        this.isLessthenNinetyDays = false;
+      }
+    }
+  }
+  
   async downloadPDF(options: {
     elementId: string;
     fileName?: string;
