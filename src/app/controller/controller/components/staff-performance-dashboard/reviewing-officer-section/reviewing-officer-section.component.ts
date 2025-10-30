@@ -140,7 +140,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
             opiniondetailsandreason: appraisalRepotDetail[0].opiniondetailsandreason != null ? appraisalRepotDetail[0].opiniondetailsandreason : null,
             overallassessment: appraisalRepotDetail[0].overallassessment != null ? appraisalRepotDetail[0].overallassessment.toString() : null,
             overallgradation: appraisalRepotDetail[0].overallgradation != null ? appraisalRepotDetail[0].overallgradation.toString() : null,
-            date: new Date(appraisalRepotDetail[0].date),
+            date: appraisalRepotDetail[0].date != null ? new Date(appraisalRepotDetail[0].date) : new Date(),
             place: appraisalRepotDetail[0].place,
             signature: appraisalRepotDetail[0].signature,
             workaccomplishmentreviewingofficer: appraisalRepotDetail[0]?.remainingmarks != null ? appraisalRepotDetail[0]?.remainingmarks.toString() : null,
@@ -352,6 +352,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     this.ToDate = this.convertToDate(toDate);
 
     this.reviewingOfficerForm.reset();
+    this.buildReviewingOfficerForm();
     this.setupCalculations();
     this.getReviewingOfficerDetail();
     this.workDurationChange.emit(id);

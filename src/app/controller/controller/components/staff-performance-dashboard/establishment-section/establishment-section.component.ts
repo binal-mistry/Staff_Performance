@@ -130,7 +130,9 @@ export class EstablishmentSectionComponent implements OnInit {
 
   
   async intializecomponent(){
-    await this.GetAgriAssistanceSupervisorDetail();
+    this.GetReportingOfficerList();
+    this.GetReviewingOfficerList();
+    this.GetAgriAssistanceSupervisorDetail();
 
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();

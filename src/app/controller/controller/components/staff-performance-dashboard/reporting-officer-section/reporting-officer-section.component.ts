@@ -375,6 +375,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     this.ToDate = this.convertToDate(toDate);
 
     this.reportingOfficerForm.reset();
+    this.buildReportingOfficerForm();
     this.GetWorkCompletionDetails();
     this.GetReportingofficerDetails();
     this.workDurationChange.emit(id);
