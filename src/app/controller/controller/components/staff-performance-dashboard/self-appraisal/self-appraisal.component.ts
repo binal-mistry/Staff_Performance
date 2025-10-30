@@ -327,6 +327,7 @@ export class SelfAppraisalComponent implements OnInit {
   }
 
   async forwardSelfAppraisalReportData() {
+    this.SaveDraftDetail();
     if(this.ReportingOfficerObj.id == null || this.ReportingOfficerObj?.id == undefined){
       this.toastr.error("No Reporting Officer Assigned","Error");
       return;
@@ -508,8 +509,9 @@ export class SelfAppraisalComponent implements OnInit {
       this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
     }
     this.getSelfAppraisalReportDetail();
-  this.selfAppraisalReportForm.reset();
-  this.workDurationChange.emit(id);
+    this.selfAppraisalReportForm.reset();
+    this.buildSelfAppraisalForm();
+    this.workDurationChange.emit(id);
   }
 
   convertToDate(dateStr: string): Date | null {
