@@ -957,6 +957,21 @@ export class AppraisalReportComponent implements OnInit {
     if (result) {
       this.toastr.success("Details saved successfully");
       this.WorkDurationId = null;
+      if(this.isSubmit){
+        var tabVal = null;
+        if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
+          tabVal = Forms.SelfAppraisalForm;
+        }
+        else if (this.RoleId == Roles.CAO) {
+          tabVal = Forms.ReportingForm;
+        }
+        else if (this.RoleId == Roles.TAO) {
+          tabVal = Forms.ReviewingForm;
+        }
+        this.changeActiveTab.emit(tabVal);
+      }
+      this.isSubmit=false;
+      this.targetAndAchievedForm.reset();
       this.GetWorkDurationDetail();
       this.GetTargetAndAchievedDetails()
     }
@@ -996,25 +1011,15 @@ export class AppraisalReportComponent implements OnInit {
 
   @Output() changeActiveTab = new EventEmitter<any>();
   @Input() activeFormId!: number;
-
+  isSubmit:boolean=false;
   // Submit(newTabValue: any): void {
 
   // }
 
   async SubmitAndForwardDetail() {
     this.onSaveAndDraft();
-
-    var tabVal = null;
-    if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
-      tabVal = Forms.SelfAppraisalForm;
-    }
-    else if (this.RoleId == Roles.CAO) {
-      tabVal = Forms.ReportingForm;
-    }
-    else if (this.RoleId == Roles.TAO) {
-      tabVal = Forms.ReviewingForm;
-    }
-    this.changeActiveTab.emit(tabVal);
+    this.isSubmit=true;
+   
   }
 
 

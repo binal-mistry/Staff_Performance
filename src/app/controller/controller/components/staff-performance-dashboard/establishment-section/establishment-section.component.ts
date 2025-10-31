@@ -71,6 +71,7 @@ export class EstablishmentSectionComponent implements OnInit {
   isApproved: boolean = false;
   isClosed: boolean = false;
   isLessthenNinetyDays: boolean = false;
+  disabledDates: (date: Date) => boolean = () => false;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -436,9 +437,9 @@ export class EstablishmentSectionComponent implements OnInit {
       if (this.establishmentLeaveForm.value.id == null) {
         const LeaveObj = {
           id: this.LeaveData.length + 1,
-          leavefromdate: this.establishmentLeaveForm.value.leavefromdate,
+          leavefromdate: this.getOnlyDate(this.establishmentLeaveForm.value.leavefromdate),
           otherreasonfromdate: this.establishmentLeaveForm.value.otherreasonfromdate,
-          leavetodate: this.establishmentLeaveForm.value.leavetodate,
+          leavetodate: this.getOnlyDate(this.establishmentLeaveForm.value.leavetodate),
           otherreasontodate: this.establishmentLeaveForm.value.otherreasontodate,
           leavetype: this.establishmentLeaveForm.value.leavetype,
           otherreasonleavetype: this.establishmentLeaveForm.value.otherreasonleavetype,
@@ -485,6 +486,7 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   TrainingData: any = [];
+  EstablishmentFormDetail: any = [];
   isNewTrainingDetail: boolean = false;
   isEdittraining: boolean = false;
   isUpdateTraining: boolean = false;
@@ -511,8 +513,8 @@ export class EstablishmentSectionComponent implements OnInit {
       if (this.establishmentTrainingForm.value.id == null) {
         const TrainingObj = {
           id: this.TrainingData.length + 1,
-          trainingfromdate: this.establishmentTrainingForm.value.trainingfromdate,
-          trainingtodate: this.establishmentTrainingForm.value.trainingtodate,
+          trainingfromdate: this.getOnlyDate(this.establishmentTrainingForm.value.trainingfromdate),
+          trainingtodate: this.getOnlyDate(this.establishmentTrainingForm.value.trainingtodate),
           traininginstitution: this.establishmentTrainingForm.value.traininginstitution,
           trainingsubject: this.establishmentTrainingForm.value.trainingsubject,
           institutename: this.InstituteDataLst.find(x => x.id == this.establishmentTrainingForm.value.traininginstitution)?.name,
@@ -798,17 +800,17 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
-    if (this.WorkDurationId == null 
-      && ((this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
-      && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
-      || (this.establishmentSectionForm.get('aprraisalfromdate')?.value != null
-      && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
-      || (this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
-      && this.establishmentSectionForm.get('aprraisaltodate')?.value != null))
-      ) {
-      this.toastr.error("Please Select Work Duration")
-      return;
-    }
+     if (this.WorkDurationId == null 
+       && ((this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
+       && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
+       || (this.establishmentSectionForm.get('aprraisalfromdate')?.value != null
+       && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
+       || (this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
+       && this.establishmentSectionForm.get('aprraisaltodate')?.value != null))
+       ) {
+       this.toastr.error("Please Select Work Duration")
+       return;
+     }
 
     if(this.establishmentSectionForm.value.id > 0){
       this.LeaveData.forEach(element => {
@@ -818,8 +820,33 @@ export class EstablishmentSectionComponent implements OnInit {
           element.otherreasonremark = this.establishmentLeaveForm.value.otherreasonremark         
       });
     }
+    
+    this.EstablishmentFormDetail = {
+      id: this.establishmentSectionForm.get('id')?.value,
+      aprraisalfromdate: this.getOnlyDate(this.establishmentSectionForm.get('aprraisalfromdate')?.value),
+      aprraisaltodate: this.getOnlyDate(this.establishmentSectionForm.get('aprraisaltodate')?.value),
+      employeename: this.establishmentSectionForm.get('employeename')?.value,
+      cadre: this.establishmentSectionForm.get('cadre')?.value,
+      birthdate: this.getOnlyDate(this.establishmentSectionForm.get('birthdate')?.value),
+      presentpost: this.establishmentSectionForm.get('presentpost')?.value,
+      appointmentdate: this.getOnlyDate(this.establishmentSectionForm.get('appointmentdate')?.value),
+      agriculturedepartment: this.establishmentSectionForm.get('agriculturedepartment')?.value,
+      administrativeoffice: this.establishmentSectionForm.get('administrativeoffice')?.value,
+      reportingofficername: this.establishmentSectionForm.get('reportingofficername')?.value,
+      reportingofficerdesignation: this.establishmentSectionForm.get('reportingofficerdesignation')?.value,
+      reportingofficerfromate: this.getOnlyDate(this.establishmentSectionForm.get('reportingofficerfromate')?.value),
+      reportingofficerto: this.getOnlyDate(this.establishmentSectionForm.get('reportingofficerto')?.value),
+      reviewingofficername: this.establishmentSectionForm.get('reviewingofficername')?.value,
+      reviewingofficerdesignation: this.establishmentSectionForm.get('reviewingofficerdesignation')?.value,
+      reviewingofficerfromate: this.getOnlyDate(this.establishmentSectionForm.get('reviewingofficerfromate')?.value),
+      reviewingofficerto: this.getOnlyDate(this.establishmentSectionForm.get('reviewingofficerto')?.value),
+      date: this.getOnlyDate(this.establishmentSectionForm.get('date')?.value),
+      place: this.establishmentSectionForm.get('place')?.value,
+      signature: this.establishmentSectionForm.get('signature')?.value,
+    }
+
      let obj={
-      EstablishmentSectionDataObj: this.establishmentSectionForm.value,
+      EstablishmentSectionDataObj: this.EstablishmentFormDetail,
       EstablishnemtTrainingObj:  this.TrainingData, //this.establishmentTrainingForm.value,
       EstablishnemtLeaveObj: this.LeaveData,// this.establishmentLeaveForm.value
       userid: this.userid,
@@ -1017,6 +1044,18 @@ export class EstablishmentSectionComponent implements OnInit {
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         this.workDurationLst = JSON.parse(result.Data);
+
+        // Calculate disabled dates based on workDurationLst
+        const enabledRanges = this.workDurationLst.map((duration: any) => {
+          const parts = duration.duration.split('-');
+          const fromDate = this.convertToDate(parts[0].trim());
+          const toDate = this.convertToDate(parts[1].replace(/\(.*?\)/, '').trim());
+          return { fromDate, toDate };
+        });
+
+        this.disabledDates = (date: Date): boolean => {
+          return enabledRanges.some(range => date >= range.fromDate && date <= range.toDate);
+        };
       }
     });
   }
@@ -1033,7 +1072,7 @@ export class EstablishmentSectionComponent implements OnInit {
       aprraisaltodate: this.convertToDate(toDate)
     });
 
-    this.workDurationChange.emit(id);
+  this.workDurationChange.emit(id);
     this.getEstablishmentDetail();
   }
 
@@ -1284,6 +1323,16 @@ export class EstablishmentSectionComponent implements OnInit {
     return dept ? dept.department : 'N/A';
   }
 
+  getOnlyDate(date: Date): string {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0'); // months are 0-based
+    const year = d.getFullYear();
+  
+    const formatted = `${year}-${month}-${day}`;
+  
+    return formatted;
+  }
   
 }
