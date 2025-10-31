@@ -298,7 +298,7 @@ export class SelfAppraisalComponent implements OnInit {
     this.staffPerformanceDashboardService.saveSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
-          this.toastr.success("Selft Appraisal Detail Save Successfully", "Success");
+          this.toastr.success("Self Appraisal Detail Save Successfully", "Success");
         }
       }
     });
@@ -504,9 +504,17 @@ export class SelfAppraisalComponent implements OnInit {
     const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
     if (selectedWorkDuration) {
       const statusId = selectedWorkDuration.statusid;
-      this.isSubmitAndForwardVisible = statusId === null; // Show button if statusid is 1 or 2
+      if(statusId === null){
+        this.isSubmitAndForwardVisible = true;
+        this.selfAppraisalReportForm.enable();
+      }
+      else{
+        this.isSubmitAndForwardVisible = false;
+        this.selfAppraisalReportForm.disable();
+      }
     } else {
       this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
+      this.selfAppraisalReportForm.disable();
     }
     this.getSelfAppraisalReportDetail();
     this.selfAppraisalReportForm.reset();

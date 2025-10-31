@@ -30,22 +30,22 @@
           </kendo-label>      
         </div>
         <div>
-          <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="aprraisalfromdate">
+          <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="aprraisalfromdate"[disabledDates]="disabledDates">
           </kendo-datepicker>
           <span class="pdf-only p-2 bg-light w-100 rounded">
             <strong>From:</strong> {{ establishmentSectionForm.get('aprraisalfromdate')?.value | date:'dd/MM/yyyy' }}
           </span>
-        
+
         </div> 
         <div>
-          <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" id="aprraisaltodate" formControlName="aprraisaltodate" (valueChange)="checkDateValidation($event, null)">
-          </kendo-datepicker>
+          <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" id="aprraisaltodate" formControlName="aprraisaltodate" (valueChange)="checkDateValidation($event, null)"  [disabledDates]="disabledDates">
+</kendo-datepicker>
           <span class="pdf-only p-2 bg-light w-100 rounded">
             <strong>To:</strong> {{ establishmentSectionForm.get('aprraisaltodate')?.value | date:'dd/MM/yyyy' }}
           </span>
         </div>
         <div class="ms-auto w-50 d-flex">
-          <div class="d-flex align-items-center me-3" *ngIf="(roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka) && WorkDurationId != null">
+          <div class="d-flex align-items-center me-3" *ngIf="(roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka) && WorkDurationId != null && !isLessthenNinetyDays">
             <label class="disclose-switch">
               <input type="checkbox" [(ngModel)]="isDisclose" class="disclose-checkbox"
               [checked]="isDisclose" (change)="SaveDiscloseDetail($event)">
@@ -452,7 +452,7 @@
         <kendo-label for="date" class="product_labelinput w-50">
           दिनांक (Date):-<sup class="text-danger">*</sup>
         </kendo-label>&nbsp;
-        <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf"   formControlName="date" [readonly]="true">
+        <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date" [readonly]="true">
         </kendo-datepicker>
         <div class="pdf-only p-2 bg-light w-100 rounded">
           {{ establishmentSectionForm.get('date')?.value ? (establishmentSectionForm.get('date')?.value | date:'dd/MM/yyyy') : 'N/A' }}
