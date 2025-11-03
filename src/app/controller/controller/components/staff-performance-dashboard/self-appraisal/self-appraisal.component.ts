@@ -14,6 +14,8 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { DialogRef, DialogService } from '@progress/kendo-angular-dialog';
 import { OutputDialog } from 'src/app/core/models/UserModels';
+import { environment } from 'src/environments/environment';
+import { SuccessEvent } from '@progress/kendo-angular-upload';
 
 @Component({
   selector: 'app-self-appraisal',
@@ -22,12 +24,17 @@ import { OutputDialog } from 'src/app/core/models/UserModels';
 })
 export class SelfAppraisalComponent implements OnInit {
   showRejectDialog = false;
+  uploadSaveUrl = `${environment.StaffPerformanceUrl}PerformanceAppraisal/UploadAttchments`;
+  uploadRemoveUrl = "removeUrl";
+
   rejectForm: FormGroup = new FormGroup({
     reason: new FormControl('', Validators.required),
-    file: new FormControl(null)
+    file: new FormControl(null, Validators.required)
   });
   isDisclose: boolean = false;
   isApproved: boolean = false;
+  isRejected: boolean = false;
+  isExplanationRequested: boolean = false;
   uploadedFile: File | null = null;
   @Input() SelectedOfficerData: any;
   @Input() activeFormId!: number;
@@ -48,6 +55,14 @@ export class SelfAppraisalComponent implements OnInit {
   FromDate:any;
   ToDate:any;
   isLessthenNinetyDays: boolean = false;
+  FileName: any;
+  RejectFileName: any;
+  oparation: any;
+  removefilename: string;
+  DJDAOfficerData: any;
+  OfficeLevel: typeof OfficeLevel;
+  officeId: number;
+  ReviewingOfficerData: any;
 
   constructor(private toastr: ToastrService,
   // ...existing code...
@@ -60,10 +75,11 @@ export class SelfAppraisalComponent implements OnInit {
     private dialogService: DialogService) {
     this.userid = this.loginService.currentUserSubject.value.id;
     this.roleid = this.loginService.currentUserSubject.value.role_id;
+    this.officeId = this.loginService.currentUserSubject.value.office_id;
+
     this.Roles = Roles;
+    this.OfficeLevel = OfficeLevel;
     this.buildSelfAppraisalForm();
-
-
   }
 
   ngOnInit() {
@@ -91,7 +107,8 @@ export class SelfAppraisalComponent implements OnInit {
   async initializeComponent() {
     await this.GetAgriAssistanceSupervisorDetail();
     await this.getReportingOfficerDetail();
-
+    await this.getReviewingOfficerDetail();
+    await this.getDJDAOfficerDetail();
     this.GetWorkDurationDetail();
     this.getSelfAppraisalReportDetail();
   }
@@ -139,6 +156,18 @@ export class SelfAppraisalComponent implements OnInit {
     }
   }
 
+  async getReviewingOfficerDetail() {
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetReviewingOfficerDetail(obj));
+
+    if (result && result.Data) {
+      this.ReviewingOfficerData = JSON.parse(result.Data);
+    }
+  }
+
   async GetWorkDurationDetail() {
     let obj = {
       employeeid: this.EmployeeId,
@@ -159,6 +188,17 @@ export class SelfAppraisalComponent implements OnInit {
     return item ? item.createdby : null;
   }
 
+  async getDJDAOfficerDetail() {
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetDJDAOfficerDetail(obj));
+
+    if (result && result.Data) {
+      this.DJDAOfficerData = JSON.parse(result.Data);
+    }
+  }
 
   getSelfAppraisalReportDetail() {
     let obj = {
@@ -185,6 +225,19 @@ export class SelfAppraisalComponent implements OnInit {
           })
           this.isDisclose = appraisalRptDetail[0].isdisclose;
           this.isApproved = appraisalRptDetail[0].isapproved;
+          this.isRejected = appraisalRptDetail[0].isrejected;
+          this.isExplanationRequested = appraisalRptDetail[0].isexplanationrequested;
+          
+          if(this.isRejected){
+            this.RejectFileName = appraisalRptDetail[0].rejectfile;
+            this.rejectForm.patchValue({
+              reason: appraisalRptDetail[0].reason,
+              rejectfile: appraisalRptDetail[0].rejectfile
+            });
+            // disable approve and reject button
+          }else if (this.isApproved){
+            // disable approve and reject button
+          }
         }
       }
       else {
@@ -194,7 +247,7 @@ export class SelfAppraisalComponent implements OnInit {
     });
   }
 
-  async ApproveOrRejectCRDetailByAAorAS(){
+    async ApproveCRDetailByAAorAS(){
 
     const dialog: DialogRef = this.dialogService.open({
       title: 'Approve Confirmation',
@@ -220,7 +273,7 @@ export class SelfAppraisalComponent implements OnInit {
         let result: any = await firstValueFrom(this.staffPerformanceDashboardService.ApproveOrRejectCRDetailByAAorAS(obj));
         if (result.Data[0].flag === 1) {
           this.toastr.success("CR Approved successfully");
-          await this.SaveCRStatusDetails();
+          await this.SaveCRStatusDetails('Approve');
         }
       }else {
         this.isApproved = this.isApproved;
@@ -228,23 +281,125 @@ export class SelfAppraisalComponent implements OnInit {
     });
   }
 
-  async SaveCRStatusDetails(){
-    const obj = {
-      employeeid: this.EmployeeId,
-      workdurationid: this.WorkDurationId,
-      statusid: this.isApproved ? Status.Approved : Status.Rejected,
-      assignedby: this.loginService.currentUserValue()?.id,
-      assigneduserid: this.getEstablishmentId(this.WorkDurationId),
-      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
-      assignedtoroleid: Roles.Establishment,
-      assignedbyofficelevel: null, // N/A for forward
-      assignedtoofficelevel: OfficeLevel.EstablishmentTaluka, // N/A for forward
-      userid: this.loginService.currentUserValue()?.id
+  async RejectCRDetailByAAorAS(){
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Reject Confirmation',
+      content: 'Are you sure you want to Reject CR?',
+      actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe(async (resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Yes') {
+        this.isRejected = true;
+
+        let obj = {
+          check: 4,
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          isrejected: this.isRejected,
+          reason: this.rejectForm.get('reason')?.value || '',
+          rejectfile: this.RejectFileName
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.ApproveOrRejectCRDetailByAAorAS(obj));
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("CR Rejected successfully");
+          await this.SaveCRStatusDetails('Reject');
+        }
+      }else {
+        this.isApproved = this.isApproved;
+      }
+    });
+  }
+
+  async RequestExplanationForCR(){
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Request Explanation',
+      content: 'Are you sure you want to request an explanation for CR?',
+      actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe(async (resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Yes') {
+        this.isExplanationRequested = true;
+
+        let obj = {
+          check: 5,
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          isexplanationrequested: this.isExplanationRequested
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.ApproveOrRejectCRDetailByAAorAS(obj));
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("Requested CR for explanation");
+          await this.SaveCRStatusDetails('ExplanationRequested');
+        }
+      }else {
+        this.isApproved = this.isApproved;
+      }
+    });
+  }
+
+  async SaveCRStatusDetails(CRStatus: string){
+
+    let obj: any = {}
+
+    if (CRStatus === 'Approve') {
+      obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid: Status.Approved,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.getEstablishmentId(this.WorkDurationId),
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.Establishment,
+        assignedbyofficelevel: null, // N/A for forward
+        assignedtoofficelevel: OfficeLevel.EstablishmentTaluka, // N/A 
+        userid: this.loginService.currentUserValue()?.id
+      }
+    } else if (CRStatus === 'Reject') {
+      obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid: Status.Rejected,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.DJDAOfficerData[0]?.id || null,
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.Establishment,
+        assignedbyofficelevel: null, // N/A 
+        assignedtoofficelevel: OfficeLevel.EstablishmentDivision,
+        userid: this.loginService.currentUserValue()?.id
+      }
+    }else if (CRStatus === 'ExplanationRequested') {
+      obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid: Status.ExplanationRequested,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.ReviewingOfficerData[0]?.id || null,
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.TAO, // assigning to CAO & TAO for explanation
+        assignedbyofficelevel: OfficeLevel.EstablishmentDivision,
+        assignedtoofficelevel: null,
+        userid: this.loginService.currentUserValue()?.id
+      }
     }
 
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveCRStatusDetails(obj));
     if (result) {
-      this.toastr.success("Forwarded successfully");
+      this.toastr.success("CR status updated");
+      await this.getSelfAppraisalReportDetail();
     }
   }
 
@@ -571,6 +726,48 @@ export class SelfAppraisalComponent implements OnInit {
         this.isLessthenNinetyDays = false;
       }
     }
+  }
+
+  openDocument(doc: any) {
+    window.open(environment.AttachmentsPath + doc, "_blank");
+  }
+
+  successEventHandler(e: SuccessEvent) {
+    if (e.response.status == 200) {
+      this.FileName = e.response.body;
+      this.RejectFileName = this.FileName;
+      this.oparation = e.operation;
+      this.removefilename = e.files[0].name.split(".")[0].toLowerCase();
+      if (this.FileName !== undefined && this.FileName !== null && this.FileName !== '') {
+        this.rejectForm.patchValue({
+          file: JSON.stringify(this.RejectFileName)
+        })
+      }
+    } else {
+      this.toastr.error('Something Went Wrong..!', 'Error');
+    }
+  }
+
+  removeDoc() {
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Delete Confirmation',
+      content: 'Are you sure you want to delete this file?',
+      actions: [{ text: 'Cancel' }, { text: 'Delete', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe((resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Delete') {
+        this.FileName = '';
+        this.RejectFileName = '';
+        this.rejectForm.patchValue({
+          file: this.RejectFileName
+        });
+      }
+    });
   }
 
 }

@@ -128,3 +128,9 @@ textarea.is-invalid {
     line-height: 1.2;
     text-align: center;
   }
+
+textarea#reason {
+  height: auto !important;
+  min-height: unset !important;
+  max-height: unset !important;
+}
