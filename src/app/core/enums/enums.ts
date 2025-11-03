@@ -5,9 +5,10 @@ export enum Status {
     Disclosed = 4,
     Approved = 5,
     Rejected = 6,
-    Closed = 7,
-    Recheck = 8,
-    Updated = 9
+    ExplanationRequested = 7,
+    ExplanationSubmitted = 8,
+    Rechecked = 9,
+    Closed = 10
 }
 
 export enum Roles {

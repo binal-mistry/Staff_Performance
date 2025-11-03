@@ -32,6 +32,56 @@
    
     </div>
   </div>
+
+      <div class="bg-white p-4 rounded-3 my-3 hide-in-pdf" *ngIf="false">
+      <!-- <div class="bg-white p-4 rounded-3 my-3 hide-in-pdf" *ngIf="isExplanationRequested"> -->
+      <div class="reject-ui-container">
+        <div class="reject-header d-flex align-items-center mb-3">
+          <span class="k-icon k-i-warning text-danger fs-2 me-2"></span>
+          <div>
+            <span class="fw-bold text-danger" style="font-size: 1.2rem;">Rejected Self-Appraisal - By AA/AS</span>
+            <div class="text-muted" style="font-size: 0.95rem;">Please review the reason and attached file below.</div>
+          </div>
+        </div>
+        <form [formGroup]="rejectForm" class="reject-form">
+          <div class="mb-3">
+            <label for="reason" class="form-label fw-bold">
+              <span class="k-icon k-i-comment fs-5 me-1 text-primary"></span> Reason
+            </label>
+            <textarea kendoTextArea id="reason" class="form-control border-danger-subtle shadow-sm" formControlName="reason" [rows]="6" placeholder="Enter rejection reason..." readonly></textarea>
+          </div>
+          <div class="">
+            <label class="form-label fw-bold">
+              <span class="k-icon k-i-attachment fs-5 me-1 text-success"></span> File Upload
+            </label>
+            <div class="row">
+              <div class="col-8">
+                <div *ngIf="RejectFileName" class="d-flex align-items-center gap-2">
+                  <a class="text-success fw-semibold" style="text-decoration: underline;" (click)="openDocument(RejectFileName)">
+                    <span class="k-icon k-i-file-pdf fs-5 me-1"></span>{{RejectFileName}}
+                  </a>
+                  <!-- <button type="button" class="btn btn-outline-danger btn-sm ms-2" (click)="removeDoc()">
+                    <span class="k-icon k-i-trash"></span> Remove
+                  </button> -->
+                </div>
+                <div *ngIf="!RejectFileName" class="text-muted">No file attached.</div>
+
+              </div>
+              <div class="col-4 text-end">
+                <div class="" *ngIf="roleid == Roles.TAO">
+                 <button type="button" [disabled]="isExplanationSubmitted" class="btn btn-success" (click)="SubmitExplanationOfCR()">
+                   <!-- <span class="k-icon k-i-question"></span> -->
+                    Submit Explanation
+                 </button>
+               </div>
+              </div>
+            </div>
+            
+          </div>
+        </form>
+      </div>
+    </div>
+
   <app-ninety-days-cr *ngIf="isLessthenNinetyDays" [WorkDurationId]="WorkDurationId" [EmployeeId]="EmployeeId" [FromDate]="reviewingOfficerForm.get('aprraisalfromdate')?.value" [ToDate]="reviewingOfficerForm.get('aprraisaltodate')?.value" [EmployeeName]="reviewingOfficerForm.get('employeename')?.value" ></app-ninety-days-cr>
   <form [formGroup]="reviewingOfficerForm" *ngIf="!isLessthenNinetyDays">
    

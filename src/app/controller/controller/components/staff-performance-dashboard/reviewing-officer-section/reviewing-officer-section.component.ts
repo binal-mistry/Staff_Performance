@@ -12,6 +12,11 @@ import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { environment } from 'src/environments/environment';
+import { SuccessEvent } from '@progress/kendo-angular-upload';
+import { DialogRef } from '@progress/kendo-angular-dialog';
+import { OutputDialog } from 'src/app/core/models/UserModels';
+import { DialogService } from '@progress/kendo-angular-dialog';
 
 @Component({
   selector: 'app-reviewing-officer-section',
@@ -19,6 +24,9 @@ import html2canvas from 'html2canvas';
   styleUrls: ['./reviewing-officer-section.component.scss']
 })
 export class ReviewingOfficerSectionComponent implements OnInit {
+  uploadSaveUrl = `${environment.StaffPerformanceUrl}PerformanceAppraisal/UploadAttchments`;
+  uploadRemoveUrl = "removeUrl";
+
   @Input() SelectedOfficerData: any;
   @Input() activeFormId!: number;
   @Output() workDurationChange = new EventEmitter<any>();
@@ -37,6 +45,27 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   ToDate:any;
   isLessthenNinetyDays: boolean = false;
 
+  isDisclose: boolean = false;
+  isApproved: boolean = false;
+  isRejected: boolean = false;
+  isExplanationRequested: boolean = false;
+  isExplanationSubmitted: boolean = false;
+
+  rejectForm: FormGroup = new FormGroup({
+    reason: new FormControl('', Validators.required),
+    file: new FormControl(null, Validators.required)
+  });
+
+  FileName: any;
+  RejectFileName: any;
+  oparation: any;
+  removefilename: string;
+  DJDAOfficerData: any;
+  OfficeLevel: typeof OfficeLevel;
+  officeId: number;
+  ReviewingOfficerData: any;
+  Roles: typeof Roles;
+
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private route: ActivatedRoute,
@@ -44,11 +73,13 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     private router: Router,
     private spinner: NgxSpinnerService,
     private encryptionService: EncryptionService,
-    private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
+    private staffPerformanceDashboardService : StaffPerformanceDashboardService,
+    private dialogService: DialogService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
       this.roleid = this.loginService.currentUserSubject.value.role_id;
       this.buildReviewingOfficerForm();
-
+      this.Roles = Roles;
+      this.OfficeLevel = OfficeLevel;
     }
 
   ngOnInit() {
@@ -67,6 +98,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     this.GetWorkDurationDetail();
     this.setupCalculations();
     this.getReviewingOfficerDetail();
+    this.getSelfAppraisalReportDetail();
   }
 
   buildReviewingOfficerForm(){
@@ -205,6 +237,74 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     return item ? item.createdby : null;
   }
 
+  getSelfAppraisalReportDetail() {
+    let obj = {
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId
+    }
+    this.staffPerformanceDashboardService.getSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          var appraisalRptDetail = JSON.parse(result.Data);
+          
+          this.isDisclose = appraisalRptDetail[0].isdisclose;
+          this.isApproved = appraisalRptDetail[0].isapproved;
+          this.isRejected = appraisalRptDetail[0].isrejected;
+          this.isExplanationRequested = appraisalRptDetail[0].isexplanationrequested;
+        }
+      }
+      else {
+        this.isDisclose = false;
+      }
+      // this.checkAppraisalPeriod();
+    });
+  }
+
+  SubmitExplanationOfCR(){
+
+  }
+
+  openDocument(doc: any) {
+    window.open(environment.AttachmentsPath + doc, "_blank");
+  }
+
+  successEventHandler(e: SuccessEvent) {
+    if (e.response.status == 200) {
+      this.FileName = e.response.body;
+      this.RejectFileName = this.FileName;
+      this.oparation = e.operation;
+      this.removefilename = e.files[0].name.split(".")[0].toLowerCase();
+      if (this.FileName !== undefined && this.FileName !== null && this.FileName !== '') {
+        this.rejectForm.patchValue({
+          file: JSON.stringify(this.RejectFileName)
+        })
+      }
+    } else {
+      this.toastr.error('Something Went Wrong..!', 'Error');
+    }
+  }
+
+  removeDoc() {
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Delete Confirmation',
+      content: 'Are you sure you want to delete this file?',
+      actions: [{ text: 'Cancel' }, { text: 'Delete', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe((resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Delete') {
+        this.FileName = '';
+        this.RejectFileName = '';
+        this.rejectForm.patchValue({
+          file: this.RejectFileName
+        });
+      }
+    });
+  }
   async forwardReviewingOfficerData(){
     this.SaveDraftDetail();
     const obj = {
@@ -228,6 +328,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         this.router.navigate([`/controller/order-detail`]);
       }
   }
+
+
   async RevertReviewingDetail(){
 
     if(this.ReportingOfficerObj.id == null || this.ReportingOfficerObj.id == undefined){
@@ -356,6 +458,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     this.setupCalculations();
     this.getReviewingOfficerDetail();
     this.workDurationChange.emit(id);
+    this.getSelfAppraisalReportDetail();
   }
 
   convertToDate(dateStr: string): Date | null {
