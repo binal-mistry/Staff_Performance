@@ -70,6 +70,8 @@ export class EstablishmentSectionComponent implements OnInit {
   isDisclose: boolean = false;
   isApproved: boolean = false;
   isClosed: boolean = false;
+  isShowDisclose: boolean = false;
+  isShowClosed: boolean = false;
   isLessthenNinetyDays: boolean = false;
   disabledDates: (date: Date) => boolean = () => false;
 
@@ -601,6 +603,8 @@ export class EstablishmentSectionComponent implements OnInit {
           
           this.isDisclose =  establishmentDetail[0].isdisclose;
           this.isClosed = establishmentDetail[0].isclosed;
+          this.isShowDisclose = establishmentDetail[0].isshowdisclose;
+          this.isShowClosed = establishmentDetail[0].isshowclosed;
           if(this.isDisclose){
             this.getSelfAppraisalReportDetail();
           }
