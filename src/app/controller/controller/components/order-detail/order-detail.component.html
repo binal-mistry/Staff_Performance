@@ -3,6 +3,24 @@
 </div>
 <div class="content">
     <div class="content-box bg-transparent">
+        <div class="mb-3 d-flex align-items-center gap-3">
+            <!-- <label class="fw-bold me-2">Show Orders:</label> -->
+            <button type="button" class="ms-2 order-pill-btn"
+                [ngClass]="{'selected': ListType === 'pending'}"
+                (click)="onListTypeChange('pending')">
+                Pending
+            </button>
+            <button type="button" class="order-pill-btn"
+                [ngClass]="{'selected': ListType === 'disclose'}"
+                (click)="onListTypeChange('disclose')">
+                Disclose
+            </button>
+            <button type="button" class="order-pill-btn"
+                [ngClass]="{'selected': ListType === 'closed'}"
+                (click)="onListTypeChange('closed')">
+                Closed
+            </button>
+        </div>
         <div class="detail-box">
             <div class="">
                 <div class="detail-box orderdetailtable">
