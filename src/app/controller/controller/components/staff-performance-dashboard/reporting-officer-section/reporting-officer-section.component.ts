@@ -35,6 +35,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
   FromDate:any;
   ToDate:any;
   isLessthenNinetyDays: boolean = false;
+  isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -366,19 +367,42 @@ export class ReportingOfficerSectionComponent implements OnInit {
   onWorkDurationChange(id:any){
     this.WorkDurationId = id;
 
-    const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
-    const parts = selectedDurationObj.duration.split('-');
-    const fromDate = parts[0].trim();
-    const toDate = parts[1].replace(/\(.*?\)/, '').trim();
-   
-    this.FromDate = this.convertToDate(fromDate);
-    this.ToDate = this.convertToDate(toDate);
+    if(id == null){
+      this.isLessthenNinetyDays = false;
+      this.buildReportingOfficerForm();
+    }
+    else{
+      const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
+      const parts = selectedDurationObj.duration.split('-');
+      const fromDate = parts[0].trim();
+      const toDate = parts[1].replace(/\(.*?\)/, '').trim();
+     
+      this.FromDate = this.convertToDate(fromDate);
+      this.ToDate = this.convertToDate(toDate);
 
-    this.reportingOfficerForm.reset();
-    this.buildReportingOfficerForm();
-    this.GetWorkCompletionDetails();
-    this.GetReportingofficerDetails();
-    this.workDurationChange.emit(id);
+      const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
+      if (selectedWorkDuration) {
+        const statusId = selectedWorkDuration.statusid;
+        if(statusId === null){
+          this.isSubmitAndForwardVisible = true;
+          this.reportingOfficerForm.enable();
+        }
+        else{
+          this.isSubmitAndForwardVisible = false;
+          this.reportingOfficerForm.disable();
+        }
+      } else {
+        this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
+        this.reportingOfficerForm.disable();
+      }
+  
+      this.reportingOfficerForm.reset();
+      this.buildReportingOfficerForm();
+      this.GetWorkCompletionDetails();
+      this.GetReportingofficerDetails();
+      this.workDurationChange.emit(id);
+    }
+    
   }
 
   convertToDate(dateStr: string): Date | null {

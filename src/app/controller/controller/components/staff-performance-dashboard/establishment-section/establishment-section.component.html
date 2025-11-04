@@ -241,7 +241,7 @@
         <kendo-grid class="m-1 customtables" #grid3 [kendoGridTemplateEditing]="createNewLeaveDetail" [kendoGridBinding]="LeaveData"
             [filterable]="false">
             <ng-template kendoGridToolbarTemplate>
-                <button kendoGridAddCommand type="button" (click)="addNewLeaveDetail()"> Add New
+                <button kendoGridAddCommand type="button" (click)="addNewLeaveDetail()" *ngIf="isSubmitAndForwardVisible"> Add New
                 </button>
             </ng-template>
             <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
@@ -342,7 +342,7 @@
                     *ngIf="isEditLeave">Edit</button> 
                     <button kendoButton kendoGridSaveCommand (click)="saveLeaveData(dataItem, grid3)"
                     *ngIf="isUpdateLeave">Update</button> 
-                    <button kendoButton (click)="OnDeleteLeaveData(dataItem, grid3)">Remove</button>
+                    <button kendoButton (click)="OnDeleteLeaveData(dataItem, grid3)" *ngIf="isSubmitAndForwardVisible">Remove</button>
                 </ng-template>
             </kendo-grid-command-column>
         </kendo-grid>
@@ -364,7 +364,7 @@
                 <kendo-grid #grid4 [kendoGridTemplateEditing]="createNewTariningDetail" [kendoGridBinding]="TrainingData"
                     [filterable]="false">
                     <ng-template kendoGridToolbarTemplate>
-                        <button kendoGridAddCommand type="button" (click)="addNewTrainingDetail()"> Add New
+                        <button kendoGridAddCommand type="button" (click)="addNewTrainingDetail()" *ngIf="isSubmitAndForwardVisible"> Add New
                         </button>
                     </ng-template>
                     <kendo-grid-column title="Sr.No" [width]="50" [columnMenu]="false">
@@ -433,7 +433,7 @@
                             *ngIf="isEdittraining">Edit</button> 
                             <button kendoButton kendoGridSaveCommand (click)="saveTrainingData(dataItem, grid4)"
                             *ngIf="isUpdateTraining">Update</button> 
-                            <button kendoButton (click)="OnDeleteTrainingData(dataItem, grid4)">Remove</button>
+                            <button kendoButton (click)="OnDeleteTrainingData(dataItem, grid4)" *ngIf="isSubmitAndForwardVisible">Remove</button>
                         </ng-template>
                     </kendo-grid-command-column>
                 </kendo-grid>
@@ -478,8 +478,8 @@
           Name, Designation and signature of <br> Establishment /Processing officer
         </kendo-label>
     <div class="mt-3 hide-in-pdf" *ngIf="roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka">
-      <button kendoButton class="me-2 btn-outline" (click)="SaveDraftDetail()" style="color: white;">Save As Draft</button>
-      <button kendoButton themeColor="success" class="me-2 " (click)="SubmitAndForwardDetail()" style="color: white;">Submit & Forward</button>
+      <button kendoButton class="me-2 btn-outline" (click)="SaveDraftDetail()" style="color: white;" *ngIf="isSubmitAndForwardVisible">Save As Draft</button>
+      <button kendoButton themeColor="success" class="me-2 " (click)="SubmitAndForwardDetail()" style="color: white;" *ngIf="isSubmitAndForwardVisible">Submit & Forward</button>
     </div>
        </div>
      </div>

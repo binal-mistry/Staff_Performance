@@ -54,6 +54,7 @@ export class EstablishmentSectionComponent implements OnInit {
   officeId: any;
   EmployeeId: any = null;
   WorkDurationId: any = null;
+  isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
 
   isNewReportingOfficerDetail: boolean = false;
   isNewReviewingOfficerDetail: boolean = false;
@@ -1062,18 +1063,53 @@ export class EstablishmentSectionComponent implements OnInit {
 
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
+    if(id == null){
+      this.establishmentSectionForm.enable();
+      this.establishmentTrainingForm.enable();
+      this.establishmentLeaveForm.enable();
+      this.isLessthenNinetyDays = false;
+      this.intializecomponent();
+      this.TrainingData = [];
+      this.LeaveData = [];
+      this.isSubmitAndForwardVisible = true;
+     
+    }
+    else{
+      const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
+      const parts = selectedDurationObj.duration.split('-');
+      const fromDate = parts[0].trim();
+      const toDate = parts[1].replace(/\(.*?\)/, '').trim();
+      this.establishmentSectionForm.patchValue({
+        aprraisalfromdate: this.convertToDate(fromDate),
+        aprraisaltodate: this.convertToDate(toDate)
+      });
+  
+      const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
+      if (selectedWorkDuration) {
+        const statusId = selectedWorkDuration.statusid;
+        if(statusId === null){
+          this.isSubmitAndForwardVisible = true;
+          this.establishmentSectionForm.enable();
+          this.establishmentTrainingForm.enable();
+          this.establishmentLeaveForm.enable();
+        }
+        else{
+          this.isSubmitAndForwardVisible = false;
+          this.establishmentSectionForm.disable();
+          this.establishmentTrainingForm.disable();
+          this.establishmentLeaveForm.disable();
+        }
+      } else {
+        this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
+        this.establishmentSectionForm.disable();
+        this.establishmentTrainingForm.disable();
+        this.establishmentLeaveForm.disable();
+      }
 
-    const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
-    const parts = selectedDurationObj.duration.split('-');
-    const fromDate = parts[0].trim();
-    const toDate = parts[1].replace(/\(.*?\)/, '').trim();
-    this.establishmentSectionForm.patchValue({
-      aprraisalfromdate: this.convertToDate(fromDate),
-      aprraisaltodate: this.convertToDate(toDate)
-    });
-
-  this.workDurationChange.emit(id);
-    this.getEstablishmentDetail();
+      this.workDurationChange.emit(id);
+      this.getEstablishmentDetail();
+    }
+    
   }
 
   convertToDate(dateStr: string): Date | null {
@@ -1088,14 +1124,14 @@ export class EstablishmentSectionComponent implements OnInit {
   
 
   ResetForms(){
-  // this.establishmentSectionForm.reset();
+    this.establishmentSectionForm.reset();
     this.establishmentLeaveForm.reset();
     this.establishmentTrainingForm.reset();
     this.reportingOfficerForm.reset();
     this.reviewingOfficerForm.reset();
     this.LeaveData = [];
     this.TrainingData = [];
-   // this.buildEstablishmentSectionForm();
+    this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
     this.buildReportingOfficerForm();

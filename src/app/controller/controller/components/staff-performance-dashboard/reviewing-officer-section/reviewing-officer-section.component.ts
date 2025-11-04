@@ -65,6 +65,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   officeId: number;
   ReviewingOfficerData: any;
   Roles: typeof Roles;
+  isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -445,20 +446,43 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   onWorkDurationChange(id:any){
     this.WorkDurationId = id;
 
-    const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
-    const parts = selectedDurationObj.duration.split('-');
-    const fromDate = parts[0].trim();
-    const toDate = parts[1].replace(/\(.*?\)/, '').trim();
-   
-    this.FromDate = this.convertToDate(fromDate);
-    this.ToDate = this.convertToDate(toDate);
+    if(id == null){
+      this.isLessthenNinetyDays = false;
+      this.buildReviewingOfficerForm();
+    }
+    else{
+      const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
+      const parts = selectedDurationObj.duration.split('-');
+      const fromDate = parts[0].trim();
+      const toDate = parts[1].replace(/\(.*?\)/, '').trim();
+     
+      this.FromDate = this.convertToDate(fromDate);
+      this.ToDate = this.convertToDate(toDate);
+  
+      const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
+      if (selectedWorkDuration) {
+        const statusId = selectedWorkDuration.statusid;
+        if(statusId === null){
+          this.isSubmitAndForwardVisible = true;
+          this.reviewingOfficerForm.enable();
+        }
+        else{
+          this.isSubmitAndForwardVisible = false;
+          this.reviewingOfficerForm.disable();
+        }
+      } else {
+        this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
+        this.reviewingOfficerForm.disable();
+      }
 
-    this.reviewingOfficerForm.reset();
-    this.buildReviewingOfficerForm();
-    this.setupCalculations();
-    this.getReviewingOfficerDetail();
-    this.workDurationChange.emit(id);
-    this.getSelfAppraisalReportDetail();
+      this.reviewingOfficerForm.reset();
+      this.buildReviewingOfficerForm();
+      this.setupCalculations();
+      this.getReviewingOfficerDetail();
+      this.workDurationChange.emit(id);
+      this.getSelfAppraisalReportDetail();
+    }
+    
   }
 
   convertToDate(dateStr: string): Date | null {
