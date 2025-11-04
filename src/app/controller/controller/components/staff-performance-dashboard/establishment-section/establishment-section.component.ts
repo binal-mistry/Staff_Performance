@@ -54,7 +54,7 @@ export class EstablishmentSectionComponent implements OnInit {
   officeId: any;
   EmployeeId: any = null;
   WorkDurationId: any = null;
-  isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
+  isSubmitAndForwardVisible: boolean = true; // Flag to control button visibility
 
   isNewReportingOfficerDetail: boolean = false;
   isNewReviewingOfficerDetail: boolean = false;
@@ -702,6 +702,7 @@ export class EstablishmentSectionComponent implements OnInit {
         if (result.Data[0].flag === 1) {
           this.toastr.success("Details Disclosed successfully");
           this.SaveCRStatusDetails('Disclose');
+          this.router.navigate([`/controller/order-detail`]);
         }
 
       }else {
@@ -739,6 +740,7 @@ export class EstablishmentSectionComponent implements OnInit {
         if (result.Data[0].flag === 1) {
           this.toastr.success("CR Closed successfully");
           this.SaveCRStatusDetails('Close');
+          this.router.navigate([`/controller/order-detail`]);
         }
 
       }else {
