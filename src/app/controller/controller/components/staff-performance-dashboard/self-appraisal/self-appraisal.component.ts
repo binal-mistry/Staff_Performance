@@ -648,33 +648,40 @@ export class SelfAppraisalComponent implements OnInit {
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
 
-    const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
-    const parts = selectedDurationObj.duration.split('-');
-    const fromDate = parts[0].trim();
-    const toDate = parts[1].replace(/\(.*?\)/, '').trim();
-   
-    this.FromDate = this.convertToDate(fromDate);
-    this.ToDate = this.convertToDate(toDate);
-
-    const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
-    if (selectedWorkDuration) {
-      const statusId = selectedWorkDuration.statusid;
-      if(statusId === null){
-        this.isSubmitAndForwardVisible = true;
-        this.selfAppraisalReportForm.enable();
-      }
-      else{
-        this.isSubmitAndForwardVisible = false;
+    if(id == null){
+      this.isLessthenNinetyDays = false;
+      this.buildSelfAppraisalForm();
+    }
+    else{
+      const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
+      const parts = selectedDurationObj.duration.split('-');
+      const fromDate = parts[0].trim();
+      const toDate = parts[1].replace(/\(.*?\)/, '').trim();
+     
+      this.FromDate = this.convertToDate(fromDate);
+      this.ToDate = this.convertToDate(toDate);
+  
+      const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
+      if (selectedWorkDuration) {
+        const statusId = selectedWorkDuration.statusid;
+        if(statusId === null){
+          this.isSubmitAndForwardVisible = true;
+          this.selfAppraisalReportForm.enable();
+        }
+        else{
+          this.isSubmitAndForwardVisible = false;
+          this.selfAppraisalReportForm.disable();
+        }
+      } else {
+        this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
         this.selfAppraisalReportForm.disable();
       }
-    } else {
-      this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
-      this.selfAppraisalReportForm.disable();
+      this.getSelfAppraisalReportDetail();
+      this.selfAppraisalReportForm.reset();
+      this.buildSelfAppraisalForm();
+      this.workDurationChange.emit(id);
     }
-    this.getSelfAppraisalReportDetail();
-    this.selfAppraisalReportForm.reset();
-    this.buildSelfAppraisalForm();
-    this.workDurationChange.emit(id);
+   
   }
 
   convertToDate(dateStr: string): Date | null {

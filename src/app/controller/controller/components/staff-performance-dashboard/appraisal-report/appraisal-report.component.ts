@@ -1025,18 +1025,24 @@ export class AppraisalReportComponent implements OnInit {
 
   async onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
-
-    const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
-    const parts = selectedDurationObj.duration.split('-');
-    const fromDate = parts[0].trim();
-    const toDate = parts[1].replace(/\(.*?\)/, '').trim();
-   
-    this.FromDate = this.convertToDate(fromDate),
-    this.ToDate = this.convertToDate(toDate),
-
-    this.GetTargetAndAchievedDetails();
-    this.workDurationChange.emit(id);
-    await this.getFormList(this.WorkDurationId);
+    if(id == null){
+      this.isLessthenNinetyDays = false;
+      this.InitializeComponent();
+    }
+    else{
+      const selectedDurationObj = this.workDurationLst.find((x: any) => x.id == id);
+      const parts = selectedDurationObj.duration.split('-');
+      const fromDate = parts[0].trim();
+      const toDate = parts[1].replace(/\(.*?\)/, '').trim();
+     
+      this.FromDate = this.convertToDate(fromDate),
+      this.ToDate = this.convertToDate(toDate),
+  
+      this.GetTargetAndAchievedDetails();
+      this.workDurationChange.emit(id);
+      await this.getFormList(this.WorkDurationId);
+    }
+    
   }
 
   convertToDate(dateStr: string): Date | null {

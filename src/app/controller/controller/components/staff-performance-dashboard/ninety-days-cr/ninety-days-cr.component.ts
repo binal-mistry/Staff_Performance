@@ -24,6 +24,7 @@ export class NinetyDaysCrComponent implements OnInit {
 
   userid:any;
   establishmentDetail:any;
+  ninetyDaysSectionFormData:any = [];
 
   public ninetyDaysSectionForm: FormGroup = new FormGroup({});
 
@@ -80,8 +81,16 @@ export class NinetyDaysCrComponent implements OnInit {
       this.toastr.error("Please fill all required fields marked with *", "Error");
       return;
     }
+    this.ninetyDaysSectionFormData = {
+        aprraisalfromdate: this.getOnlyDate(this.ninetyDaysSectionForm.get('aprraisalfromdate')?.value),
+        aprraisaltodate:  this.getOnlyDate(this.ninetyDaysSectionForm.get('aprraisaltodate')?.value),
+        employeename: this.ninetyDaysSectionForm.get('employeename')?.value,
+        date: this.getOnlyDate(this.ninetyDaysSectionForm.get('date')?.value),
+        place: this.ninetyDaysSectionForm.get('place')?.value,
+        signature: this.ninetyDaysSectionForm.get('signature')?.value
+    }
     let obj={
-        EstablishmentSectionDataObj: this.ninetyDaysSectionForm.value,
+        EstablishmentSectionDataObj: this.ninetyDaysSectionFormData,
         userid: this.userid,
         employeeid: this.EmployeeId,
         workdurationid: this.WorkDurationId
@@ -125,4 +134,15 @@ export class NinetyDaysCrComponent implements OnInit {
     });
   }
 
+  getOnlyDate(date: Date): string {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0'); // months are 0-based
+    const year = d.getFullYear();
+  
+    const formatted = `${year}-${month}-${day}`;
+  
+    return formatted;
+  }
 }
