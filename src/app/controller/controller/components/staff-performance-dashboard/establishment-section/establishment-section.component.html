@@ -46,12 +46,12 @@
         </div>
         <div class="ms-auto w-50 d-flex">
           <div class="d-flex align-items-center me-3" *ngIf="(roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka) && WorkDurationId != null && !isLessthenNinetyDays">
-            <label class="disclose-switch">
+            <label class="disclose-switch" *ngIf="isShowDisclose">
               <input type="checkbox" [(ngModel)]="isDisclose" class="disclose-checkbox"
               [checked]="isDisclose" (change)="SaveDiscloseDetail($event)">
               <span class="disclose-label">Disclose</span>
             </label>
-            <button type="button" *ngIf="(roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka) && isApproved" 
+            <button type="button" *ngIf="isShowClosed && (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka) && isApproved" 
               
               (click)="SaveCloseDetail()"
               class="close-btn close-cr-btn ms-2" >Close CR</button>

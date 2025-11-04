@@ -16,6 +16,8 @@ import { NgxSpinnerService } from 'ngx-spinner';
   styleUrls: ['./order-detail.component.scss']
 })
 export class OrderDetailComponent implements OnInit {
+  
+  ListType: string = 'pending';
   OrderData: any = [];
 
   public pageSizes = PageSizes;
@@ -50,21 +52,26 @@ export class OrderDetailComponent implements OnInit {
 
   async GetDetailsOfOrder(){
 
-    const obj:RoleLocationModel = {
-      role_id: this.loginService.currentUserValue().role_id || null,
-      office_id: this.loginService.currentUserValue().office_id || null,
-      location_id: this.loginService.currentUserValue().work_location[0]?.work_location_id || null,
-      employeeid: this.loginService.currentUserValue().id || null
-    }
-    // this.spinner.show();
-    const result: any = await firstValueFrom(this.OrderDetailsService.GetDetailsOfOrder(obj));
-      
+      const obj:RoleLocationModel & { listtype?: string } = {
+        role_id: this.loginService.currentUserValue().role_id || null,
+        office_id: this.loginService.currentUserValue().office_id || null,
+        location_id: this.loginService.currentUserValue().work_location[0]?.work_location_id || null,
+        employeeid: this.loginService.currentUserValue().id || null,
+        listtype: this.ListType
+      }
+      // this.spinner.show();
+      const result: any = await firstValueFrom(this.OrderDetailsService.GetDetailsOfOrder(obj));
       if (result) {
         this.OrderData = JSON.parse(result.Data);
         this.gridData = process(this.OrderData, this.pageState);
         // this.spinner.hide()
         console.log(this.OrderData);
       }
+  }
+
+  onListTypeChange(type: string) {
+    this.ListType = type;
+    this.GetDetailsOfOrder();
   }
 
   ViewDetails(data:any){

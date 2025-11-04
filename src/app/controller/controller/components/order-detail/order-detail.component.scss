@@ -40,3 +40,27 @@
     border-radius: 50%;
     display: inline-block;
 }
+
+// Pill button styles for order type selection
+.order-pill-btn {
+    border-radius: 50px;
+    border: 2px solid #056839;
+    background: #fff;
+    color: #056839;
+    font-weight: 600;
+    padding: 6px 28px;
+    margin-right: 8px;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: none;
+    outline: none;
+    cursor: pointer;
+}
+.order-pill-btn.selected {
+    background: #ffc107;
+    color: #056839;
+    border-color: #056839;
+}
+.order-pill-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #05683933;
+}
