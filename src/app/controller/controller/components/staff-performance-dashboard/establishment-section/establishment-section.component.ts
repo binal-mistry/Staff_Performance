@@ -1,5 +1,5 @@
 import { Component, OnInit,ViewChild, Input, Output, EventEmitter, ViewEncapsulation, ElementRef } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/forms';
 import { LeaveDetail, TrainingDetail,ReportingOfficerDetail, ReviewingOfficerDetail } from '../staff-performance-dashboard';
 import { GridComponent, CellClickEvent, CreateFormGroupArgs, NumericFilterCellComponent } from '@progress/kendo-angular-grid';
 import { ToastrService } from 'ngx-toastr';
@@ -180,7 +180,7 @@ export class EstablishmentSectionComponent implements OnInit {
       aprraisaltodate: new FormControl(null, [Validators.required]),
       employeename: new FormControl(empName, [Validators.required]),
       cadre: new FormControl("Class-C", [Validators.required]),
-      birthdate: new FormControl(null, [Validators.required]),
+      birthdate: new FormControl(null, [this.noFutureDateValidator]),
      // responsiblepersonname: new FormControl(null, [Validators.required]),
       presentpost: new FormControl(this.OfficerData?.designation, [Validators.required]),
       appointmentdate: new FormControl(null, [Validators.required]),
@@ -415,9 +415,9 @@ export class EstablishmentSectionComponent implements OnInit {
     this.isUpdateLeave = true;
     this.establishmentLeaveForm.patchValue({
         id: data.id,
-        leavefromdate: data.leavefromdate,
+        leavefromdate: data.leavefromdate ? new Date(data.leavefromdate) : null,
        // otherreasonfromdate: data.otherreasonfromdate,
-        leavetodate: data.leavetodate,
+        leavetodate: data.leavetodate ? new Date(data.leavetodate) : null,
       //  otherreasontodate: data.otherreasontodate,
         leavetype: data.leavetype,
        // otherreasonleavetype: data.otherreasonleavetype,
@@ -545,8 +545,8 @@ export class EstablishmentSectionComponent implements OnInit {
     this.isUpdateTraining = true;
     this.establishmentTrainingForm.patchValue({
         id: data.id,
-        trainingfromdate: data.trainingfromdate,
-        trainingtodate: data.trainingtodate,
+        trainingfromdate: data.trainingfromdate ? new Date(data.trainingfromdate) : null,
+        trainingtodate: data.trainingtodate ? new Date(data.trainingtodate) : null,
         traininginstitution: data.traininginstitution,
         trainingsubject: data.trainingsubject    
     })
@@ -1093,7 +1093,7 @@ export class EstablishmentSectionComponent implements OnInit {
       const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
       if (selectedWorkDuration) {
         const statusId = selectedWorkDuration.statusid;
-        if(statusId === null){
+        if(statusId === null || statusId === Status.Revert){
           this.isSubmitAndForwardVisible = true;
           this.establishmentSectionForm.enable();
           this.establishmentTrainingForm.enable();
@@ -1375,6 +1375,17 @@ export class EstablishmentSectionComponent implements OnInit {
     const formatted = `${year}-${month}-${day}`;
   
     return formatted;
+  }
+
+  noFutureDateValidator(control: AbstractControl) {
+    const inputDate = new Date(control.value);
+    const today = new Date();
+
+    // Only validate if date is entered
+    if (control.value && inputDate > today) {
+      return { futureDate: true }; // invalid
+    }
+    return null; // valid
   }
   
 }
