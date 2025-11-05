@@ -109,6 +109,9 @@
         <div class="pdf-only p-2 bg-light w-100 rounded">
           {{ establishmentSectionForm.get('birthdate')?.value ? (establishmentSectionForm.get('birthdate')?.value | date:'dd/MM/yyyy') : 'N/A' }}
         </div>
+        <div *ngIf="establishmentLeaveForm.get('birthdate')?.invalid && (establishmentLeaveForm.get('birthdate')?.touched || establishmentLeaveForm.get('birthdate')?.dirty)" class="text-danger">
+          Date of Birth cannot be in the future.
+        </div>
       </div>
       
       <div class="form-group mt-2 d-flex justify-content-between" id="establishmentSection4">

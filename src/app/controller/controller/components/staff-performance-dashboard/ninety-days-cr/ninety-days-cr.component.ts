@@ -7,7 +7,8 @@ import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { LoginService } from 'src/app/core/services/login.service';
 import { PdfService } from 'src/app/core/services/pdf.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
-import { first } from 'rxjs';
+import { first, firstValueFrom } from 'rxjs';
+import { OfficeLevel, Roles, Status } from 'src/app/core/enums/enums';
 
 @Component({
   selector: 'app-ninety-days-cr',
@@ -25,6 +26,8 @@ export class NinetyDaysCrComponent implements OnInit {
   userid:any;
   establishmentDetail:any;
   ninetyDaysSectionFormData:any = [];
+  DJDAOfficerData: any = [];
+  AgriAssistanceSupervisorDetail: any = [];
 
   public ninetyDaysSectionForm: FormGroup = new FormGroup({});
 
@@ -40,6 +43,7 @@ export class NinetyDaysCrComponent implements OnInit {
       }
 
   ngOnInit(): void {
+    this.GetAgriAssistanceSupervisorDetail();
     this.buildNinetyDaysSectionForm()
 
     this.ninetyDaysSectionForm.patchValue({
@@ -97,8 +101,9 @@ export class NinetyDaysCrComponent implements OnInit {
         }
         this.staffPerformanceDashboardService.saveNinetyDaysDetail(obj).pipe(first()).subscribe((result: any) => {
         if (result) {
-          if (result.Data[0].flag == '1') {
-            this.WorkDurationId = null;
+          if (result.Data[0].flag > 0) {
+            this.WorkDurationId = result.Data[0].flag ;
+            this.SaveCRStatusDetails();
             this.toastr.success("Ninety Days CR Submmited Successfully","Success");
             this.router.navigate([`/controller/order-detail`]);
           }
@@ -145,4 +150,50 @@ export class NinetyDaysCrComponent implements OnInit {
   
     return formatted;
   }
+
+  SaveCRStatusDetails(){
+
+    let obj: any = {};
+
+    obj = {
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId,
+      statusid:  Status.Closed,
+      userid: this.userid,
+      assignedby: this.loginService.currentUserValue()?.id,
+      assigneduserid: this.DJDAOfficerData[0]?.id || null,
+      assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+      assignedtoroleid: Roles.Establishment,
+      assignedbyofficelevel: OfficeLevel.EstablishmentTaluka, // N/A for forward
+      assignedtoofficelevel: OfficeLevel.EstablishmentDivision,
+    }
+    const result: any = firstValueFrom(this.staffPerformanceDashboardService.SaveCRStatusDetails(obj));
+    if (result) {
+      this.toastr.success("CR status updated");
+    }
+  }
+
+  async GetAgriAssistanceSupervisorDetail(){
+    let obj= {
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetAgriAssistanceSupervisorDetail(obj));
+    if (result) {
+      var AgriAssistanceSupervisorDetailData = JSON.parse(result.Data);
+      this.AgriAssistanceSupervisorDetail  = AgriAssistanceSupervisorDetailData[0];
+      this.getDJDAOfficerDetail();
+    }
+  }
+
+  async getDJDAOfficerDetail() {
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetDJDAOfficerDetail(obj));
+    if (result && result.Data) {
+      this.DJDAOfficerData = JSON.parse(result.Data);
+    }
+  }
+
 }
