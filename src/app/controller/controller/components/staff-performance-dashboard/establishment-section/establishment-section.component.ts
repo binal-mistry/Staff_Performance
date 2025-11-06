@@ -1298,8 +1298,8 @@ export class EstablishmentSectionComponent implements OnInit {
             (el as HTMLElement).style.fontSize = '21px';
           });
 
-          const gridFooterRow = section.querySelector('.k-grid-footer');
-          if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'none';
+        //  const gridFooterRow = section.querySelector('.k-grid-footer');
+         // if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'none';
         }
       
         // Render section to canvas
@@ -1346,8 +1346,8 @@ export class EstablishmentSectionComponent implements OnInit {
             (el as HTMLElement).style.fontSize = '13px';
           });
 
-          const gridFooterRow = section.querySelector('.k-grid-footer');
-          if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'block';
+         // const gridFooterRow = section.querySelector('.k-grid-footer');
+         // if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'block';
         }
       }
 
