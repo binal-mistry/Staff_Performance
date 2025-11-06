@@ -406,7 +406,7 @@ export class EstablishmentSectionComponent implements OnInit {
   
   addNewLeaveDetail(){
     this.isNewLeaveDetail = true;
-    this.establishmentLeaveForm.reset();
+   // this.establishmentLeaveForm.reset();
   }
   
 
@@ -825,14 +825,23 @@ export class EstablishmentSectionComponent implements OnInit {
        return;
      }
 
-    if(this.establishmentSectionForm.value.id > 0){
+     if(this.LeaveData.length == 0){
+      let obj = {
+        otherreasonfromdate : this.getOnlyDate(this.establishmentLeaveForm.value.otherreasonfromdate),
+        otherreasontodate : this.getOnlyDate(this.establishmentLeaveForm.value.otherreasontodate),
+        otherreasonleavetype : this.establishmentLeaveForm.value.otherreasonleavetype,
+        otherreasonremark : this.establishmentLeaveForm.value.otherreasonremark    
+      }
+      this.LeaveData.push(obj);
+     }
+     else{
       this.LeaveData.forEach(element => {
-          element.otherreasonfromdate = this.establishmentLeaveForm.value.otherreasonfromdate,
-          element.otherreasontodate = this.establishmentLeaveForm.value.otherreasontodate,
-          element.otherreasonleavetype = this.establishmentLeaveForm.value.otherreasonleavetype,
-          element.otherreasonremark = this.establishmentLeaveForm.value.otherreasonremark         
-      });
-    }
+        element.otherreasonfromdate = this.getOnlyDate(this.establishmentLeaveForm.value.otherreasonfromdate),
+        element.otherreasontodate = this.getOnlyDate(this.establishmentLeaveForm.value.otherreasontodate),
+        element.otherreasonleavetype = this.establishmentLeaveForm.value.otherreasonleavetype,
+        element.otherreasonremark = this.establishmentLeaveForm.value.otherreasonremark         
+    });
+  }
     
     this.EstablishmentFormDetail = {
       id: this.establishmentSectionForm.get('id')?.value,
@@ -1205,7 +1214,10 @@ export class EstablishmentSectionComponent implements OnInit {
         document.getElementById('trainingtodate').style.border = 'gray';
     }
   }
-
+  blockTyping(event: KeyboardEvent) {
+    // Prevent any manual keyboard input
+    event.preventDefault();
+  }
   checkAppraisalPeriod() {
     const fromDate = this.establishmentSectionForm.get('aprraisalfromdate')?.value;
     const toDate = this.establishmentSectionForm.get('aprraisaltodate')?.value;
