@@ -176,7 +176,7 @@ export class EstablishmentSectionComponent implements OnInit {
     var empName = this.OfficerData?.first_name + " " + this.OfficerData?.middle_name + " " + this.OfficerData?.last_name;
     this.establishmentSectionForm = new FormGroup({
       id: new FormControl(null),
-      aprraisalfromdate: new FormControl(null, Validators.required),
+      aprraisalfromdate: new FormControl(null, [Validators.required]),
       aprraisaltodate: new FormControl(null, [Validators.required]),
       employeename: new FormControl(empName, [Validators.required]),
       cadre: new FormControl("Class-C", [Validators.required]),
@@ -807,6 +807,12 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
+      // Validate Work Duration Selection
+      const isFutureBirthDate = this.noFutureDateValidator(this.establishmentSectionForm.get('birthdate'));
+      if(isFutureBirthDate){
+        this.toastr.error("Birth Date cannot be a future date.");
+        return;
+      }
      if (this.WorkDurationId == null 
        && ((this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
        && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
