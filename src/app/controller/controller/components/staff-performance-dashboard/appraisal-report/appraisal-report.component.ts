@@ -84,6 +84,7 @@ export class AppraisalReportComponent implements OnInit {
   WorkDurationId: number = null;
   workDurationLst: any;
   isLessthenNinetyDays: boolean = false;
+  isSubmitAndForwardVisible: boolean = true; // Flag to control button visibility
 
 
   ddlApplicableOrNot = [
@@ -534,6 +535,33 @@ export class AppraisalReportComponent implements OnInit {
       this.calculateAverageAndTotal()
     }
 
+    const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === this.WorkDurationId);
+    if (selectedWorkDuration) {
+      const statusId = selectedWorkDuration.statusid;
+      if(statusId === null || statusId === Status.Revert){
+        this.isSubmitAndForwardVisible = true;
+        this.targetAndAchievedForm.get('TaskDetailsData')?.enable(); 
+        this.targetAndAchievedForm.get('HorticultureData')?.enable(); 
+        this.targetAndAchievedForm.get('SoilConservationData')?.enable(); 
+        this.targetAndAchievedForm.get('SoulData')?.enable(); 
+        this.targetAndAchievedForm.get('AgriculturalData')?.enable(); 
+      }
+      else{
+        this.isSubmitAndForwardVisible = false;
+        this.targetAndAchievedForm.get('TaskDetailsData')?.disable(); 
+        this.targetAndAchievedForm.get('HorticultureData')?.disable(); 
+        this.targetAndAchievedForm.get('SoilConservationData')?.disable(); 
+        this.targetAndAchievedForm.get('SoulData')?.disable(); 
+        this.targetAndAchievedForm.get('AgriculturalData')?.disable(); 
+      }
+    } else {
+      this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
+      this.targetAndAchievedForm.get('TaskDetailsData')?.disable(); 
+      this.targetAndAchievedForm.get('HorticultureData')?.disable(); 
+      this.targetAndAchievedForm.get('SoilConservationData')?.disable(); 
+      this.targetAndAchievedForm.get('SoulData')?.disable(); 
+      this.targetAndAchievedForm.get('AgriculturalData')?.disable(); 
+    }
     this.checkAppraisalPeriod();
   }
 
@@ -1035,8 +1063,8 @@ export class AppraisalReportComponent implements OnInit {
       const fromDate = parts[0].trim();
       const toDate = parts[1].replace(/\(.*?\)/, '').trim();
      
-      this.FromDate = this.convertToDate(fromDate),
-      this.ToDate = this.convertToDate(toDate),
+      this.FromDate = this.convertToDate(fromDate);
+      this.ToDate = this.convertToDate(toDate);
   
       this.GetTargetAndAchievedDetails();
       this.workDurationChange.emit(id);
@@ -1128,7 +1156,7 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   isOtherDetailsDisabled(): boolean {
-    return !(this.RoleId == Roles.Assistant || this.RoleId == Roles.Assistant); 
+    return !(this.RoleId == Roles.Assistant || this.RoleId == Roles.Assistant) || !this.isSubmitAndForwardVisible; 
   }
 
   async downloadPDF(options: {
