@@ -540,27 +540,22 @@ export class AppraisalReportComponent implements OnInit {
       const statusId = selectedWorkDuration.statusid;
       if(statusId === null || statusId === Status.Revert){
         this.isSubmitAndForwardVisible = true;
-        this.targetAndAchievedForm.get('TaskDetailsData')?.enable(); 
-        this.targetAndAchievedForm.get('HorticultureData')?.enable(); 
-        this.targetAndAchievedForm.get('SoilConservationData')?.enable(); 
-        this.targetAndAchievedForm.get('SoulData')?.enable(); 
-        this.targetAndAchievedForm.get('AgriculturalData')?.enable(); 
       }
       else{
         this.isSubmitAndForwardVisible = false;
-        this.targetAndAchievedForm.get('TaskDetailsData')?.disable(); 
-        this.targetAndAchievedForm.get('HorticultureData')?.disable(); 
-        this.targetAndAchievedForm.get('SoilConservationData')?.disable(); 
-        this.targetAndAchievedForm.get('SoulData')?.disable(); 
-        this.targetAndAchievedForm.get('AgriculturalData')?.disable(); 
+        this.targetAndAchievedForm.get('TaskDetailsData')?.disable();
+        this.targetAndAchievedForm.get('HorticultureData')?.disable();
+        this.targetAndAchievedForm.get('SoilConservationData')?.disable();
+        this.targetAndAchievedForm.get('SoulData')?.disable();
+        this.targetAndAchievedForm.get('AgriculturalData')?.disable();
       }
     } else {
       this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
-      this.targetAndAchievedForm.get('TaskDetailsData')?.disable(); 
-      this.targetAndAchievedForm.get('HorticultureData')?.disable(); 
-      this.targetAndAchievedForm.get('SoilConservationData')?.disable(); 
-      this.targetAndAchievedForm.get('SoulData')?.disable(); 
-      this.targetAndAchievedForm.get('AgriculturalData')?.disable(); 
+      this.targetAndAchievedForm.get('TaskDetailsData')?.disable();
+      this.targetAndAchievedForm.get('HorticultureData')?.disable();
+      this.targetAndAchievedForm.get('SoilConservationData')?.disable();
+      this.targetAndAchievedForm.get('SoulData')?.disable();
+      this.targetAndAchievedForm.get('AgriculturalData')?.disable();
     }
     this.checkAppraisalPeriod();
   }
@@ -1034,6 +1029,7 @@ export class AppraisalReportComponent implements OnInit {
     if (result) {
       this.GetWorkDurationDetail();
       this.toastr.success("Details Reverted successfully");
+      this.router.navigate(['/order-detail']);
     }
   }
 
