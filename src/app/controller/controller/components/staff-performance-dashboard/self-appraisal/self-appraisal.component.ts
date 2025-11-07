@@ -666,7 +666,7 @@ export class SelfAppraisalComponent implements OnInit {
       const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
       if (selectedWorkDuration) {
         const statusId = selectedWorkDuration.statusid;
-        if(statusId === null){
+        if(statusId === null || Status.Revert){
           this.isSubmitAndForwardVisible = true;
           this.selfAppraisalReportForm.enable();
         }

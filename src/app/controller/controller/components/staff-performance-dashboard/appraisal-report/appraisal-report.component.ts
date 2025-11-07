@@ -294,7 +294,7 @@ export class AppraisalReportComponent implements OnInit {
             reviewingValidators.push(Validators.required)
           }
 
-          if (item.SectionId === 1 || item.SectionId === 3) {
+          if (item.SectionId === 1 || item.SectionId === 3 || item.SectionId === 4) {
             validators.push(Validators.max(item.Marks)); // Set max based on item.Marks
             reportingValidators.push(Validators.max(item.Marks))
             reviewingValidators.push(Validators.max(item.Marks))
