@@ -237,7 +237,7 @@
         <kendo-label  class="d-block mt-2 product_labelinput w-50" style="margin-left: 16px;">
          सादर करण्याची तारीख<br/> (Date of submission) :-
         </kendo-label>
-        <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="dateofsubmission">
+        <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="dateofsubmission" [disabledDates]="disableFutureDates">
         </kendo-datepicker>
         <div class="pdf-only p-2 bg-light w-100 rounded">
           {{ selfAppraisalReportForm.get('dateofsubmission')?.value ? (selfAppraisalReportForm.get('dateofsubmission')?.value | date:'dd/MM/yyyy') : 'N/A' }}

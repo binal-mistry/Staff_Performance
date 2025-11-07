@@ -779,4 +779,11 @@ export class SelfAppraisalComponent implements OnInit {
     });
   }
 
+  disableFutureDates = (date: Date): boolean => {
+    if (!date) return false; // safety check
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return date > today; // return true → disables the date
+  };
+
 }
