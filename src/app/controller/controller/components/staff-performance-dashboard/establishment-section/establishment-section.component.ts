@@ -1,5 +1,5 @@
 import { Component, OnInit,ViewChild, Input, Output, EventEmitter, ViewEncapsulation, ElementRef } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/forms';
 import { LeaveDetail, TrainingDetail,ReportingOfficerDetail, ReviewingOfficerDetail } from '../staff-performance-dashboard';
 import { GridComponent, CellClickEvent, CreateFormGroupArgs, NumericFilterCellComponent } from '@progress/kendo-angular-grid';
 import { ToastrService } from 'ngx-toastr';
@@ -176,11 +176,11 @@ export class EstablishmentSectionComponent implements OnInit {
     var empName = this.OfficerData?.first_name + " " + this.OfficerData?.middle_name + " " + this.OfficerData?.last_name;
     this.establishmentSectionForm = new FormGroup({
       id: new FormControl(null),
-      aprraisalfromdate: new FormControl(null, Validators.required),
+      aprraisalfromdate: new FormControl(null, [Validators.required]),
       aprraisaltodate: new FormControl(null, [Validators.required]),
       employeename: new FormControl(empName, [Validators.required]),
       cadre: new FormControl("Class-C", [Validators.required]),
-      birthdate: new FormControl(null, [Validators.required]),
+      birthdate: new FormControl(null, [this.noFutureDateValidator]),
      // responsiblepersonname: new FormControl(null, [Validators.required]),
       presentpost: new FormControl(this.OfficerData?.designation, [Validators.required]),
       appointmentdate: new FormControl(null, [Validators.required]),
@@ -406,7 +406,7 @@ export class EstablishmentSectionComponent implements OnInit {
   
   addNewLeaveDetail(){
     this.isNewLeaveDetail = true;
-    this.establishmentLeaveForm.reset();
+   // this.establishmentLeaveForm.reset();
   }
   
 
@@ -415,9 +415,9 @@ export class EstablishmentSectionComponent implements OnInit {
     this.isUpdateLeave = true;
     this.establishmentLeaveForm.patchValue({
         id: data.id,
-        leavefromdate: data.leavefromdate,
+        leavefromdate: data.leavefromdate ? new Date(data.leavefromdate) : null,
        // otherreasonfromdate: data.otherreasonfromdate,
-        leavetodate: data.leavetodate,
+        leavetodate: data.leavetodate ? new Date(data.leavetodate) : null,
       //  otherreasontodate: data.otherreasontodate,
         leavetype: data.leavetype,
        // otherreasonleavetype: data.otherreasonleavetype,
@@ -545,8 +545,8 @@ export class EstablishmentSectionComponent implements OnInit {
     this.isUpdateTraining = true;
     this.establishmentTrainingForm.patchValue({
         id: data.id,
-        trainingfromdate: data.trainingfromdate,
-        trainingtodate: data.trainingtodate,
+        trainingfromdate: data.trainingfromdate ? new Date(data.trainingfromdate) : null,
+        trainingtodate: data.trainingtodate ? new Date(data.trainingtodate) : null,
         traininginstitution: data.traininginstitution,
         trainingsubject: data.trainingsubject    
     })
@@ -807,6 +807,12 @@ export class EstablishmentSectionComponent implements OnInit {
   }
 
   SaveDraftDetail(){
+      // Validate Work Duration Selection
+      const isFutureBirthDate = this.noFutureDateValidator(this.establishmentSectionForm.get('birthdate'));
+      if(isFutureBirthDate){
+        this.toastr.error("Birth Date cannot be a future date.");
+        return;
+      }
      if (this.WorkDurationId == null 
        && ((this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
        && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
@@ -819,14 +825,23 @@ export class EstablishmentSectionComponent implements OnInit {
        return;
      }
 
-    if(this.establishmentSectionForm.value.id > 0){
+     if(this.LeaveData.length == 0){
+      let obj = {
+        otherreasonfromdate : this.getOnlyDate(this.establishmentLeaveForm.value.otherreasonfromdate),
+        otherreasontodate : this.getOnlyDate(this.establishmentLeaveForm.value.otherreasontodate),
+        otherreasonleavetype : this.establishmentLeaveForm.value.otherreasonleavetype,
+        otherreasonremark : this.establishmentLeaveForm.value.otherreasonremark    
+      }
+      this.LeaveData.push(obj);
+     }
+     else{
       this.LeaveData.forEach(element => {
-          element.otherreasonfromdate = this.establishmentLeaveForm.value.otherreasonfromdate,
-          element.otherreasontodate = this.establishmentLeaveForm.value.otherreasontodate,
-          element.otherreasonleavetype = this.establishmentLeaveForm.value.otherreasonleavetype,
-          element.otherreasonremark = this.establishmentLeaveForm.value.otherreasonremark         
-      });
-    }
+        element.otherreasonfromdate = this.getOnlyDate(this.establishmentLeaveForm.value.otherreasonfromdate),
+        element.otherreasontodate = this.getOnlyDate(this.establishmentLeaveForm.value.otherreasontodate),
+        element.otherreasonleavetype = this.establishmentLeaveForm.value.otherreasonleavetype,
+        element.otherreasonremark = this.establishmentLeaveForm.value.otherreasonremark         
+    });
+  }
     
     this.EstablishmentFormDetail = {
       id: this.establishmentSectionForm.get('id')?.value,
@@ -868,6 +883,7 @@ export class EstablishmentSectionComponent implements OnInit {
           this.GetWorkDurationDetail();
           this.getEstablishmentDetail();
           this.toastr.success("Establishment Detail Save Successfully","Success");
+          this.router.navigate([`/controller/order-detail`]);
         }
       }
     });
@@ -1093,7 +1109,7 @@ export class EstablishmentSectionComponent implements OnInit {
       const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
       if (selectedWorkDuration) {
         const statusId = selectedWorkDuration.statusid;
-        if(statusId === null){
+        if(statusId === null || statusId === Status.Revert){
           this.isSubmitAndForwardVisible = true;
           this.establishmentSectionForm.enable();
           this.establishmentTrainingForm.enable();
@@ -1198,7 +1214,10 @@ export class EstablishmentSectionComponent implements OnInit {
         document.getElementById('trainingtodate').style.border = 'gray';
     }
   }
-
+  blockTyping(event: KeyboardEvent) {
+    // Prevent any manual keyboard input
+    event.preventDefault();
+  }
   checkAppraisalPeriod() {
     const fromDate = this.establishmentSectionForm.get('aprraisalfromdate')?.value;
     const toDate = this.establishmentSectionForm.get('aprraisaltodate')?.value;
@@ -1279,8 +1298,8 @@ export class EstablishmentSectionComponent implements OnInit {
             (el as HTMLElement).style.fontSize = '21px';
           });
 
-          const gridFooterRow = section.querySelector('.k-grid-footer');
-          if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'none';
+        //  const gridFooterRow = section.querySelector('.k-grid-footer');
+         // if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'none';
         }
       
         // Render section to canvas
@@ -1327,8 +1346,8 @@ export class EstablishmentSectionComponent implements OnInit {
             (el as HTMLElement).style.fontSize = '13px';
           });
 
-          const gridFooterRow = section.querySelector('.k-grid-footer');
-          if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'block';
+         // const gridFooterRow = section.querySelector('.k-grid-footer');
+         // if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'block';
         }
       }
 
@@ -1375,6 +1394,17 @@ export class EstablishmentSectionComponent implements OnInit {
     const formatted = `${year}-${month}-${day}`;
   
     return formatted;
+  }
+
+  noFutureDateValidator(control: AbstractControl) {
+    const inputDate = new Date(control.value);
+    const today = new Date();
+
+    // Only validate if date is entered
+    if (control.value && inputDate > today) {
+      return { futureDate: true }; // invalid
+    }
+    return null; // valid
   }
   
 }

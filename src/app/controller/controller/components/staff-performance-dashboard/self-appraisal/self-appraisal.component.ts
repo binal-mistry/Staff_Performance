@@ -4,7 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { first } from 'rxjs/operators';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { Status, Roles, OfficeLevel } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
@@ -69,6 +69,7 @@ export class SelfAppraisalComponent implements OnInit {
     private loginService: LoginService,
     private route: ActivatedRoute,
     private spinner: NgxSpinnerService,
+    private router: Router,
     private pdfService: PdfService,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService: StaffPerformanceDashboardService,
@@ -478,6 +479,7 @@ export class SelfAppraisalComponent implements OnInit {
     if (result) {
       this.GetWorkDurationDetail();
       this.toastr.success("Reverted successfully");
+      this.router.navigate(['/order-detail']);
     }
   }
 

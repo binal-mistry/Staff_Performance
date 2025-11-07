@@ -695,9 +695,9 @@
     </div>
   
     <div class="text-end my-3 hide-in-pdf">
-      <button class="btn btn-sm btn-outline-success" (click)="Revert()">Revert Back</button>
-      <button type="submit" class="mx-3 btn btn-sm btn-outline-success" (click)="onSaveAndDraft()">Save as Draft</button>
-      <button type="submit" class="btn btn-sm btn-success" (click)="SubmitAndForwardDetail()" >Submit and Processed to Next</button>
+      <button class="btn btn-sm btn-outline-success" (click)="Revert()" *ngIf="isSubmitAndForwardVisible">Revert Back</button>
+      <button type="submit" class="mx-3 btn btn-sm btn-outline-success" (click)="onSaveAndDraft()" *ngIf="isSubmitAndForwardVisible">Save as Draft</button>
+      <button type="submit" class="btn btn-sm btn-success" (click)="SubmitAndForwardDetail()" *ngIf="isSubmitAndForwardVisible">Submit and Processed to Next</button>
     </div>
   
   </div>

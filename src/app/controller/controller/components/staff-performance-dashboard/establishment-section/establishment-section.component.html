@@ -46,7 +46,7 @@
         </div>
         <div class="ms-auto w-50 d-flex">
           <div class="d-flex align-items-center me-3" *ngIf="(roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka) && WorkDurationId != null && !isLessthenNinetyDays">
-            <label class="disclose-switch" *ngIf="isShowDisclose">
+            <label class="disclose-switch" *ngIf="isShowDisclose" [hidden]="isDisclose">
               <input type="checkbox" [(ngModel)]="isDisclose" class="disclose-checkbox"
                              [checked]="isDisclose" (change)="SaveDiscloseDetail($event)">
               <span class="disclose-label">Disclose</span>
@@ -54,7 +54,7 @@
             <button type="button" *ngIf="isShowClosed && (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka)" 
               
               (click)="SaveCloseDetail()"
-              class="close-btn close-cr-btn ms-2" [disabled]="isClosed">Close CR</button>
+              class="close-btn close-cr-btn ms-2"  [hidden]="isClosed">Close CR</button>
               <!-- <label class="close-switch close-cr-switch" style="margin-left: 16px;">
               </label> -->
           </div>
@@ -108,6 +108,9 @@
         <kendo-datepicker id="birthdate" format="dd/MM/yyyy" formControlName="birthdate" class="form-control hide-in-pdf"></kendo-datepicker>
         <div class="pdf-only p-2 bg-light w-100 rounded">
           {{ establishmentSectionForm.get('birthdate')?.value ? (establishmentSectionForm.get('birthdate')?.value | date:'dd/MM/yyyy') : 'N/A' }}
+        </div>
+        <div *ngIf="establishmentLeaveForm.get('birthdate')?.invalid && (establishmentLeaveForm.get('birthdate')?.touched || establishmentLeaveForm.get('birthdate')?.dirty)" class="text-danger">
+          Date of Birth cannot be in the future.
         </div>
       </div>
       
@@ -196,7 +199,7 @@
               <div class="pdf-only">{{ (establishmentSectionForm.get('reportingofficerfromate')?.value | date:'dd/MM/yyyy') ?? 'N/A' }}</div>
             </td>
             <td>
-              <kendo-datepicker format="dd/MM/yyyy" id="reportingofficerto" formControlName="reportingofficerto" class="form-control hide-in-pdf"  (valueChange)="checkDateValidation($event, 7)"
+              <kendo-datepicker format="dd/MM/yyyy" id="reportingofficerto" formControlName="reportingofficerto" class="form-control hide-in-pdf"  (valueChange)="checkDateValidation($event, 7)"   (keydown)="blockTyping($event)"
               [min]="establishmentSectionForm.get('aprraisalfromdate')?.value" [max]="establishmentSectionForm.get('aprraisaltodate')?.value" [focusedDate]="establishmentSectionForm.get('aprraisalfromdate')?.value"></kendo-datepicker>
               <div class="pdf-only">{{ establishmentSectionForm.get('reportingofficerto')?.value ? (establishmentSectionForm.get('reportingofficerto')?.value | date:'dd/MM/yyyy') : 'N/A' }}</div>
             </td>
@@ -221,7 +224,7 @@
               </div>
             </td>
             <td>
-              <kendo-datepicker format="dd/MM/yyyy" id="reviewingofficerto" formControlName="reviewingofficerto" class="form-control hide-in-pdf" (valueChange)="checkDateValidation($event, 7)"
+              <kendo-datepicker format="dd/MM/yyyy" id="reviewingofficerto" formControlName="reviewingofficerto" class="form-control hide-in-pdf" (valueChange)="checkDateValidation($event, 7)" (keydown)="blockTyping($event)"
               [min]="establishmentSectionForm.get('aprraisalfromdate')?.value" [max]="establishmentSectionForm.get('aprraisaltodate')?.value" [focusedDate]="establishmentSectionForm.get('aprraisalfromdate')?.value"></kendo-datepicker>
               <div class="pdf-only">{{ establishmentSectionForm.get('reviewingofficerto')?.value ? (establishmentSectionForm.get('reviewingofficerto')?.value | date:'dd/MM/yyyy') : 'N/A' }}</div>
             </td>
