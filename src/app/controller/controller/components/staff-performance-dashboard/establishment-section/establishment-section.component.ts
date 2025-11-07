@@ -180,7 +180,7 @@ export class EstablishmentSectionComponent implements OnInit {
       aprraisalfromdate: new FormControl(null, [Validators.required]),
       aprraisaltodate: new FormControl(null, [Validators.required]),
       employeename: new FormControl(empName, [Validators.required]),
-      cadre: new FormControl("Class-C", [Validators.required]),
+      cadre: new FormControl("Group-C", [Validators.required]),
       birthdate: new FormControl(null, [this.noFutureDateValidator]),
      // responsiblepersonname: new FormControl(null, [Validators.required]),
       presentpost: new FormControl(this.OfficerData?.designation, [Validators.required]),
