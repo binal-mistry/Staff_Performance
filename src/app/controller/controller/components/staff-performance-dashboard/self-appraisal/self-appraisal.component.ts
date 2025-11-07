@@ -117,9 +117,9 @@ export class SelfAppraisalComponent implements OnInit {
   buildSelfAppraisalForm() {
     this.selfAppraisalReportForm = new FormGroup({
       id: new FormControl(null),
-      taskdescription: new FormControl(null, Validators.required),
+      taskdescription: new FormControl(null, [Validators.required,Validators.minLength(50)]),
       taskallocateperiod: new FormControl(null, [Validators.required]),
-      importantworkperiod: new FormControl(null, [Validators.required]),
+      importantworkperiod: new FormControl(null, [Validators.required,,Validators.minLength(100)]),
       difficultiesfaced: new FormControl(null, [Validators.required]),
       areaofrequiredtraining: new FormControl(null, [Validators.required]),
       assetsliabilitystatement: new FormControl(null, [Validators.required]),
