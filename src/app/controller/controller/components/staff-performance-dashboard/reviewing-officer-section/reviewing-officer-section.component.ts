@@ -24,6 +24,7 @@ import { DialogService } from '@progress/kendo-angular-dialog';
   styleUrls: ['./reviewing-officer-section.component.scss']
 })
 export class ReviewingOfficerSectionComponent implements OnInit {
+
   uploadSaveUrl = `${environment.StaffPerformanceUrl}PerformanceAppraisal/UploadAttchments`;
   uploadRemoveUrl = "removeUrl";
 
@@ -45,19 +46,24 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   ToDate:any;
   isLessthenNinetyDays: boolean = false;
 
+  isClosed: boolean = false;
   isDisclose: boolean = false;
   isApproved: boolean = false;
   isRejected: boolean = false;
+  isExplained: boolean = false;
+  isModified: boolean = false;
+  isRechecked: boolean = false;
   isExplanationRequested: boolean = false;
-  isExplanationSubmitted: boolean = false;
+  isCAOExplanationSubmitted: boolean = false;
+  isTAOExplanationSubmitted: boolean = false;
 
-  rejectForm: FormGroup = new FormGroup({
-    reason: new FormControl('', Validators.required),
-    file: new FormControl(null, Validators.required)
+  taoRejectForm: FormGroup = new FormGroup({
+    taoreason: new FormControl('', Validators.required),
+    taoexplanationfile: new FormControl(null, Validators.required)
   });
 
   FileName: any;
-  RejectFileName: any;
+  TAOExplanationFileName: any;
   oparation: any;
   removefilename: string;
   DJDAOfficerData: any;
@@ -78,6 +84,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     private dialogService: DialogService) { 
       this.userid = this.loginService.currentUserSubject.value.id;
       this.roleid = this.loginService.currentUserSubject.value.role_id;
+      this.officeId = this.loginService.currentUserSubject.value.office_id;
+
       this.buildReviewingOfficerForm();
       this.Roles = Roles;
       this.OfficeLevel = OfficeLevel;
@@ -96,6 +104,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   async InitializeComponent(){
     await this.GetAgriAssistanceSupervisorDetail();
     await this.getReportingOfficerDetail();
+    await this.getDJDAOfficerDetail();
     this.GetWorkDurationDetail();
     this.setupCalculations();
     this.getReviewingOfficerDetail();
@@ -194,10 +203,64 @@ export class ReviewingOfficerSectionComponent implements OnInit {
             coordinationabilityreviewingofficer: appraisalRepotDetail[0].coordinationabilityreviewingofficer != null ? appraisalRepotDetail[0].coordinationabilityreviewingofficer.toString() : null,
             efficiencyavggradationreviewingofficer : appraisalRepotDetail[0].efficiencyavggradationreviewingofficer != null ? appraisalRepotDetail[0].efficiencyavggradationreviewingofficer.toString() : null
           })
+            this.isClosed = appraisalRepotDetail[0].isclosed;
+            this.isExplained = appraisalRepotDetail[0].isexplained;
+            this.isTAOExplanationSubmitted = appraisalRepotDetail[0].isexplained;
+
+            const control = this.taoRejectForm.get('taoreason');
+            if (this.isExplained) {
+              control?.disable();
+            } 
+            this.taoRejectForm.patchValue({
+              taoreason: appraisalRepotDetail[0].taoreason,
+              taoexplanationfile: appraisalRepotDetail[0].taoexplanationfile
+            });
+            this.TAOExplanationFileName = appraisalRepotDetail[0].taoexplanationfile;
+
+            this.isModified = appraisalRepotDetail[0].ismodified;
+            this.isRechecked = appraisalRepotDetail[0].isrechecked;
+
+            if(!this.isModified){
+              this.djdaContinueForm.patchValue({
+                reason: appraisalRepotDetail[0].djdareason,
+                marks: appraisalRepotDetail[0].overallgradation,
+                place: appraisalRepotDetail[0].djdaplace,
+                date: new Date(appraisalRepotDetail[0].djdadate),
+                signature: appraisalRepotDetail[0].djdasignature
+              });
+            }else if(this.isModified){
+              this.djdaModifyForm.patchValue({
+                reason: appraisalRepotDetail[0].djdareason,
+                marks: appraisalRepotDetail[0].djdamarks,
+                report: appraisalRepotDetail[0].djdaexplanationfile,
+                place: appraisalRepotDetail[0].djdaplace,
+                date: new Date(appraisalRepotDetail[0].djdadate),
+                signature: appraisalRepotDetail[0].djdasignature
+              });
+              this.DJDAReportFileName = appraisalRepotDetail[0].djdaexplanationfile;
+            }
+
         }
       }
       this.checkAppraisalPeriod();
     });
+  }
+
+  GetReportingofficerDetails(){
+    let obj={
+      // userid: this.userid,
+       employeeid: this.EmployeeId,
+       workdurationid: this.WorkDurationId
+      }
+      this.staffPerformanceDashboardService.getReportingofficerDetails(obj).pipe(first()).subscribe((result: any) => {
+       if (result) {
+         if (JSON.parse(result.Data).length > 0) {
+           var ReportingOfficerDetails = JSON.parse(result.Data);
+           this.isCAOExplanationSubmitted = ReportingOfficerDetails[0].isexplained;
+         }
+       }
+       this.checkAppraisalPeriod();
+     });
   }
 
   SaveDraftDetail(){
@@ -261,9 +324,218 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     });
   }
 
+    // DJDA Continue/Modify popups and forms
+  showDJDAContinuePopup: boolean = false;
+  showDJDAModifyPopup: boolean = false;
+  DJDAReportFileName: string = '';
+
+  djdaContinueForm: FormGroup = new FormGroup({
+    reason: new FormControl('', Validators.required),
+    marks: new FormControl({value: '', disabled: true}),
+    place: new FormControl('', Validators.required),
+    date: new FormControl('', Validators.required),
+    signature: new FormControl('', Validators.required)
+  });
+
+  djdaModifyForm: FormGroup = new FormGroup({
+    reason: new FormControl('', Validators.required),
+    marks: new FormControl('', [Validators.required, Validators.min(0), Validators.max(100)]),
+    report: new FormControl('', Validators.required),
+    place: new FormControl('', Validators.required),
+    date: new FormControl('', Validators.required),
+    signature: new FormControl('', Validators.required)
+  });
+
+  openDJDAPopup(type: 'continue' | 'modify') {
+    if (type === 'continue') {
+      this.djdaContinueForm.patchValue({
+        marks: this.reviewingOfficerForm.get('overallgradation')?.value || ''
+      });
+      this.showDJDAContinuePopup = true;
+    } else {
+      // this.djdaModifyForm.patchValue({
+      //   reason: '',
+      //   marks: '',
+      //   report: null
+      // });
+      // this.DJDAReportFileName = '';
+      this.showDJDAModifyPopup = true;
+    }
+  }
+
+  closeDJDAContinuePopup() {
+    this.showDJDAContinuePopup = false;
+    // this.djdaContinueForm.reset();
+  }
+
+  closeDJDAModifyPopup() {
+    this.showDJDAModifyPopup = false;
+    // this.djdaModifyForm.reset();
+    // this.DJDAReportFileName = '';
+  }
+
+  async submitDJDAContinue() {
+    if (this.djdaContinueForm.valid) {
+      this.isModified = false; // false for continue CR
+      let obj = {
+          check: 8,
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          ismodified: this.isModified,
+          djdareason: this.djdaContinueForm.get('reason')?.value || '',
+          place: this.djdaContinueForm.get('place')?.value || '',
+          date: this.djdaContinueForm.get('date')?.value || '',
+          signature: this.djdaContinueForm.get('signature')?.value || ''
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveRejectCRDetailByTAOorDJDA(obj));
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("CR Continued successfully");
+          await this.SaveCRStatusDetails('RecheckedCR');
+        }else {
+          this.isApproved = this.isApproved;
+        }
+      }
+  
+  }
+
+  async submitDJDAModify() {
+    if (this.djdaModifyForm.valid) {
+      
+      this.isModified = true; // true for modify CR
+
+      let obj = {
+          check: 9,
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          ismodified: this.isModified,
+          djdareason: this.djdaModifyForm.get('reason')?.value || '',
+          djdamarks: this.djdaModifyForm.get('marks')?.value || '',
+          djdaexplanationfile: this.DJDAReportFileName || '',
+          place: this.djdaModifyForm.get('place')?.value || '',
+          date: this.djdaModifyForm.get('date')?.value || '',
+          signature: this.djdaModifyForm.get('signature')?.value || ''
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveRejectCRDetailByTAOorDJDA(obj));
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("Modified CR successfully");
+          await this.SaveCRStatusDetails('RecheckedCR');
+        }else {
+          this.isApproved = this.isApproved;
+        }
+
+      } else {
+        this.toastr.error('Please fill in all required fields.');
+      }
+  }
+
+  djdaModifyUploadSuccess(e: SuccessEvent) {
+    if (e.response.status == 200) {
+      this.DJDAReportFileName = e.response.body;
+      this.oparation = e.operation;
+      this.removefilename = e.files[0].name.split(".")[0].toLowerCase();
+      if (this.DJDAReportFileName !== undefined && this.DJDAReportFileName !== null && this.DJDAReportFileName !== '') {
+        this.djdaModifyForm.patchValue({
+        report: this.DJDAReportFileName
+      });
+      }
+    } else {
+      this.toastr.error('Something Went Wrong..!', 'Error');
+    }
+  }
+
+
   SubmitExplanationOfCR(){
 
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Submit Explanation',
+      content: 'Are you sure you want to Submit Explanation?',
+      actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe(async (resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Yes') {
+        this.isExplained = true;
+
+        let obj = {
+          check: 7,
+          employeeid: this.EmployeeId,
+          userid: this.userid,
+          workdurationid: this.WorkDurationId,
+          isexplained: this.isExplained,
+          taoreason: this.taoRejectForm.get('taoreason')?.value || '',
+          taoexplanationfile: this.TAOExplanationFileName
+        };
+
+        let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveRejectCRDetailByTAOorDJDA(obj));
+        debugger
+        if (result.Data[0].flag === 1) {
+          this.toastr.success("Explanation submitted successfully");
+          await this.SaveCRStatusDetails('TAOExplanationSubmitted');
+        }
+        }else {
+          this.isApproved = this.isApproved;
+        }
+    });
+      
   }
+
+    async SaveCRStatusDetails(CRName: string){
+
+    let obj: any = {};
+
+    if(CRName == 'TAOExplanationSubmitted'){
+      obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid:  Status.ExplanationSubmitted,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.DJDAOfficerData[0]?.id || null,
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.Establishment,
+        assignedbyofficelevel: null, // N/A for forward
+        assignedtoofficelevel: OfficeLevel.EstablishmentDivision,
+        userid: this.loginService.currentUserValue()?.id
+      }
+    }else if(CRName == 'RecheckedCR'){
+      obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid:  Status.Rechecked,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.getEstablishmentId(this.WorkDurationId),
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.Establishment,
+        assignedbyofficelevel: OfficeLevel.EstablishmentDivision,
+        assignedtoofficelevel: OfficeLevel.EstablishmentTaluka, 
+        userid: this.loginService.currentUserValue()?.id
+      }
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveCRStatusDetails(obj));
+    if (result) {
+      this.toastr.success("CR status updated");
+    }
+  }
+
+  async getDJDAOfficerDetail() {
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetDJDAOfficerDetail(obj));
+
+    if (result && result.Data) {
+      this.DJDAOfficerData = JSON.parse(result.Data);
+    }
+  }
+
 
   openDocument(doc: any) {
     window.open(environment.AttachmentsPath + doc, "_blank");
@@ -272,12 +544,12 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   successEventHandler(e: SuccessEvent) {
     if (e.response.status == 200) {
       this.FileName = e.response.body;
-      this.RejectFileName = this.FileName;
+      this.TAOExplanationFileName = this.FileName;
       this.oparation = e.operation;
       this.removefilename = e.files[0].name.split(".")[0].toLowerCase();
       if (this.FileName !== undefined && this.FileName !== null && this.FileName !== '') {
-        this.rejectForm.patchValue({
-          file: JSON.stringify(this.RejectFileName)
+        this.taoRejectForm.patchValue({
+          taoexplanationfile: JSON.stringify(this.TAOExplanationFileName)
         })
       }
     } else {
@@ -299,9 +571,9 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       const result = resp as OutputDialog;
       if (result.text === 'Delete') {
         this.FileName = '';
-        this.RejectFileName = '';
-        this.rejectForm.patchValue({
-          file: this.RejectFileName
+        this.TAOExplanationFileName = '';
+        this.taoRejectForm.patchValue({
+          taoexplanationfile: this.TAOExplanationFileName
         });
       }
     });
@@ -444,6 +716,9 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   }
 
   onWorkDurationChange(id:any){
+    this.isExplanationRequested = false;
+    this.isTAOExplanationSubmitted = false;
+    this.isCAOExplanationSubmitted = false;
     this.WorkDurationId = id;
 
     if(id == null){
@@ -479,8 +754,10 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       this.buildReviewingOfficerForm();
       this.setupCalculations();
       this.getReviewingOfficerDetail();
+
       this.workDurationChange.emit(id);
       this.getSelfAppraisalReportDetail();
+      this.GetReportingofficerDetails();
     }
     
   }
@@ -626,7 +903,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   getSelectedWorkDurationText(): string {
     const selected = this.workDurationLst?.find(x => x.id === this.WorkDurationId);
-    console.log(selected);
+    // console.log(selected);
     
     return selected ? selected.duration : 'N/A';
   }

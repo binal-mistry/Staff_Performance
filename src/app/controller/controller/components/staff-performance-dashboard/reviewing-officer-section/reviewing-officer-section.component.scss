@@ -1,3 +1,72 @@
+.djda-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 0.7rem;
+}
+.djda-summary-label {
+  min-width: 120px;
+  font-weight: 600;
+  color: #24527a;
+  font-size: 1.08rem;
+}
+.djda-summary-value {
+  flex: 1;
+  font-size: 1.12rem;
+  color: #1a1a1a;
+  border-bottom: 1px solid #e3e3e3;
+  padding: 0.35rem 0.5rem 0.35rem 0.5rem;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  transition: border-color 0.2s;
+}
+// DJDA Summary Section Styles
+
+.djda-summary-section {
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid #e3e3e3;
+  // padding: 0.5rem;
+}
+
+.djda-summary-label {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #24527a;
+  margin-bottom: 0.15rem;
+  letter-spacing: 0.01em;
+}
+
+.djda-summary-value {
+  font-size: 1.12rem;
+  color: #1a1a1a;
+  border-bottom: 1px solid #e3e3e3;
+  padding: 0.35rem 0.5rem 0.35rem 0.5rem;
+  margin-bottom: 0.7rem;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  transition: border-color 0.2s;
+}
+
+.djda-summary-value:last-child {
+  margin-bottom: 0;
+}
+
+.djda-summary-signature-section {
+  margin-top: 2rem;
+  text-align: center;
+}
+.djda-summary-signature {
+  font-size: 1.13rem;
+  font-weight: 700;
+  color: #24527a;
+  letter-spacing: 0.02em;
+}
+.djda-summary-signature-label {
+  font-size: 1rem;
+  color: #555;
+  margin-top: 0.3rem;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+
 @import '../../../../common.scss';
 
 $color-green: #047704;
@@ -191,4 +260,38 @@ textarea#reason {
   height: auto !important;
   min-height: unset !important;
   max-height: unset !important;
+}
+
+// TAO Explanation UI styles
+.tao-explanation-header {
+  background: #ffe082;
+  border-left: 6px solid #e0a800;
+  color: #856404;
+  box-shadow: 0 2px 8px #e0a80033;
+}
+.tao-explanation-header .k-icon {
+  color: #e0a800 !important;
+}
+.tao-explanation-header .fw-bold {
+  color: #e0a800 !important;
+}
+.tao-explanation-header .text-dark {
+  color: #856404 !important;
+}
+
+// DJDA Decision UI styles
+.djda-decision-header {
+  background: #fff;
+  border-left: 6px solid #1976d2;
+  color: #0d47a1;
+  box-shadow: 0 2px 8px #1976d233;
+}
+.djda-decision-header .k-icon {
+  color: #1976d2 !important;
+}
+.djda-decision-header .fw-bold {
+  color: #1976d2 !important;
+}
+.djda-decision-header .text-dark {
+  color: #0d47a1 !important;
 }
