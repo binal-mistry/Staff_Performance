@@ -127,7 +127,7 @@
           5. सध्याच्या पदावर नियुक्तीचा दिनांक (Date of appointment to present post) <sup class="text-danger">*</sup>
         </kendo-label>
           <!-- <input name="appointmentdate" kendoTextBox formControlName="appointmentdate" [readOnly]="true"/> -->
-        <kendo-datepicker id="appointmentdate" format="dd/MM/yyyy" formControlName="appointmentdate" class="form-control hide-in-pdf"></kendo-datepicker>
+        <kendo-datepicker id="appointmentdate" format="dd/MM/yyyy" formControlName="appointmentdate" class="form-control hide-in-pdf" [min]="establishmentSectionForm.get('birthdate')?.value" [max]="currentDate"></kendo-datepicker>
         <div class="pdf-only p-2 bg-light w-100 rounded">
           {{ establishmentSectionForm.get('appointmentdate')?.value ? (establishmentSectionForm.get('appointmentdate')?.value | date:'dd/MM/yyyy') : 'N/A' }}
         </div>

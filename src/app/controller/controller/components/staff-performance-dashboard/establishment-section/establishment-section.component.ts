@@ -75,6 +75,7 @@ export class EstablishmentSectionComponent implements OnInit {
   isShowClosed: boolean = false;
   isLessthenNinetyDays: boolean = false;
   disabledDates: (date: Date) => boolean = () => false;
+  currentDate: Date = new Date();
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -1406,5 +1407,5 @@ export class EstablishmentSectionComponent implements OnInit {
     }
     return null; // valid
   }
-  
+
 }
