@@ -148,3 +148,26 @@ textarea.is-invalid {
     line-height: 1.2;
     text-align: center;
   }
+
+  
+textarea#reason {
+  height: auto !important;
+  min-height: unset !important;
+  max-height: unset !important;
+}
+
+.cao-explanation-header {
+  background: #ffe082;
+  border-left: 6px solid #e0a800;
+  color: #856404;
+  box-shadow: 0 2px 8px #e0a80033;
+}
+.cao-explanation-header .k-icon {
+  color: #e0a800 !important;
+}
+.cao-explanation-header .fw-bold {
+  color: #e0a800 !important;
+}
+.cao-explanation-header .text-dark {
+  color: #856404 !important;
+}

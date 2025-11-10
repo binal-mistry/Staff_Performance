@@ -32,6 +32,62 @@
       </div>
     </div>
   </div>
+
+    <div class="bg-white p-4 rounded-3 my-3 hide-in-pdf" *ngIf="isExplanationRequested && (roleid == Roles.CAO || (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision))">
+      <div class="reject-ui-container">
+        <div class="cao-explanation-header d-flex align-items-center mb-3 p-3 rounded" style="background: #fff3cd; border-left: 6px solid #ffc107;">
+          <span class="k-icon k-i-question text-warning fs-2 me-3"></span>
+          <div>
+            <span class="fw-bold text-warning" style="font-size: 1.3rem;">CAO Explanation on Rejection</span>
+            <div class="text-dark" style="font-size: 1rem;">Please provide your explanation and supporting file below.</div>
+          </div>
+        </div>
+        <form [formGroup]="caoRejectForm" class="reject-form">
+          <div class="mb-3">
+            <label for="reason" class="form-label fw-bold">
+              <span class="k-icon k-i-comment fs-5 me-1 text-primary"></span> Reason
+            </label>
+            <textarea kendoTextArea id="reason" class="form-control border-danger-subtle shadow-sm" 
+                formControlName="caoreason"
+                [rows]="6" placeholder="Enter rejection reason..." ></textarea>
+          </div>
+          <div class="">
+            <label class="form-label fw-bold">
+              <span class="k-icon k-i-attachment fs-5 me-1 text-success"></span> File Upload
+            </label>
+            <kendo-upload [saveUrl]="uploadSaveUrl" [removeUrl]="uploadRemoveUrl"
+                [multiple]="true" [autoUpload]="false" (success)="successEventHandler($event)"
+                [disabled]="isExplained"
+                class="w-25" [showFileList]="false">
+            </kendo-upload>
+            <div class="row">
+              <div class="col-8">
+                <div *ngIf="CAOExplanationFileName" class="d-flex align-items-center gap-2">
+                  <a class="text-success fw-semibold" style="text-decoration: underline;" (click)="openDocument(CAOExplanationFileName)">
+                    <span class="k-icon k-i-file-pdf fs-5 me-1"></span>{{ CAOExplanationFileName }}
+                  </a>
+                  <!-- <button type="button" class="btn btn-outline-danger btn-sm ms-2" (click)="removeDoc()">
+                    <span class="k-icon k-i-trash"></span> Remove
+                  </button> -->
+                </div>
+                <div *ngIf="!CAOExplanationFileName" class="text-muted">No file attached.</div>
+
+              </div>
+              <div class="col-4 text-end">
+                <div class="" *ngIf="roleid == Roles.CAO">
+                 <button type="button" [disabled]="isExplained" class="btn btn-success" (click)="SubmitExplanationOfCR()">
+                   <!-- <span class="k-icon k-i-question"></span> -->
+                    Submit Explanation
+                 </button>
+               </div>
+              </div>
+            </div>
+            
+          </div>
+        </form>
+      </div>
+    </div>
+
   <app-ninety-days-cr *ngIf="isLessthenNinetyDays" [WorkDurationId]="WorkDurationId" [EmployeeId]="EmployeeId" [FromDate]="reportingOfficerForm.get('aprraisalfromdate')?.value" [ToDate]="reportingOfficerForm.get('aprraisaltodate')?.value" [EmployeeName]="reportingOfficerForm.get('employeename')?.value" ></app-ninety-days-cr>
   <form [formGroup]="reportingOfficerForm" *ngIf="!isLessthenNinetyDays">
     <div class="bg-white p-4 rounded-3">
@@ -498,3 +554,5 @@
     </div>
   </form>
 </div>
+
+<div kendoDialogContainer></div>

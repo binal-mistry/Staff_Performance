@@ -6,12 +6,16 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status } from 'src/app/core/enums/enums';
+import { OfficeLevel, Roles, Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { DialogRef, DialogService } from '@progress/kendo-angular-dialog';
+import { SuccessEvent } from '@progress/kendo-angular-upload';
+import { OutputDialog } from 'src/app/core/models/UserModels';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-reporting-officer-section',
@@ -19,6 +23,10 @@ import html2canvas from 'html2canvas';
   styleUrls: ['./reporting-officer-section.component.scss']
 })
 export class ReportingOfficerSectionComponent implements OnInit {
+
+  uploadSaveUrl = `${environment.StaffPerformanceUrl}PerformanceAppraisal/UploadAttchments`;
+  uploadRemoveUrl = "removeUrl";
+
   @Input() SelectedOfficerData: any;
   @Input() activeFormId!: number;
   @Output() workDurationChange = new EventEmitter<any>();
@@ -37,18 +45,43 @@ export class ReportingOfficerSectionComponent implements OnInit {
   isLessthenNinetyDays: boolean = false;
   isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
 
+  isDisclose: boolean = false;
+  isApproved: boolean = false;
+  isRejected: boolean = false;
+  isExplained: boolean = false;
+  isExplanationRequested: boolean = false;
+  isExplanationSubmitted: boolean = false;
+  CAOExplanationFileName: any;
+
+
+  caoRejectForm: FormGroup = new FormGroup({
+    caoreason: new FormControl('', Validators.required),
+    caoexplanationfile: new FormControl(null, Validators.required)
+  });
+  DJDAOfficerData: any;
+  FileName: any;
+  oparation: any;
+  removefilename: any;
+  Roles: typeof Roles;
+  OfficeLevel: typeof OfficeLevel;
+  officeId: number;
+
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
     private spinner: NgxSpinnerService,
     private route: ActivatedRoute,
     private pdfService: PdfService,
+    private dialogService: DialogService,
     private router: Router,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService : StaffPerformanceDashboardService) { 
       this.userid = this.loginService.currentUserValue().id;
       this.roleid = this.loginService.currentUserValue().role_id;
-      this.buildReportingOfficerForm();
+      this.officeId = this.loginService.currentUserSubject.value.office_id;
 
+      this.buildReportingOfficerForm();
+      this.Roles = Roles;
+      this.OfficeLevel = OfficeLevel;
     }
 
 
@@ -66,6 +99,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
   async InitializeComponent(){
     await this.GetAgriAssistanceSupervisorDetail();
     await this.getReviewingOfficerDetail();
+    await this.getDJDAOfficerDetail();
     this.GetWorkDurationDetail();
     this.GetWorkCompletionDetails();
     this.GetReportingofficerDetails();
@@ -320,6 +354,18 @@ export class ReportingOfficerSectionComponent implements OnInit {
             date: new Date(ReportingOfficerDetails[0].date),
             signature: ReportingOfficerDetails[0].signature
            })
+
+           this.isExplained = ReportingOfficerDetails[0].isexplained;
+            const control = this.caoRejectForm.get('caoreason');
+            if (this.isExplained) {
+              control?.disable();
+            } 
+
+            this.caoRejectForm.patchValue({
+              caoreason: ReportingOfficerDetails[0].caoreason,
+              caoexplanationfile: ReportingOfficerDetails[0].caoexplanationfile
+            });
+            this.CAOExplanationFileName = ReportingOfficerDetails[0].caoexplanationfile;
          }
        }
        this.checkAppraisalPeriod();
@@ -365,6 +411,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
   }
 
   onWorkDurationChange(id:any){
+    this.isExplanationRequested = false;
     this.WorkDurationId = id;
 
     if(id == null){
@@ -401,8 +448,151 @@ export class ReportingOfficerSectionComponent implements OnInit {
       this.GetWorkCompletionDetails();
       this.GetReportingofficerDetails();
       this.workDurationChange.emit(id);
+      this.getSelfAppraisalReportDetail();
     }
     
+  }
+
+  getSelfAppraisalReportDetail() {
+      let obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId
+      }
+      this.staffPerformanceDashboardService.getSelfAppraisalReportDetail(obj).pipe(first()).subscribe((result: any) => {
+        if (result) {
+          if (JSON.parse(result.Data).length > 0) {
+            var appraisalRptDetail = JSON.parse(result.Data);
+            
+            this.isDisclose = appraisalRptDetail[0].isdisclose;
+            this.isApproved = appraisalRptDetail[0].isapproved;
+            this.isRejected = appraisalRptDetail[0].isrejected;
+            this.isExplanationRequested = appraisalRptDetail[0].isexplanationrequested;
+          }
+        }
+        else {
+          this.isDisclose = false;
+        }
+        // this.checkAppraisalPeriod();
+      });
+    }
+  
+  
+    SubmitExplanationOfCR(){
+  
+      const dialog: DialogRef = this.dialogService.open({
+        title: 'Submit Explanation',
+        content: 'Are you sure you want to Submit Explanation?',
+        actions: [{ text: 'Cancel' }, { text: 'Yes', primary: true }],
+        width: 450,
+        height: 175,
+        minWidth: 250,
+      });
+      dialog.result.subscribe(async (resp: any) => {
+        const result = resp as OutputDialog;
+        if (result.text === 'Yes') {
+          this.isExplained = true;
+
+          let obj = {
+            check: 6,
+            employeeid: this.EmployeeId,
+            userid: this.userid,
+            workdurationid: this.WorkDurationId,
+            isexplained: this.isExplained,
+            caoreason: this.caoRejectForm.get('caoreason')?.value || '',
+            caoexplanationfile: this.CAOExplanationFileName
+          };
+
+          let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveRejectCRDetailByCAO(obj));
+          
+          if (result.Data[0].flag === 1) {
+            this.toastr.success("Explanation submitted successfully");
+            await this.SaveCRStatusDetails('CAOExplanationSubmitted');
+          }
+        }else {
+          this.isApproved = this.isApproved;
+        }
+      });
+        
+    }
+
+    async SaveCRStatusDetails(CRName: string){
+
+    let obj: any = {};
+
+    if(CRName == 'CAOExplanationSubmitted'){
+      obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        statusid:  Status.ExplanationSubmitted,
+        assignedby: this.loginService.currentUserValue()?.id,
+        assigneduserid: this.DJDAOfficerData[0]?.id || null,
+        assignedbyroleid: this.loginService.currentUserValue()?.role_id,
+        assignedtoroleid: Roles.Establishment,
+        assignedbyofficelevel: null, // N/A for forward
+        assignedtoofficelevel: OfficeLevel.EstablishmentDivision,
+        userid: this.loginService.currentUserValue()?.id
+      }
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveCRStatusDetails(obj));
+    if (result) {
+      this.toastr.success("CR status updated");
+    }
+  }
+
+  async getDJDAOfficerDetail() {
+    let obj= {
+      role_id: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      employeeId: this.EmployeeId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetDJDAOfficerDetail(obj));
+
+    if (result && result.Data) {
+      this.DJDAOfficerData = JSON.parse(result.Data);
+    }
+  }
+  
+    
+  openDocument(doc: any) {
+    window.open(environment.AttachmentsPath + doc, "_blank");
+  }
+
+  successEventHandler(e: SuccessEvent) {
+    if (e.response.status == 200) {
+      this.FileName = e.response.body;
+      this.CAOExplanationFileName = this.FileName;
+      this.oparation = e.operation;
+      this.removefilename = e.files[0].name.split(".")[0].toLowerCase();
+      if (this.FileName !== undefined && this.FileName !== null && this.FileName !== '') {
+        this.caoRejectForm.patchValue({
+          caoexplanationfile: JSON.stringify(this.CAOExplanationFileName)
+        })
+      }
+    } else {
+      this.toastr.error('Something Went Wrong..!', 'Error');
+    }
+  }
+    
+  removeDoc() {
+
+    const dialog: DialogRef = this.dialogService.open({
+      title: 'Delete Confirmation',
+      content: 'Are you sure you want to delete this file?',
+      actions: [{ text: 'Cancel' }, { text: 'Delete', primary: true }],
+      width: 450,
+      height: 175,
+      minWidth: 250,
+    });
+    dialog.result.subscribe((resp: any) => {
+      const result = resp as OutputDialog;
+      if (result.text === 'Delete') {
+        this.FileName = '';
+        this.CAOExplanationFileName = '';
+        this.caoRejectForm.patchValue({
+          caoexplanationfile: this.CAOExplanationFileName
+        });
+      }
+    });
   }
 
   convertToDate(dateStr: string): Date | null {

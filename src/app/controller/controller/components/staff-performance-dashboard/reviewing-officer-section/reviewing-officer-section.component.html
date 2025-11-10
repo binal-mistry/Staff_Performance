@@ -32,44 +32,63 @@
    
     </div>
   </div>
-
-      <div class="bg-white p-4 rounded-3 my-3 hide-in-pdf" *ngIf="false">
-      <!-- <div class="bg-white p-4 rounded-3 my-3 hide-in-pdf" *ngIf="isExplanationRequested"> -->
-      <div class="reject-ui-container">
-        <div class="reject-header d-flex align-items-center mb-3">
-          <span class="k-icon k-i-warning text-danger fs-2 me-2"></span>
-          <div>
-            <span class="fw-bold text-danger" style="font-size: 1.2rem;">Rejected Self-Appraisal - By AA/AS</span>
-            <div class="text-muted" style="font-size: 0.95rem;">Please review the reason and attached file below.</div>
+ <!-- DJDA Decision Section -->
+      <div class="djda-decision-header d-flex align-items-center mb-3 p-3 rounded my-3" 
+            *ngIf="!isRechecked && isCAOExplanationSubmitted && isTAOExplanationSubmitted && (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision)">
+        <span class="k-icon k-i-information text-primary fs-2 me-3"></span>
+        <div>
+          <span class="fw-bold text-primary" style="font-size: 1.3rem;">DJDA Decision on CAO/TAO Explanation</span>
+          <div class="text-dark" style="font-size: 1rem;">Please review the explanation and take action below.</div>
+          <div class="d-flex gap-3 mt-2">
+            <button type="button" class="btn btn-primary rounded-pill px-4" (click)="openDJDAPopup('continue')">Continue</button>
+            <button type="button" class="btn btn-outline-primary rounded-pill px-4" (click)="openDJDAPopup('modify')">Modify CR</button>
           </div>
         </div>
-        <form [formGroup]="rejectForm" class="reject-form">
+      </div>
+
+      <div class="bg-white p-4 rounded-3 my-3 hide-in-pdf" *ngIf="isExplanationRequested && (roleid == Roles.TAO || (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision))">
+      <div class="reject-ui-container">
+        <div class="tao-explanation-header d-flex align-items-center mb-3 p-3 rounded" style="background: #fff3cd; border-left: 6px solid #ffc107;">
+          <span class="k-icon k-i-question text-warning fs-2 me-3"></span>
+          <div>
+            <span class="fw-bold text-warning" style="font-size: 1.3rem;">TAO Explanation on Rejection</span>
+            <div class="text-dark" style="font-size: 1rem;">Please provide your explanation and supporting file below.</div>
+          </div>
+        </div>
+        <form [formGroup]="taoRejectForm" class="reject-form">
           <div class="mb-3">
             <label for="reason" class="form-label fw-bold">
               <span class="k-icon k-i-comment fs-5 me-1 text-primary"></span> Reason
             </label>
-            <textarea kendoTextArea id="reason" class="form-control border-danger-subtle shadow-sm" formControlName="reason" [rows]="6" placeholder="Enter rejection reason..." readonly></textarea>
+            <textarea kendoTextArea id="reason" class="form-control border-danger-subtle shadow-sm" 
+                formControlName="taoreason" [disabled]="isExplained"
+                [rows]="6" placeholder="Enter rejection reason..." ></textarea>
           </div>
           <div class="">
             <label class="form-label fw-bold">
               <span class="k-icon k-i-attachment fs-5 me-1 text-success"></span> File Upload
             </label>
+            <kendo-upload [saveUrl]="uploadSaveUrl" [removeUrl]="uploadRemoveUrl"
+                [multiple]="true" [autoUpload]="false" (success)="successEventHandler($event)"
+                [disabled]="isExplained"
+                class="w-25" [showFileList]="false">
+            </kendo-upload>
             <div class="row">
               <div class="col-8">
-                <div *ngIf="RejectFileName" class="d-flex align-items-center gap-2">
-                  <a class="text-success fw-semibold" style="text-decoration: underline;" (click)="openDocument(RejectFileName)">
-                    <span class="k-icon k-i-file-pdf fs-5 me-1"></span>{{RejectFileName}}
+                <div *ngIf="TAOExplanationFileName" class="d-flex align-items-center gap-2">
+                  <a class="text-success fw-semibold" style="text-decoration: underline;" (click)="openDocument(TAOExplanationFileName)">
+                    <span class="k-icon k-i-file-pdf fs-5 me-1"></span>{{ TAOExplanationFileName }}
                   </a>
                   <!-- <button type="button" class="btn btn-outline-danger btn-sm ms-2" (click)="removeDoc()">
                     <span class="k-icon k-i-trash"></span> Remove
                   </button> -->
                 </div>
-                <div *ngIf="!RejectFileName" class="text-muted">No file attached.</div>
+                <div *ngIf="!TAOExplanationFileName" class="text-muted">No file attached.</div>
 
               </div>
               <div class="col-4 text-end">
                 <div class="" *ngIf="roleid == Roles.TAO">
-                 <button type="button" [disabled]="isExplanationSubmitted" class="btn btn-success" (click)="SubmitExplanationOfCR()">
+                 <button type="button" [disabled]="isExplained" class="btn btn-success" (click)="SubmitExplanationOfCR()">
                    <!-- <span class="k-icon k-i-question"></span> -->
                     Submit Explanation
                  </button>
@@ -404,7 +423,6 @@
             {{ reviewingOfficerForm.get('overallgradation')?.value || 'N/A' }}
           </div>
         </div>
-        
       </div>
       
       <div class="form-group mt-2 d-flex gap-2 w-50">
@@ -427,7 +445,7 @@
             <kendo-datepicker format="dd/MM/yyyy" class="form-control hide-in-pdf" formControlName="date" [readonly]="true">
             </kendo-datepicker>
             <div class="pdf-only p-2 bg-light w-100 rounded">
-              {{ reviewingOfficerForm.get('date')?.value | date:'dd/MM/yyyy' || 'N/A' }}
+              {{ reviewingOfficerForm.get('date')?.value ? (reviewingOfficerForm.get('date')?.value | date:'dd/MM/yyyy') : 'N/A' }}
             </div>
           <!-- </div>     -->
         </div>
@@ -450,4 +468,138 @@
    
   </div>
 </form>
+
+
+<div class="djda-summary-section card my-4" *ngIf="isRechecked && (isClosed 
+                          || roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka
+                          || roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision)">
+  <div class="card-header d-flex align-items-center">
+    <span class="k-icon" [ngClass]="isModified ? 'k-i-edit text-warning' : 'k-i-check text-success'" style="font-size: 2rem;"></span>
+    <span class="fw-bold ms-2" [ngClass]="isModified ? 'text-warning' : 'text-success'" style="font-size: 1.2rem;">
+      CR {{ isModified ? 'Modified' : 'Continued' }}
+    </span>
+  </div>
+  <div class="card-body row p-4">
+    <div class="djda-summary-row mb-2">
+      <span class="djda-summary-label">Reason:</span>
+      <span class="djda-summary-value">{{ isModified ? djdaModifyForm.get('reason')?.value : djdaContinueForm.get('reason')?.value }}</span>
+    </div>
+    <div class="row col-8">
+      <div class="djda-summary-row mb-2" *ngIf="isModified">
+          <div class="djda-summary-label">Report</div>
+          <div class="djda-summary-value">
+            <span *ngIf="DJDAReportFileName">
+              <a class="djda-summary-report-link" (click)="openDocument(DJDAReportFileName)">
+                <span class="k-icon k-i-file-pdf fs-5 me-1"></span>{{ DJDAReportFileName }}
+              </a>
+            </span>
+            <span *ngIf="!DJDAReportFileName" class="djda-summary-value text-muted">No file attached.</span>
+          </div>
+        
+      </div>
+      <div class="djda-summary-row mb-2 ">
+        <span class="djda-summary-label">Marks:</span>
+        <span class="djda-summary-value">{{ isModified ? djdaModifyForm.get('marks')?.value : djdaContinueForm.get('marks')?.value }}</span>
+      </div>
+      <div class="djda-summary-row mb-2 ">
+        <span class="djda-summary-label">ठिकाण (Place):</span>
+        <span class="djda-summary-value">{{ isModified ? djdaModifyForm.get('place')?.value : djdaContinueForm.get('place')?.value }}</span>
+      </div>
+      <div class="djda-summary-row mb-2 ">
+        <span class="djda-summary-label">दिनांक (Date):</span>
+        <span class="djda-summary-value">{{ isModified ? (djdaModifyForm.get('date')?.value | date:'dd/MM/yyyy') : (djdaContinueForm.get('date')?.value | date:'dd/MM/yyyy') }}</span>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="djda-summary-signature-section mt-4 text-center">
+        <div class="djda-summary-signature fw-bold">
+          {{ isModified ? djdaModifyForm.get('signature')?.value : djdaContinueForm.get('signature')?.value }}
+        </div>
+        <div class="djda-summary-signature-label mt-1">
+          विभाग प्रमुख अधिकाऱ्याची सही, नाव व पदनाम<br>
+          Signature, Name & Designation of Vibhaag pramukh
+        </div>
+      </div>
+    </div>
+    
+  </div>
 </div>
+
+ <!-- DJDA Popup Dialog -->
+      <!-- DJDA Continue Popup Dialog -->
+      <kendo-dialog *ngIf="showDJDAContinuePopup" width="500px" height="auto">
+        <kendo-dialog-titlebar>Continue CR Decision</kendo-dialog-titlebar>
+        <form [formGroup]="djdaContinueForm">
+          <div class="mb-3">
+            <label for="djdaContinueReason" class="form-label fw-bold">Reason <span class="text-danger">*</span></label>
+            <textarea kendoTextArea id="djdaContinueReason" class="form-control" formControlName="reason" rows="6" placeholder="Enter reason..."></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="djdaContinueMarks" class="form-label fw-bold">Marks</label>
+            <input id="djdaContinueMarks" class="form-control" formControlName="marks" [value]="reviewingOfficerForm.get('overallgradation')?.value" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">ठिकाण (Place) <span class="text-danger">*</span></label>
+            <input class="form-control" formControlName="place" placeholder="Enter place">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">दिनांक (Date) <span class="text-danger">*</span></label>
+            <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="date"></kendo-datepicker>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Signature <span class="text-danger">*</span></label>
+            <input class="form-control" formControlName="signature" placeholder="Signature">
+          </div>
+        </form>
+        <kendo-dialog-actions>
+          <button kendoButton themeColor="primary" [disabled]="isRechecked" (click)="submitDJDAContinue()">Submit</button>
+          <button kendoButton (click)="closeDJDAContinuePopup()">Cancel</button>
+        </kendo-dialog-actions>
+      </kendo-dialog>
+
+      <!-- DJDA Modify Popup Dialog -->
+      <kendo-dialog *ngIf="showDJDAModifyPopup" width="500px" height="auto">
+        <kendo-dialog-titlebar>Modify CR Decision</kendo-dialog-titlebar>
+        <form [formGroup]="djdaModifyForm">
+          <div class="mb-3">
+            <label for="djdaModifyReason" class="form-label fw-bold">Reason <span class="text-danger">*</span></label>
+            <textarea kendoTextArea id="djdaModifyReason" class="form-control" formControlName="reason" rows="6" placeholder="Enter reason..."></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="djdaModifyMarks" class="form-label fw-bold">Marks <span class="text-danger">*</span></label>
+            <input id="djdaModifyMarks" class="form-control" formControlName="marks" type="number" min="0" max="100" placeholder="Enter marks">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Upload Report</label>
+            <kendo-upload [saveUrl]="uploadSaveUrl" [removeUrl]="uploadRemoveUrl"
+                [multiple]="false" [autoUpload]="false" (success)="djdaModifyUploadSuccess($event)"
+                class="w-100" [showFileList]="true">
+            </kendo-upload>
+            <div *ngIf="DJDAReportFileName" class="d-flex align-items-center gap-2 mt-2">
+              <a class="text-success fw-semibold" style="text-decoration: underline;" (click)="openDocument(DJDAReportFileName)">
+                <span class="k-icon k-i-file-pdf fs-5 me-1"></span>{{ DJDAReportFileName }}
+              </a>
+            </div>
+            <div *ngIf="!DJDAReportFileName" class="text-muted">No file attached.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">ठिकाण (Place) <span class="text-danger">*</span></label>
+            <input class="form-control" formControlName="place" placeholder="Enter place">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">दिनांक (Date) <span class="text-danger">*</span></label>
+            <kendo-datepicker format="dd/MM/yyyy" class="form-control" formControlName="date"></kendo-datepicker>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold">Signature <span class="text-danger">*</span></label>
+            <input class="form-control" formControlName="signature" placeholder="Signature">
+          </div>
+          
+        </form>
+        <kendo-dialog-actions>
+          <button kendoButton themeColor="primary" [disabled]="isRechecked" (click)="submitDJDAModify()">Submit</button>
+          <button kendoButton (click)="closeDJDAModifyPopup()">Cancel</button>
+        </kendo-dialog-actions>
+      </kendo-dialog>
+
+<div kendoDialogContainer></div>

@@ -23,6 +23,8 @@ export class StaffPerformanceDashboardService {
   private saveDiscloseDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveDiscloseDetail';
   private saveCloseDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveCloseDetail';
   private approveOrRejectCRDetailByAAorASUrl: string = environment.StaffPerformanceUrl + 'SelfAppraisalReport/ApproveOrRejectCRDetailByAAorAS';
+  private saveRejectCRDetailByTAOorDJDAUrl: string = environment.StaffPerformanceUrl + 'ReviewingOfficer/SaveRejectCRDetailByTAOorDJDA';
+  private saveRejectCRDetailByCAOUrl: string = environment.StaffPerformanceUrl + 'ReportingOfficer/SaveRejectCRDetailByCAO';
   private getEstablishmentDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentSectionDetail';
   private getEstablishmentLeaveDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentLeaveDetail';
   private getEstablishmentTrainingDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetEstablishmentTrainingDetail';
@@ -237,6 +239,31 @@ export class StaffPerformanceDashboardService {
     }
     // return 0;
     return this.http.post(this.approveOrRejectCRDetailByAAorASUrl, body, { headers: header.headers })
+  }
+  
+  SaveRejectCRDetailByTAOorDJDA(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.saveRejectCRDetailByTAOorDJDAUrl, body, { headers: header.headers })
+  }
+  SaveRejectCRDetailByCAO(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    // return 0;
+    return this.http.post(this.saveRejectCRDetailByCAOUrl, body, { headers: header.headers })
   }
 
   getEstablishmentLeaveDetail(data:any){
