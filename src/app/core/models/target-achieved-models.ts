@@ -51,6 +51,8 @@ export class TargetAchievedOtherDetails {
     ReviewingQualityAvg: number | null;
     TotalReportingGrade: number | null;
     TotalReviewingGrade: number | null;
+    TotalReportingGrade_80: number | null;
+    TotalReviewingGrade_80: number | null;
     Date: string | null;
     Place: string | null;
     Signature: string | null;
