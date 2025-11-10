@@ -482,7 +482,7 @@
         </kendo-label>
     <div class="mt-3 hide-in-pdf" *ngIf="roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka">
       <button kendoButton class="me-2 btn-outline" (click)="SaveDraftDetail()" style="color: white;" *ngIf="isSubmitAndForwardVisible">Save As Draft</button>
-      <button kendoButton themeColor="success" class="me-2 " (click)="SubmitAndForwardDetail()" style="color: white;" *ngIf="isSubmitAndForwardVisible">Submit & Forward</button>
+      <button kendoButton themeColor="success" class="me-2 " (click)="OnSubmitAndForwardClick()" style="color: white;" *ngIf="isSubmitAndForwardVisible">Submit & Forward</button>
     </div>
        </div>
      </div>

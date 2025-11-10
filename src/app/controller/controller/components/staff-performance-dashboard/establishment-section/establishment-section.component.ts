@@ -644,8 +644,15 @@ export class EstablishmentSectionComponent implements OnInit {
     this.checkAppraisalPeriod();
   }
  
+  isSubmitAndForwardEnabled: boolean = false;
+
+  OnSubmitAndForwardClick(){
+    this.isSubmitAndForwardEnabled = true;
+    this.SaveDraftDetail();
+  }
+
   async SubmitAndForwardDetail(){
-   
+
     if (this.WorkDurationId == null) {
       this.toastr.error("Please Select Work Duration")
       return;
@@ -828,8 +835,8 @@ export class EstablishmentSectionComponent implements OnInit {
 
      if(this.LeaveData.length == 0){
       let obj = {
-        otherreasonfromdate : this.getOnlyDate(this.establishmentLeaveForm.value.otherreasonfromdate),
-        otherreasontodate : this.getOnlyDate(this.establishmentLeaveForm.value.otherreasontodate),
+        otherreasonfromdate : this.establishmentLeaveForm.value.otherreasonfromdate != null ? this.getOnlyDate(this.establishmentLeaveForm.value.otherreasonfromdate) : null,
+        otherreasontodate :this.establishmentLeaveForm.value.otherreasontodate != null ? this.getOnlyDate(this.establishmentLeaveForm.value.otherreasontodate) : null,
         otherreasonleavetype : this.establishmentLeaveForm.value.otherreasonleavetype,
         otherreasonremark : this.establishmentLeaveForm.value.otherreasonremark    
       }
@@ -837,8 +844,8 @@ export class EstablishmentSectionComponent implements OnInit {
      }
      else{
       this.LeaveData.forEach(element => {
-        element.otherreasonfromdate = this.getOnlyDate(this.establishmentLeaveForm.value.otherreasonfromdate),
-        element.otherreasontodate = this.getOnlyDate(this.establishmentLeaveForm.value.otherreasontodate),
+        element.otherreasonfromdate = this.establishmentLeaveForm.value.otherreasonfromdate != null ? this.getOnlyDate(this.establishmentLeaveForm.value.otherreasonfromdate) : null,
+        element.otherreasontodate = this.establishmentLeaveForm.value.otherreasontodate != null ? this.getOnlyDate(this.establishmentLeaveForm.value.otherreasontodate): null, 
         element.otherreasonleavetype = this.establishmentLeaveForm.value.otherreasonleavetype,
         element.otherreasonremark = this.establishmentLeaveForm.value.otherreasonremark         
     });
@@ -880,11 +887,15 @@ export class EstablishmentSectionComponent implements OnInit {
      this.staffPerformanceDashboardService.saveEstablishmentDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
         if (result.Data[0].flag == '1') {
-          this.WorkDurationId = null;
+          this.WorkDurationId = result.Data[0].workdurationid;
           this.GetWorkDurationDetail();
           this.getEstablishmentDetail();
           this.toastr.success("Establishment Detail Save Successfully","Success");
-          this.router.navigate([`/controller/order-detail`]);
+          //this.router.navigate([`/controller/order-detail`]);
+
+          if(this.isSubmitAndForwardEnabled){
+            this.SubmitAndForwardDetail();
+          }
         }
       }
     });
