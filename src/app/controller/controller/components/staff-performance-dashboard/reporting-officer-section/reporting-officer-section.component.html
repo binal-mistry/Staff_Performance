@@ -144,7 +144,7 @@
           </div>
         </div>
         <div class="form-group w-100">
-          <kendo-label text="" class="d-block mt-2 product_labelinput"><div>4. संबंधित अधिकाऱ्यानी / कर्मचाऱ्यानी कार्यक्षमता
+          <kendo-label text="" class="d-block mt-2 product_labelinput"><div>4. संबंधित कर्मचाऱ्यांची कार्यक्षमता
             वाढविण्याकरीता आवश्यक असलेल्या प्रशिक्षणाचे क्षेत्रास
             सहमत आहात काय?</div>
             <div>(Do you agree with the skill up-gradation needs as identified by the officer?) :-<sup
@@ -165,7 +165,7 @@
           </div>
         </div>
         <div class="form-group w-100">
-          <kendo-label text="" class="d-block mt-2 product_labelinput"><div> 5. अधिकारी / कर्मचारी यांची कार्यपूर्तता,
+          <kendo-label text="" class="d-block mt-2 product_labelinput"><div> 5. कर्मचारी यांची कार्यपूर्तता,
             कार्यक्षमता व वैयक्तिक गुणवैशिष्ट्ये याबाबतचे गुणांकन.</div> 
            <div> (Gradation on works completed, efficiency and personal attributes by officers / employees)
             (1-10 या मर्यादेत गुणांकन देण्यात यावे.) :-<sup class="text-danger">*</sup></div>
@@ -334,6 +334,29 @@
               </td>
             </tr>
             <tr>
+              <th>7</th>
+              <td>नैतिक धैर्य आणि व्यावहारीक भूमिका घेण्याचा कल (Moral Courage and willingness to take professional stand)</td>
+              <td>
+                <input name="professionalstandedreportingofficer" kendoTextBox formControlName="professionalstandedreportingofficer"
+                  class="form-control text-center hide-in-pdf" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ reportingOfficerForm.get('professionalstandedreportingofficer')?.value || 'N/A' }}
+                  </div>
+              </td>
+            </tr>
+            <tr>
+              <th>8</th>
+              <td>नेतृत्वगुण (Leadership qualities)
+              </td>
+              <td>
+                <input name="leadershipqualitiesreportingofficer" kendoTextBox formControlName="leadershipqualitiesreportingofficer"
+                  class="form-control text-center hide-in-pdf" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ reportingOfficerForm.get('leadershipqualitiesreportingofficer')?.value || 'N/A' }}
+                  </div>
+              </td>
+            </tr>
+            <tr>
               <th></th>
               <td style="font-weight: 700;">वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
               <td><input name="avgpersonalgradationreportingofficer" kendoTextBox
@@ -427,6 +450,17 @@
                   (keypress)="numberOnly($event)"  (input)="EfficiencyData()">
                 <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                   {{ reportingOfficerForm.get('coordinationabilityreportingofficer')?.value || 'N/A' }}
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th>6</th>
+              <td>हाताखालील कर्मचाऱ्यांना प्रेरणा देणे आणि त्यांच्या विकासनाची क्षमता (Ability to motivate and develop subordinates/work in team)</td>
+              <td><input name="teamworkability" kendoTextBox
+                  formControlName="teamworkability" class="form-control text-center hide-in-pdf"
+                  (keypress)="numberOnly($event)"  (input)="EfficiencyData()">
+                <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                  {{ reportingOfficerForm.get('teamworkability')?.value || 'N/A' }}
                 </div>
               </td>
             </tr>

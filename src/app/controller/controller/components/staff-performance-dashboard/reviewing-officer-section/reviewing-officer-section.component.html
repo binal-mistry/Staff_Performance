@@ -150,7 +150,7 @@
         
       </div>
       <div class="form-group w-100">
-        <kendo-label text="" class="d-block mt-2 product_labelinput"><div>4. अधिकारी / कर्मचारी यांची कार्यपूर्तता, कार्यक्षमता व वैयक्तिक गुणवैशिष्ट्ये याबाबतचे गुणांकन.</div>
+        <kendo-label text="" class="d-block mt-2 product_labelinput"><div>4. अधिकारी / कर्मचारी यांची कार्यपूर्तता, कार्यक्षमता व वैयक्तिक गुणवैशिष्ट्ये याबाबतचे एकंदरीत गुणांकन.</div>
          <div>(Gradation on works completed, efficiency and personal attributes by officers / employees)
           (1-10 या मर्यादेत गुणांकन देण्यात यावे.) :-<sup class="text-danger">*</sup></div>
         </kendo-label>
@@ -303,6 +303,31 @@
             </td>
           </tr>
           <tr>
+            <tr>
+              <th>7</th>
+              <td>नैतिक धैर्य आणि व्यावहारीक भूमिका घेण्याचा कल (Moral Courage and willingness to take professional stand)</td>
+              <td>
+                <input name="professionalstandedreviewingofficer" kendoTextBox formControlName="professionalstandedreviewingofficer  (keypress)="numberOnly($event)""
+                  class="form-control text-center hide-in-pdf" >
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ reviewingOfficerForm.get('professionalstandedreviewingofficer')?.value || 'N/A' }}
+                  </div>
+              </td>
+            </tr>
+            <tr>
+              <th>8</th>
+              <td>नेतृत्वगुण (Leadership qualities)
+              </td>
+              <td>
+                <input name="leadershipqualitiesreviewingofficer" kendoTextBox formControlName="leadershipqualitiesreviewingofficer (keypress)="numberOnly($event)""
+                  class="form-control text-center hide-in-pdf" >
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ reviewingOfficerForm.get('leadershipqualitiesreviewingofficer')?.value || 'N/A' }}
+                  </div>
+              </td>
+            
+            </tr>
+            <tr>
             <th></th>
             <td class="fw-bold">वैयक्तिक गुणवैशिष्ट्ये या घटकाचे सरासरी गुणांकन (Average gradation on Personal Attributes)</td>
             <td>
@@ -392,6 +417,17 @@
               <input name="reviewingofficerdesignation" kendoTextBox formControlName="coordinationabilityreviewingofficer" class="form-control centered-input hide-in-pdf"  (keypress)="numberOnly($event)">
               <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                 {{ reviewingOfficerForm.get('coordinationabilityreviewingofficer')?.value || 'N/A' }}
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th>6</th>
+            <td>हाताखालील कर्मचाऱ्यांना प्रेरणा देणे आणि त्यांच्या विकासनाची क्षमता (Ability to motivate and develop subordinates/work in team)</td>
+            <td><input name="teamworkabilityreviewingofficer" kendoTextBox (keypress)="numberOnly($event)"
+                formControlName="teamworkabilityreviewingofficer" class="form-control text-center hide-in-pdf"
+               >
+              <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                {{ reviewingOfficerForm.get('teamworkabilityreviewingofficer')?.value || 'N/A' }}
               </div>
             </td>
           </tr>

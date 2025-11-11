@@ -1164,7 +1164,7 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   isOtherDetailsDisabled(): boolean {
-    return !(this.RoleId == Roles.Assistant || this.RoleId == Roles.Assistant) || !this.isSubmitAndForwardVisible; 
+    return !(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) || !this.isSubmitAndForwardVisible; 
   }
 
   async downloadPDF(options: {

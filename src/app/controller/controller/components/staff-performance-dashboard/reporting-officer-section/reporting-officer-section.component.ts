@@ -125,12 +125,15 @@ export class ReportingOfficerSectionComponent implements OnInit {
       emontionalstabilityreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       communicationskillreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       workcapacityreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      professionalstandedreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      leadershipqualitiesreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),      
       avgpersonalgradationreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       knowledgeofreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       stratergicplanningreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       decisionabilityreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       initiativereportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       coordinationabilityreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+      teamworkability: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       efficiencyavggradationreportingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
       characterandintegrityRemarks: new FormControl(null, [Validators.required]),
       StrengthsRemark: new FormControl(null, [Validators.required]),
@@ -339,12 +342,15 @@ export class ReportingOfficerSectionComponent implements OnInit {
             emontionalstabilityreportingofficer: ReportingOfficerDetails[0].emontionalstabilityreportingofficer.toString(),
             communicationskillreportingofficer: ReportingOfficerDetails[0].communicationskillreportingofficer.toString(),
             workcapacityreportingofficer: ReportingOfficerDetails[0].workcapacityreportingofficer.toString(),
+            professionalstandedreportingofficer: ReportingOfficerDetails[0].professionalstandedreportingofficer.toString(),
+            leadershipqualitiesreportingofficer: ReportingOfficerDetails[0].leadershipqualitiesreportingofficer.toString(),
             avgpersonalgradationreportingofficer: ReportingOfficerDetails[0].avgpersonalgradationreportingofficer.toString(),
             knowledgeofreportingofficer: ReportingOfficerDetails[0].knowledgeofreportingofficer.toString(),
             stratergicplanningreportingofficer: ReportingOfficerDetails[0].stratergicplanningreportingofficer.toString(),
             decisionabilityreportingofficer: ReportingOfficerDetails[0].decisionabilityreportingofficer.toString(),
             initiativereportingofficer: ReportingOfficerDetails[0].initiativereportingofficer.toString(),
             coordinationabilityreportingofficer: ReportingOfficerDetails[0].coordinationabilityreportingofficer.toString(),
+            teamworkability: ReportingOfficerDetails[0].teamworkability.toString(),
             efficiencyavggradationreportingofficer: ReportingOfficerDetails[0].efficiencyavggradationreportingofficer.toString(),
             characterandintegrityRemarks: ReportingOfficerDetails[0].characterandintegrityremarks,
             StrengthsRemark: ReportingOfficerDetails[0].strengthsremark,
@@ -379,10 +385,12 @@ export class ReportingOfficerSectionComponent implements OnInit {
     + Number(this.reportingOfficerForm.get('overallbearingreportingofficer')?.value)
     + Number(this.reportingOfficerForm.get('emontionalstabilityreportingofficer')?.value)
     + Number(this.reportingOfficerForm.get('communicationskillreportingofficer')?.value)
-    + Number(this.reportingOfficerForm.get('workcapacityreportingofficer')?.value)) ;
+    + Number(this.reportingOfficerForm.get('workcapacityreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('professionalstandedreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('leadershipqualitiesreportingofficer')?.value)) ;
 
     this.reportingOfficerForm.patchValue({
-      avgpersonalgradationreportingofficer: (avgpersonalgradationreportingofficer/6).toFixed(2).toString()
+      avgpersonalgradationreportingofficer: (avgpersonalgradationreportingofficer/8).toFixed(2).toString()
 
      })
      this.OverallGradation();
@@ -393,10 +401,11 @@ export class ReportingOfficerSectionComponent implements OnInit {
     + Number(this.reportingOfficerForm.get('stratergicplanningreportingofficer')?.value)
     + Number(this.reportingOfficerForm.get('decisionabilityreportingofficer')?.value)
     + Number(this.reportingOfficerForm.get('initiativereportingofficer')?.value)
-    + Number(this.reportingOfficerForm.get('coordinationabilityreportingofficer')?.value))
+    + Number(this.reportingOfficerForm.get('coordinationabilityreportingofficer')?.value)
+    + Number(this.reportingOfficerForm.get('teamworkability')?.value)) ;
 
     this.reportingOfficerForm.patchValue({
-      efficiencyavggradationreportingofficer: (efficiencyavggradationreportingofficer/5).toFixed(2).toString()
+      efficiencyavggradationreportingofficer: (efficiencyavggradationreportingofficer/6).toFixed(2).toString()
 
      })
      this.OverallGradation();
@@ -430,7 +439,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
       const selectedWorkDuration = this.workDurationLst.find((x: any) => x.id === id);
       if (selectedWorkDuration) {
         const statusId = selectedWorkDuration.statusid;
-        if(statusId === null){
+        if(statusId === null || statusId === Status.Revert){
           this.isSubmitAndForwardVisible = true;
           this.reportingOfficerForm.enable();
         }
