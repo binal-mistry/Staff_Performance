@@ -307,7 +307,7 @@
               <th>7</th>
               <td>नैतिक धैर्य आणि व्यावहारीक भूमिका घेण्याचा कल (Moral Courage and willingness to take professional stand)</td>
               <td>
-                <input name="professionalstandedreviewingofficer" kendoTextBox formControlName="professionalstandedreviewingofficer  (keypress)="numberOnly($event)""
+                <input name="professionalstandedreviewingofficer" kendoTextBox formControlName="professionalstandedreviewingofficer"  (keypress)="numberOnly($event)"
                   class="form-control text-center hide-in-pdf" >
                   <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                     {{ reviewingOfficerForm.get('professionalstandedreviewingofficer')?.value || 'N/A' }}
@@ -319,7 +319,7 @@
               <td>नेतृत्वगुण (Leadership qualities)
               </td>
               <td>
-                <input name="leadershipqualitiesreviewingofficer" kendoTextBox formControlName="leadershipqualitiesreviewingofficer (keypress)="numberOnly($event)""
+                <input name="leadershipqualitiesreviewingofficer" kendoTextBox formControlName="leadershipqualitiesreviewingofficer" (keypress)="numberOnly($event)"
                   class="form-control text-center hide-in-pdf" >
                   <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                     {{ reviewingOfficerForm.get('leadershipqualitiesreviewingofficer')?.value || 'N/A' }}
