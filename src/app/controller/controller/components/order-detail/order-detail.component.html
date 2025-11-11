@@ -10,15 +10,35 @@
                 (click)="onListTypeChange('pending')">
                 AA/AS List 
             </button>
-            <button type="button" class="order-pill-btn"
+            <button type="button" class="order-pill-btn" *ngIf="(RoleId == Roles.Establishment && OfficeId == OfficeLevel.EstablishmentTaluka)"
                 [ngClass]="{'selected': ListType === 'disclose'}"
                 (click)="onListTypeChange('disclose')">
                 CR for Disclose
             </button>
-            <button type="button" class="order-pill-btn"
+            <button type="button" class="order-pill-btn" *ngIf="(RoleId == Roles.Establishment && OfficeId == OfficeLevel.EstablishmentTaluka)"
+                [ngClass]="{'selected': ListType === 'crforclose'}"
+                (click)="onListTypeChange('crforclose')">
+                CR for Close
+            </button>
+            <button type="button" class="order-pill-btn" *ngIf="RoleId == Roles.CAO || RoleId == Roles.TAO"
+                [ngClass]="{'selected': ListType === 'submitexplanation'}"
+                (click)="onListTypeChange('submitexplanation')">
+                CR for Submit Explanation
+            </button>
+            <button type="button" class="order-pill-btn" *ngIf="(RoleId == Roles.Establishment && OfficeId == OfficeLevel.EstablishmentDivision)"
+                [ngClass]="{'selected': ListType === 'requestexplanation'}"
+                (click)="onListTypeChange('requestexplanation')">
+                Request for Explanation
+            </button>
+            <button type="button" class="order-pill-btn" *ngIf="(RoleId == Roles.Establishment && OfficeId == OfficeLevel.EstablishmentDivision)"
+                [ngClass]="{'selected': ListType === 'recheck'}"
+                (click)="onListTypeChange('recheck')">
+                Check and Act on Explanation
+            </button>
+            <button type="button" class="order-pill-btn" *ngIf="(RoleId == Roles.Establishment && OfficeId == OfficeLevel.EstablishmentDivision)"
                 [ngClass]="{'selected': ListType === 'closed'}"
                 (click)="onListTypeChange('closed')">
-                CR for Close
+                Closed CR
             </button>
         </div>
         <div class="detail-box">
