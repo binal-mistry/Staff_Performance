@@ -137,7 +137,10 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       decisionabilityreviewingofficer: new FormControl(null, [Validators.required]),
       initiativereviewingofficer: new FormControl(null, [Validators.required]),
       coordinationabilityreviewingofficer: new FormControl(null, [Validators.required]),
-      efficiencyavggradationreviewingofficer: new FormControl(null, [Validators.required])
+      professionalstandedreviewingofficer: new FormControl(null, [Validators.required]),
+      leadershipqualitiesreviewingofficer: new FormControl(null, [Validators.required]),
+      efficiencyavggradationreviewingofficer: new FormControl(null, [Validators.required]),
+      teamworkabilityreviewingofficer: new FormControl(null, [Validators.required])
     });
   }
 
@@ -201,7 +204,11 @@ export class ReviewingOfficerSectionComponent implements OnInit {
             decisionabilityreviewingofficer: appraisalRepotDetail[0].decisionabilityreviewingofficer != null ? appraisalRepotDetail[0].decisionabilityreviewingofficer.toString() : null,
             initiativereviewingofficer: appraisalRepotDetail[0].initiativereviewingofficer != null ? appraisalRepotDetail[0].initiativereviewingofficer.toString() : null,
             coordinationabilityreviewingofficer: appraisalRepotDetail[0].coordinationabilityreviewingofficer != null ? appraisalRepotDetail[0].coordinationabilityreviewingofficer.toString() : null,
-            efficiencyavggradationreviewingofficer : appraisalRepotDetail[0].efficiencyavggradationreviewingofficer != null ? appraisalRepotDetail[0].efficiencyavggradationreviewingofficer.toString() : null
+            professionalstandedreviewingofficer: appraisalRepotDetail[0].professionalstandedreviewingofficer != null ? appraisalRepotDetail[0].professionalstandedreviewingofficer.toString() : null,
+            leadershipqualitiesreviewingofficer: appraisalRepotDetail[0].leadershipqualitiesreviewingofficer != null ? appraisalRepotDetail[0].leadershipqualitiesreviewingofficer.toString() : null,
+            efficiencyavggradationreviewingofficer : appraisalRepotDetail[0].efficiencyavggradationreviewingofficer != null ? appraisalRepotDetail[0].efficiencyavggradationreviewingofficer.toString() : null,
+            teardownreviewingofficer: appraisalRepotDetail[0].teardownreviewingofficer != null ? appraisalRepotDetail[0].teardownreviewingofficer.toString() : null,
+            teamworkabilityreviewingofficer : appraisalRepotDetail[0].teamworkabilityreviewingofficer != null ? appraisalRepotDetail[0].teamworkabilityreviewingofficer.toString() : null
           })
             this.isClosed = appraisalRepotDetail[0].isclosed;
             this.isExplained = appraisalRepotDetail[0].isexplained;
@@ -648,8 +655,10 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     this.reviewingOfficerForm.get('decisionabilityreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
     this.reviewingOfficerForm.get('initiativereviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
     this.reviewingOfficerForm.get('coordinationabilityreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
+    this.reviewingOfficerForm.get('professionalstandedreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation());
+    this.reviewingOfficerForm.get('leadershipqualitiesreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation());
     this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation()); 
-
+    this.reviewingOfficerForm.get('teamworkabilityreviewingofficer').valueChanges.subscribe(() => this.calculateavggradation());1 
   }
   calculateavggradation() {
     const workaccomplishval = parseFloat(this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').value) || 0; 
@@ -663,14 +672,19 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const emotinalstabilityval = parseInt(this.reviewingOfficerForm.get('emontionalstabilityreviewingofficer').value) || 0; 
     const communicationskillval = parseInt(this.reviewingOfficerForm.get('communicationskillreviewingofficer').value) || 0; 
     const workcapacityval = parseInt(this.reviewingOfficerForm.get('workcapacityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(((workattributeval + responsibilityval + overallbearingval + emotinalstabilityval + communicationskillval + workcapacityval)/6).toFixed(2).toString(), { emitEvent: false });
+    const professionalstandardval = parseInt(this.reviewingOfficerForm.get('professionalstandedreviewingofficer').value) || 0;
+    const leadershipqualitiesval = parseInt(this.reviewingOfficerForm.get('leadershipqualitiesreviewingofficer').value) || 0;
+    this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').setValue(((workattributeval + responsibilityval + overallbearingval 
+      + emotinalstabilityval + communicationskillval + workcapacityval+ professionalstandardval + leadershipqualitiesval )/8).toFixed(2).toString(), { emitEvent: false });
 
     const knowledgeval = parseInt(this.reviewingOfficerForm.get('knowledgeofreviewingofficer').value) || 0; 
     const stratergicval = parseInt(this.reviewingOfficerForm.get('stratergicplanningreviewingofficer').value) || 0; 
     const decisionabilityval = parseInt(this.reviewingOfficerForm.get('decisionabilityreviewingofficer').value) || 0; 
     const initiativeval = parseInt(this.reviewingOfficerForm.get('initiativereviewingofficer').value) || 0; 
     const coordinationabilityval = parseInt(this.reviewingOfficerForm.get('coordinationabilityreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(((knowledgeval + stratergicval + decisionabilityval + initiativeval + coordinationabilityval)/5).toFixed(2).toString(), { emitEvent: false });
+    const teamworkabilityval = parseInt(this.reviewingOfficerForm.get('teamworkabilityreviewingofficer').value) || 0;
+    this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').setValue(((knowledgeval + stratergicval + decisionabilityval 
+      + initiativeval + coordinationabilityval  + teamworkabilityval )/6).toFixed(2).toString(), { emitEvent: false });
   
     const overallgradationval = (parseInt(this.reviewingOfficerForm.get('avggradationreviewingofficer').value) * 4 + 
                              parseInt(this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').value) * 3 + 

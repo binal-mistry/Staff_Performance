@@ -37,6 +37,8 @@ export class AppraisalReportComponent implements OnInit {
   ReviewingQualityAvg: any = 0;
   TotalReportingGrade: number = 0;
   TotalReviewingGrade: number = 0;
+  TotalReportingGrade_80: number = 0;
+  TotalReviewingGrade_80: number = 0;
   Date: Date = new Date();
   Place: any = 0;
   Signature: any = 0;
@@ -338,6 +340,8 @@ export class AppraisalReportComponent implements OnInit {
         this.ReviewingQualityAvg = dataModel[key][0]?.ReviewingQualityAvg;
         this.TotalReportingGrade = dataModel[key][0]?.TotalReportingGrade;
         this.TotalReviewingGrade = dataModel[key][0]?.TotalReviewingGrade;
+        this.TotalReportingGrade_80 = dataModel[key][0]?.TotalReportingGrade_80;
+        this.TotalReviewingGrade_80 = dataModel[key][0]?.TotalReviewingGrade_80;
         this.Date = dataModel[key][0]?.Date ? new Date(dataModel[key][0]?.Date) : new Date();
         this.Place = dataModel[key][0]?.Place;
         this.Signature = dataModel[key][0]?.Signature
@@ -395,6 +399,8 @@ export class AppraisalReportComponent implements OnInit {
         this.ReviewingQualityAvg = details[0]?.ReviewingQualityAvg;
         this.TotalReportingGrade = details[0]?.TotalReportingGrade;
         this.TotalReviewingGrade = details[0]?.TotalReviewingGrade;
+        this.TotalReportingGrade_80 = details[0]?.TotalReportingGrade_80;
+        this.TotalReviewingGrade_80 = details[0]?.TotalReviewingGrade_80;
         this.Date = details[0]?.Date ? new Date(details[0]?.Date) : new Date();
         this.Place = details[0]?.Place;
         this.Signature = details[0]?.Signature;
@@ -842,6 +848,10 @@ export class AppraisalReportComponent implements OnInit {
 
     this.TotalReportingGrade = parseFloat(parseFloat((totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg)).toFixed(2));
     this.TotalReviewingGrade = parseFloat(parseFloat((totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg)).toFixed(2));
+  
+    this.TotalReportingGrade_80 = parseFloat((totalReportingOfficerTotal).toFixed(2));
+    this.TotalReviewingGrade_80 = parseFloat((totalReviewingOfficerTotal).toFixed(2));
+
   }
 
   getTargetAndAchievedData(): TargetAndAchievedDataModel | null {
@@ -926,6 +936,8 @@ export class AppraisalReportComponent implements OnInit {
       ReviewingQualityAvg: this.ReviewingQualityAvg,
       TotalReportingGrade: this.TotalReportingGrade,
       TotalReviewingGrade: this.TotalReviewingGrade,
+      TotalReportingGrade_80: this.TotalReportingGrade_80,
+      TotalReviewingGrade_80: this.TotalReviewingGrade_80,
       Date: this.Date.toISOString(),
       Place: this.Place,
       Signature: this.Signature
@@ -1152,7 +1164,7 @@ export class AppraisalReportComponent implements OnInit {
   }
 
   isOtherDetailsDisabled(): boolean {
-    return !(this.RoleId == Roles.Assistant || this.RoleId == Roles.Assistant) || !this.isSubmitAndForwardVisible; 
+    return !(this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) || !this.isSubmitAndForwardVisible; 
   }
 
   async downloadPDF(options: {
