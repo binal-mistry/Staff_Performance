@@ -9,6 +9,7 @@ import { RoleLocationModel } from 'src/app/core/models/UserModels';
 import { Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { OfficeLevel, Roles } from 'src/app/core/enums/enums';
 
 @Component({
   selector: 'app-order-detail',
@@ -19,7 +20,9 @@ export class OrderDetailComponent implements OnInit {
   
   ListType: string = 'pending';
   OrderData: any = [];
-
+  RoleId: any;
+  OfficeId: any;
+  Roles: any;
   public pageSizes = PageSizes;
   public pageState: State = {
     skip: PageState.skip,
@@ -27,6 +30,7 @@ export class OrderDetailComponent implements OnInit {
   };
 
   public gridData: GridDataResult = process(this.OrderData, this.pageState);
+  OfficeLevel: typeof OfficeLevel;
 
   public dataStateChange(state: DataStateChangeEvent): void {
     this.pageState = state;
@@ -40,7 +44,13 @@ export class OrderDetailComponent implements OnInit {
     private spinner: NgxSpinnerService,
     private encryptionService: EncryptionService,
     private OrderDetailsService: OrderDetailsService
-  ) { }
+  ) { 
+    this.RoleId = this.loginService.currentUserValue()?.role_id;
+    this.OfficeId = this.loginService.currentUserValue()?.office_id;
+    this.Roles = Roles;
+    this.OfficeLevel = OfficeLevel;
+
+  }
 
   ngOnInit() {
     this.InitializeComponent();
