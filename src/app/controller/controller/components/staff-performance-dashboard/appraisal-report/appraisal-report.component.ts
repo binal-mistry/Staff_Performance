@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, Output, EventEmitter, Input } from '@angular/core';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
-import { RoleLocationModel } from 'src/app/core/models/UserModels';
+import { FromIdModel, RoleLocationModel } from 'src/app/core/models/UserModels';
 import { ToastrService } from 'ngx-toastr';
 import { firstValueFrom, of } from 'rxjs';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -53,6 +53,7 @@ export class AppraisalReportComponent implements OnInit {
   selectedTasks: { [formGroupKey: string]: Set<number> } = {};
   selectedFormId: any;
   FormList: any;
+  CRStatusDetails: any;
 
   constructor(private router: Router,
     private route: ActivatedRoute,
@@ -268,6 +269,62 @@ export class AppraisalReportComponent implements OnInit {
     }
     
   }
+
+  async getFormIdforCRStatus(): Promise<FromIdModel> {
+    if (this.RoleId == Roles.Assistant || this.RoleId == Roles.Superwiser) {
+      return {
+        prevformid: Forms.EstablishmentForm,
+        currentformid: Forms.SelfAppraisalForm,
+        nextformid: Forms.ReportingForm
+      };
+    }else if(this.RoleId == Roles.CAO){
+      return {
+        prevformid: Forms.SelfAppraisalForm,
+        currentformid: Forms.ReportingForm,
+        nextformid: Forms.ReviewingForm
+      };
+    }else if(this.RoleId == Roles.TAO){
+      return {
+        prevformid: Forms.ReportingForm,
+        currentformid: Forms.ReviewingForm,
+        nextformid: null
+      };
+    }
+  }
+
+  async GetCRStatusDetails() {
+
+    let formIds =  await this.getFormIdforCRStatus();
+
+    let obj = {
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId,
+      formid: formIds.currentformid,
+      prevformid: formIds.prevformid,
+      nextformid: formIds.nextformid,
+      roleid: this.RoleId
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetCRStatusDetails(obj));
+    if (result) {
+      this.CRStatusDetails = JSON.parse(result.Data);
+      this.SetButtonVisibility();
+    }
+  }
+  
+  SetButtonVisibility() {
+    if (this.CRStatusDetails[0]?.prevformstatus == Status.Revert) {
+      this.isSubmitAndForwardVisible = false;
+    }else if (this.CRStatusDetails[0]?.prevformstatus == Status.Forward && 
+              (this.CRStatusDetails[0]?.currentformstatus == Status.Revert || this.CRStatusDetails[0]?.currentformstatus == null)
+    ) {
+      this.isSubmitAndForwardVisible = true;
+    }else if (this.CRStatusDetails[0]?.currentformstatus == Status.Forward) {
+      this.isSubmitAndForwardVisible = false;
+    }else{
+      this.isSubmitAndForwardVisible = false;
+    }
+  }
+
   initializeFormGroups(): void {
     const dataModel = this.TargetAndAchievedDetails.TargetAchievedData;
 
@@ -1041,8 +1098,11 @@ export class AppraisalReportComponent implements OnInit {
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
       this.GetWorkDurationDetail();
+      await this.GetCRStatusDetails();
       this.toastr.success("Details Reverted successfully");
-      this.router.navigate(['/order-detail']);
+      // this.router.navigate(['/order-detail']);
+      this.router.navigate([`/controller/order-detail`]);
+
     }
   }
 
@@ -1078,6 +1138,7 @@ export class AppraisalReportComponent implements OnInit {
       this.GetTargetAndAchievedDetails();
       this.workDurationChange.emit(id);
       await this.getFormList(this.WorkDurationId);
+      await this.GetCRStatusDetails();
     }
     
   }

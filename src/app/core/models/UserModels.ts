@@ -75,3 +75,9 @@ export interface OfficerParams {
 export class OutputDialog {
     text: any;
 }
+
+export class FromIdModel {
+    prevformid: number;
+    currentformid: number;
+    nextformid: number;
+}
