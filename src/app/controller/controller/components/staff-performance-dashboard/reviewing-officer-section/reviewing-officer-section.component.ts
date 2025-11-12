@@ -17,6 +17,7 @@ import { SuccessEvent } from '@progress/kendo-angular-upload';
 import { DialogRef } from '@progress/kendo-angular-dialog';
 import { OutputDialog } from 'src/app/core/models/UserModels';
 import { DialogService } from '@progress/kendo-angular-dialog';
+import { TargetAndAchievedData, TargetAndAchievedModel } from 'src/app/core/models/target-achieved-models';
 
 @Component({
   selector: 'app-reviewing-officer-section',
@@ -72,6 +73,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   ReviewingOfficerData: any;
   Roles: typeof Roles;
   isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
+  TargetAndAchievedDetails: TargetAndAchievedData;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -586,6 +588,12 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     });
   }
   async forwardReviewingOfficerData(){
+    
+    if(this.TargetAndAchievedDetails === null || this.TargetAndAchievedDetails.TargetAchievedData === null || 
+      this.TargetAndAchievedDetails.TargetAchievedData.TaskDetailsData[0].ReviewingOfficerGrade === null){
+      this.toastr.error("Please fill all Target and Achieved details before forwarding.","Error");
+      return;
+    }
     this.SaveDraftDetail();
     const obj = {
         employeeid:this.EmployeeId,
@@ -734,7 +742,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     this.isTAOExplanationSubmitted = false;
     this.isCAOExplanationSubmitted = false;
     this.WorkDurationId = id;
-
+    this.GetTargetAndAchievedDetails();
     if(id == null){
       this.isLessthenNinetyDays = false;
       this.buildReviewingOfficerForm();
@@ -944,5 +952,27 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       }
     }
   
+  }
+
+  async GetTargetAndAchievedDetails() {
+
+    const obj: TargetAndAchievedModel = {
+      check: 1,
+      workdurationid: this.WorkDurationId,
+      employeeid: this.EmployeeId,
+      userid: this.loginService.currentUserValue()?.id,
+      TaskDetailsData: null,
+      HorticultureData: null,
+      SoilConservationData: null,
+      SoulData: null,
+      AgriculturalData: null,
+      TargetAchievedOtherDetails: null
+    }
+
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetTargetAndAchievedDetails(obj));
+
+    if (result) {
+      this.TargetAndAchievedDetails = JSON.parse(result.Data);
+    }
   }
 }

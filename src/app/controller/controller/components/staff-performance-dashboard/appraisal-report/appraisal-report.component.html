@@ -76,7 +76,7 @@
                         textField="taskname" valueField="id" [valuePrimitive]="true"
                         [formControlName]="item.MasterId + '_TaskId'"
                         (valueChange)="onTaskSelectionChange('TaskDetailsData', item.MasterId, $event)"
-                        [(value)]="taskSelections['TaskDetailsData_' + item.MasterId]">
+                        [(value)]="taskSelections['TaskDetailsData_' + item.MasterId]" [itemDisabled]="isItemDisabled">
                       </kendo-dropdownlist>
                     </ng-container>
                     <ng-container *ngIf="!shouldShowTaskList('TaskDetailsData_' + item.MasterId)">
@@ -96,7 +96,7 @@
                     <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="hide-in-pdf"
                       [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
                       (valueChange)="onApplicableChange('TaskDetailsData_' + item.MasterId, $event,'TaskDetailsData',item.MasterId + '_TaskId' )"
-                      valueField="value" [valuePrimitive]="true">
+                      valueField="value" [valuePrimitive]="true" >
                     </kendo-dropdownlist>
                     <div *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">
                       {{ getApplicableText('TaskDetailsData', item.MasterId + '_ApplicableOrNot') }}

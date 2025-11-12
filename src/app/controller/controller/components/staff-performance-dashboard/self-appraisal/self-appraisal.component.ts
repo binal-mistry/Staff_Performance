@@ -15,7 +15,8 @@ import html2canvas from 'html2canvas';
 import { DialogRef, DialogService } from '@progress/kendo-angular-dialog';
 import { OutputDialog } from 'src/app/core/models/UserModels';
 import { environment } from 'src/environments/environment';
-import { SuccessEvent } from '@progress/kendo-angular-upload';
+import { FileInfo, FileRestrictions, SelectEvent, SuccessEvent } from '@progress/kendo-angular-upload';
+import { TargetAndAchievedData, TargetAndAchievedModel } from 'src/app/core/models/target-achieved-models';
 
 @Component({
   selector: 'app-self-appraisal',
@@ -63,6 +64,11 @@ export class SelfAppraisalComponent implements OnInit {
   OfficeLevel: typeof OfficeLevel;
   officeId: number;
   ReviewingOfficerData: any;
+  TargetAndAchievedDetails: TargetAndAchievedData;
+  errorMessage:any;
+  public myRestrictions: FileRestrictions = {
+    allowedExtensions: ['.pdf']
+  };
 
   constructor(private toastr: ToastrService,
   // ...existing code...
@@ -311,6 +317,7 @@ export class SelfAppraisalComponent implements OnInit {
         if (result.Data[0].flag === 1) {
           this.toastr.success("CR Rejected successfully");
           await this.SaveCRStatusDetails('Reject');
+          this.showRejectDialog = false;
         }
       }else {
         this.isApproved = this.isApproved;
@@ -484,6 +491,11 @@ export class SelfAppraisalComponent implements OnInit {
   }
 
   async forwardSelfAppraisalReportData() {
+    if(this.TargetAndAchievedDetails === null || this.TargetAndAchievedDetails.TargetAchievedData === null || 
+      this.TargetAndAchievedDetails.TargetAchievedData.TaskDetailsData[0].Target === null){
+      this.toastr.error("Please fill all Target and Achieved details before forwarding.","Error");
+      return;
+    }
     this.SaveDraftDetail();
     if(this.ReportingOfficerObj.id == null || this.ReportingOfficerObj?.id == undefined){
       this.toastr.error("No Reporting Officer Assigned","Error");
@@ -649,7 +661,7 @@ export class SelfAppraisalComponent implements OnInit {
 
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
-
+    this.GetTargetAndAchievedDetails();
     if(id == null){
       this.isLessthenNinetyDays = false;
       this.buildSelfAppraisalForm();
@@ -786,4 +798,39 @@ export class SelfAppraisalComponent implements OnInit {
     return date > today; // return true → disables the date
   };
 
+   async GetTargetAndAchievedDetails() {
+  
+      const obj: TargetAndAchievedModel = {
+        check: 1,
+        workdurationid: this.WorkDurationId,
+        employeeid: this.EmployeeId,
+        userid: this.loginService.currentUserValue()?.id,
+        TaskDetailsData: null,
+        HorticultureData: null,
+        SoilConservationData: null,
+        SoulData: null,
+        AgriculturalData: null,
+        TargetAchievedOtherDetails: null
+      }
+  
+      const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetTargetAndAchievedDetails(obj));
+  
+      if (result) {
+        this.TargetAndAchievedDetails = JSON.parse(result.Data);
+      }
+    }
+
+    public allowedExtensions = ['.pdf'];
+    public onSelect(event: SelectEvent): void {
+      this.errorMessage = [];
+      const validFiles: FileInfo[] = [];
+  
+      event.files.forEach(file => {
+        const ext = '.' + file.name.split('.').pop().toLowerCase();
+        if (!this.allowedExtensions.includes(ext)) {
+          this.errorMessage.push(`File "${file.name}" has an invalid type.`);
+        } 
+      });
+  
+    }
 }

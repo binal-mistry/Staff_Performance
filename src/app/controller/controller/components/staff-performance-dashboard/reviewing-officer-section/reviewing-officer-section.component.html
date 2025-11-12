@@ -294,8 +294,8 @@
           </tr>
          
           <tr>
-          <tr>
-            <th>6</th>
+            <tr>
+              <th>6</th>
               <td>नैतिक धैर्य आणि व्यावहारीक भूमिका घेण्याचा कल (Moral Courage and willingness to take professional stand)</td>
               <td>
                 <input name="professionalstandedreviewingofficer" kendoTextBox formControlName="professionalstandedreviewingofficer"  (keypress)="numberOnly($event)"
@@ -604,7 +604,7 @@
           </div>
           <div class="mb-3">
             <label for="djdaModifyMarks" class="form-label fw-bold">Marks <span class="text-danger">*</span></label>
-            <input id="djdaModifyMarks" class="form-control" formControlName="marks" type="number" min="0" max="100" placeholder="Enter marks">
+            <input id="djdaModifyMarks" class="form-control" formControlName="marks" type="number" min="0" max="100" placeholder="Enter marks" (keypress)="numberOnly($event)">
           </div>
           <div class="mb-3">
             <label class="form-label fw-bold">Upload Report</label>
