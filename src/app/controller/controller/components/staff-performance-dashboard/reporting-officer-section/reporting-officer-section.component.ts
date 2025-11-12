@@ -6,7 +6,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { OfficeLevel, Roles, Status } from 'src/app/core/enums/enums';
+import { Forms, OfficeLevel, Roles, Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -65,6 +65,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
   Roles: typeof Roles;
   OfficeLevel: typeof OfficeLevel;
   officeId: number;
+  CRStatusDetails: any;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -201,6 +202,38 @@ export class ReportingOfficerSectionComponent implements OnInit {
     
   }
 
+  async GetCRStatusDetails() {
+    let obj = {
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId,
+      formid: this.activeFormId,
+      prevformid: Forms.SelfAppraisalForm,
+      nextformid: Forms.ReviewingForm,
+      roleid: this.roleid
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetCRStatusDetails(obj));
+    if (result) {
+      this.CRStatusDetails = JSON.parse(result.Data);
+      this.SetButtonVisibility();
+    }
+  }
+  
+    
+  SetButtonVisibility() {
+    if (this.CRStatusDetails[0]?.prevformstatus == Status.Revert) {
+      this.isSubmitAndForwardVisible = false;
+    }else if (this.CRStatusDetails[0]?.prevformstatus == Status.Forward && 
+              (this.CRStatusDetails[0]?.currentformstatus == Status.Revert || this.CRStatusDetails[0]?.currentformstatus == null)
+    ) {
+      this.isSubmitAndForwardVisible = true;
+    }else if (this.CRStatusDetails[0]?.currentformstatus == Status.Forward) {
+      this.isSubmitAndForwardVisible = false;
+    }else{
+      this.isSubmitAndForwardVisible = false;
+    }
+    
+  }
+
   async forwardReportingOfficerData(){
     this.SaveDraftDetail();
 
@@ -225,6 +258,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
       this.GetWorkDurationDetail()
+      this.GetCRStatusDetails();
       this.toastr.success("Details Forwarded successfully");
       this.router.navigate([`/controller/order-detail`]);
     }
@@ -248,6 +282,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
       this.GetWorkDurationDetail();
+      this.GetCRStatusDetails();
       this.toastr.success("Details Reverted successfully");
       this.router.navigate([`/controller/order-detail`]);
     }
@@ -458,6 +493,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
       this.GetReportingofficerDetails();
       this.workDurationChange.emit(id);
       this.getSelfAppraisalReportDetail();
+      this.GetCRStatusDetails();
     }
     
   }

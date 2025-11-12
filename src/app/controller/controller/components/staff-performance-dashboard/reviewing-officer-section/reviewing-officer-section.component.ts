@@ -6,7 +6,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { OfficeLevel, Roles, Status } from 'src/app/core/enums/enums';
+import { Forms, OfficeLevel, Roles, Status } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -72,6 +72,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   ReviewingOfficerData: any;
   Roles: typeof Roles;
   isSubmitAndForwardVisible: boolean = false; // Flag to control button visibility
+  CRStatusDetails: any;
 
   constructor(private toastr: ToastrService,
     private loginService: LoginService,
@@ -169,6 +170,38 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     }
   }
 
+  async GetCRStatusDetails() {
+      let obj = {
+        employeeid: this.EmployeeId,
+        workdurationid: this.WorkDurationId,
+        formid: this.activeFormId,
+        prevformid: Forms.ReportingForm,
+        nextformid: null,
+        roleid: this.roleid
+      }
+      const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetCRStatusDetails(obj));
+      if (result) {
+        this.CRStatusDetails = JSON.parse(result.Data);
+        this.SetButtonVisibility();
+      }
+    }
+    
+      
+  SetButtonVisibility() {
+    if (this.CRStatusDetails[0]?.prevformstatus == Status.Revert) {
+      this.isSubmitAndForwardVisible = false;
+    }else if (this.CRStatusDetails[0]?.prevformstatus == Status.Forward && 
+              (this.CRStatusDetails[0]?.currentformstatus == Status.Revert || this.CRStatusDetails[0]?.currentformstatus == null)
+    ) {
+      this.isSubmitAndForwardVisible = true;
+    }else if (this.CRStatusDetails[0]?.currentformstatus == Status.Forward) {
+      this.isSubmitAndForwardVisible = false;
+    }else{
+      this.isSubmitAndForwardVisible = false;
+    }
+    
+  }
+    
   getReviewingOfficerDetail(){
     let obj={
      // userid: this.userid,
@@ -293,6 +326,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         if (result.Data[0].flag == '1') {
           this.reviewingOfficerForm.reset();
           this.WorkDurationId = null;
+          this.isSubmitAndForwardVisible = false;
           this.GetWorkDurationDetail();
           this.getReviewingOfficerDetail();
           this.setupCalculations();
@@ -481,7 +515,6 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         };
 
         let result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveRejectCRDetailByTAOorDJDA(obj));
-        debugger
         if (result.Data[0].flag === 1) {
           this.toastr.success("Explanation submitted successfully");
           await this.SaveCRStatusDetails('TAOExplanationSubmitted');
@@ -604,6 +637,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
       if (result.Data[0].flag === 1) {
         this.GetWorkDurationDetail();
+        this.GetCRStatusDetails();
         this.toastr.success("Details Submitted successfully");
         this.router.navigate([`/controller/order-detail`]);
       }
@@ -634,6 +668,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result.Data[0].flag === 1) {
       this.GetWorkDurationDetail();
+      this.GetCRStatusDetails();
       this.toastr.success("Details Reverted successfully");
       this.router.navigate([`/controller/order-detail`]);
     }
@@ -772,6 +807,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       this.workDurationChange.emit(id);
       this.getSelfAppraisalReportDetail();
       this.GetReportingofficerDetails();
+      this.GetCRStatusDetails();
     }
     
   }

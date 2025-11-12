@@ -6,7 +6,7 @@ import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.
 import { first } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EncryptionService } from 'src/app/core/services/encryption.service';
-import { Status, Roles, OfficeLevel } from 'src/app/core/enums/enums';
+import { Status, Roles, OfficeLevel, Forms } from 'src/app/core/enums/enums';
 import { firstValueFrom } from 'rxjs';
 import { PdfService } from '../../../../../core/services/pdf.service';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -47,6 +47,7 @@ export class SelfAppraisalComponent implements OnInit {
   EmployeeId: any = null;
   WorkDurationId: number = null;
   workDurationLst: any;
+  CRStatusDetails: any;
   Roles:any;
   AgriAssistanceSupervisorDetail: any;
   ReportingOfficerData: any;
@@ -181,6 +182,22 @@ export class SelfAppraisalComponent implements OnInit {
       this.workDurationLst = JSON.parse(result.Data);
       console.log(this.workDurationLst);
 
+    }
+  }
+
+  async GetCRStatusDetails() {
+    let obj = {
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId,
+      formid: this.activeFormId,
+      prevformid: Forms.EstablishmentForm,
+      nextformid: Forms.ReportingForm,
+      roleid: this.roleid
+    }
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetCRStatusDetails(obj));
+    if (result) {
+      this.CRStatusDetails = JSON.parse(result.Data);
+      this.SetButtonVisibility();
     }
   }
 
@@ -478,6 +495,7 @@ export class SelfAppraisalComponent implements OnInit {
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
       this.GetWorkDurationDetail();
+      this.GetCRStatusDetails();
       this.toastr.success("Reverted successfully");
       this.router.navigate(['/order-detail']);
     }
@@ -506,6 +524,7 @@ export class SelfAppraisalComponent implements OnInit {
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.SaveForwardFormDetail(obj));
     if (result) {
       this.GetWorkDurationDetail();
+      this.GetCRStatusDetails();
       this.toastr.success("Forwarded successfully");
     }
   }
@@ -679,11 +698,27 @@ export class SelfAppraisalComponent implements OnInit {
         this.selfAppraisalReportForm.disable();
       }
       this.getSelfAppraisalReportDetail();
+      this.GetCRStatusDetails();
       this.selfAppraisalReportForm.reset();
       this.buildSelfAppraisalForm();
       this.workDurationChange.emit(id);
     }
    
+  }
+
+  SetButtonVisibility() {
+    if (this.CRStatusDetails[0]?.prevformstatus == Status.Revert) {
+      this.isSubmitAndForwardVisible = false;
+    }else if (this.CRStatusDetails[0]?.prevformstatus == Status.Forward && 
+              (this.CRStatusDetails[0]?.currentformstatus == Status.Revert || this.CRStatusDetails[0]?.currentformstatus == null)
+    ) {
+      this.isSubmitAndForwardVisible = true;
+    }else if (this.CRStatusDetails[0]?.currentformstatus == Status.Forward) {
+      this.isSubmitAndForwardVisible = false;
+    }else{
+      this.isSubmitAndForwardVisible = false;
+    }
+    
   }
 
   convertToDate(dateStr: string): Date | null {
