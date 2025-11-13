@@ -1183,14 +1183,15 @@ export class EstablishmentSectionComponent implements OnInit {
        document.getElementById('aprraisaltodate').style.border = 'gray';
        this.checkAppraisalPeriod();
     }
-    if(id == 7){
+    if(id == 6){
       if (date && this.establishmentSectionForm.get('reportingofficerfromate').value > date) {
         document.getElementById('reportingofficerto').style.border = 'solid 1px red';
         this.toastr.error("To date should be grater than from date","Error");
      }
      else
        document.getElementById('reportingofficerto').style.border = 'gray';
- 
+    }
+    if(id == 7){
      if (date && this.establishmentSectionForm.get('reviewingofficerfromate').value > date) {
          document.getElementById('reviewingofficerto').style.border = 'solid 1px red';
          this.toastr.error("To date should be grater than from date","Error");

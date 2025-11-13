@@ -307,6 +307,11 @@ export class SelfAppraisalComponent implements OnInit {
 
   async RejectCRDetailByAAorAS(){
 
+    if(this.rejectForm.invalid){
+      this.toastr.error("Please provide required details for rejection.");
+      return;
+    }
+
     const dialog: DialogRef = this.dialogService.open({
       title: 'Reject Confirmation',
       content: 'Are you sure you want to Reject CR?',

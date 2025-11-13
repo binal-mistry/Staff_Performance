@@ -199,7 +199,7 @@
               <div class="pdf-only">{{ (establishmentSectionForm.get('reportingofficerfromate')?.value | date:'dd/MM/yyyy') ?? 'N/A' }}</div>
             </td>
             <td>
-              <kendo-datepicker format="dd/MM/yyyy" id="reportingofficerto" formControlName="reportingofficerto" class="form-control hide-in-pdf"  (valueChange)="checkDateValidation($event, 7)"   (keydown)="blockTyping($event)"
+              <kendo-datepicker format="dd/MM/yyyy" id="reportingofficerto" formControlName="reportingofficerto" class="form-control hide-in-pdf"  (valueChange)="checkDateValidation($event, 6)"   (keydown)="blockTyping($event)"
               [min]="establishmentSectionForm.get('aprraisalfromdate')?.value" [max]="establishmentSectionForm.get('aprraisaltodate')?.value" [focusedDate]="establishmentSectionForm.get('aprraisalfromdate')?.value"></kendo-datepicker>
               <div class="pdf-only">{{ establishmentSectionForm.get('reportingofficerto')?.value ? (establishmentSectionForm.get('reportingofficerto')?.value | date:'dd/MM/yyyy') : 'N/A' }}</div>
             </td>
