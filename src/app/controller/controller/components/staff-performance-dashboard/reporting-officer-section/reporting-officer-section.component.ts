@@ -531,7 +531,11 @@ export class ReportingOfficerSectionComponent implements OnInit {
   
   
     SubmitExplanationOfCR(){
-  
+      if(this.caoRejectForm.invalid){
+        this.caoRejectForm.markAllAsTouched();
+        this.toastr.error("Enter Valid details.","Error");
+          return;
+      }
       const dialog: DialogRef = this.dialogService.open({
         title: 'Submit Explanation',
         content: 'Are you sure you want to Submit Explanation?',

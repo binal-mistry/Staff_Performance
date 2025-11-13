@@ -295,3 +295,8 @@ textarea#reason {
 .djda-decision-header .text-dark {
   color: #0d47a1 !important;
 }
+
+input.ng-invalid.ng-touched, 
+input.is-invalid {
+  border: 2px solid red !important; /* Red Border */
+}

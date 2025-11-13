@@ -114,38 +114,38 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     this.getSelfAppraisalReportDetail();
   }
 
-  buildReviewingOfficerForm(){
-    this.reviewingOfficerForm = new FormGroup({
-      id: new FormControl(null),
-      isreprotingofficerworkdone: new FormControl(null, Validators.required),
-      opiniondetailsandreason: new FormControl(null, [Validators.required]),
-      overallassessment: new FormControl(null, [Validators.required]),
-      overallgradation: new FormControl(null, [Validators.required]),
-      date: new FormControl(new Date(), [Validators.required]),
-      place: new FormControl(null, [Validators.required]),
-      signature: new FormControl(null, [Validators.required]),
-      workaccomplishmentreviewingofficer: new FormControl(null, [Validators.required]),
-      qualityoutputreviewingofficer: new FormControl(null, [Validators.required]),
-      exceptionalworkreviewingofficer: new FormControl(null, [Validators.required]),
-      avggradationreviewingofficer: new FormControl(null, [Validators.required]),
-      workattrreviewingofficer: new FormControl(null, [Validators.required]),
-      reviewingofficerresponsibility: new FormControl(null, [Validators.required]),
-      overallbearingreviewingofficer: new FormControl(null, [Validators.required]),
-      emontionalstabilityreviewingofficer: new FormControl(null, [Validators.required]),
-      communicationskillreviewingofficer: new FormControl(null, [Validators.required]),
-      workcapacityreviewingofficer: new FormControl(null, [Validators.required]),
-      avgpersonalgradationreviewingofficer: new FormControl(null, [Validators.required]),
-      knowledgeofreviewingofficer: new FormControl(null, [Validators.required]),
-      stratergicplanningreviewingofficer: new FormControl(null, [Validators.required]),
-      decisionabilityreviewingofficer: new FormControl(null, [Validators.required]),
-      initiativereviewingofficer: new FormControl(null, [Validators.required]),
-      coordinationabilityreviewingofficer: new FormControl(null, [Validators.required]),
-      professionalstandedreviewingofficer: new FormControl(null, [Validators.required]),
-      leadershipqualitiesreviewingofficer: new FormControl(null, [Validators.required]),
-      efficiencyavggradationreviewingofficer: new FormControl(null, [Validators.required]),
-      teamworkabilityreviewingofficer: new FormControl(null, [Validators.required])
-    });
-  }
+    buildReviewingOfficerForm(){
+      this.reviewingOfficerForm = new FormGroup({
+        id: new FormControl(null),
+        isreprotingofficerworkdone: new FormControl(null, Validators.required),
+        opiniondetailsandreason: new FormControl(null, [Validators.required]),
+        overallassessment: new FormControl(null, [Validators.required]),
+        overallgradation: new FormControl(null, [Validators.required]),
+        date: new FormControl(new Date(), [Validators.required]),
+        place: new FormControl(null, [Validators.required]),
+        signature: new FormControl(null, [Validators.required]),
+        workaccomplishmentreviewingofficer: new FormControl(null, [Validators.required]),
+        qualityoutputreviewingofficer: new FormControl(null, [Validators.required]),
+        exceptionalworkreviewingofficer: new FormControl(null, [Validators.required]),
+        avggradationreviewingofficer: new FormControl(null, [Validators.required]),
+        workattrreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        reviewingofficerresponsibility: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        overallbearingreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        emontionalstabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        communicationskillreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        workcapacityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        avgpersonalgradationreviewingofficer: new FormControl(null, [Validators.required]),
+        knowledgeofreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        stratergicplanningreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        decisionabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        initiativereviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        coordinationabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        professionalstandedreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        leadershipqualitiesreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        efficiencyavggradationreviewingofficer: new FormControl(null, [Validators.required]),
+        teamworkabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)])
+      });
+    }
 
     async GetAgriAssistanceSupervisorDetail(){
     let obj= {
@@ -436,6 +436,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         if (result.Data[0].flag === 1) {
           this.toastr.success("CR Continued successfully");
           await this.SaveCRStatusDetails('RecheckedCR');
+          this.closeDJDAContinuePopup();
         }else {
           this.isApproved = this.isApproved;
         }
@@ -466,6 +467,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         if (result.Data[0].flag === 1) {
           this.toastr.success("Modified CR successfully");
           await this.SaveCRStatusDetails('RecheckedCR');
+          this.closeDJDAModifyPopup();
         }else {
           this.isApproved = this.isApproved;
         }
@@ -492,7 +494,11 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
 
   SubmitExplanationOfCR(){
-
+    if(this.taoRejectForm.invalid){
+      this.taoRejectForm.markAllAsTouched();
+      this.toastr.error("Enter Valid details.","Error");
+        return;
+    }
     const dialog: DialogRef = this.dialogService.open({
       title: 'Submit Explanation',
       content: 'Are you sure you want to Submit Explanation?',
