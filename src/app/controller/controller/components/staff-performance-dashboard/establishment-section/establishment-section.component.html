@@ -6,7 +6,7 @@
       <h5 class="text-center header-text">परिशिष्ट-अ</h5>
     <h6 class="text-center mt-2 header-text">प्रपत्र - १</h6>
     <div class="text-center mt-2" style="color: darkgreen;">कृषी विभागातील क्षेत्रीय स्तरावरील गट क संवर्गातील सहाय्यक कृषी अधिकारी व उपकृषी अधिकारी यांच्यासाठी कार्यमुल्यमापन अहवाल</div>
-    <div class="text-center mt-2" style="color: darkgreen;">Performance Appraisal report for Performance Appraisal report for field level group cader Assistant Agriculture officer , and Deputy Agriculture officer</div>
+    <div class="text-center mt-2" style="color: darkgreen;">Performance Appraisal report for field level group cader Assistant Agriculture officer , and Deputy Agriculture officer</div>
     <div class="text-center mt-2">भाग -1 (Section-1)</div>
     <div class="text-center mt-2"> आस्थापना शाखेने भरावयाची माहिती (To be filled in by establishment section)</div>
     </div>
@@ -199,7 +199,7 @@
               <div class="pdf-only">{{ (establishmentSectionForm.get('reportingofficerfromate')?.value | date:'dd/MM/yyyy') ?? 'N/A' }}</div>
             </td>
             <td>
-              <kendo-datepicker format="dd/MM/yyyy" id="reportingofficerto" formControlName="reportingofficerto" class="form-control hide-in-pdf"  (valueChange)="checkDateValidation($event, 7)"   (keydown)="blockTyping($event)"
+              <kendo-datepicker format="dd/MM/yyyy" id="reportingofficerto" formControlName="reportingofficerto" class="form-control hide-in-pdf"  (valueChange)="checkDateValidation($event, 6)"   (keydown)="blockTyping($event)"
               [min]="establishmentSectionForm.get('aprraisalfromdate')?.value" [max]="establishmentSectionForm.get('aprraisaltodate')?.value" [focusedDate]="establishmentSectionForm.get('aprraisalfromdate')?.value"></kendo-datepicker>
               <div class="pdf-only">{{ establishmentSectionForm.get('reportingofficerto')?.value ? (establishmentSectionForm.get('reportingofficerto')?.value | date:'dd/MM/yyyy') : 'N/A' }}</div>
             </td>

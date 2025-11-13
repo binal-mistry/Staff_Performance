@@ -35,8 +35,8 @@
  </div>
     <div class="text-end my-2 d-flex justify-content-end align-items-center" style="gap: 1rem;">
       <div class="" *ngIf="(roleid == Roles.Assistant || roleid == Roles.Supervisor) && isDisclose">
-        <button class="btn btn-success ms-2" (click)="ApproveCRDetailByAAorAS()"  [disabled]="isApproved">Approve</button>
-        <button class="btn btn-danger ms-2" (click)="showRejectDialog = true" >Reject</button>
+        <button class="btn btn-success ms-2" (click)="ApproveCRDetailByAAorAS()" [hidden]="isApproved || isRejected">Approve</button>
+        <button class="btn btn-danger ms-2" (click)="showRejectDialog = true" [hidden]="isApproved || isRejected">Reject</button>
       </div>
       <div class="download-btn-container hide-in-pdf">
         <button class="btn btn-success" (click)="onDownloadPDF()">
@@ -114,9 +114,12 @@
         <label for="fileUpload">File Upload</label>
         <!-- <input id="fileUpload" type="file" class="form-control" (change)="onFileChange($event)"> -->
         <kendo-upload [saveUrl]="uploadSaveUrl" [removeUrl]="uploadRemoveUrl"
-            [multiple]="true" [autoUpload]="false" (success)="successEventHandler($event)"
-            class="w-100" [showFileList]="false">
+            [multiple]="true" [autoUpload]="false" [restrictions]="myRestrictions" (select)="onSelect($event)" (success)="successEventHandler($event)"
+            class="w-100" [showFileList]="false" >
         </kendo-upload>
+        <div *ngIf="errorMessage" class="text-danger fw-bold">
+          {{ errorMessage }}
+        </div>
         <div class="k-grid border">
           <table id="tbldoc" name="tbldoc" class="table-height" *ngIf="FileName">
               <thead>

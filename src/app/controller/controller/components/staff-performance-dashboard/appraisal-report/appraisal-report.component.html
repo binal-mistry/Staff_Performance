@@ -76,7 +76,7 @@
                         textField="taskname" valueField="id" [valuePrimitive]="true"
                         [formControlName]="item.MasterId + '_TaskId'"
                         (valueChange)="onTaskSelectionChange('TaskDetailsData', item.MasterId, $event)"
-                        [(value)]="taskSelections['TaskDetailsData_' + item.MasterId]">
+                        [(value)]="taskSelections['TaskDetailsData_' + item.MasterId]" [itemDisabled]="isItemDisabled">
                       </kendo-dropdownlist>
                     </ng-container>
                     <ng-container *ngIf="!shouldShowTaskList('TaskDetailsData_' + item.MasterId)">
@@ -96,7 +96,7 @@
                     <kendo-dropdownlist kendoDropdownlist *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="hide-in-pdf"
                       [data]="ddlApplicableOrNot" textField="text" [formControlName]="item.MasterId + '_ApplicableOrNot'"
                       (valueChange)="onApplicableChange('TaskDetailsData_' + item.MasterId, $event,'TaskDetailsData',item.MasterId + '_TaskId' )"
-                      valueField="value" [valuePrimitive]="true">
+                      valueField="value" [valuePrimitive]="true" >
                     </kendo-dropdownlist>
                     <div *ngIf="!item?.IsCompulsory && item?.SectionId == 1" class="pdf-only p-2 bg-light w-100 rounded">
                       {{ getApplicableText('TaskDetailsData', item.MasterId + '_ApplicableOrNot') }}
@@ -598,7 +598,7 @@
         <div class="mx-auto row my-3 py-3 fontsizes text-white fw-bold fs-5 rounded " style="background-color: #e57373">
           <div class="col-1"></div>
           <div class="col-4 total-font">
-            एकूण एकंदर (I+II+III+IV+V)
+            विविध योजनांचे प्राप्त गुण (I+II+III+IV+V)
           </div>
           <div class="col-4 total-font">
             80
@@ -616,7 +616,7 @@
         <div class="mx-auto mt-3 row py-3 text-white fw-bold fs-5 fontsizes rounded" style="background-color: #2c3e50;">
           <div class="col-1"></div>
           <div class="col-4">
-            (VI) नाविण्यपुर्ण कामे
+            (VI) नाविन्यपूर्ण कामांचे सरासरी गुण
           </div>
           <div class="col-4">
             10
@@ -634,7 +634,7 @@
         <div class="mx-auto row my-3 py-3 text-white fw-bold fs-5 fontsizes rounded" style="background-color: #2c3e50;">
           <div class="col-1"></div>
           <div class="col-4">
-            (VII) कामाचा दर्जा
+            (VII) कामाचा दर्जा सरासरी गुण
           </div>
           <div class="col-4">
             10

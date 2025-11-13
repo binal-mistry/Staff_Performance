@@ -53,7 +53,7 @@
           <div>
             <span class="fw-bold text-warning" style="font-size: 1.3rem;">TAO Explanation on Rejection</span>
             <div class="text-dark" style="font-size: 1rem;">Please provide your explanation and supporting file below.</div>
-          </div>
+          </div> 
         </div>
         <form [formGroup]="taoRejectForm" class="reject-form">
           <div class="mb-3">
@@ -108,10 +108,10 @@
     <div class=""  id="section1">
       <div class="form-group w-100">
         <kendo-label text="" class="d-block mt-2 product_labelinput">
-        <div> 1. आपण प्रतिवेदन अधिकाऱ्याने, संबंधित अधिकारी / कर्मचाऱ्याच्या कार्यपूर्तता, कार्यक्षमता, वैयक्तिक
+        <div> 1. आपण प्रतिवेदन अधिकाऱ्याने, संबंधित कर्मचाऱ्याच्या कार्यपूर्तता, कार्यक्षमता, वैयक्तिक
         गुणवैशिष्ट्ये यासंबंधाने भाग-3 मधील मुद्यांच्या सहाय्याने केलेल्या मूल्यनिर्धारणाशी सहमत आहात काय? </div> 
         <div>(Do you agree with assessment of Reporting Officer on work done, efficiency, personal attributes in
-        part-3 of concerned officer / employee?):-<sup class="text-danger">*</sup></div>
+        part-3 of concerned employee?):-<sup class="text-danger">*</sup></div>
         </kendo-label>
         <div class="d-flex w-100">
           <label class="custom-control-label ml-5 me-2 lightsuccess" for="isreprotingofficerworkdoneYes">
@@ -137,9 +137,9 @@
         
       </div>
       <div class="form-group w-100">
-        <kendo-label text="" class="d-block mt-2 product_labelinput"><div>3. अधिकारी / कर्मचाऱ्याचे एकंदरीत मूल्यमापन (जास्तीत जास्त 100 शब्द) (Overall Assessment of
-          officer / employee (Maximum 100 words) </div>
-         <div> यामध्ये संबंधित अधिकारी / कर्मचाऱ्याची बलस्थाने, उणीवा आणि दिव्यांग व्यक्ती, महिला व
+        <kendo-label text="" class="d-block mt-2 product_labelinput"><div>3. कर्मचाऱ्याचे एकंदरीत मूल्यमापन (जास्तीत जास्त 100 शब्द) (Overall Assessment of
+           employee (Maximum 100 words) </div>
+         <div> यामध्ये संबंधित कर्मचाऱ्याची बलस्थाने, उणीवा आणि दिव्यांग व्यक्ती, महिला व
           मागासवर्गीयां बाबतचा दृष्टीकोन यांचा समावेश असावा. </div> <div>(Include Strengths and lesser strengths and his
           attitude towards disabled persons, women and Backward classes) :-<sup class="text-danger">*</sup> </div>
         </kendo-label>
@@ -150,8 +150,8 @@
         
       </div>
       <div class="form-group w-100">
-        <kendo-label text="" class="d-block mt-2 product_labelinput"><div>4. अधिकारी / कर्मचारी यांची कार्यपूर्तता, कार्यक्षमता व वैयक्तिक गुणवैशिष्ट्ये याबाबतचे एकंदरीत गुणांकन.</div>
-         <div>(Gradation on works completed, efficiency and personal attributes by officers / employees)
+        <kendo-label text="" class="d-block mt-2 product_labelinput"><div>4. कर्मचारी यांची कार्यपूर्तता, कार्यक्षमता व वैयक्तिक गुणवैशिष्ट्ये याबाबतचे एकंदरीत गुणांकन.</div>
+         <div>(Gradation on works completed, efficiency and personal attributes by employees)
           (1-10 या मर्यादेत गुणांकन देण्यात यावे.) :-<sup class="text-danger">*</sup></div>
         </kendo-label>
       </div>
@@ -292,19 +292,10 @@
               </div>
             </td>
           </tr>
-          <tr>
-            <th>6</th>
-            <td>विहीत कालमर्यादेत काम करण्याची क्षमता (Capacity to work in time limit)</td>
-            <td>
-              <input name="workcapacityreviewingofficer" kendoTextBox formControlName="workcapacityreviewingofficer" class="form-control centered-input hide-in-pdf"  (keypress)="numberOnly($event)">
-              <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
-                {{ reviewingOfficerForm.get('workcapacityreviewingofficer')?.value || 'N/A' }}
-              </div>
-            </td>
-          </tr>
+         
           <tr>
             <tr>
-              <th>7</th>
+              <th>6</th>
               <td>नैतिक धैर्य आणि व्यावहारीक भूमिका घेण्याचा कल (Moral Courage and willingness to take professional stand)</td>
               <td>
                 <input name="professionalstandedreviewingofficer" kendoTextBox formControlName="professionalstandedreviewingofficer"  (keypress)="numberOnly($event)"
@@ -315,7 +306,7 @@
               </td>
             </tr>
             <tr>
-              <th>8</th>
+              <th>7</th>
               <td>नेतृत्वगुण (Leadership qualities)
               </td>
               <td>
@@ -326,6 +317,16 @@
                   </div>
               </td>
             
+            </tr>
+            <tr>
+              <th>8</th>
+              <td>विहीत कालमर्यादेत काम करण्याची क्षमता (Capacity to work in time limit)</td>
+              <td>
+                <input name="workcapacityreviewingofficer" kendoTextBox formControlName="workcapacityreviewingofficer" class="form-control centered-input hide-in-pdf"  (keypress)="numberOnly($event)">
+                <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                  {{ reviewingOfficerForm.get('workcapacityreviewingofficer')?.value || 'N/A' }}
+                </div>
+              </td>
             </tr>
             <tr>
             <th></th>
@@ -603,7 +604,7 @@
           </div>
           <div class="mb-3">
             <label for="djdaModifyMarks" class="form-label fw-bold">Marks <span class="text-danger">*</span></label>
-            <input id="djdaModifyMarks" class="form-control" formControlName="marks" type="number" min="0" max="100" placeholder="Enter marks">
+            <input id="djdaModifyMarks" class="form-control" formControlName="marks" type="number" min="0" max="100" placeholder="Enter marks" (keypress)="numberOnly($event)">
           </div>
           <div class="mb-3">
             <label class="form-label fw-bold">Upload Report</label>

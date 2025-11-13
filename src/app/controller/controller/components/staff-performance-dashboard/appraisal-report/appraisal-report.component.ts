@@ -516,6 +516,7 @@ export class AppraisalReportComponent implements OnInit {
     if (selectedTaskId) {
       this.selectedTasks[formGroupKey].add(selectedTaskId);
     }
+    this.usedValues.push(selectedTaskId);
   }
 
   async getTaskList() {
@@ -1425,5 +1426,10 @@ export class AppraisalReportComponent implements OnInit {
     }
   
   }
+usedValues :any = [];
+
+isItemDisabled = (item: any): boolean => {
+  return this.usedValues.includes(item.dataItem.id);
+};
   
 }

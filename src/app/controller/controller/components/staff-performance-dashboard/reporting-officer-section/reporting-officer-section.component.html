@@ -123,10 +123,10 @@
           </div>
         </div>
         <div class="form-group w-100">
-          <kendo-label text="" class="d-block mt-2 product_labelinput"><div>3. प्रतिवेदन अधिकारी / कर्मचारी यांचे त्यांच्या
+          <kendo-label text="" class="d-block mt-2 product_labelinput"><div>3. प्रतिवेदन कर्मचारी यांचे त्यांच्या
             कामाच्या संदर्भात लक्षणीय अपयश निदर्शनास आले असल्यास
             वस्तुस्थितीदर्शक अभिप्राय द्यावेत.</div>
-            <div>(Has the officer / employee reported upon met with significant
+            <div>(Has the employee reported upon met with significant
             failures in respect of his work ? If yes, please furnish factual details) :-<sup class="text-danger">*</sup></div>
           </kendo-label>
           <div class="d-flex w-100 mb-2">
@@ -322,19 +322,9 @@
                   </div>
               </td>
             </tr>
+           
             <tr>
               <th>6</th>
-              <td>विहीत कालमर्यादेत काम करण्याची क्षमता (Capacity to work in time limit)</td>
-              <td>
-                <input name="workcapacityreportingofficer" kendoTextBox formControlName="workcapacityreportingofficer"
-                  class="form-control text-center hide-in-pdf" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
-                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
-                    {{ reportingOfficerForm.get('workcapacityreportingofficer')?.value || 'N/A' }}
-                  </div>
-              </td>
-            </tr>
-            <tr>
-              <th>7</th>
               <td>नैतिक धैर्य आणि व्यावहारीक भूमिका घेण्याचा कल (Moral Courage and willingness to take professional stand)</td>
               <td>
                 <input name="professionalstandedreportingofficer" kendoTextBox formControlName="professionalstandedreportingofficer"
@@ -345,7 +335,7 @@
               </td>
             </tr>
             <tr>
-              <th>8</th>
+              <th>7</th>
               <td>नेतृत्वगुण (Leadership qualities)
               </td>
               <td>
@@ -353,6 +343,17 @@
                   class="form-control text-center hide-in-pdf" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
                   <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
                     {{ reportingOfficerForm.get('leadershipqualitiesreportingofficer')?.value || 'N/A' }}
+                  </div>
+              </td>
+            </tr>
+            <tr>
+              <th>8</th>
+              <td>विहीत कालमर्यादेत काम करण्याची क्षमता (Capacity to work in time limit)</td>
+              <td>
+                <input name="workcapacityreportingofficer" kendoTextBox formControlName="workcapacityreportingofficer"
+                  class="form-control text-center hide-in-pdf" (keypress)="numberOnly($event)" (input)="AveragegradationonPersonalAttributes()">
+                  <div class="pdf-only p-2 bg-light w-100 rounded centered-input">
+                    {{ reportingOfficerForm.get('workcapacityreportingofficer')?.value || 'N/A' }}
                   </div>
               </td>
             </tr>
@@ -482,7 +483,7 @@
    
       <div id="restSections">
         <div class="form-group w-100">
-          <kendo-label text="" class="d-block mt-2 product_labelinput"><div>6. संबंधित अधिकारी / कर्मचाऱ्याच्या सचोटी व
+          <kendo-label text="" class="d-block mt-2 product_labelinput"><div>6. संबंधित कर्मचाऱ्याच्या सचोटी व
             चारित्र्याबाबत आपले स्वयंस्पष्ट अभिप्राय द्यावेत (प्रतिकूल
             अभिप्राय असल्यास सोबत त्याबाबतची उदाहरणे नमूद करावीत.</div>
             <div>(Offer your remarks on character and
@@ -494,9 +495,9 @@
           </div>
         </div>
         <div class="form-group w-100">
-          <kendo-label text="" class="d-block mt-2 product_labelinput"><div>7. अधिकारी / कर्मचारी यांचे एकंदरीत मूल्यमापन
+          <kendo-label text="" class="d-block mt-2 product_labelinput"><div>7. कर्मचारी यांचे एकंदरीत मूल्यमापन
             (जास्तीत जास्त 100 शब्द) (Overall Assesment of
-            officer/employee (Maximum 100 words)</div>
+            employee (Maximum 100 words)</div>
             <div>यामध्ये संबंधित अधिकाऱ्याची बलस्थाने, उणीवा आणि दिव्यांग व्यक्ती, महिला व मागासवर्गीयांबाबतचा
             दृष्टीकोन यांचा समावेश असावा.</div>
             <div>(Include Strengths and lesser strengths and his attitude towards
