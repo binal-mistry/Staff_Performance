@@ -46,7 +46,7 @@
         </div>
       </div>
 
-      <div class="bg-white p-4 rounded-3 my-3 hide-in-pdf" *ngIf="isExplanationRequested && (roleid == Roles.TAO || (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision))">
+      <div class="bg-white p-4 rounded-3 my-3" id="TAOSection" *ngIf="isExplanationRequested && (roleid == Roles.TAO || (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision))">
       <div class="reject-ui-container">
         <div class="tao-explanation-header d-flex align-items-center mb-3 p-3 rounded" style="background: #fff3cd; border-left: 6px solid #ffc107;">
           <span class="k-icon k-i-question text-warning fs-2 me-3"></span>
@@ -71,7 +71,7 @@
             <kendo-upload [saveUrl]="uploadSaveUrl" [removeUrl]="uploadRemoveUrl"
                 [multiple]="true" [autoUpload]="false" (success)="successEventHandler($event)"
                 [disabled]="isExplained"
-                class="w-25" [showFileList]="false">
+                class="w-25 hide-in-pdf" [showFileList]="false">
             </kendo-upload>
             <div class="row">
               <div class="col-8">
@@ -507,7 +507,7 @@
 </form>
 
 
-<div class="djda-summary-section card my-4" *ngIf="isRechecked && (isClosed 
+<div id="crmodifiedcontinued" class="djda-summary-section card my-4" *ngIf="isRechecked && (isClosed 
                           || roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka
                           || roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision)">
   <div class="card-header d-flex align-items-center">

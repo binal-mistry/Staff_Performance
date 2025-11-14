@@ -724,11 +724,12 @@ export class ReportingOfficerSectionComponent implements OnInit {
     // List all section IDs in order
     const sectionIds = [
       'headerSection',
+      'CAOSection',
       'section1',
       'tableA', // special handling
       'tableB', // special handling
       'tableC', // special handling
-      'restSections'
+      'restSections',
     ];
 
     // Sections that should not be split

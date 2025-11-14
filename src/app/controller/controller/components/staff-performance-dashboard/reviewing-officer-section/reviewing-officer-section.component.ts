@@ -882,11 +882,13 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     // List all section IDs in order
     const sectionIds = [
       'headerSection',
+      'TAOSection',
       'section1',
       'tableA', // special handling
       'tableB', // special handling
       'tableC', // special handling
-      'restSections'
+      'restSections',
+      'crmodifiedcontinued'
     ];
 
     // Sections that should not be split
