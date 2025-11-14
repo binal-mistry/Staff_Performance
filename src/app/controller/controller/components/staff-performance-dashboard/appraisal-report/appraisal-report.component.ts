@@ -54,6 +54,7 @@ export class AppraisalReportComponent implements OnInit {
   selectedFormId: any;
   FormList: any;
   CRStatusDetails: any;
+  OfficeId: number;
 
   constructor(private router: Router,
     private route: ActivatedRoute,
@@ -65,6 +66,7 @@ export class AppraisalReportComponent implements OnInit {
     private staffPerformanceDashboardService: StaffPerformanceDashboardService,
     private fb: FormBuilder) {
     this.RoleId = this.loginService.currentUserValue()?.role_id;
+    this.OfficeId = this.loginService.currentUserValue()?.office_id;
     this.targetAndAchievedForm = this.fb.group({
       TaskDetailsData: this.fb.group({}),
       HorticultureData: this.fb.group({}),
@@ -175,7 +177,8 @@ export class AppraisalReportComponent implements OnInit {
       employeeid: this.EmployeeId,
       formid: this.getFormIdforWorkDuration(),
       // formid: Forms.SelfAppraisalForm, // 3 for considering परिशिष्ट-ब status
-      roleid: this.RoleId
+      roleid: this.RoleId,
+      officeId: this.OfficeId
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {

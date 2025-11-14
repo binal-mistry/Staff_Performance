@@ -180,7 +180,8 @@ export class SelfAppraisalComponent implements OnInit {
     let obj = {
       employeeid: this.EmployeeId,
       formid: this.activeFormId,
-      roleid: this.roleid
+      roleid: this.roleid,
+      officeid: this.officeId
     }
     const result: any = await firstValueFrom(this.staffPerformanceDashboardService.getWorkDurationDetail(obj));
     if (result) {

@@ -1074,7 +1074,8 @@ export class EstablishmentSectionComponent implements OnInit {
       // employeeid: this.OfficerData != undefined && this.OfficerData.id > 0 ? this.OfficerData.id : this.userid
       employeeid: this.EmployeeId,
       formid: this.activeFormId,
-      roleid: this.roleid
+      roleid: this.roleid,
+      officeId: this.officeId
     }
      this.staffPerformanceDashboardService.getWorkDurationDetail(obj).pipe(first()).subscribe((result: any) => {
       if (result) {
