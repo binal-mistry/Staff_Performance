@@ -392,7 +392,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   openDJDAPopup(type: 'continue' | 'modify') {
     if (type === 'continue') {
       this.djdaContinueForm.patchValue({
-        marks: this.reviewingOfficerForm.get('overallgradation')?.value || ''
+        marks: this.reviewingOfficerForm.get('overallgradation')?.value || '',
+        date: null,
       });
       this.showDJDAContinuePopup = true;
     } else {
@@ -633,6 +634,17 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       this.toastr.error("Please fill all Target and Achieved details before forwarding.","Error");
       return;
     }
+    if(this.WorkDurationId == null){
+       this.toastr.error("Please Select Duration", "Error");
+       return;
+    }
+
+    if (this.reviewingOfficerForm.invalid) {
+      this.reviewingOfficerForm.markAllAsTouched();
+      this.toastr.error("Enter Valid details.","Error");
+        return;
+    }
+    
     this.SaveDraftDetail();
     const obj = {
         employeeid:this.EmployeeId,
@@ -783,6 +795,9 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     this.isTAOExplanationSubmitted = false;
     this.isCAOExplanationSubmitted = false;
     this.WorkDurationId = id;
+    this.djdaContinueForm.reset();
+    this.djdaModifyForm.reset();
+    this.DJDAReportFileName = '';
     this.GetTargetAndAchievedDetails();
     if(id == null){
       this.isLessthenNinetyDays = false;

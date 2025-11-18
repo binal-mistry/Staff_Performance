@@ -525,6 +525,17 @@ export class SelfAppraisalComponent implements OnInit {
       this.toastr.error("No Reporting Officer Assigned","Error");
       return;
     }
+
+    if (this.WorkDurationId == null) {
+      this.toastr.error("Please Select Work Duration")
+      return;
+    }
+
+    if(this.selfAppraisalReportForm.invalid){
+      this.toastr.error("Enter Valid details.","Error");
+      return;
+    }
+    
     const obj = {
       employeeid: this.EmployeeId,
       formid: this.activeFormId,
@@ -533,7 +544,7 @@ export class SelfAppraisalComponent implements OnInit {
       assignedby: this.loginService.currentUserValue()?.id,
       assigneduserid: this.ReportingOfficerObj?.id || null,
       assignedbyroleid: this.loginService.currentUserValue()?.role_id,
-      assignedtoroleid: this.AgriAssistanceSupervisorDetail?.role_id || null,
+      assignedtoroleid: Roles.CAO, // Forwarding to CAO
       assignedbyofficelevel: null, // N/A for forward
       assignedtoofficelevel: null, // N/A for forward
       userid: this.loginService.currentUserValue()?.id
