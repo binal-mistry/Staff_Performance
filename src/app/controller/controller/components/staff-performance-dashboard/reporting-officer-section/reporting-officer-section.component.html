@@ -33,7 +33,7 @@
     </div>
   </div>
 
-    <div class="bg-white p-4 rounded-3 my-3 hide-in-pdf" *ngIf="isExplanationRequested && (roleid == Roles.CAO || (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision))">
+    <div class="bg-white p-4 rounded-3 my-3 hide-in-pdf" id="CAOSection" *ngIf="isExplanationRequested && (roleid == Roles.CAO || (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision))">
       <div class="reject-ui-container">
         <div class="cao-explanation-header d-flex align-items-center mb-3 p-3 rounded" style="background: #fff3cd; border-left: 6px solid #ffc107;">
           <span class="k-icon k-i-question text-warning fs-2 me-3"></span>
@@ -58,7 +58,7 @@
             <kendo-upload [saveUrl]="uploadSaveUrl" [removeUrl]="uploadRemoveUrl"
                 [multiple]="true" [autoUpload]="false" (success)="successEventHandler($event)"
                 [disabled]="isExplained"
-                class="w-25" [showFileList]="false">
+                class="w-25 hide-in-pdf" [showFileList]="false">
             </kendo-upload>
             <div class="row">
               <div class="col-8">
@@ -536,10 +536,10 @@
           </kendo-label>
           <div class="d-flex align-items-center ms-2">
             <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control hide-in-pdf" [readOnly]="true" style="width: 100px;">
-            <span class="ms-2">Out of 10</span>
             <div class="pdf-only p-2 bg-light w-100 rounded">
               {{ reportingOfficerForm.get('overallgradation')?.value || 'N/A' }}
             </div>
+            <span class="ms-2">Out of 10</span>
           </div>
         </div>
   
