@@ -249,6 +249,15 @@ export class ReportingOfficerSectionComponent implements OnInit {
       return;
     }
 
+    if(this.WorkDurationId == null){
+        this.toastr.error("Please Select Duration", "Error");
+        return;
+    }
+    if (this.reportingOfficerForm.invalid) {
+      this.toastr.error("Enter Valid details.","Error");
+        return;
+    }
+
     const obj = {
       employeeid:this.EmployeeId,
       formid:this.activeFormId,
@@ -368,53 +377,53 @@ export class ReportingOfficerSectionComponent implements OnInit {
 
            this.reportingOfficerForm.patchValue({
             id: ReportingOfficerDetails[0].id,
-            isreportingofficerworkagree: ReportingOfficerDetails[0].isreportingofficerworkagree,
-            opiniondetailsandreason: ReportingOfficerDetails[0].opiniondetailsandreason,
-            overallassessment: ReportingOfficerDetails[0].overallassessment,
-            isfurnishfactualdetails: ReportingOfficerDetails[0].isfurnishfactualdetails,
-            furnishfactualdetailsRemarks: ReportingOfficerDetails[0].furnishfactualdetailsremarks,
-            isskillupgradation: ReportingOfficerDetails[0].isskillupgradation,
-            skillupgradationRemark: ReportingOfficerDetails[0].skillupgradationremark,
-            workaccomplishmentreportingofficer: ReportingOfficerDetails[0].workaccomplishmentreportingofficer.toFixed(2),
-            qualityoutputreportingofficer: ReportingOfficerDetails[0].qualityoutputreportingofficer.toString(),
-            exceptionalworkreportingofficer: ReportingOfficerDetails[0].exceptionalworkreportingofficer.toString(),
-            avggradationreportingofficer: ReportingOfficerDetails[0].avggradationreportingofficer.toString(),
-            workattrreportingofficer: ReportingOfficerDetails[0].workattrreportingofficer.toString(),
-            reportingofficerresponsibility: ReportingOfficerDetails[0].reportingofficerresponsibility.toString(),
-            overallbearingreportingofficer: ReportingOfficerDetails[0].overallbearingreportingofficer.toString(),
-            emontionalstabilityreportingofficer: ReportingOfficerDetails[0].emontionalstabilityreportingofficer.toString(),
-            communicationskillreportingofficer: ReportingOfficerDetails[0].communicationskillreportingofficer.toString(),
-            workcapacityreportingofficer: ReportingOfficerDetails[0].workcapacityreportingofficer.toString(),
-            professionalstandedreportingofficer: ReportingOfficerDetails[0].professionalstandedreportingofficer.toString(),
-            leadershipqualitiesreportingofficer: ReportingOfficerDetails[0].leadershipqualitiesreportingofficer.toString(),
-            avgpersonalgradationreportingofficer: ReportingOfficerDetails[0].avgpersonalgradationreportingofficer.toString(),
-            knowledgeofreportingofficer: ReportingOfficerDetails[0].knowledgeofreportingofficer.toString(),
-            stratergicplanningreportingofficer: ReportingOfficerDetails[0].stratergicplanningreportingofficer.toString(),
-            decisionabilityreportingofficer: ReportingOfficerDetails[0].decisionabilityreportingofficer.toString(),
-            initiativereportingofficer: ReportingOfficerDetails[0].initiativereportingofficer.toString(),
-            coordinationabilityreportingofficer: ReportingOfficerDetails[0].coordinationabilityreportingofficer.toString(),
-            teamworkability: ReportingOfficerDetails[0].teamworkability.toString(),
-            efficiencyavggradationreportingofficer: ReportingOfficerDetails[0].efficiencyavggradationreportingofficer.toString(),
-            characterandintegrityRemarks: ReportingOfficerDetails[0].characterandintegrityremarks,
-            StrengthsRemark: ReportingOfficerDetails[0].strengthsremark,
-            isStateofHealth: ReportingOfficerDetails[0].isstateofhealth,
-            overallgradation: ReportingOfficerDetails[0].overallgradation.toString(),
-            place: ReportingOfficerDetails[0].place,
-            date: new Date(ReportingOfficerDetails[0].date),
-            signature: ReportingOfficerDetails[0].signature
+            isreportingofficerworkagree: ReportingOfficerDetails[0]?.isreportingofficerworkagree,
+            opiniondetailsandreason: ReportingOfficerDetails[0]?.opiniondetailsandreason,
+            overallassessment: ReportingOfficerDetails[0]?.overallassessment,
+            isfurnishfactualdetails: ReportingOfficerDetails[0]?.isfurnishfactualdetails,
+            furnishfactualdetailsRemarks: ReportingOfficerDetails[0]?.furnishfactualdetailsremarks,
+            isskillupgradation: ReportingOfficerDetails[0]?.isskillupgradation,
+            skillupgradationRemark: ReportingOfficerDetails[0]?.skillupgradationremark,
+            workaccomplishmentreportingofficer: ReportingOfficerDetails[0]?.workaccomplishmentreportingofficer?.toFixed(2),
+            qualityoutputreportingofficer: ReportingOfficerDetails[0]?.qualityoutputreportingofficer?.toString(),
+            exceptionalworkreportingofficer: ReportingOfficerDetails[0]?.exceptionalworkreportingofficer?.toString(),
+            avggradationreportingofficer: ReportingOfficerDetails[0]?.avggradationreportingofficer?.toString(),
+            workattrreportingofficer: ReportingOfficerDetails[0]?.workattrreportingofficer?.toString(),
+            reportingofficerresponsibility: ReportingOfficerDetails[0]?.reportingofficerresponsibility?.toString(),
+            overallbearingreportingofficer: ReportingOfficerDetails[0]?.overallbearingreportingofficer?.toString(),
+            emontionalstabilityreportingofficer: ReportingOfficerDetails[0]?.emontionalstabilityreportingofficer?.toString(),
+            communicationskillreportingofficer: ReportingOfficerDetails[0]?.communicationskillreportingofficer?.toString(),
+            workcapacityreportingofficer: ReportingOfficerDetails[0]?.workcapacityreportingofficer?.toString(),
+            professionalstandedreportingofficer: ReportingOfficerDetails[0]?.professionalstandedreportingofficer?.toString(),
+            leadershipqualitiesreportingofficer: ReportingOfficerDetails[0]?.leadershipqualitiesreportingofficer?.toString(),
+            avgpersonalgradationreportingofficer: ReportingOfficerDetails[0]?.avgpersonalgradationreportingofficer?.toString(),
+            knowledgeofreportingofficer: ReportingOfficerDetails[0]?.knowledgeofreportingofficer?.toString(),
+            stratergicplanningreportingofficer: ReportingOfficerDetails[0]?.stratergicplanningreportingofficer?.toString(),
+            decisionabilityreportingofficer: ReportingOfficerDetails[0]?.decisionabilityreportingofficer?.toString(),
+            initiativereportingofficer: ReportingOfficerDetails[0]?.initiativereportingofficer?.toString(),
+            coordinationabilityreportingofficer: ReportingOfficerDetails[0]?.coordinationabilityreportingofficer?.toString(),
+            teamworkability: ReportingOfficerDetails[0]?.teamworkability?.toString(),
+            efficiencyavggradationreportingofficer: ReportingOfficerDetails[0]?.efficiencyavggradationreportingofficer?.toString(),
+            characterandintegrityRemarks: ReportingOfficerDetails[0]?.characterandintegrityremarks,
+            StrengthsRemark: ReportingOfficerDetails[0]?.strengthsremark,
+            isStateofHealth: ReportingOfficerDetails[0]?.isstateofhealth,
+            overallgradation: ReportingOfficerDetails[0]?.overallgradation?.toString(),
+            place: ReportingOfficerDetails[0]?.place,
+            date: new Date(ReportingOfficerDetails[0]?.date),
+            signature: ReportingOfficerDetails[0]?.signature
            })
 
-           this.isExplained = ReportingOfficerDetails[0].isexplained;
+           this.isExplained = ReportingOfficerDetails[0]?.isexplained;
             const control = this.caoRejectForm.get('caoreason');
             if (this.isExplained) {
               control?.disable();
             } 
 
             this.caoRejectForm.patchValue({
-              caoreason: ReportingOfficerDetails[0].caoreason,
-              caoexplanationfile: ReportingOfficerDetails[0].caoexplanationfile
+              caoreason: ReportingOfficerDetails[0]?.caoreason,
+              caoexplanationfile: ReportingOfficerDetails[0]?.caoexplanationfile
             });
-            this.CAOExplanationFileName = ReportingOfficerDetails[0].caoexplanationfile;
+            this.CAOExplanationFileName = ReportingOfficerDetails[0]?.caoexplanationfile;
          }
        }
        this.checkAppraisalPeriod();
@@ -465,6 +474,8 @@ export class ReportingOfficerSectionComponent implements OnInit {
   onWorkDurationChange(id:any){
     this.isExplanationRequested = false;
     this.WorkDurationId = id;
+    this.caoRejectForm.reset();
+    this.CAOExplanationFileName = null;
     this.GetTargetAndAchievedDetails();
     if(id == null){
       this.isLessthenNinetyDays = false;

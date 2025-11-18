@@ -34,7 +34,7 @@
    <strong>Please select a work duration.</strong>
  </div>
     <div class="text-end my-2 d-flex justify-content-end align-items-center" style="gap: 1rem;">
-      <div class="" *ngIf="(roleid == Roles.Assistant || roleid == Roles.Supervisor) && isDisclose">
+      <div class="" *ngIf="(roleid == Roles.Assistant || roleid == Roles.Superwiser) && isDisclose">
         <button class="btn btn-success ms-2" (click)="ApproveCRDetailByAAorAS()" [hidden]="isApproved || isRejected">Approve</button>
         <button class="btn btn-danger ms-2" (click)="showRejectDialog = true" [hidden]="isApproved || isRejected">Reject</button>
       </div>
