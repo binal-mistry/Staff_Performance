@@ -1,0 +1,237 @@
+<div class="main-title">
+    <h2>STAFF PERFORMANANCE REPORT - APPROVAL </h2>
+    <div class="back-arrow-circle ms-auto" (click)="Back()">BACK</div>
+</div>
+<div class="content">
+    <div class="content-box bg-transparent">
+        <div class="content-box bg-transparent">
+        <div class="detail-box">
+            
+            <!-- <div class="head bg-white p-3">
+                <form class="w-100">
+                    <div class="col-12 d-flex title py-2">
+                        <div class="w-75">
+                            <div class=" row">
+                                <div class="col-3 d-flex flex-row align-items-center">
+                                    <kendo-label class="mb-0" text="Audit Type">
+                                    </kendo-label>
+                                    <kendo-dropdownlist 
+                                    class="ms-2" 
+                                    [data]="AuditTypeList" 
+                                    valueField="id" 
+                                    textField="name" 
+                                    [valuePrimitive]="true"
+                                    [(ngModel)]="auditFormid"  
+                                    (valueChange)="onAuditTypeChange($event)">
+                                </kendo-dropdownlist>
+                                </div>
+                                <div class="col-3 d-flex flex-row align-items-center">
+                                    <kendo-label class="mb-0" text="PIU">
+                                    </kendo-label>
+                                    <kendo-dropdownlist class="ms-2" [data]="orgStructurePiuList" id='piu'
+                                        defaultItem="All" valueField="id" textField="name" [valuePrimitive]="true"
+                                        (valueChange)="onPIUChange($event)"  [(ngModel)]="piu">
+                                    </kendo-dropdownlist>
+                                </div>
+                                <div class="col-3 d-flex flex-row align-items-center">
+                                    <kendo-label class="mb-0" text="Auditor Name">
+                                    </kendo-label>
+                                    <kendo-dropdownlist [data]="auditorList" class="ms-2" defaultItem="All" 
+                                             valueField="userid" textField="username" [valuePrimitive]="true" 
+                                             (valueChange)="onAuditorChange($event)"  [(ngModel)]="auditorid">
+                                       
+                                    </kendo-dropdownlist>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ms-auto text-end">
+                            <button type="submit" (click)="resetControll()" class="btn btn-dark ms-2">Reset</button>
+                            <button type="submit" (click)="onSearch()" class="btn btn-success ms-2">Search</button>
+                        </div>
+                    </div>
+                </form>
+            </div> -->
+            
+            <div class="detail main mt-0 bg-transparent p-0 border-0">
+            <div class="detail mt-2 bg-white p-2">
+                <kendo-grid class="sop_grid green-header-grid" [data]="gridData" [height]="800">
+                <ng-template kendoGridToolbarTemplate let-dataItem>
+                    <button type="button" kendoGridExcelCommand icon="file-excel">Export to Excel</button>
+                </ng-template>
+                <kendo-grid-column field="organizationstructurename" title="District/Region" [width]="130">
+                    
+                </kendo-grid-column>
+                <kendo-grid-column-group title="AA/AS Assigned" [headerStyle]="{'justify-content': 'center'}">
+                    <kendo-grid-column field="aaasassignedcount" title="AA/AS Count" [width]="120">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="aaasassignedpercentage" title="Actual filled Count" [width]="120">
+                    </kendo-grid-column>
+                    <kendo-grid-column field="aaasassignedpercentage" title="Available Count on Maha Krishi" [width]="120">
+                    </kendo-grid-column>
+                </kendo-grid-column-group>
+                <kendo-grid-column-group title="CR Status" [headerStyle]="{'justify-content': 'center'}">
+                    <kendo-grid-column-group [width]="120" [headerStyle]="{'justify-content': 'center'}">
+                        <ng-template kendoGridHeaderTemplate>
+                            <div class="multi-line-header">
+                                <div class="line1">
+                                    To Fill भाग - 1 
+                                </div>
+                                <div class="line2">
+                                    Establishment officer at Taluka Level
+                                </div>
+                            </div>
+                        </ng-template>
+                            <kendo-grid-column field="aaasassignedcount" title="Pending" [width]="120">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="aaasassignedpercentage" title="Completed" [width]="120">
+                            </kendo-grid-column>
+                    </kendo-grid-column-group>
+                    <kendo-grid-column-group  [width]="120" [headerStyle]="{'justify-content': 'center'}">
+                        <ng-template kendoGridHeaderTemplate >
+                            <div class="multi-line-header">
+                                <div class="line1">
+                                    To Fil भाग - 2 अ & भाग - 2 ब 
+                                </div>
+                                <div class="line2">
+                                    AA/AS Level
+                                </div>
+                            </div>
+                        </ng-template>
+                            <kendo-grid-column field="aaasassignedcount" title="Pending" [width]="120">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="aaasassignedpercentage" title="Completed" [width]="120">
+                            </kendo-grid-column>
+                    </kendo-grid-column-group>
+                    <kendo-grid-column-group  [width]="120" [headerStyle]="{'justify-content': 'center'}">
+                        <ng-template kendoGridHeaderTemplate >
+                            <div class="multi-line-header">
+                                <div class="line1">
+                                    To Fil भाग - 2 अ & भाग - 3
+                                </div>
+                                <div class="line2">
+                                    Reporting Officer
+                                </div>
+                            </div>
+                        </ng-template>
+                            <kendo-grid-column field="aaasassignedcount" title="Pending" [width]="120">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="aaasassignedpercentage" title="Completed" [width]="120">
+                            </kendo-grid-column>
+                    </kendo-grid-column-group>
+                    <kendo-grid-column-group  [width]="120" [headerStyle]="{'justify-content': 'center'}">
+                        <ng-template kendoGridHeaderTemplate >
+                            <div class="multi-line-header">
+                                <div class="line1">
+                                    To Fil भाग - 2 अ & भाग - 4
+                                </div>
+                                <div class="line2">
+                                    Reviewing officer
+                                </div>
+                            </div>
+                        </ng-template>
+                            <kendo-grid-column field="aaasassignedcount" title="Pending" [width]="120">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="aaasassignedpercentage" title="Completed" [width]="120">
+                            </kendo-grid-column>
+                    </kendo-grid-column-group>
+                </kendo-grid-column-group>
+                 <kendo-grid-column-group [headerStyle]="{'justify-content': 'center'}">
+                    <ng-template kendoGridHeaderTemplate [headerStyle]="{'justify-content': 'center'}">
+                        <div class="multi-line-header">
+                            CR Disclosed <br> Establishment officer at Taluka Level
+                        </div>
+                    </ng-template>
+                        <kendo-grid-column field="crDisclosedPending" title="Pending" [width]="120">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="crDisclosedCompleted" title="Completed" [width]="120">
+                        </kendo-grid-column>
+                    </kendo-grid-column-group>
+                 
+                <kendo-grid-column-group  [headerStyle]="{'justify-content': 'center'}">
+                    <ng-template kendoGridHeaderTemplate [headerStyle]="{'justify-content': 'center'}">
+                        <div class="multi-line-header">
+                            CR Accepted/Rejected <br> AA/AS Level
+                        </div>
+                    </ng-template>
+                        <kendo-grid-column field="crAcceptedRejectedPending" title="Pending" [width]="120">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="crAcceptedRejectedCompleted" title="Completed" [width]="120">
+                        </kendo-grid-column>
+                </kendo-grid-column-group>  
+                 
+                <kendo-grid-column-group  [headerStyle]="{'justify-content': 'center'}">
+                    <ng-template kendoGridHeaderTemplate [headerStyle]="{'justify-content': 'center'}">
+                        <div class="multi-line-header">
+                            If Accepted By AA/AS <br> CR Closed after Accepted by AA/AS <br>Establishment officer
+                        </div>
+                    </ng-template>
+                        <kendo-grid-column field="crAcceptedRejectedPending" title="Pending" [width]="120">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="crAcceptedRejectedCompleted" title="Completed" [width]="120">
+                        </kendo-grid-column>
+                </kendo-grid-column-group>  
+                <kendo-grid-column-group title="If Rejected by AA/AS" [headerStyle]="{'justify-content': 'center'}">
+                    <kendo-grid-column-group >
+                        <ng-template kendoGridHeaderTemplate [headerStyle]="{'justify-content': 'center'}">
+                            <div class="multi-line-header">
+                                Ask the explanation to CAO And TAO <br>DJDA
+                            </div>
+                        </ng-template>
+                        <kendo-grid-column field="crAcceptedRejectedPending" title="Pending" [width]="120">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="crAcceptedRejectedCompleted" title="Completed" [width]="120">
+                        </kendo-grid-column>
+                    </kendo-grid-column-group>
+                    <kendo-grid-column-group title="Submitted Explanation" [headerStyle]="{'justify-content': 'center'}">
+                        <kendo-grid-column-group title="CAO" [headerStyle]="{'justify-content': 'center'}">
+                            <kendo-grid-column field="crAcceptedRejectedPending" title="Pending" [width]="120">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="crAcceptedRejectedCompleted" title="Completed" [width]="120">
+                            </kendo-grid-column>
+                        </kendo-grid-column-group>
+                        <kendo-grid-column-group title="TAO" [headerStyle]="{'justify-content': 'center'}">
+                            <kendo-grid-column field="crAcceptedRejectedPending" title="Pending" [width]="120">
+                            </kendo-grid-column>
+                            <kendo-grid-column field="crAcceptedRejectedCompleted" title="Completed" [width]="120">
+                            </kendo-grid-column>
+                        </kendo-grid-column-group>
+                    </kendo-grid-column-group>
+                    <kendo-grid-column-group >
+                        <ng-template kendoGridHeaderTemplate [headerStyle]="{'justify-content': 'center'}">
+                            <div class="multi-line-header">
+                                Check the CAO and TAO explanation and take decision to modify the CR of Continue with same CR <br> DJDA
+                            </div>
+                        </ng-template>
+                        <kendo-grid-column field="crAcceptedRejectedPending" title="Pending" [width]="120">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="crAcceptedRejectedCompleted" title="Completed" [width]="120">
+                        </kendo-grid-column>
+                    </kendo-grid-column-group>
+                    <kendo-grid-column-group >
+                        <ng-template kendoGridHeaderTemplate [headerStyle]="{'justify-content': 'center'}">
+                            <div class="multi-line-header">
+                                CR Closed after DJDA Take desigion on CR <br> Establishment officer
+                            </div>
+                        </ng-template>
+                        <kendo-grid-column field="crAcceptedRejectedPending" title="Pending" [width]="120">
+                        </kendo-grid-column>
+                        <kendo-grid-column field="crAcceptedRejectedCompleted" title="Completed" [width]="120">
+                        </kendo-grid-column>
+                    </kendo-grid-column-group>
+                </kendo-grid-column-group>
+                <kendo-grid-column-group title="Final CR Completed ">
+                    <kendo-grid-column field="crAcceptedRejectedPending" title="Completed" [width]="120">
+                    </kendo-grid-column>
+                </kendo-grid-column-group>
+                <kendo-grid-column title="% Achieved with respect to Approved Count " [width]="200"></kendo-grid-column>
+               <kendo-grid-excel fileName="CBOAuditReport.xlsx"></kendo-grid-excel>
+                <kendo-grid-pdf fileName="CBOAuditReport.pdf" [allPages]="true" paperSize="A0"
+                    [repeatHeaders]="true" [landscape]="true">
+                </kendo-grid-pdf>
+                </kendo-grid>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    </div>

@@ -11,6 +11,7 @@ import { ReviewingOfficerSectionComponent } from './reviewing-officer-section/re
 import { SelfAppraisalComponent } from './self-appraisal/self-appraisal.component';
 import { StaffPerformanceDashboardService } from './staff-performace-dashboard.service';
 import { NinetyDaysCrComponent } from './ninety-days-cr/ninety-days-cr.component';
+import { StaffApprovalReportComponent } from './staff-approval-report/staff-approval-report.component';
 
 @NgModule({
     declarations: [
@@ -20,7 +21,8 @@ import { NinetyDaysCrComponent } from './ninety-days-cr/ninety-days-cr.component
         ReportingOfficerSectionComponent,
         ReviewingOfficerSectionComponent,
         SelfAppraisalComponent,
-        NinetyDaysCrComponent
+        NinetyDaysCrComponent,
+        StaffApprovalReportComponent
     ],
     imports: [
         CommonModule,

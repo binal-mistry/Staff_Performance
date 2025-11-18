@@ -93,4 +93,8 @@ export class OrderDetailComponent implements OnInit {
     });
     // this.router.navigate([`/controller/staff-performance-dashboard/${id}`]);
   }
+
+  onApprovalReport(){
+    this.router.navigate([`/controller/staff-approval-report`]);
+  }
 }

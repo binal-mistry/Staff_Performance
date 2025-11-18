@@ -51,6 +51,9 @@ export class StaffPerformanceDashboardService {
 
   private saveNinetyDaysUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveNinetyDaysDetail';
   private getNinetyDaysDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetNinetyDaysDetail';
+
+  private getDJDADetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetDJDADetail';
+  private getStaffApprovalReportUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetStaffApprovalReportData';
  
   GetAgriAssistanceSupervisorDetail(data: OfficerParams){
     const body = JSON.stringify(data);
@@ -446,5 +449,27 @@ export class StaffPerformanceDashboardService {
         })
     }
     return this.http.post(this.getNinetyDaysDetailUrl, body, { headers: header.headers })
+  }
+
+  getDJDADetail(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.getDJDADetailUrl, body, { headers: header.headers })
+  }
+
+  getStaffApprovalReport(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.getStaffApprovalReportUrl, body, { headers: header.headers })
   }
 }

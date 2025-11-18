@@ -1,0 +1,20 @@
+.multi-line-header {
+    display: flex;
+    flex-direction: column; /* Stack the text vertically */
+    align-items: center;    /* Center the text horizontally */
+    justify-content: center; /* Center vertically */
+    text-align: center;      /* Center align text within each div */
+    font-weight: bold;       /* Optional: You can style the font weight */
+}
+
+.line1, .line2 {
+    display: block;  /* Ensure each div is on a new line */
+    margin: 0;       /* Remove any extra margins */
+    line-height: 1.2; /* Adjust line height for spacing between lines */
+}
+.line2 {
+    margin-top: 10px;  /* Add margin to create space between lines */
+}
+
+
+

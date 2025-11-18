@@ -40,7 +40,12 @@
                 (click)="onListTypeChange('closed')">
                 Closed CR
             </button>
+            <button type="button" class="order-pill-btn ms-auto" 
+                [ngClass]="{'selected': ListType === 'closed'}" (click)="onApprovalReport()">
+                STAFF PERFORMANANCE REPORT - APPROVAL 
+            </button>
         </div>
+    
         <div class="detail-box">
             <div class="">
                 <div class="detail-box orderdetailtable">
