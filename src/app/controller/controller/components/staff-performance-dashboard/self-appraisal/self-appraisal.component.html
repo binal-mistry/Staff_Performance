@@ -225,11 +225,11 @@
         <div class="d-flex w-100">
           <label class="custom-control-label ml-5 me-2 lightsuccess" for="isassetsliabilitystatementYes">   
              <input id="isassetsliabilitystatementYes" type="radio" class="custom-control-input me-2" value="true"
-            name="assetsliabilitystatement" formControlName="assetsliabilitystatement">
+            name="assetsliabilitystatement" formControlName="assetsliabilitystatement" (change)="onAssetsLiabilityChange($event)">
         Yes</label>
         <label class="custom-control-label ml-5 lightsuccess" for="isassetsliabilitystatementNo"> 
           <input id="isassetsliabilitystatementNo" type="radio" class="custom-control-input ml-5 me-2" value="false"
-            name="assetsliabilitystatement" formControlName="assetsliabilitystatement">
+            name="assetsliabilitystatement" formControlName="assetsliabilitystatement" (change)="onAssetsLiabilityChange($event)">
         No</label>
         </div> 
       </div>

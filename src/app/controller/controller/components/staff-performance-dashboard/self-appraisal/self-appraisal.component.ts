@@ -99,17 +99,17 @@ export class SelfAppraisalComponent implements OnInit {
     });
     this.initializeComponent();
 
-    // Add dynamic validation for 'dateofsubmission' based on 'assetsliabilitystatement'
-    this.selfAppraisalReportForm.get('assetsliabilitystatement')?.valueChanges.subscribe((value) => {
-      const dateOfSubmissionControl = this.selfAppraisalReportForm.get('dateofsubmission');
-      if (value === 'true') {
-        dateOfSubmissionControl?.setValidators([Validators.required]);
-      } else {
-        dateOfSubmissionControl?.clearValidators();
-      }
-      dateOfSubmissionControl?.updateValueAndValidity();
-    });
-  
+    // // Add dynamic validation for 'dateofsubmission' based on 'assetsliabilitystatement'
+    // this.selfAppraisalReportForm.get('assetsliabilitystatement')?.valueChanges.subscribe((value) => {
+    //   const dateOfSubmissionControl = this.selfAppraisalReportForm.get('dateofsubmission');
+    //   if (value === 'true') {
+    //     dateOfSubmissionControl?.setValidators([Validators.required]);
+    //   } else {
+    //     dateOfSubmissionControl?.clearValidators();
+    //   }
+    //   dateOfSubmissionControl?.updateValueAndValidity();
+    // });
+    this.subscribeAssetsLiabilityValidation();
   }
 
   async initializeComponent() {
@@ -121,6 +121,32 @@ export class SelfAppraisalComponent implements OnInit {
     this.getSelfAppraisalReportDetail();
   }
 
+  private subscribeAssetsLiabilityValidation(): void {
+    this.selfAppraisalReportForm.get('assetsliabilitystatement')?.valueChanges.subscribe((value) => {
+      const dateOfSubmissionControl = this.selfAppraisalReportForm.get('dateofsubmission');
+      if (value === 'true') {
+        dateOfSubmissionControl?.setValidators([Validators.required]);
+      } else {
+        dateOfSubmissionControl?.clearValidators();
+      }
+      dateOfSubmissionControl?.updateValueAndValidity();
+    });
+  }
+
+  onAssetsLiabilityChange(event: any): void {
+    this.selfAppraisalReportForm.patchValue({
+      dateofsubmission: null
+    });
+    const value = event.target.value;
+    const dateOfSubmissionControl = this.selfAppraisalReportForm.get('dateofsubmission');
+    if (value === 'true') {
+      dateOfSubmissionControl?.setValidators([Validators.required]);
+    } else {
+      dateOfSubmissionControl?.clearValidators();
+    }
+    dateOfSubmissionControl?.updateValueAndValidity();
+  }
+  
   buildSelfAppraisalForm() {
     this.selfAppraisalReportForm = new FormGroup({
       id: new FormControl(null),
@@ -263,6 +289,8 @@ export class SelfAppraisalComponent implements OnInit {
           }else if (this.isApproved){
             // disable approve and reject button
           }
+
+          this.subscribeAssetsLiabilityValidation();
         }
       }
       else {
@@ -470,10 +498,10 @@ export class SelfAppraisalComponent implements OnInit {
       return;
     }
 
-    if(this.selfAppraisalReportForm.invalid){
-      this.toastr.error("Enter Valid details.","Error");
-      return;
-    }
+    // if(this.selfAppraisalReportForm.invalid){
+    //   this.toastr.error("Enter Valid details.","Error");
+    //   return;
+    // }
 
     let obj = {
       SelfAppraisalReportData: this.selfAppraisalReportForm.value,
@@ -515,6 +543,16 @@ export class SelfAppraisalComponent implements OnInit {
   }
 
   async forwardSelfAppraisalReportData() {
+    if (this.WorkDurationId == null) {
+      this.toastr.error("Please Select Work Duration")
+      return;
+    }
+
+    if(this.selfAppraisalReportForm.invalid){
+      this.toastr.error("Enter Valid details.","Error");
+      return;
+    }
+
     if(this.TargetAndAchievedDetails === null || this.TargetAndAchievedDetails.TargetAchievedData === null || 
       this.TargetAndAchievedDetails.TargetAchievedData.TaskDetailsData[0].Target === null){
       this.toastr.error("Please fill all Target and Achieved details before forwarding.","Error");
@@ -526,15 +564,6 @@ export class SelfAppraisalComponent implements OnInit {
       return;
     }
 
-    if (this.WorkDurationId == null) {
-      this.toastr.error("Please Select Work Duration")
-      return;
-    }
-
-    if(this.selfAppraisalReportForm.invalid){
-      this.toastr.error("Enter Valid details.","Error");
-      return;
-    }
     
     const obj = {
       employeeid: this.EmployeeId,
@@ -698,6 +727,12 @@ export class SelfAppraisalComponent implements OnInit {
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
     this.GetTargetAndAchievedDetails();
+    this.rejectForm.reset();
+    this.FileName = '';
+    this.RejectFileName = '';
+    this.isRejected = false;
+    this.isApproved = false;
+    this.isDisclose = false;
     if(id == null){
       this.isLessthenNinetyDays = false;
       this.buildSelfAppraisalForm();
