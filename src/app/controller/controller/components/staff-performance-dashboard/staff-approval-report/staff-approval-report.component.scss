@@ -16,5 +16,61 @@
     margin-top: 10px;  /* Add margin to create space between lines */
 }
 
+/* Centering container for the grid cell */
+.status-container {
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    height: 100%;
+}
+
+/* Common pill style */
+.status-pill {
+    font-weight: bold;
+    color: #333; /* Dark text */
+    background-color: #f5f0eb; /* Light beige background */
+    padding: 4px 10px;
+    border-radius: 6px; /* Makes it pill-shaped */
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Space between dot and text */
+    min-width: 90px;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Small dot indicator */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ff7b00; /* Orange color */
+    border-radius: 50%;
+    display: inline-block;
+}
+
+// Pill button styles for order type selection
+.order-pill-btn {
+    border-radius: 50px;
+    border: 2px solid #056839;
+    background: #fff;
+    color: #056839;
+    font-weight: 600;
+    padding: 6px 28px;
+    margin-right: 8px;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: none;
+    outline: none;
+    cursor: pointer;
+}
+.order-pill-btn-selected {
+    background: #056839;
+    color: #f1f7f4;
+    border-color: #056839;
+}
+.order-pill-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #05683933;
+}
+
 
 
