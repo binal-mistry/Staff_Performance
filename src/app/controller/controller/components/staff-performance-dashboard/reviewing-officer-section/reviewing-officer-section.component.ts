@@ -311,11 +311,11 @@ export class ReviewingOfficerSectionComponent implements OnInit {
        return;
     }
 
-    if (this.reviewingOfficerForm.invalid) {
-      this.reviewingOfficerForm.markAllAsTouched();
-      this.toastr.error("Enter Valid details.","Error");
-        return;
-    }
+    // if (this.reviewingOfficerForm.invalid) {
+    //   this.reviewingOfficerForm.markAllAsTouched();
+    //   this.toastr.error("Enter Valid details.","Error");
+    //     return;
+    // }
     
     let obj={
       ReviewingOfficerData: this.reviewingOfficerForm.value,
@@ -438,6 +438,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
           this.toastr.success("CR Continued successfully");
           await this.SaveCRStatusDetails('RecheckedCR');
           this.closeDJDAContinuePopup();
+          this.getReviewingOfficerDetail();
         }else {
           this.isApproved = this.isApproved;
         }
@@ -469,6 +470,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
           this.toastr.success("Modified CR successfully");
           await this.SaveCRStatusDetails('RecheckedCR');
           this.closeDJDAModifyPopup();
+          this.getReviewingOfficerDetail();
         }else {
           this.isApproved = this.isApproved;
         }
@@ -798,6 +800,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     this.djdaContinueForm.reset();
     this.djdaModifyForm.reset();
     this.DJDAReportFileName = '';
+    this.isRechecked = false;
     this.GetTargetAndAchievedDetails();
     if(id == null){
       this.isLessthenNinetyDays = false;

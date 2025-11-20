@@ -1092,12 +1092,37 @@ export class EstablishmentSectionComponent implements OnInit {
         this.disabledDates = (date: Date): boolean => {
           return enabledRanges.some(range => date >= range.fromDate && date <= range.toDate);
         };
+
       }
     });
   }
 
+  ChangeDisabledDates(){
+    
+    this.disabledDates = (date: Date): boolean => {
+
+      const enabledRanges = this.workDurationLst.map((duration: any) => {
+          const parts = duration.duration.split('-');
+          const fromDate = this.convertToDate(parts[0].trim());
+          const toDate = this.convertToDate(parts[1].replace(/\(.*?\)/, '').trim());
+          return { fromDate, toDate, id: duration.id };
+        });
+
+      return enabledRanges.some(range => {
+
+        // Skip disabling the range whose id matches AND submit/forward is visible
+        if (range.id === this.WorkDurationId && this.isSubmitAndForwardVisible) {
+          return false; // Do NOT disable this date
+        }
+        // Disable all other ranges
+        return date >= range.fromDate && date <= range.toDate;
+      });
+    };
+  }
+
   onWorkDurationChange(id: any) {
     this.WorkDurationId = id;
+    this.ChangeDisabledDates();
     if(id == null){
       this.establishmentSectionForm.enable();
       this.establishmentTrainingForm.enable();
