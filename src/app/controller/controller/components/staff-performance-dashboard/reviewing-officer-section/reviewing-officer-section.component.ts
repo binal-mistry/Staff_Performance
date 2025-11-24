@@ -382,7 +382,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
 
   djdaModifyForm: FormGroup = new FormGroup({
     reason: new FormControl('', Validators.required),
-    marks: new FormControl('', [Validators.required, Validators.min(0), Validators.max(100)]),
+    marks: new FormControl('', [Validators.required, Validators.min(0), Validators.max(10)]),
     report: new FormControl('', Validators.required),
     place: new FormControl('', Validators.required),
     date: new FormControl('', Validators.required),
