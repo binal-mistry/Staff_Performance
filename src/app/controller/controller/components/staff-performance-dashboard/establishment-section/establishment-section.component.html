@@ -51,7 +51,7 @@
                              [checked]="isDisclose" (change)="SaveDiscloseDetail($event)">
               <span class="disclose-label">Disclose</span>
             </label>
-            <button type="button" *ngIf="1 && (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka)" 
+            <button type="button" *ngIf="isShowClosed && (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka)" 
               
               (click)="SaveCloseDetail()"
               class="close-btn close-cr-btn ms-2"  [hidden]="isClosed">Close CR</button>
