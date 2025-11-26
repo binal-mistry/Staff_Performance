@@ -50,18 +50,18 @@
                 <ng-template kendoGridToolbarTemplate let-dataItem>
                     <button type="button" kendoGridExcelCommand icon="file-excel">Export to Excel</button>
                 </ng-template>
-                <kendo-grid-column  field="district_name" title="District/Region" [width]="130">
+                <kendo-grid-column  field="district_name" title="District/Region" [width]="130" [headerStyle]="{background:'#90EE90'}">
                 </kendo-grid-column>
-                <kendo-grid-column-group title="AA/AS Assigned" [headerStyle]="{'justify-content': 'center',background:'#25c074;'}">
+                <kendo-grid-column-group title="AA/AS Assigned" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                     <kendo-grid-column field="aa_as_count" title="AA/AS Count" [width]="120" [style]="{'text-align': 'center'}" [headerStyle]="{'justify-content': 'center',background:'#FFFDD0'}">
                     </kendo-grid-column>
                     <kendo-grid-column field="actualfield_count" title="Actual filled Count" [width]="120" [style]="{'text-align': 'center'}"  [headerStyle]="{'justify-content': 'center',background:'#FFFDD0'}">
                     </kendo-grid-column>
-                    <kendo-grid-column field="available_mahakrishi_count" title="Available Count on Maha Krishi" [width]="120" [style]="{'text-align': 'center'}">
+                    <kendo-grid-column field="available_mahakrishi_count" title="Available Count on Maha Krishi" [width]="120" [headerStyle]="{background:'#90EE90'}" [style]="{'text-align': 'center'}">
                     </kendo-grid-column>
                 </kendo-grid-column-group>
-                <kendo-grid-column-group title="CR Status" [headerStyle]="{'justify-content': 'center'}">
-                    <kendo-grid-column-group [width]="120" [headerStyle]="{'justify-content': 'center'}">
+                <kendo-grid-column-group title="CR Status" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
+                    <kendo-grid-column-group [width]="120" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                         <ng-template kendoGridHeaderTemplate>
                             <div class="multi-line-header">
                                 <div class="line1">
@@ -72,12 +72,12 @@
                                 </div>
                             </div>
                         </ng-template>
-                            <kendo-grid-column field="pending_establishment_officer_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="pending_establishment_officer_count" title="Pending" [width]="120" [headerStyle]="{background:'#90EE90'}" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
-                            <kendo-grid-column field="completed_establishment_officer_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="completed_establishment_officer_count" title="Completed" [width]="120" [headerStyle]="{background:'#90EE90'}" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
                     </kendo-grid-column-group>
-                    <kendo-grid-column-group  [width]="120" [headerStyle]="{'justify-content': 'center'}">
+                    <kendo-grid-column-group  [width]="120" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                         <ng-template kendoGridHeaderTemplate >
                             <div class="multi-line-header">
                                 <div class="line1">
@@ -88,12 +88,12 @@
                                 </div>
                             </div>
                         </ng-template>
-                            <kendo-grid-column field="pending_aa_as_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="pending_aa_as_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
-                            <kendo-grid-column field="completed_aa_as_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="completed_aa_as_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
                     </kendo-grid-column-group>
-                    <kendo-grid-column-group  [width]="120" [headerStyle]="{'justify-content': 'center'}">
+                    <kendo-grid-column-group  [width]="120" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                         <ng-template kendoGridHeaderTemplate >
                             <div class="multi-line-header">
                                 <div class="line1">
@@ -104,12 +104,12 @@
                                 </div>
                             </div>
                         </ng-template>
-                            <kendo-grid-column field="pending_reporting_officer_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="pending_reporting_officer_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
-                            <kendo-grid-column field="completed_reporting_officer_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="completed_reporting_officer_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
                     </kendo-grid-column-group>
-                    <kendo-grid-column-group  [width]="120" [headerStyle]="{'justify-content': 'center'}">
+                    <kendo-grid-column-group  [width]="120" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                         <ng-template kendoGridHeaderTemplate >
                             <div class="multi-line-header">
                                 <div class="line1">
@@ -120,101 +120,101 @@
                                 </div>
                             </div>
                         </ng-template>
-                            <kendo-grid-column field="pending_reviewing_officer_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="pending_reviewing_officer_count" title="Pending"  [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
-                            <kendo-grid-column field="completed_reviewing_officer_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="completed_reviewing_officer_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
                     </kendo-grid-column-group>
                 </kendo-grid-column-group>
-                 <kendo-grid-column-group [headerStyle]="{'justify-content': 'center'}">
+                 <kendo-grid-column-group [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                     <ng-template kendoGridHeaderTemplate>
                         <div class="multi-line-header">
                             CR Disclosed <br> Establishment officer at Taluka Level
                         </div>
                     </ng-template>
-                        <kendo-grid-column field="pending_cr_disclosed_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="pending_cr_disclosed_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
-                        <kendo-grid-column field="completed_cr_disclosed_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="completed_cr_disclosed_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
                     </kendo-grid-column-group>
                  
-                <kendo-grid-column-group  [headerStyle]="{'justify-content': 'center'}">
+                <kendo-grid-column-group  [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                     <ng-template kendoGridHeaderTemplate>
                         <div class="multi-line-header">
                             CR Accepted/Rejected <br> AA/AS Level
                         </div>
                     </ng-template>
-                        <kendo-grid-column field="pending_cr_accepted_rejected_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="pending_cr_accepted_rejected_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
-                        <kendo-grid-column field="completed_cr_accepted_rejected_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="completed_cr_accepted_rejected_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
                 </kendo-grid-column-group>  
                  
-                <kendo-grid-column-group  [headerStyle]="{'justify-content': 'center'}">
+                <kendo-grid-column-group  [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                     <ng-template kendoGridHeaderTemplate>
                         <div class="multi-line-header">
                             If Accepted By AA/AS <br> CR Closed after Accepted by AA/AS <br>Establishment officer
                         </div>
                     </ng-template>
-                        <kendo-grid-column field="pending_accepted_cr_closed_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="pending_accepted_cr_closed_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
-                        <kendo-grid-column field="completed_accepted_cr_closed_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="completed_accepted_cr_closed_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
                 </kendo-grid-column-group>  
-                <kendo-grid-column-group title="If Rejected by AA/AS" [headerStyle]="{'justify-content': 'center'}">
-                    <kendo-grid-column-group >
+                <kendo-grid-column-group title="If Rejected by AA/AS" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
+                    <kendo-grid-column-group [headerStyle]="{background:'#90EE90'}">
                         <ng-template kendoGridHeaderTemplate>
                             <div class="multi-line-header">
                                 Ask the explanation to CAO And TAO <br>DJDA
                             </div>
                         </ng-template>
-                        <kendo-grid-column field="pending_ask_explanation_djda_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="pending_ask_explanation_djda_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
-                        <kendo-grid-column field="completed_ask_explanation_djda_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="completed_ask_explanation_djda_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
                     </kendo-grid-column-group>
-                    <kendo-grid-column-group title="Submitted Explanation" [headerStyle]="{'justify-content': 'center'}">
-                        <kendo-grid-column-group title="CAO" [headerStyle]="{'justify-content': 'center'}">
-                            <kendo-grid-column field="pending_cao_explanation_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                    <kendo-grid-column-group title="Submitted Explanation" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
+                        <kendo-grid-column-group title="CAO" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
+                            <kendo-grid-column field="pending_cao_explanation_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
-                            <kendo-grid-column field="completed_cao_explanation_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="completed_cao_explanation_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
                         </kendo-grid-column-group>
-                        <kendo-grid-column-group title="TAO" [headerStyle]="{'justify-content': 'center'}">
-                            <kendo-grid-column field="pending_tao_explanation_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column-group title="TAO" [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
+                            <kendo-grid-column field="pending_tao_explanation_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
-                            <kendo-grid-column field="completed_tao_explanation_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                            <kendo-grid-column field="completed_tao_explanation_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                             </kendo-grid-column>
                         </kendo-grid-column-group>
                     </kendo-grid-column-group>
-                    <kendo-grid-column-group [headerStyle]="{'justify-content': 'center'}">
+                    <kendo-grid-column-group [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                         <ng-template kendoGridHeaderTemplate >
                             <div class="multi-line-header">
                                 Check the CAO and TAO explanation and take decision to modify the CR of Continue with same CR <br> DJDA
                             </div>
                         </ng-template>
-                        <kendo-grid-column field="pending_continue_modified_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="pending_continue_modified_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
-                        <kendo-grid-column field="completed_continue_modified_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="completed_continue_modified_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
                     </kendo-grid-column-group>
-                    <kendo-grid-column-group [headerStyle]="{'justify-content': 'center'}">
+                    <kendo-grid-column-group [headerStyle]="{'justify-content': 'center',background:'#90EE90'}">
                         <ng-template kendoGridHeaderTemplate >
                             <div class="multi-line-header">
                                 CR Closed after DJDA Take desigion on CR <br> Establishment officer
                             </div>
                         </ng-template>
-                        <kendo-grid-column field="pending_rejected_cr_closed_count" title="Pending" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="pending_rejected_cr_closed_count" title="Pending" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
-                        <kendo-grid-column field="completed_rejected_cr_closed_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                        <kendo-grid-column field="completed_rejected_cr_closed_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                         </kendo-grid-column>
                     </kendo-grid-column-group>
                 </kendo-grid-column-group>
-                <kendo-grid-column-group title="Final CR Completed ">
-                    <kendo-grid-column field="final_cr_completed_count" title="Completed" [width]="120" [style]="{'text-align': 'center'}">
+                <kendo-grid-column-group title="Final CR Completed" [headerStyle]="{background:'#90EE90'}" >
+                    <kendo-grid-column field="final_cr_completed_count" title="Completed" [headerStyle]="{background:'#90EE90'}" [width]="120" [style]="{'text-align': 'center'}">
                     </kendo-grid-column>
                 </kendo-grid-column-group>
-                <kendo-grid-column field="achieved_count" title="% Achieved with respect to Approved Count" [style]="{'text-align': 'center'}" [width]="200"></kendo-grid-column>
+                <kendo-grid-column field="achieved_count" title="% Achieved with respect to Approved Count"  [headerStyle]="{background:'#90EE90'}" [style]="{'text-align': 'center'}" [width]="200"></kendo-grid-column>
                <kendo-grid-excel fileName="AgriParStatusReport.xlsx"></kendo-grid-excel>
                 </kendo-grid>
             </div>
