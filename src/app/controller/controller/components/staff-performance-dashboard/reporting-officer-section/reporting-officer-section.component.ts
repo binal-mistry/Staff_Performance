@@ -237,6 +237,15 @@ export class ReportingOfficerSectionComponent implements OnInit {
   }
 
   async forwardReportingOfficerData(){
+    if(this.WorkDurationId == null){
+        this.toastr.error("Please Select Duration", "Error");
+        return;
+    }
+    if (this.reportingOfficerForm.invalid) {
+      this.toastr.error("Enter Valid details.","Error");
+        return;
+    }
+    
     if(this.TargetAndAchievedDetails === null || this.TargetAndAchievedDetails.TargetAchievedData === null ||
       this.TargetAndAchievedDetails.TargetAchievedData.TaskDetailsData[0].ReportingOfficerGrade === null){
       this.toastr.error("Please fill all Target and Achieved details before forwarding.","Error");
@@ -249,14 +258,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
       return;
     }
 
-    if(this.WorkDurationId == null){
-        this.toastr.error("Please Select Duration", "Error");
-        return;
-    }
-    if (this.reportingOfficerForm.invalid) {
-      this.toastr.error("Enter Valid details.","Error");
-        return;
-    }
+    
 
     const obj = {
       employeeid:this.EmployeeId,
@@ -312,10 +314,10 @@ export class ReportingOfficerSectionComponent implements OnInit {
       return;
    }
 
-   if (this.reportingOfficerForm.invalid) {
-    this.toastr.error("Enter Valid details.","Error");
-      return;
-  }
+  //  if (this.reportingOfficerForm.invalid) {
+  //   this.toastr.error("Enter Valid details.","Error");
+  //     return;
+  // }
 
     let obj={
       ReportingOfficerData: this.reportingOfficerForm.value,
