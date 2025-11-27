@@ -193,6 +193,8 @@ export class AppraisalReportComponent implements OnInit {
       return Forms.ReportingForm;
     }else if(this.RoleId == Roles.TAO){
       return Forms.ReviewingForm
+    }else if(this.RoleId == Roles.Establishment && this.OfficeId == OfficeLevel.EstablishmentTaluka) {
+      return Forms.EstablishmentForm;
     }
   }
 
