@@ -37,6 +37,9 @@ export class SelfAppraisalComponent implements OnInit {
   isRejected: boolean = false;
   isExplanationRequested: boolean = false;
   uploadedFile: File | null = null;
+  finalOverallGrade: any;
+  isRejectApplicable: boolean = false;
+
   @Input() SelectedOfficerData: any;
   @Input() activeFormId!: number;
   @Output() workDurationChange = new EventEmitter<any>();
@@ -119,6 +122,7 @@ export class SelfAppraisalComponent implements OnInit {
     await this.getDJDAOfficerDetail();
     this.GetWorkDurationDetail();
     this.getSelfAppraisalReportDetail();
+    this.getReviewingOfficerDetails();
   }
 
   private subscribeAssetsLiabilityValidation(): void {
@@ -202,6 +206,24 @@ export class SelfAppraisalComponent implements OnInit {
     }
   }
 
+  getReviewingOfficerDetails(){
+    let obj={
+     // userid: this.userid,
+      employeeid: this.EmployeeId,
+      workdurationid: this.WorkDurationId 
+    }
+     this.staffPerformanceDashboardService.getReviewingOfficerDetails(obj).pipe(first()).subscribe((result: any) => {
+      if (result) {
+        if (JSON.parse(result.Data).length > 0) {
+          var appraisalRepotDetail = JSON.parse(result.Data);
+          debugger
+          this.isRejectApplicable = appraisalRepotDetail[0].overallgradation ? appraisalRepotDetail[0].overallgradation < 5 : false;
+        }
+      }
+      // this.checkAppraisalPeriod();
+    });
+  }
+  
   async GetWorkDurationDetail() {
     let obj = {
       employeeid: this.EmployeeId,
@@ -766,6 +788,7 @@ export class SelfAppraisalComponent implements OnInit {
       this.selfAppraisalReportForm.reset();
       this.buildSelfAppraisalForm();
       this.workDurationChange.emit(id);
+      this.getReviewingOfficerDetails();
     }
    
   }
