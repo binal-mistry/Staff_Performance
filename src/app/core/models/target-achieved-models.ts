@@ -9,6 +9,7 @@ export class TargetAndAchievedModel {
     SoilConservationData!: TargetAchievedDetails[];
     SoulData!: TargetAchievedDetails[];
     AgriculturalData!: TargetAchievedDetails[];
+    AgriculturalMechanizationData?: TargetAchievedDetails[];
     TargetAchievedOtherDetails!: TargetAchievedOtherDetails[];
 }
 
@@ -23,6 +24,7 @@ export class TargetAndAchievedDataModel {
     SoulData: TargetAchievedDetails[];
     AgriculturalData: TargetAchievedDetails[];
     TargetAchievedOtherDetails: TargetAchievedOtherDetails;
+    AgriculturalMechanizationData: TargetAchievedDetails[];
 }
 
 export class TargetAchievedDetails {
@@ -42,6 +44,8 @@ export class TargetAchievedDetails {
     ReportingOfficerGrade?: string;
     ReviewingOfficerGrade?: string;
     WorkDurationId?: number;
+    TaskDetails:string;
+    SchemeId?:string;
 }
 
 export class TargetAchievedOtherDetails {

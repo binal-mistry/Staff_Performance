@@ -632,7 +632,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   async forwardReviewingOfficerData(){
     
     if(this.TargetAndAchievedDetails === null || this.TargetAndAchievedDetails.TargetAchievedData === null || 
-      this.TargetAndAchievedDetails.TargetAchievedData.TaskDetailsData[0].ReviewingOfficerGrade === null){
+      this.TargetAndAchievedDetails.TargetAchievedData.TaskDetailsData[2].ReviewingOfficerGrade === null){
       this.toastr.error("Please fill all Target and Achieved details before forwarding.","Error");
       return;
     }
@@ -1032,7 +1032,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
       TargetAchievedOtherDetails: null
     }
 
-    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetTargetAndAchievedDetails(obj));
+    const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetTargetAndAchievedDetailsNew(obj));
 
     if (result) {
       this.TargetAndAchievedDetails = JSON.parse(result.Data);
