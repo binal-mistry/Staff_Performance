@@ -103,14 +103,22 @@
                     
                     <td *ngIf="showReportingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReportingOfficerGrade')">
+                             kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReportingOfficerGrade')"
+                          [ngClass]="{ 'is-invalid':  getFormGroup('TaskDetailsData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.invalid
+                            && (getFormGroup('TaskDetailsData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.touched
+                              || getFormGroup('TaskDetailsData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                       </div>
                     </td>
                     <td *ngIf="showReviewingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReviewingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReviewingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('TaskDetailsData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.invalid
+                            && (getFormGroup('TaskDetailsData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.touched
+                              || getFormGroup('TaskDetailsData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
                       </div>
@@ -193,14 +201,22 @@
                     
                     <td *ngIf="showReportingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReportingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReportingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('HorticultureData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.invalid
+                            && (getFormGroup('HorticultureData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.touched
+                              || getFormGroup('HorticultureData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('HorticultureData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                       </div>
                     </td>
                     <td *ngIf="showReviewingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReviewingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReviewingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('HorticultureData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.invalid
+                            && (getFormGroup('HorticultureData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.touched
+                              || getFormGroup('HorticultureData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('HorticultureData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
                       </div>
@@ -282,14 +298,22 @@
                     
                     <td *ngIf="showReportingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReportingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReportingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('SoilConservationData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.invalid
+                            && (getFormGroup('SoilConservationData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.touched
+                              || getFormGroup('SoilConservationData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input"  *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('SoilConservationData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                       </div>
                     </td>
                     <td *ngIf="showReviewingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReviewingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReviewingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('SoilConservationData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.invalid
+                            && (getFormGroup('SoilConservationData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.touched
+                              || getFormGroup('SoilConservationData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input"  *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('SoilConservationData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
                       </div>
@@ -371,14 +395,22 @@
                     
                     <td *ngIf="showReportingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReportingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReportingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('SoulData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.invalid
+                            && (getFormGroup('SoulData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.touched
+                              || getFormGroup('SoulData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('SoulData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                       </div>
                     </td>
                     <td *ngIf="showReviewingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReviewingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReviewingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('SoulData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.invalid
+                            && (getFormGroup('SoulData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.touched
+                              || getFormGroup('SoulData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('SoulData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
                       </div>
@@ -449,14 +481,22 @@
                     
                     <td *ngIf="showReportingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalMechanizationData',item?.MasterId + '_ReportingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalMechanizationData',item?.MasterId + '_ReportingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('AgriculturalMechanizationData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.invalid
+                            && (getFormGroup('AgriculturalMechanizationData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.touched
+                              || getFormGroup('AgriculturalMechanizationData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('AgriculturalMechanizationData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                       </div>
                     </td>
                     <td *ngIf="showReviewingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalMechanizationData',item?.MasterId + '_ReviewingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalMechanizationData',item?.MasterId + '_ReviewingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('AgriculturalMechanizationData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.invalid
+                            && (getFormGroup('AgriculturalMechanizationData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.touched
+                              || getFormGroup('AgriculturalMechanizationData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
                         {{ getFormGroup('AgriculturalMechanizationData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
                       </div>
@@ -536,16 +576,24 @@
                     
                     <td *ngIf="showReportingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReportingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReportingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('AgriculturalData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.invalid
+                            && (getFormGroup('AgriculturalData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.touched
+                              || getFormGroup('AgriculturalData') ?.get(item.MasterId + '_ReportingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
-                        {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                        {{ getFormGroup('AgriculturalData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
                       </div>
                     </td>
                     <td *ngIf="showReviewingOfficerGrade">
                       <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
-                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReviewingOfficerGrade')">
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReviewingOfficerGrade')"
+                        [ngClass]="{ 'is-invalid':  getFormGroup('AgriculturalData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.invalid
+                            && (getFormGroup('AgriculturalData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.touched
+                              || getFormGroup('AgriculturalData') ?.get(item.MasterId + '_ReviewingOfficerGrade') ?.dirty) }"/>
+
                       <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
-                        {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                        {{ getFormGroup('AgriculturalData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
                       </div>
                     </td>
                   </tr>
@@ -601,14 +649,14 @@
             <div class="col-1">
               <!-- Innovative average of reporting -->
               <input placeholder="Enter Value" class="centered-input hide-in-pdf" [(ngModel)]="ReportingInnovativeAvg" style="width: 100px;"
-                       kendoTextBox type="text"  [ngClass]="{ 'error-border': ReportingInnovativeAvg_number > 10 }" (ngModelChange)="limitValue($event,1)" 
+                       kendoTextBox type="text"  [ngClass]="{ 'is-invalid': ReportingInnovativeAvg_number > 10 }" (ngModelChange)="limitValue($event,1)" 
                        [disabled]="isOtherReportingDisabled()" *ngIf="showReportingOfficerGrade">
               <span class="total-font text-center pdf-only" *ngIf="showReportingOfficerGrade">{{ReportingInnovativeAvg}}</span>
             </div>
             <div class="col-1">
               <!-- Innovative average of reviewing -->
               <input placeholder="Enter Value" class="centered-input hide-in-pdf" [(ngModel)]="ReviewingInnovativeAvg" style="width: 100px;"
-                       kendoTextBox type="text"  [ngClass]="{ 'error-border': ReviewingInnovativeAvg_number > 10 }" (ngModelChange)="limitValue($event,2)"
+                       kendoTextBox type="text"  [ngClass]="{ 'is-invalid': ReviewingInnovativeAvg_number > 10 }" (ngModelChange)="limitValue($event,2)"
                        [disabled]="isOtherReviewingDisabled()" *ngIf="showReviewingOfficerGrade">
               <span class="total-font text-center pdf-only" *ngIf="showReviewingOfficerGrade">{{ReviewingInnovativeAvg}}</span>
             </div>
@@ -633,14 +681,14 @@
             <div class="col-1">
               <!-- Quality average of reporting -->
               <input placeholder="Enter Value" class="centered-input hide-in-pdf" [(ngModel)]="ReportingQualityAvg" style="width: 100px;"
-                       kendoTextBox type="text" [ngClass]="{ 'error-border': ReportingQualityAvg_number > 10 }" (ngModelChange)="limitValue($event,3)" 
+                       kendoTextBox type="text" [ngClass]="{ 'is-invalid': ReportingQualityAvg_number > 10 }" (ngModelChange)="limitValue($event,3)" 
                        [disabled]="isOtherReportingDisabled()" *ngIf="showReportingOfficerGrade">
               <span class="total-font text-center pdf-only" *ngIf="showReportingOfficerGrade">{{ReportingQualityAvg}}</span>
             </div>
             <div class="col-1">
               <!-- Quality average of reviewing -->
               <input placeholder="Enter Value" class="centered-input hide-in-pdf" [(ngModel)]="ReviewingQualityAvg" style="width: 100px;"
-                       kendoTextBox type="text" [ngClass]="{ 'error-border': ReviewingQualityAvg_number > 10 }"  (ngModelChange)="limitValue($event,4)"
+                       kendoTextBox type="text" [ngClass]="{ 'is-invalid': ReviewingQualityAvg_number > 10 }"  (ngModelChange)="limitValue($event,4)"
                        [disabled]="isOtherReviewingDisabled()" *ngIf="showReviewingOfficerGrade">
               <span class="total-font text-center pdf-only" *ngIf="showReviewingOfficerGrade">{{ReviewingQualityAvg}}</span>
             </div>
