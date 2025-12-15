@@ -1,0 +1,281 @@
+@import '../../../../common.scss';
+
+$color-green: #047704;
+$color-white: #fff;
+$color-black: #000;
+
+.default-btn,
+.default-btn:active,
+.default-btn:focus {
+  background-color: $color-green;
+  color: $color-white;
+  border-color: $color-green;
+}
+
+.white-btn,
+.white-btn:active,
+.white-btn:focus {
+  background-color: $color-white;
+  color: $color-black;
+  border-color: $color-black;
+}
+
+.grid-heightbox {
+  height: calc(100vh - 230px);
+}
+
+:host::ng-deep {
+  .k-button-md.k-icon-button > .k-button-icon {
+    min-width: unset;
+    min-height: unset;
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  .k-button-md {
+    font-size: 0.85rem;
+  }
+
+  .treelist-data.k-grid tr {
+    cursor: move;
+  }
+
+  .k-grid th {
+    font-weight: 500;
+  }
+}
+
+.est-table {
+  tr {
+    td {
+      border: 1px solid #d6d6d6;
+      padding: 0.375rem 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.063rem;
+      color: #43454a;
+
+      &:last-child {
+        max-width: 257px;
+        width: 20%;
+      }
+    }
+  }
+}
+
+.centered-input {
+  text-align: center;
+}
+
+.table > thead tr th {
+  vertical-align: bottom;
+  background-color: #056739;
+  color: $color-white;
+  font-size: 12px;
+  vertical-align: middle;
+  border: 1px solid #ffffff4d;
+  padding: 4px 14px;
+}
+
+.table > thead tr th:nth-child(1) {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.table > thead tr th:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.table {
+  border-spacing: 0 8px; /* Adds vertical spacing between rows */
+  border-collapse: separate; /* Required for border-spacing to work */
+}
+
+.table > tbody tr td:nth-child(1) {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.table > tbody tr td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+tbody td {
+  font-size: 13px !important;
+  vertical-align: middle;
+}
+
+tr.border.bg-highlight-2 td {
+  background-color: #fdc344 !important;
+}
+
+tr.border.bg-highlight-3 td,
+tr.border.bg-highlight-4 td {
+  background-color: #fff !important;
+}
+
+.fontsizes {
+  font-size: 14px !important;
+  padding: 15px 12px !important;
+}
+
+.pdf-mode .fontsizes {
+  font-size: 27px !important;
+  padding: 18px 14px !important;
+}
+
+.pdf-mode .table > thead tr th {
+  vertical-align: bottom;
+  background-color: #056739;
+  color: $color-white;
+  font-size: 12px;
+  vertical-align: middle;
+  border: 1px solid gray;
+  padding: 4px 14px;
+}
+
+.pdf-mode .table > tbody tr td {
+  border: 1px solid gray;
+}
+
+.total-font{
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pdf-mode .total-font {
+  font-size: 29px !important;
+  font-weight: 700;
+}
+
+.custom-tooltip {
+  width:1200px;
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  background-color: #056739;
+  color: #fff;
+  border-radius: 5px;
+  padding: 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 10%;
+  transform: translateX(-50%);
+  max-width: 600px; /* Increased width for the tooltip box */
+  width: auto; /* Allow width to adjust based on content */
+  text-align: left; /* Align text for better readability */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+  font-size: 0.8rem; /* Adjust font size for readability */
+  line-height: 1.5; /* Ensure proper line spacing */
+}
+
+.custom-tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+  display: block; /* Ensure tooltip is displayed */
+}
+
+.pdf-mode table td,
+.pdf-mode table th {
+  font-size: 21px!important;
+  padding: 8px;
+  line-height: 1.5;
+}
+
+.pdf-mode {
+  font-size: 21px!important;
+}
+.pdf-only {
+  display: none;
+}
+.pdf-mode .header-text {
+  font-size: 30px!important;
+}
+.pdf-mode .inner-header-text {
+  font-size: 25px!important;
+  margin-top: 20px!important;
+}
+
+.pdf-mode .pdf-only {
+  display: block;
+}
+
+.pdf-mode .hide-in-pdf{
+  display: none;
+}
+.compact-alert {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  border-radius: 4px;
+  padding: 4px 10px; /* 🔧 Reduced padding */
+  font-size: 0.95rem;
+  min-height: 32px; /* Optional: controls height directly */
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Container for the list — optional styling */
+.schemes-list {
+    padding: 1rem;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  /* Each checkbox + label pair */
+  .scheme-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;    /* space between items */
+  }
+  
+  /* Hide default checkbox appearance (optional) if you want a custom look */
+  /* But here we keep native look, just adjust spacing/size */
+  .styled-checkbox {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    margin-right: 8px;       /* space between checkbox and label */
+    cursor: pointer;
+    accent-color: #007bff;  /* modern browsers: color of the check / box when checked */
+    /* Optional: for older browsers you may use custom styling via pseudo-elements */
+  }
+  
+  /* Label styling */
+  .styled-label {
+    font-size: 1rem;
+    color: #333;
+    cursor: pointer;
+    user-select: none;
+  }
+  
+textarea{
+    background-color: rgb(25 135 84 / 12%) !important;
+    border: 1px solid rgb(0 174 92) !important;
+}
+textarea.ng-invalid.ng-touched, 
+textarea.is-invalid {
+  background-color: rgba(255, 0, 0, 0.1) !important; /* Light Red BG */
+  border: 2px solid red !important; /* Red Border */
+}
+
+.textarea-4-rows {
+  height: auto; /* Ensure height adjusts based on rows */
+  min-height: calc(1.5em * 4 + 0.75rem + 2px); /* Calculate height for 4 rows */
+  resize: vertical; /* Allow vertical resizing if needed */
+  }
+
+  .error-border {
+    border: 2px solid red !important; /* Red Border */
+  }
+
+  .is-invalid {
+    border: 2px solid  red !important;
+    background-color: #fbd9d3 !important;
+  }

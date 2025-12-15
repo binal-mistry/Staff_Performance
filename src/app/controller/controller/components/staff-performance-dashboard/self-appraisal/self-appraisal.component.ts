@@ -576,7 +576,7 @@ export class SelfAppraisalComponent implements OnInit {
     }
 
     if(this.TargetAndAchievedDetails === null || this.TargetAndAchievedDetails.TargetAchievedData === null || 
-      this.TargetAndAchievedDetails.TargetAchievedData.TaskDetailsData[0].Target === null){
+      this.TargetAndAchievedDetails.TargetAchievedData.TaskDetailsData[0].TaskDetails === null){
       this.toastr.error("Please fill all Target and Achieved details before forwarding.","Error");
       return;
     }
@@ -923,7 +923,7 @@ export class SelfAppraisalComponent implements OnInit {
         TargetAchievedOtherDetails: null
       }
   
-      const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetTargetAndAchievedDetails(obj));
+      const result: any = await firstValueFrom(this.staffPerformanceDashboardService.GetTargetAndAchievedDetailsNew(obj));
   
       if (result) {
         this.TargetAndAchievedDetails = JSON.parse(result.Data);
