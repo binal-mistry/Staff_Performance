@@ -252,7 +252,7 @@
                     {{rowIndex+1}}
                 </ng-template>
             </kendo-grid-column>
-<kendo-grid-column title="" [width]="150" [columnMenu]="false">
+<kendo-grid-column title="" [width]="300" [columnMenu]="false">
 <ng-template kendoGridCellTemplate>
 अ) रजा (Leave)
 </ng-template>
@@ -296,7 +296,7 @@
                 </ng-template>
                 
             </kendo-grid-column>
-            <kendo-grid-column field="leavename" title="Leave Type">
+            <kendo-grid-column field="leavename" title="Leave Type" [width]="200">
                 <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
                     {{dataItem.leavename}}
                 </ng-template>
@@ -318,7 +318,7 @@
                     </kendo-dropdownlist> -->
               </ng-template>
             </kendo-grid-column>
-            <kendo-grid-column field="leaveremark" title="Remark">
+            <kendo-grid-column field="leaveremark" title="Remark" [width]="300">
                 <ng-template kendoGridToolbarTemplate let-dataItem="dataItem">
                     {{dataItem.leaveremark}}
                 </ng-template>
@@ -338,7 +338,7 @@
   
            
             
-            <kendo-grid-command-column title="Action" [width]="200">
+            <kendo-grid-command-column title="Action" [width]="170">
                 <ng-template kendoGridCellTemplate let-dataItem="dataItem" let-isNew="isNewLeaveDetail" let-rowIndex="rowIndex">
                     <button kendoButton (click)="saveLeaveData(dataItem, grid3)" *ngIf="rowIndex == -1 ? true : false">Save</button>
                     <button kendoButton kendoGridEditCommand (click)="EditHandlerLeave(dataItem)"
@@ -447,9 +447,110 @@
       </table>
     </div>
 
-    <div class="" id="establishmentSection10">
+
+    <div class="row mt-2" id="establishmentSection10">
+      <!-- Office Pricing Determination - AA (role_id == 1) -->
+      <div class="col-8 mb-4" *ngIf="AgriAssistanceSupervisorDetail?.role_id == Roles.Assistant">
+        <form [formGroup]="officePricingAAForm" class=" p-2 ">
+          <div class=" mb-2 ">10. कार्यालयीन मुल्य निर्धारण - AA</div>
+          <table class="table table-bordered customtables mb-0">
+            <thead class="table-success">
+              <tr>
+                <th style="width: 40px;">अ.क्र.</th>
+                <th>बाब</th>
+                <th>लक्ष्य</th>
+                <th>साध्य</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>महा DBT/पोकरा पोर्टलवर अपलोड झालेल्या कागदपत्रांची छाननी</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocratarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocraachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>महाकृषी ॲप वरील विस्तार मोहिमांची अंमलबजावणी</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahakrushitarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahakrushiachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>क्रॉप सॅप हॉर्ट सॅप निरीक्षणे नोंदविणे</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="cropsaphortsaptarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="cropsaphortsapachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>फळबाग लागवड योजनेअंतर्गत केलेली लागवड</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="fruitorchardtarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="fruitorchardachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>जमीन आरोग्य पत्रिका कार्यक्रमांतर्गत माती नमुने काढणे</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthtarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+            </tbody>
+          </table>
+        </form>
+      </div>
+
+      <!-- Office Pricing Determination - AS (role_id == 2) -->
+      <div class="col-8 mb-4" *ngIf="AgriAssistanceSupervisorDetail?.role_id == Roles.Superwiser">
+        <form [formGroup]="officePricingASForm" class="p-2">
+          <div class="fw-bold mb-2">10. कार्यालयीन मुल्य निर्धारण - AS</div>
+          <table class="table table-bordered customtables mb-0">
+            <thead class="table-primary">
+              <tr>
+                <th style="width: 40px;">अ.क्र.</th>
+                <th>बाब</th>
+                <th>लक्ष्य</th>
+                <th>साध्य</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>महा DBT/पोकरा पोर्टलवर अपलोड झालेल्या कागदपत्रांची मोका तपासणी</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocratarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocraachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>महाकृषी ॲप वरील विस्तार मोहिमांची अंमलबजावणी</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahakrushitarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahakrushiachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>क्रॉप सॅप हॉर्ट सॅप निरीक्षणे नोंदविणे</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="cropsaphortsaptarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="cropsaphortsapachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>शेततळे/मृदसंधारण संबंधीत कामकाजाची अंमलबजावणी</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="pondssoilconservationtarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="pondssoilconservationachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>जमीन आरोग्य पत्रिका कार्यक्रमांतर्गत माती नमुने काढणे</td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthtarget" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthachieved" (keypress)="numberOnly($event)"></td>
+              </tr>
+            </tbody>
+          </table>
+        </form>
+      </div>
+    </div>
+
+    <div class="" id="establishmentSection11">
       <div class="mt-2">
-        <kendo-label>10.मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केल्याचा दिनांक (Date of filing Assets and Liability statement of previous year to concerned authority.)</kendo-label>
+        <kendo-label>11.मागील वर्षाच्या दि.31 मार्च अखेरचे वार्षिक मालमत्ता विवरणपत्र संबंधित प्राधिकाऱ्याकडे सादर केल्याचा दिनांक (Date of filing Assets and Liability statement of previous year to concerned authority.)</kendo-label>
       </div>
       <div class="form-group mt-2 d-flex gap-2 w-50">
         <kendo-label for="date" class="product_labelinput w-50">

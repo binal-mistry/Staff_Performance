@@ -23,6 +23,18 @@ import { OutputDialog } from 'src/app/core/models/UserModels';
   styleUrls: ['./establishment-section.component.scss']
 })
 export class EstablishmentSectionComponent implements OnInit {
+
+  officePricingAAForm: FormGroup;
+  officePricingASForm: FormGroup;
+
+  numberOnly(event: KeyboardEvent): boolean {
+    const charCode = event.which ? event.which : event.keyCode;
+    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+      event.preventDefault();
+      return false;
+    }
+    return true;
+  }
   @ViewChild(GridComponent) private grid1!: GridComponent;
   @ViewChild(GridComponent) private grid2!: GridComponent;
   @ViewChild(GridComponent) private grid3!: GridComponent;
@@ -142,6 +154,7 @@ export class EstablishmentSectionComponent implements OnInit {
     this.buildEstablishmentSectionForm();
     this.buildLeaveForm();
     this.buildTrainingForm();
+    this.buildOfficePricingForm();
     //this.buildReportingOfficerForm();
     //this.buildReViewingOfficerForm();
     this.GetWorkDurationDetail();
@@ -216,6 +229,34 @@ export class EstablishmentSectionComponent implements OnInit {
     otherreasonremark: new FormControl(null)
   });
   }
+
+  buildOfficePricingForm() {
+   this.officePricingAAForm = new FormGroup({
+      mahadbtpocratarget: new FormControl(null),
+      mahakrushitarget: new FormControl(null),
+      cropsaphortsaptarget: new FormControl(null),
+      fruitorchardtarget: new FormControl(null),
+      soilhealthtarget: new FormControl(null),
+      mahadbtpocraachieved: new FormControl(null),
+      mahakrushiachieved: new FormControl(null),
+      cropsaphortsapachieved: new FormControl(null),
+      fruitorchardachieved: new FormControl(null),
+      soilhealthachieved: new FormControl(null)
+    });
+    this.officePricingASForm = new FormGroup({
+      mahadbtpocratarget: new FormControl(null),
+      mahakrushitarget: new FormControl(null),
+      cropsaphortsaptarget: new FormControl(null),
+      pondssoilconservationtarget: new FormControl(null),
+      soilhealthtarget: new FormControl(null),
+      mahadbtpocraachieved: new FormControl(null),
+      mahakrushiachieved: new FormControl(null),
+      cropsaphortsapachieved: new FormControl(null),
+      pondssoilconservationachieved: new FormControl(null),
+      soilhealthachieved: new FormControl(null)
+    });
+  }
+
   buildTrainingForm() {
     this.establishmentTrainingForm = new FormGroup({
       id: new FormControl(null),
@@ -301,6 +342,7 @@ export class EstablishmentSectionComponent implements OnInit {
     if (result) {
       var AgriAssistanceSupervisorDetailData = JSON.parse(result.Data);
       this.AgriAssistanceSupervisorDetail  = AgriAssistanceSupervisorDetailData[0];
+      this.setOfficePricingValidators();
       await this.getReportingOfficerDetail();
       await this.getReviewingOfficerDetail();
     }
@@ -602,6 +644,32 @@ export class EstablishmentSectionComponent implements OnInit {
             signature: establishmentDetail[0].signature,
             agriculturedepartment: establishmentDetail[0].agriculturedepartment
           });
+
+          this.officePricingAAForm.patchValue({
+            mahadbtpocratarget: establishmentDetail[0].mahadbtpocratarget_aa,
+            mahakrushitarget: establishmentDetail[0].mahakrushitarget_aa,
+            cropsaphortsaptarget: establishmentDetail[0].cropsaphortsaptarget_aa,
+            fruitorchardtarget: establishmentDetail[0].fruitorchardtarget_aa,
+            soilhealthtarget: establishmentDetail[0].soilhealthtarget_aa,
+            mahadbtpocraachieved: establishmentDetail[0].mahadbtpocraachieved_aa,
+            mahakrushiachieved: establishmentDetail[0].mahakrushiachieved_aa,
+            cropsaphortsapachieved: establishmentDetail[0].cropsaphortsapachieved_aa,
+            fruitorchardachieved: establishmentDetail[0].fruitorchardachieved_aa,
+            soilhealthachieved: establishmentDetail[0].soilhealthachieved_aa
+          });
+
+          this.officePricingASForm.patchValue({
+            mahadbtpocratarget: establishmentDetail[0].mahadbtpocratarget_as,
+            mahakrushitarget: establishmentDetail[0].mahakrushitarget_as,
+            cropsaphortsaptarget: establishmentDetail[0].cropsaphortsaptarget_as,
+            pondssoilconservationtarget: establishmentDetail[0].pondssoilconservationtarget_as,
+            soilhealthtarget: establishmentDetail[0].soilhealthtarget_as,
+            mahadbtpocraachieved: establishmentDetail[0].mahadbtpocraachieved_as,
+            mahakrushiachieved: establishmentDetail[0].mahakrushiachieved_as,
+            cropsaphortsapachieved: establishmentDetail[0].cropsaphortsapachieved_as,
+            pondssoilconservationachieved: establishmentDetail[0].pondssoilconservationachieved_as,
+            soilhealthachieved: establishmentDetail[0].soilhealthachieved_as
+          });
           
           this.isDisclose =  establishmentDetail[0].isdisclose;
           this.isClosed = establishmentDetail[0].isclosed;
@@ -814,24 +882,157 @@ export class EstablishmentSectionComponent implements OnInit {
     });
   }
 
+  public achievedNotGreaterThanTarget(targetKey: string, achievedKey: string) {
+    return (group: FormGroup) => {
+      const target = group.get(targetKey)?.value;
+      const achieved = group.get(achievedKey)?.value;
+      if (target != null && achieved != null && achieved > target) {
+        group.get(achievedKey)?.setErrors({ achievedGreaterThanTarget: true });
+      } else {
+        // Only clear this specific error, not all errors
+        const errors = group.get(achievedKey)?.errors;
+        if (errors && errors['achievedGreaterThanTarget']) {
+          delete errors['achievedGreaterThanTarget'];
+          if (Object.keys(errors).length === 0) {
+            group.get(achievedKey)?.setErrors(null);
+          } else {
+            group.get(achievedKey)?.setErrors(errors);
+          }
+        }
+      }
+      return null;
+    };
+  }
+
+  setOfficePricingValidators() {
+    // Clear all validators first
+    Object.keys(this.officePricingAAForm.controls).forEach(key => {
+      const control = this.officePricingAAForm.get(key);
+      if (control) {
+        control.clearValidators();
+        control.updateValueAndValidity();
+      }
+    });
+    Object.keys(this.officePricingASForm.controls).forEach(key => {
+      const control = this.officePricingASForm.get(key);
+      if (control) {
+        control.clearValidators();
+        control.updateValueAndValidity();
+      }
+    });
+
+    // Remove all group-level validators
+    this.officePricingAAForm.setValidators(null);
+    this.officePricingASForm.setValidators(null);
+
+    if (this.AgriAssistanceSupervisorDetail && this.AgriAssistanceSupervisorDetail.role_id == Roles.Assistant) {
+      // Set required and custom achieved <= target validators for AA
+      this.officePricingAAForm.get('mahadbtpocratarget')?.setValidators([Validators.required]);
+      this.officePricingAAForm.get('mahadbtpocraachieved')?.setValidators([Validators.required]);
+      this.officePricingAAForm.get('mahakrushitarget')?.setValidators([Validators.required]);
+      this.officePricingAAForm.get('mahakrushiachieved')?.setValidators([Validators.required]);
+      this.officePricingAAForm.get('cropsaphortsaptarget')?.setValidators([Validators.required]);
+      this.officePricingAAForm.get('cropsaphortsapachieved')?.setValidators([Validators.required]);
+      this.officePricingAAForm.get('fruitorchardtarget')?.setValidators([Validators.required]);
+      this.officePricingAAForm.get('fruitorchardachieved')?.setValidators([Validators.required]);
+      this.officePricingAAForm.get('soilhealthtarget')?.setValidators([Validators.required]);
+      this.officePricingAAForm.get('soilhealthachieved')?.setValidators([Validators.required]);
+      this.officePricingAAForm.setValidators([
+        this.achievedNotGreaterThanTarget('mahadbtpocratarget', 'mahadbtpocraachieved'),
+        this.achievedNotGreaterThanTarget('mahakrushitarget', 'mahakrushiachieved'),
+        this.achievedNotGreaterThanTarget('cropsaphortsaptarget', 'cropsaphortsapachieved'),
+        this.achievedNotGreaterThanTarget('fruitorchardtarget', 'fruitorchardachieved'),
+        this.achievedNotGreaterThanTarget('soilhealthtarget', 'soilhealthachieved'),
+      ]);
+      this.officePricingAAForm.updateValueAndValidity();
+    } else if (this.AgriAssistanceSupervisorDetail && this.AgriAssistanceSupervisorDetail.role_id == Roles.Superwiser) {
+      // Set required and custom achieved <= target validators for AS
+      this.officePricingASForm.get('mahadbtpocratarget')?.setValidators([Validators.required]);
+      this.officePricingASForm.get('mahadbtpocraachieved')?.setValidators([Validators.required]);
+      this.officePricingASForm.get('mahakrushitarget')?.setValidators([Validators.required]);
+      this.officePricingASForm.get('mahakrushiachieved')?.setValidators([Validators.required]);
+      this.officePricingASForm.get('cropsaphortsaptarget')?.setValidators([Validators.required]);
+      this.officePricingASForm.get('cropsaphortsapachieved')?.setValidators([Validators.required]);
+      this.officePricingASForm.get('pondssoilconservationtarget')?.setValidators([Validators.required]);
+      this.officePricingASForm.get('pondssoilconservationachieved')?.setValidators([Validators.required]);
+      this.officePricingASForm.get('soilhealthtarget')?.setValidators([Validators.required]);
+      this.officePricingASForm.get('soilhealthachieved')?.setValidators([Validators.required]);
+      this.officePricingASForm.setValidators([
+        this.achievedNotGreaterThanTarget('mahadbtpocratarget', 'mahadbtpocraachieved'),
+        this.achievedNotGreaterThanTarget('mahakrushitarget', 'mahakrushiachieved'),
+        this.achievedNotGreaterThanTarget('cropsaphortsaptarget', 'cropsaphortsapachieved'),
+        this.achievedNotGreaterThanTarget('pondssoilconservationtarget', 'pondssoilconservationachieved'),
+        this.achievedNotGreaterThanTarget('soilhealthtarget', 'soilhealthachieved'),
+      ]);
+      this.officePricingASForm.updateValueAndValidity();
+    }
+  }
+
   SaveDraftDetail(){
-      // Validate Work Duration Selection
-      const isFutureBirthDate = this.noFutureDateValidator(this.establishmentSectionForm.get('birthdate'));
-      if(isFutureBirthDate){
-        this.toastr.error("Birth Date cannot be a future date.");
+    // Validate Work Duration Selection
+    const isFutureBirthDate = this.noFutureDateValidator(this.establishmentSectionForm.get('birthdate'));
+    if(isFutureBirthDate){
+      this.toastr.error("Birth Date cannot be a future date.");
+      return;
+    }
+    if (this.WorkDurationId == null 
+      && ((this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
+      && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
+      || (this.establishmentSectionForm.get('aprraisalfromdate')?.value != null
+      && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
+      || (this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
+      && this.establishmentSectionForm.get('aprraisaltodate')?.value != null))
+      ) {
+      this.toastr.error("Please Select Work Duration")
+      return;
+    }
+
+    // Validate office pricing forms based on role_id
+    if (this.AgriAssistanceSupervisorDetail?.role_id == Roles.Assistant) {
+      this.officePricingAAForm.markAllAsTouched();
+      if (this.officePricingAAForm.invalid) {
+        // Check for achieved > target errors
+        const controls = this.officePricingAAForm.controls;
+        const achievedTargetPairs = [
+          { target: 'mahadbtpocratarget', achieved: 'mahadbtpocraachieved', label: 'महाडीबीटी/पोक्रा' },
+          { target: 'mahakrushitarget', achieved: 'mahakrushiachieved', label: 'महाकृषी' },
+          { target: 'cropsaphortsaptarget', achieved: 'cropsaphortsapachieved', label: 'क्रॉपसॅप/हॉर्टसॅप' },
+          { target: 'fruitorchardtarget', achieved: 'fruitorchardachieved', label: 'फळबाग' },
+          { target: 'soilhealthtarget', achieved: 'soilhealthachieved', label: 'मृदा आरोग्य' }
+        ];
+        for (const pair of achievedTargetPairs) {
+          const achievedControl = controls[pair.achieved];
+          if (achievedControl && achievedControl.errors && achievedControl.errors['achievedGreaterThanTarget']) {
+            this.toastr.error(`"${pair.label}" मध्ये प्राप्त मूल्य लक्ष्यापेक्षा जास्त असू शकत नाही.`);
+            return;
+          }
+        }
+        this.toastr.error('Please fill all required fields in कार्यालयीन मुल्य निर्धारण - AA');
         return;
       }
-     if (this.WorkDurationId == null 
-       && ((this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
-       && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
-       || (this.establishmentSectionForm.get('aprraisalfromdate')?.value != null
-       && this.establishmentSectionForm.get('aprraisaltodate')?.value == null)
-       || (this.establishmentSectionForm.get('aprraisalfromdate')?.value == null
-       && this.establishmentSectionForm.get('aprraisaltodate')?.value != null))
-       ) {
-       this.toastr.error("Please Select Work Duration")
-       return;
-     }
+    } else if (this.AgriAssistanceSupervisorDetail?.role_id == Roles.Superwiser) {
+      this.officePricingASForm.markAllAsTouched();
+      if (this.officePricingASForm.invalid) {
+        // Check for achieved > target errors
+        const controls = this.officePricingASForm.controls;
+        const achievedTargetPairs = [
+          { target: 'mahadbtpocratarget', achieved: 'mahadbtpocraachieved', label: 'महाडीबीटी/पोक्रा' },
+          { target: 'mahakrushitarget', achieved: 'mahakrushiachieved', label: 'महाकृषी' },
+          { target: 'cropsaphortsaptarget', achieved: 'cropsaphortsapachieved', label: 'क्रॉपसॅप/हॉर्टसॅप' },
+          { target: 'pondssoilconservationtarget', achieved: 'pondssoilconservationachieved', label: 'तलाव/मृदा संवर्धन' },
+          { target: 'soilhealthtarget', achieved: 'soilhealthachieved', label: 'मृदा आरोग्य' }
+        ];
+        for (const pair of achievedTargetPairs) {
+          const achievedControl = controls[pair.achieved];
+          if (achievedControl && achievedControl.errors && achievedControl.errors['achievedGreaterThanTarget']) {
+            this.toastr.error(`"${pair.label}" मध्ये प्राप्त मूल्य लक्ष्यापेक्षा जास्त असू शकत नाही.`);
+            return;
+          }
+        }
+        this.toastr.error('Please fill all required fields in कार्यालयीन मुल्य निर्धारण - AS');
+        return;
+      }
+    }
 
      if(this.LeaveData.length == 0){
       let obj = {
@@ -879,6 +1080,8 @@ export class EstablishmentSectionComponent implements OnInit {
       EstablishmentSectionDataObj: this.EstablishmentFormDetail,
       EstablishnemtTrainingObj:  this.TrainingData, //this.establishmentTrainingForm.value,
       EstablishnemtLeaveObj: this.LeaveData,// this.establishmentLeaveForm.value
+      OfficePricingDeterminationAAObj: this.officePricingAAForm.value,
+      OfficePricingDeterminationASObj: this.officePricingASForm.value,
       userid: this.userid,
       // employeeid: this.OfficerData.id
       employeeid: this.EmployeeId,
@@ -1305,7 +1508,8 @@ export class EstablishmentSectionComponent implements OnInit {
       'establishmentSection7', // special handling
       'establishmentSection8', // special handling
       'establishmentSection9', // special handling
-      'establishmentSection10'
+      'establishmentSection10',
+      'establishmentSection11'
     ];
 
     // Sections that should not be split
@@ -1333,7 +1537,11 @@ export class EstablishmentSectionComponent implements OnInit {
           const grid = section.querySelector('.k-grid');
           if (grid) (grid as HTMLElement).style.fontSize = '21px';
           // Optionally, set font size for all cells
-          section.querySelectorAll('.k-grid td, .k-grid th, .k-grid .k-cell *').forEach(el => {
+          section.querySelectorAll('.k-grid td, .k-grid th, .k-grid .k-cell .k-grid-footer *').forEach(el => {
+            (el as HTMLElement).style.fontSize = '21px';
+          });
+
+          section.querySelectorAll('.k-grid-footer *').forEach(el => {
             (el as HTMLElement).style.fontSize = '21px';
           });
 
@@ -1385,6 +1593,9 @@ export class EstablishmentSectionComponent implements OnInit {
             (el as HTMLElement).style.fontSize = '13px';
           });
 
+          section.querySelectorAll('.k-grid-footer *').forEach(el => {
+            (el as HTMLElement).style.fontSize = '13px';
+          });
          // const gridFooterRow = section.querySelector('.k-grid-footer');
          // if (gridFooterRow) (gridFooterRow as HTMLElement).style.display = 'block';
         }
