@@ -940,6 +940,7 @@ export class AppraisalReportComponent implements OnInit {
       SoilConservationData: this.collectFormData('SoilConservationData'),
       SoulData: this.collectFormData('SoulData'),
       AgriculturalData: this.collectFormData('AgriculturalData'),
+      AgriculturalMechanizationData :[],
       TargetAchievedOtherDetails: this.collectTargetAchievedOtherDetails()
     };
 

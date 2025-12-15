@@ -1,0 +1,747 @@
+<div class="" id="appraisalreport">
+    <div class="w-100 fw-bold" id="headerSection">
+      <div class="text-center mt-2 header-text" style="color: darkgreen;">योजनानिहाय कामाचे लक्षांक साध्य व प्रतिवेदन, पुनर्विलोकन अधिकाऱ्यांनी लिहावयाचा तांत्रिक कार्यमूल्यमापन अहवाल</div>
+      <div class="text-center mt-2 header-text" style="color: darkgreen;">Target Achievement and Technical Appraisal Report prepared by reporting reviewing officer</div>
+      <div class="text-center mt-2 header-text">भाग - 2 अ (Section-2 A)</div>
+      <div class="fw-normal fw-bold row">
+         <!-- Message displayed when WorkDurationId is not selected -->
+         <div
+         class="w-100 mb-2 justify-content-center alert alert-warning compact-alert"
+         *ngIf="!WorkDurationId"
+         role="alert"
+         style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+         <span class="me-2" style="font-size: 1.3rem;">⚠️</span>
+         <strong>Please select a work duration.</strong>
+       </div>
+       <div class="col-6"></div>
+        <div class="col-3 text-end">
+          <div class="download-btn-container hide-in-pdf">
+            <button class="btn btn-success" (click)="onDownloadPDF()">
+              <span class="k-icon k-i-download"></span>
+              PDF डाउनलोड करा
+            </button>
+          </div>
+        </div>
+        <div class="col-3">
+          <kendo-dropdownlist class="form-control hide-in-pdf"
+            [(ngModel)]="WorkDurationId"
+            [defaultItem]="{ id: null, duration: 'Select duration' }"
+            [data]="workDurationLst" textField="duration" valueField="id"
+            (valueChange)="onWorkDurationChange($event)"
+            [valuePrimitive]="true">
+          </kendo-dropdownlist>
+          <span class="pdf-only p-2 bg-light w-100 rounded">{{ selectedWorkDuration }}</span>
+        </div>
+      </div>
+    </div>
+    <app-ninety-days-cr *ngIf="isLessthenNinetyDays" [WorkDurationId]="WorkDurationId" [EmployeeId]="EmployeeId" [FromDate]="targetAndAchievedForm.get('aprraisalfromdate')?.value" [ToDate]="targetAndAchievedForm.get('aprraisaltodate')?.value" [EmployeeName]="targetAndAchievedForm.get('employeename')?.value" ></app-ninety-days-cr>
+    <div class=""  *ngIf="!isLessthenNinetyDays">
+      <!-- {{TargetAndAchievedDetails?.TargetAchievedData?.TargetAchievedOtherDetails | json}} -->
+      <!-- {{getFormGroup('TaskDetailsData').getRawValue() | json}} -->
+       <div id="Table1">
+        <div class="w-100 fw-bold mt-2 inner-header-text" style="color: darkgreen;">
+          (I) विस्तार व प्रशिक्षण विषयक अंमलबजावणी
+          <span class="custom-tooltip hide-in-pdf">
+            <i class="ms-2 fa fa-info-circle text-secondary"></i>
+            <span class="tooltip-text" style="width: auto;">विस्तार व प्रशिक्षण विषयक अंमलबजावणी – या विषयाकरिता ३० गुण देण्यात आलेले आहेत.
+              विस्तार व प्रशिक्षण विषयक अंमलबजावणी window वर click करताच सद्यस्थितीत अंमलबजावणी
+              करत असलेल्या २० योजनांची नावे दिसून येतील. याव्यतरिक्त योजनांची अंमलबजावणी केली
+              असल्यास other या option वर click करुन योजनेचे नाव नमुद करावे. स्वयंमुल्यनिर्धारण
+              अहवालातील तांत्रिक कार्यमुल्यमापन लिहिणा-या सहायक कृषी अधिकारी/उपकृषी अधिकारी
+              यांनी त्यापैकी राबविलेल्या योजनांची निवड करुन त्यांच्या लक्ष्य साध्याची व केलेल्या नाविन्यपुर्ण
+              उपक्रमांची माहिती त्याला उपलब्ध करुन दिलेल्या रकान्यामध्ये कमाल ३०० शब्दात नमुद
+              करावी. त्या माहितीचे अवलोकन करुन प्रतिवेदन व पुर्नविलोकनअधिकारी यांनी ३० पैकी गुण
+              देऊन आपले गुणांकन नमुद करावे.</span>
+          </span>
+        </div>
+        <form class=" mx-auto mt-2" [formGroup]="getFormGroup('TaskDetailsData')">
+          <div class="" id="TaskDetailsform">
+            <table id="tblTaskDetails" name="tbldoc" class="table w-100">
+              <thead>
+                <tr class="border rounded text-center">
+                  <th style="width: 2%;" class="">अ.क्र. (Sr.No.)</th>
+                  <th style="width: 15%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
+                  <th style="width: 40%;" class="">Description</th>
+                  <th style="width: 5%;" class="">गुण <br/>(Marks)</th>
+                  <th style="width: 7%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                  <th style="width: 7%;" *ngIf="showReviewingOfficerGrade">पुनर्विलोकन गुण (Reviewing Officer's Grade)</th>
+                </tr>
+              </thead>
+      
+              <tbody id="trdoc">
+                <ng-container
+                  *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.TaskDetailsData; let i = index">
+                  <tr 
+                    class="border" 
+                    [ngClass]="{'bg-highlight-2': item?.SectionId == 2, 
+                    'bg-highlight-3': item?.SectionId == 3, 
+                    'bg-highlight-4': item?.SectionId == 4}">
+                    
+                    <td class="text-center">
+                      {{item.SrNo}}
+                    </td>
+                    <td >
+                      <ng-container>
+                        <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                          {{ item.Description }} <sup class="text-danger" *ngIf="item?.SectionId == 1" >*</sup> :-
+                          <button class="btn download-btn-container hide-in-pdf" *ngIf="item?.MasterId==1" [disabled]="isOtherDetailsDisabled()"
+                          (click) ="OnClickScheme('taskdetails')" style="background-color: #e57373; font-size: small;">
+                            Click to select the Scheme
+                          </button>
+                        </span>
+                      </ng-container>
+                    </td>
+                    <td class="text-center">
+                      <textarea kendoTextArea class="form-control textarea-4-rows hide-in-pdf" *ngIf="item?.SectionId == 1"
+                      [formControlName]="item.MasterId + '_TaskDetails'" rows="4" [attr.cols]="50"></textarea>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 1">{{ item?.TaskDetails?.toString() || '0' }}</div>
+                    </td>
+                    <td class="text-center">
+                      <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}" class="centered-input hide-in-pdf"> {{item?.Marks?.toString()}}</span>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 2">{{ item?.Marks?.toString() || '0' }}</div>
+                    </td>
+                    
+                    <td *ngIf="showReportingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReportingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                    <td *ngIf="showReviewingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'TaskDetailsData',item?.MasterId + '_ReviewingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </tbody>
+              
+            </table>
+          </div>
+        </form>
+      </div> 
+    
+    
+      <!-- -------------------------------------- Horticulture Form -------------------------------------- -->
+      <div id="Table2">
+        <div class="w-100 fw-bold mt-2 inner-header-text">
+          <div style="color: darkgreen;">(II) फलोत्पादन व MIDH विषयक अंमलबजावणी
+            <span class="custom-tooltip hide-in-pdf">
+              <i class="ms-2 fa fa-info-circle text-secondary"></i>
+              <span class="tooltip-text" style="width: auto;">फलोत्पादन व MIDH विषयक अंमलबजावणी - या विषयाकरिता १५ गुण देण्यात आलेले
+                आहेत.
+                फलोत्पादन व MIDH विषयक अंमलबजावणी window वर click करताच सद्यस्थितीत
+                अंमलबजावणी करत असलेल्या ६ योजनांची नावे दिसून येतील. याव्यतरिक्त योजनांची
+                अंमलबजावणी केली असल्यास other या option वर click करुन योजनेचे नाव नमुद करावे.
+                स्वयंमुल्यनिर्धारण अहवालातील तांत्रिक कार्यमुल्यमापन लिहिणा-या सहायक कृषी
+                अधिकारी/उपकृषी अधिकारी यांनी त्यापैकी राबविलेल्या योजनांची निवड करुन त्यांच्या लक्ष्य
+                साध्याची व केलेल्या नाविन्यपुर्ण उपक्रमांची माहिती त्याला उपलब्ध करुन दिलेल्या रकान्यामध्ये
+                कमाल ३०० शब्दात नमुद करावी. त्या माहितीचे अवलोकन करुन प्रतिवेदन व
+                पुर्नविलोकनअधिकारी यांनी १५ पैकी गुण देऊन आपले गुणांकन नमुद करावे.</span>
+            </span>
+          </div>
+        </div>
+        <form class="mx-auto mt-2" [formGroup]="getFormGroup('HorticultureData')">
+          <div class="" id="Horticultureform">
+            <table id="tblTaskDetails" name="tbldoc" class="table w-100">
+              <thead>
+                <tr class="border rounded text-center">
+                  <th style="width: 2%;" class="">अ.क्र. (Sr.No.)</th>
+                  <th style="width: 15%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
+                  <th style="width: 40%;" class="">Description</th>
+                  <th style="width: 5%;" class="">गुण <br/>(Marks)</th>
+                  <th style="width: 7%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                  <th style="width: 7%;" *ngIf="showReviewingOfficerGrade">पुनर्विलोकन गुण (Reviewing Officer's Grade)</th>
+                </tr>
+              </thead>
+      
+              <tbody id="trdoc">
+                <ng-container
+                  *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.HorticultureData; let i = index">
+                  <tr 
+                    class="border" 
+                    [ngClass]="{'bg-highlight-2': item?.SectionId == 2, 
+                    'bg-highlight-3': item?.SectionId == 3, 
+                    'bg-highlight-4': item?.SectionId == 4}">
+                    
+                    <td class="text-center">
+                      {{item.SrNo}}
+                    </td>
+                    <td >
+                      <ng-container>
+                        <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                          {{ item.Description }} <sup class="text-danger" *ngIf="item?.SectionId == 1" >*</sup> :-
+                          <button class="btn download-btn-container hide-in-pdf" *ngIf="item?.MasterId==1" [disabled]="isOtherDetailsDisabled()"
+                          (click) ="OnClickScheme('horticulture')" style="background-color: #e57373; font-size: small;">
+                            Click to select the Scheme
+                          </button>
+                        </span>
+                      </ng-container>
+                    </td>
+                    <td class="text-center">
+                     <textarea kendoTextArea class="form-control textarea-4-rows hide-in-pdf" *ngIf="item?.SectionId == 1"
+                      [formControlName]="item.MasterId + '_TaskDetails'" rows="4" [attr.cols]="50"></textarea>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 1">{{ item?.TaskDetails?.toString() || '0' }}</div>
+                    </td>
+                    <td class="text-center">
+                      <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}" class="centered-input hide-in-pdf"> {{item?.Marks?.toString()}}</span>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 2">{{ item?.Marks?.toString() || '0' }}</div>
+                    </td>
+                    
+                    <td *ngIf="showReportingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReportingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('HorticultureData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                    <td *ngIf="showReviewingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'HorticultureData',item?.MasterId + '_ReviewingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('HorticultureData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </tbody>
+              
+            </table>
+          </div>
+        </form>
+      </div>
+    
+      <!-- -------------------------------------- Soil Conservation Form -------------------------------------- -->
+      <div id="Table3">
+        <div class="w-100 fw-bold mt-2 inner-header-text">
+          <div style="color: darkgreen;white-space: nowrap;">(III) मृदसंधारण व पाणलोट क्षेत्र व्यवस्थापन विषयक अंमलबजावणी
+            <span class="custom-tooltip hide-in-pdf">
+              <i class="ms-2 fa fa-info-circle text-secondary"></i>
+              <span class="tooltip-text" style="max-width: 800px; word-wrap: break-word; white-space: normal; display: inline-block;">मृदसंधारण व पाणलोट क्षेत्र व्यवस्थापन विषयक अंमलबजावणी – या विषयाकरिता १० गुण
+                देण्यात आलेले आहेत.
+                मृदसंधारण व पाणलोट क्षेत्र व्यवस्थापन विषयक अंमलबजावणी window वर click करताच
+                सद्यस्थितीत अंमलबजावणी करत असलेल्या ६ योजनांची नावे दिसून येतील. याव्यतरिक्त
+                योजनांची अंमलबजावणी केली असल्यास other या option वर click करुन योजनेचे नाव नमुद
+                करावे. स्वयंमुल्यनिर्धारण अहवालातील तांत्रिक कार्यमुल्यमापन लिहिणा-या सहायक कृषी
+                अधिकारी/उपकृषी अधिकारी यांनी त्यापैकी राबविलेल्या योजनांची निवड करुन त्यांच्या लक्ष्य
+                साध्याची व केलेल्या नाविन्यपुर्ण उपक्रमांची माहिती त्याला उपलब्ध करुन दिलेल्या रकान्यामध्ये
+                कमाल ३०० शब्दात नमुद करावी. त्या माहितीचे अवलोकन करुन प्रतिवेदन व
+                पुर्नविलोकनअधिकारी यांनी १० पैकी गुण देऊन आपले गुणांकन नमुद करावे.</span>
+            </span>
+          </div>
+        </div>
+        <form class="mx-auto mt-2" [formGroup]="getFormGroup('SoilConservationData')">
+          <div class="" id="Horticultureform">
+            <table id="tblTaskDetails" name="tbldoc" class="table w-100">
+              <thead>
+                <tr class="border rounded text-center">
+                  <th style="width: 2%;" class="">अ.क्र. (Sr.No.)</th>
+                  <th style="width: 15%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
+                  <th style="width: 40%;" class="">Description</th>
+                  <th style="width: 5%;" class="">गुण <br/>(Marks)</th>
+                  <th style="width: 7%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                  <th style="width: 7%;" *ngIf="showReviewingOfficerGrade">पुनर्विलोकन गुण (Reviewing Officer's Grade)</th>
+                </tr>
+              </thead>
+      
+              <tbody id="trdoc">
+                <ng-container
+                  *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.SoilConservationData; let i = index">
+                  <tr 
+                    class="border" 
+                    [ngClass]="{'bg-highlight-2': item?.SectionId == 2, 
+                    'bg-highlight-3': item?.SectionId == 3, 
+                    'bg-highlight-4': item?.SectionId == 4}">
+                    
+                    <td class="text-center">
+                      {{item.SrNo}}
+                    </td>
+                    <td >
+                      <ng-container>
+                        <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                          {{ item.Description }} <sup class="text-danger" *ngIf="item?.SectionId == 1" >*</sup> :-
+                          <button class="btn download-btn-container hide-in-pdf" *ngIf="item?.MasterId==1" [disabled]="isOtherDetailsDisabled()"
+                          (click) ="OnClickScheme('soilconservation')" style="background-color: #e57373; font-size: small;">
+                            Click to select the Scheme
+                          </button>
+                        </span>
+                      </ng-container>
+                    </td>
+                    <td class="text-center">
+                     <textarea kendoTextArea class="form-control textarea-4-rows hide-in-pdf" *ngIf="item?.SectionId == 1"
+                      [formControlName]="item.MasterId + '_TaskDetails'" rows="4" [attr.cols]="50"></textarea>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 1">{{ item?.TaskDetails?.toString() || '0' }}</div>
+                    </td>
+                    <td class="text-center">
+                      <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}" class="centered-input hide-in-pdf"> {{item?.Marks?.toString()}}</span>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 2">{{ item?.Marks?.toString() || '0' }}</div>
+                    </td>
+                    
+                    <td *ngIf="showReportingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReportingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input"  *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('SoilConservationData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                    <td *ngIf="showReviewingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoilConservationData',item?.MasterId + '_ReviewingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input"  *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('SoilConservationData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </tbody>
+              
+            </table>
+          </div>
+        </form>
+      </div>
+    
+    
+      <!-- -------------------------------------- Soul Form -------------------------------------- -->
+      <div id="Table4">
+        <div class="w-100 fw-bold mt-2 inner-header-text">
+          <div style="color: darkgreen;">(IV) आत्मा विषयक अंमलबजावणी 
+            <span class="custom-tooltip hide-in-pdf">
+              <i class="ms-2 fa fa-info-circle text-secondary"></i>
+              <span class="tooltip-text" style="width: auto;">आत्मा विषयक अंमलबजावणी - या विषयाकरिता १५ गुण देण्यात आलेले आहेत.
+                आत्मा विषयक अंमलबजावणी window वर click करताच सद्यस्थितीत अंमलबजावणी करत
+                असलेल्या ६ योजनांची नावे दिसून येतील. याव्यतरिक्त योजनांची अंमलबजावणी केली असल्यास   
+                other या option वर click करुन योजनेचे नाव नमुद करावे. स्वयंमुल्यनिर्धारण अहवालातील
+                तांत्रिक कार्यमुल्यमापन लिहिणा-या सहायक कृषी अधिकारी/उपकृषी अधिकारी यांनी त्यापैकी
+                राबविलेल्या योजनांची निवड करुन त्यांच्या लक्ष्य साध्याची व केलेल्या नाविन्यपुर्ण उपक्रमांची
+                माहिती त्याला उपलब्ध करुन दिलेल्या रकान्यामध्ये कमाल ३०० शब्दात नमुद करावी. त्या
+                माहितीचे अवलोकन करुन प्रतिवेदन व पुर्नविलोकनअधिकारी यांनी १५ पैकी गुण देऊन आपले
+                गुणांकन नमुद करावे.</span>
+            </span>
+          </div>
+        </div>
+        <form class="mx-auto mt-2" [formGroup]="getFormGroup('SoulData')">
+          <div class="" id="Horticultureform">
+            <table id="tblTaskDetails" name="tbldoc" class="table w-100">
+              <thead>
+                <tr class="border rounded text-center">
+                  <th style="width: 2%;" class="">अ.क्र. (Sr.No.)</th>
+                  <th style="width: 15%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
+                  <th style="width: 40%;" class="">Description</th>
+                  <th style="width: 5%;" class="">गुण <br/>(Marks)</th>
+                  <th style="width: 7%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                  <th style="width: 7%;" *ngIf="showReviewingOfficerGrade">पुनर्विलोकन गुण (Reviewing Officer's Grade)</th>
+                </tr>
+              </thead>
+      
+              <tbody id="trdoc">
+                <ng-container
+                  *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.SoulData; let i = index">
+                  <tr 
+                    class="border" 
+                    [ngClass]="{'bg-highlight-2': item?.SectionId == 2, 
+                    'bg-highlight-3': item?.SectionId == 3, 
+                    'bg-highlight-4': item?.SectionId == 4}">
+                    
+                    <td class="text-center">
+                      {{item.SrNo}}
+                    </td>
+                    <td >
+                      <ng-container>
+                        <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                          {{ item.Description }} <sup class="text-danger" *ngIf="item?.SectionId == 1" >*</sup> :-
+                          <button class="btn download-btn-container hide-in-pdf" *ngIf="item?.MasterId==1" [disabled]="isOtherDetailsDisabled()"
+                          (click) ="OnClickScheme('soul')" style="background-color: #e57373; font-size: small;">
+                            Click to select the Scheme
+                          </button>
+                        </span>
+                      </ng-container>
+                    </td>
+                    <td class="text-center">
+                     <textarea kendoTextArea class="form-control textarea-4-rows hide-in-pdf" *ngIf="item?.SectionId == 1"
+                      [formControlName]="item.MasterId + '_TaskDetails'" rows="4" [attr.cols]="50"></textarea>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 1">{{ item?.TaskDetails?.toString() || '0' }}</div>
+                    </td>
+                    <td class="text-center">
+                      <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}" class="centered-input hide-in-pdf"> {{item?.Marks?.toString()}}</span>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 2">{{ item?.Marks?.toString() || '0' }}</div>
+                    </td>
+                    
+                    <td *ngIf="showReportingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReportingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('SoulData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                    <td *ngIf="showReviewingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'SoulData',item?.MasterId + '_ReviewingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('SoulData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </tbody>
+              
+            </table>
+          </div>
+        </form>
+      </div>
+    
+    
+      <!-- -------------------------------------- Agricultural Form -------------------------------------- -->
+      <div id="Table5">
+        <div class="w-100 fw-bold mt-2 inner-header-text">
+          <div style="color: darkgreen;">(V) कृषी यांत्रिकीकरण प्रस्तावाबाबत 
+            
+          </div>
+        </div>
+        <form class="mx-auto mt-2" [formGroup]="getFormGroup('AgriculturalMechanizationData')">
+          <div class="" id="Horticultureform">
+            <table id="tblTaskDetails" name="tbldoc" class="table w-100">
+              <thead>
+                <tr class="border rounded text-center">
+                  <th style="width: 2%;" class="">अ.क्र. (Sr.No.)</th>
+                  <th style="width: 15%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
+                  <th style="width: 40%;" class="">Description</th>
+                  <th style="width: 5%;" class="">गुण <br/>(Marks)</th>
+                  <th style="width: 7%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                  <th style="width: 7%;" *ngIf="showReviewingOfficerGrade">पुनर्विलोकन गुण (Reviewing Officer's Grade)</th>
+                </tr>
+              </thead>
+      
+              <tbody id="trdoc">
+                <ng-container
+                  *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.AgriculturalMechanizationData; let i = index">
+                  <tr 
+                    class="border" 
+                    [ngClass]="{'bg-highlight-2': item?.SectionId == 2, 
+                    'bg-highlight-3': item?.SectionId == 3, 
+                    'bg-highlight-4': item?.SectionId == 4}">
+                    
+                    <td class="text-center">
+                      {{item.SrNo}}
+                    </td>
+                    <td >
+                      <ng-container>
+                        <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                          {{ item.Description }} <sup class="text-danger" *ngIf="item?.SectionId == 1" >*</sup> :-
+                          <button class="btn download-btn-container hide-in-pdf" *ngIf="item?.MasterId==1" [disabled]="isOtherDetailsDisabled()"
+                          (click) ="OnClickScheme('agriculturalmechanization')" style="background-color: #e57373; font-size: small;">
+                            Click to select the Scheme
+                          </button>
+                        </span>
+                      </ng-container>
+                    </td>
+                    <td class="text-center">
+                     <textarea kendoTextArea class="form-control textarea-4-rows hide-in-pdf" *ngIf="item?.SectionId == 1"
+                      [formControlName]="item.MasterId + '_TaskDetails'" rows="4" [attr.cols]="50"></textarea>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 1">{{ item?.TaskDetails?.toString() || '0' }}</div>
+                    </td>
+                    <td class="text-center">
+                      <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}" class="centered-input hide-in-pdf"> {{item?.Marks?.toString()}}</span>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 2">{{ item?.Marks?.toString() || '0' }}</div>
+                    </td>
+                    
+                    <td *ngIf="showReportingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalMechanizationData',item?.MasterId + '_ReportingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('AgriculturalMechanizationData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                    <td *ngIf="showReviewingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalMechanizationData',item?.MasterId + '_ReviewingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('AgriculturalMechanizationData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </tbody>
+              
+            </table>
+          </div>
+        </form>
+      </div>
+
+      <div id="Table6">
+        <div class="w-100 fw-bold mt-2 inner-header-text">
+          <div style="color: darkgreen;">(VI) कृषी प्रक्रिया व नियोजन अंमलबजावणी 
+            <span class="custom-tooltip hide-in-pdf">
+              <i class="ms-2 fa fa-info-circle text-secondary"></i>
+              <span class="tooltip-text" style="width: auto;">कृषी प्रक्रिया व नियोजन अंमलबजावणी - या विषयाकरिता १० गुण देण्यात आलेले आहेत.
+                कृषी प्रक्रिया व नियोजन अंमलबजावणी window वर click करताच सद्यस्थितीत
+                अंमलबजावणी करत असलेल्या २ योजनांची नावे दिसून येतील. याव्यतरिक्त योजनांची
+                अंमलबजावणी केली असल्यास other या option वर click करुन योजनेचे नाव नमुद करावे.
+                स्वयंमुल्यनिर्धारण अहवालातील तांत्रिक कार्यमुल्यमापन लिहिणा-या सहायक कृषी
+                अधिकारी/उपकृषी अधिकारी यांनी त्यापैकी राबविलेल्या योजनांची निवड करुन त्यांच्या लक्ष्य
+                साध्याची व केलेल्या नाविन्यपुर्ण उपक्रमांची माहिती त्याला उपलब्ध करुन दिलेल्या
+                रकान्यामध्ये कमाल ३०० शब्दात नमुद करावी. त्या माहितीचे अवलोकन करुन प्रतिवेदन व
+                पुर्नविलोकनअधिकारी यांनी १० पैकी गुण देऊन आपले गुणांकन नमुद करावे.</span>
+            </span>
+          </div>
+        </div>
+        <form class="mx-auto mt-2" [formGroup]="getFormGroup('AgriculturalData')">
+          <div class="" id="Horticultureform">
+            <table id="tblTaskDetails" name="tbldoc" class="table w-100">
+              <thead>
+                <tr class="border rounded text-center">
+                  <th style="width: 2%;" class="">अ.क्र. (Sr.No.)</th>
+                  <th style="width: 15%;" class="text-start">कामाचा तपशील<br/>(Task Details)</th>
+                  <th style="width: 40%;" class="">Description</th>
+                  <th style="width: 5%;" class="">गुण <br/>(Marks)</th>
+                  <th style="width: 7%;" *ngIf="showReportingOfficerGrade">प्रतिवेदन गुण (Reporting Officer's Grade)</th>
+                  <th style="width: 7%;" *ngIf="showReviewingOfficerGrade">पुनर्विलोकन गुण (Reviewing Officer's Grade)</th>
+                </tr>
+              </thead>
+      
+              <tbody id="trdoc">
+                <ng-container
+                  *ngFor="let item of TargetAndAchievedDetails?.TargetAchievedData?.AgriculturalData; let i = index">
+                  <tr 
+                    class="border" 
+                    [ngClass]="{'bg-highlight-2': item?.SectionId == 2, 
+                    'bg-highlight-3': item?.SectionId == 3, 
+                    'bg-highlight-4': item?.SectionId == 4}">
+                    
+                    <td class="text-center">
+                      {{item.SrNo}}
+                    </td>
+                    <td >
+                      <ng-container>
+                        <span [ngClass]="{'total-font': item?.SectionId == 2}">
+                          {{ item.Description }} <sup class="text-danger" *ngIf="item?.SectionId == 1" >*</sup> :-
+                          <button class="btn download-btn-container hide-in-pdf" *ngIf="item?.MasterId==1" [disabled]="isOtherDetailsDisabled()"
+                          (click) ="OnClickScheme('agricultural')" style="background-color: #e57373; font-size: small;">
+                            Click to select the Scheme
+                          </button>
+                        </span>
+                      </ng-container>
+                    </td>
+                    <td class="text-center">
+                     <textarea kendoTextArea class="form-control textarea-4-rows hide-in-pdf" *ngIf="item?.SectionId == 1"
+                      [formControlName]="item.MasterId + '_TaskDetails'" rows="4" [attr.cols]="50"></textarea>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 1">{{ item?.TaskDetails?.toString() || '0' }}</div>
+                    </td>
+                    <td class="text-center">
+                      <span *ngIf="item?.SectionId == 2" [ngClass]="{'total-font': item?.SectionId == 2}" class="centered-input hide-in-pdf"> {{item?.Marks?.toString()}}</span>
+                      <div class="pdf-only p-2 bg-light w-100 rounded" *ngIf="item?.SectionId == 2">{{ item?.Marks?.toString() || '0' }}</div>
+                    </td>
+                    
+                    <td *ngIf="showReportingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReportingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReportingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReportingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                    <td *ngIf="showReviewingOfficerGrade">
+                      <input placeholder="Enter Value" class="centered-input hide-in-pdf" [formControlName]="item.MasterId + '_ReviewingOfficerGrade'" *ngIf="item?.SectionId == 2"
+                        kendoTextBox type="text" (wheel)="disableScroll($event)" (input)="onInputChange($event,'AgriculturalData',item?.MasterId + '_ReviewingOfficerGrade')">
+                      <div class="pdf-only p-2 bg-light w-100 rounded centered-input" *ngIf="item?.SectionId == 2">
+                        {{ getFormGroup('TaskDetailsData')?.get(item?.MasterId + '_ReviewingOfficerGrade')?.value || '0' }}
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </tbody>
+              
+            </table>
+          </div>
+        </form>
+       </div>
+  
+      <div id="footerSection">
+        <div class="">
+          <div class="mx-auto row my-3 py-3 fontsizes text-white fw-bold fs-5 rounded " style="background-color: #e57373">
+            <div class="col-1"></div>
+            <div class="col-8 total-font">
+              विविध योजनांचे प्राप्त गुण (I+II+III+IV+V+VI)
+            </div>
+            <div class="col-1 total-font text-center" *ngIf="!showReportingOfficerGrade"></div>
+            <div class="col-1 total-font text-center" *ngIf="!showReviewingOfficerGrade"></div>
+            <div class="col-1 total-font text-center">
+              80
+            </div>
+            <div class="col-1 total-font text-center" *ngIf="showReportingOfficerGrade">
+              <!-- total Reporting Grade -->
+              <span> {{TotalReportingGrade_80}} </span>
+            </div>
+            <div class="col-1 total-font text-center" *ngIf="showReviewingOfficerGrade">
+              <!-- total Reviewing Grade -->
+              <span> {{TotalReviewingGrade_80}} </span>
+            </div>
+          </div>
+  
+          <div class="mx-auto mt-3 row py-3 text-white fw-bold fs-5 fontsizes rounded" style="background-color: #2c3e50;">
+            <div class="col-1"></div>
+            <div class="col-8 d-flex align-items-center">
+              <span class="me-2" style="white-space: nowrap;">(VII) नाविन्यपूर्ण कामांचे सरासरी गुण</span>
+              <span class="custom-tooltip hide-in-pdf">
+                <i class="ms-2 fa fa-info-circle text-secondary text-white"></i>
+                <span class="tooltip-text" style="width: auto;">
+                  नाविन्यपुर्ण कामे – स्वयंमुलय निर्धारण अहवाल लिहिणा-या सहायक कृषी अधिकारी/उपकृषी अधिकारी 
+                  यांनी विषयनिहाय योजनांच्या लक्ष्य साध्याच्या माहितीसह केलेल्या नाविन्यपुर्ण उपक्रमाबाबत माहिती दिलेली आहे.
+                  सदर माहितीचे अवलोकन करुन प्रतिवेदन व पुर्नविलोकन अधिकारी यांनी त्यास १० पैकी गुण देवून 
+                  आपले गुणांकन नमुद करावे
+                </span>
+              </span>
+            </div>
+            <div class="col-1 total-font text-center" *ngIf="!showReportingOfficerGrade"></div>
+            <div class="col-1 total-font text-center" *ngIf="!showReviewingOfficerGrade"></div>
+            <div class="col-1 text-center">
+              10
+            </div>
+            <div class="col-1">
+              <!-- Innovative average of reporting -->
+              <input placeholder="Enter Value" class="centered-input hide-in-pdf" [(ngModel)]="ReportingInnovativeAvg" style="width: 100px;"
+                       kendoTextBox type="text"  [ngClass]="{ 'error-border': ReportingInnovativeAvg_number > 10 }" (ngModelChange)="limitValue($event,1)" 
+                       [disabled]="isOtherReportingDisabled()" *ngIf="showReportingOfficerGrade">
+              <span class="total-font text-center pdf-only" *ngIf="showReportingOfficerGrade">{{ReportingInnovativeAvg}}</span>
+            </div>
+            <div class="col-1">
+              <!-- Innovative average of reviewing -->
+              <input placeholder="Enter Value" class="centered-input hide-in-pdf" [(ngModel)]="ReviewingInnovativeAvg" style="width: 100px;"
+                       kendoTextBox type="text"  [ngClass]="{ 'error-border': ReviewingInnovativeAvg_number > 10 }" (ngModelChange)="limitValue($event,2)"
+                       [disabled]="isOtherReviewingDisabled()" *ngIf="showReviewingOfficerGrade">
+              <span class="total-font text-center pdf-only" *ngIf="showReviewingOfficerGrade">{{ReviewingInnovativeAvg}}</span>
+            </div>
+          </div>
+    
+          <div class="mx-auto row my-3 py-3 text-white fw-bold fs-5 fontsizes rounded" style="background-color: #2c3e50;">
+            <div class="col-1"></div>
+            <div class="col-8 d-flex align-items-center">
+              <span class="me-2" style="white-space: nowrap;"> (VIII) कामाचा दर्जा सरासरी गुण </span>
+              <span class="custom-tooltip hide-in-pdf">
+                <i class="ms-2 fa fa-info-circle text-secondary text-white"></i>
+                <span class="tooltip-text" style="width: auto;">केलेल्या कामाचा दर्जा –योजनांची अंमलबजावणी करित असताना त्याने केलेल्या कामाचा दर्जा
+                  विचारात घेऊन प्रतिवेदन व पुर्नविलोकन अधिकारी यांनी त्यास १० पैकी गुण देवून आपले
+                  गुणांकन नमुद करावे</span>
+              </span>
+            </div>
+            <div class="col-1 total-font text-center" *ngIf="!showReportingOfficerGrade"></div>
+            <div class="col-1 total-font text-center" *ngIf="!showReviewingOfficerGrade"></div>
+            <div class="col-1 text-center">
+              10
+            </div>
+            <div class="col-1">
+              <!-- Quality average of reporting -->
+              <input placeholder="Enter Value" class="centered-input hide-in-pdf" [(ngModel)]="ReportingQualityAvg" style="width: 100px;"
+                       kendoTextBox type="text" [ngClass]="{ 'error-border': ReportingQualityAvg_number > 10 }" (ngModelChange)="limitValue($event,3)" 
+                       [disabled]="isOtherReportingDisabled()" *ngIf="showReportingOfficerGrade">
+              <span class="total-font text-center pdf-only" *ngIf="showReportingOfficerGrade">{{ReportingQualityAvg}}</span>
+            </div>
+            <div class="col-1">
+              <!-- Quality average of reviewing -->
+              <input placeholder="Enter Value" class="centered-input hide-in-pdf" [(ngModel)]="ReviewingQualityAvg" style="width: 100px;"
+                       kendoTextBox type="text" [ngClass]="{ 'error-border': ReviewingQualityAvg_number > 10 }"  (ngModelChange)="limitValue($event,4)"
+                       [disabled]="isOtherReviewingDisabled()" *ngIf="showReviewingOfficerGrade">
+              <span class="total-font text-center pdf-only" *ngIf="showReviewingOfficerGrade">{{ReviewingQualityAvg}}</span>
+            </div>
+          </div>
+    
+          <div class="mx-auto row my-3 py-3 fontsizes text-white fw-bold fs-5 rounded " style="background-color: #e57373">
+            <div class="col-1"></div>
+            <div class="col-8 total-font">
+              एकूण एकंदर (I+II+III+IV+V+VI+VII+VIII)
+            </div>
+            <div class="col-1 total-font text-center" *ngIf="!showReportingOfficerGrade"></div>
+            <div class="col-1 total-font text-center" *ngIf="!showReviewingOfficerGrade"></div>
+            <div class="col-1 total-font text-center">
+              100
+            </div>
+            <div class="col-1 total-font text-center" *ngIf="showReportingOfficerGrade">
+              <!-- total Reporting Grade -->
+              <span> {{TotalReportingGrade}} </span>
+            </div>
+            <div class="col-1 total-font text-center" *ngIf="showReviewingOfficerGrade">
+              <!-- total Reviewing Grade -->
+              <span> {{TotalReviewingGrade}} </span>
+            </div>
+          </div>
+    
+          <div class="row mt-5">
+            <!-- Date Picker Section -->
+            <div class="col-md-7">
+              <div class="row">
+                <div class="col-3"><strong>दिनांक(Date):</strong></div>
+                <div class="col-6">
+                  <kendo-datepicker format="dd/MM/yyyy" class="forn-control hide-in-pdf" 
+                    [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Date" [readonly]="true"></kendo-datepicker>
+                  <div class="pdf-only p-2 bg-light w-100 rounded">{{ Date | date:'dd/MM/yyyy' || 'N/A' }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row my-4 d-flex justify-content-between">
+            <!-- Place Section -->
+            <div class="col-md-7">
+              <div class="row">
+                <div class="col-3"><strong>ठिकाण(Place):</strong></div>
+                <div class="col-6">
+                  <input kendoTextBox type="text" class="forn-control" 
+                  [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Place" class="form-control hide-in-pdf">
+                <div class="pdf-only p-2 bg-light w-100 rounded">{{ Place || 'N/A' }}</div>
+  
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 centered-input">
+              <input class="form-control centered-input hide-in-pdf" kendoTextBox type="text" 
+              [disabled]="isOtherDetailsDisabled()" [(ngModel)]="Signature" />
+              <div class="pdf-only p-2 bg-light w-100 rounded">{{ Signature || 'N/A' }}</div>
+  
+              <span class="mt-2 d-block">
+                अधिकाऱ्याची /कर्मचाऱ्याची स्वाक्षरी, नाव व पदनाम <br />
+                Signature, Name and Designation of officer/ employee
+              </span>
+            </div>
+          
+            <!-- Signature Section -->
+          
+          </div>
+       
+        </div>
+      </div>
+    
+      <div class="text-end my-3 hide-in-pdf">
+        <button class="btn btn-sm btn-outline-success" (click)="Revert()" *ngIf="isSubmitAndForwardVisible">Revert Back</button>
+        <button type="submit" class="mx-3 btn btn-sm btn-outline-success" (click)="onSaveAndDraft()" *ngIf="isSubmitAndForwardVisible">Save as Draft</button>
+        <button type="submit" class="btn btn-sm btn-success" (click)="SubmitAndForwardDetail()" *ngIf="isSubmitAndForwardVisible">Submit and Processed to Next</button>
+      </div>
+    
+    </div>
+  </div>
+
+  <!-- Select Scheme Popup Dialog -->
+  <kendo-dialog *ngIf="showSchemePopup" width="500px" height="auto">
+    <kendo-dialog-titlebar>Scheme</kendo-dialog-titlebar>
+  
+    <div class="schemes-list">
+      <div *ngFor="let scheme of schemeList; let i = index" class="scheme-item">
+        <input  type="checkbox" 
+          class="styled-checkbox" 
+          (change)="OnChangeCheckbox(scheme)"
+          [(ngModel)]="scheme.selected"
+        />
+        <label class="styled-label">
+          {{ scheme.name }}
+        </label>
+      </div>
+    </div>
+  
+    <kendo-dialog-actions>
+      <button kendoButton themeColor="primary" (click)="submitScheme()">Submit</button>
+      <button kendoButton (click)="closeSchemePopup()">Cancel</button>
+    </kendo-dialog-actions>
+  </kendo-dialog>
+  
+
+<div kendoDialogContainer></div>

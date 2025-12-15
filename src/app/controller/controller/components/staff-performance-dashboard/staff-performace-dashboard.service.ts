@@ -18,7 +18,9 @@ export class StaffPerformanceDashboardService {
   private djdaOfficerDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetDJDAOfficerDetail';
   private dropdownData: string = environment.StaffPerformanceUrl + 'Establishment/GetDropDownList';
   private targetAndAchievedDetailsUrl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/GetTargetAndAchievedDetails';
+  private targetAndAchievedDetailsUrlNew: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/GetTargetAndAchievedDetailsNew';
   private saveTargetAndAchievedDetailsUrl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/SaveTargetAndAchievedDetails';
+  private saveTargetAndAchievedDetailsUrlNew: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/SaveTargetAndAchievedDetailsNew';
   private saveEstablishmentUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveEstablishmentSectionDetail';
   private saveDiscloseDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveDiscloseDetail';
   private saveCloseDetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/SaveCloseDetail';
@@ -54,6 +56,8 @@ export class StaffPerformanceDashboardService {
 
   private getDJDADetailUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetDJDADetail';
   private getStaffApprovalReportUrl: string = environment.StaffPerformanceUrl + 'Establishment/GetStaffApprovalReportData';
+
+  private getschemelisturl: string = environment.StaffPerformanceUrl + 'PerformanceAppraisal/GetSchemeList';
  
   GetAgriAssistanceSupervisorDetail(data: OfficerParams){
     const body = JSON.stringify(data);
@@ -145,6 +149,18 @@ export class StaffPerformanceDashboardService {
     return this.http.post(this.targetAndAchievedDetailsUrl, body, { headers: header.headers })
   }
 
+  GetTargetAndAchievedDetailsNew(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          // 'Authorization': 'Bearer ' + this.authenticationService.currentUserValue.token,
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.targetAndAchievedDetailsUrlNew, body, { headers: header.headers })
+  }
+
   SaveForwardFormDetail(data:any){
     const body = JSON.stringify(data);
     const header = {
@@ -179,6 +195,17 @@ export class StaffPerformanceDashboardService {
         })
     }
     return this.http.post(this.saveTargetAndAchievedDetailsUrl, body, { headers: header.headers })
+  }
+
+  SaveTargetAndAchievedDetailsNew(data:any){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.saveTargetAndAchievedDetailsUrlNew, body, { headers: header.headers })
   }
 
   getEstablishmentDetail(data:any){
@@ -471,5 +498,16 @@ export class StaffPerformanceDashboardService {
         })
     }
     return this.http.post(this.getStaffApprovalReportUrl, body, { headers: header.headers })
+  }
+
+  GetSchemeList(data: OfficerParams){
+    const body = JSON.stringify(data);
+    const header = {
+      headers: new HttpHeaders(
+        {
+          'Content-Type': 'application/json'
+        })
+    }
+    return this.http.post(this.getschemelisturl, body, { headers: header.headers })
   }
 }
