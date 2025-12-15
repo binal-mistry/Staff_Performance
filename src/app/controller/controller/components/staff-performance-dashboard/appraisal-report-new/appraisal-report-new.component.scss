@@ -275,4 +275,7 @@ textarea.is-invalid {
     border: 2px solid red !important; /* Red Border */
   }
 
-
+  .is-invalid {
+    border: 2px solid  red !important;
+    background-color: #fbd9d3 !important;
+  }
