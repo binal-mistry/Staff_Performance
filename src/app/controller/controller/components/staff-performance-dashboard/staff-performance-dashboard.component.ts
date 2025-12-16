@@ -29,18 +29,26 @@ export class StaffPerformanceDashboardComponent implements OnInit {
   FormList: any = [];
   WorkDurationId: any = null;
   selectedFormId: any = null;
+  fromtabname:any=null;
 
   constructor(
     private router: Router,
     private route: ActivatedRoute,
     private encryptionService: EncryptionService,
     private staffPerformanceDashboardService: StaffPerformanceDashboardService,
-    private loginService: LoginService
+    private loginService: LoginService,
+    private activatedRoute: ActivatedRoute,
   ) {
     this.RoleId = this.loginService.currentUserValue()?.role_id;
   }
 
   ngOnInit() {
+
+    this.activatedRoute.queryParams.subscribe(params => {
+      // Retrieve the value from query params
+      this.fromtabname = params['fromtabname'];
+    });
+
     this.SelectedOfficerData = history.state.data;
 
     this.route.paramMap.subscribe((params) => {
@@ -59,6 +67,18 @@ export class StaffPerformanceDashboardComponent implements OnInit {
       }
       if (this.RoleId == Roles.Establishment) {
          this.activeChartTab = 1
+      }
+      if(this.fromtabname=="requestexplanation"){
+        this.activeChartTab=3;
+      }
+      if(this.fromtabname=="submitexplanation" && this.RoleId == Roles.CAO){
+        this.activeChartTab=4;
+      }
+      if(this.fromtabname=="submitexplanation" && this.RoleId == Roles.TAO){
+        this.activeChartTab=5;
+      }
+      if(this.fromtabname=="recheck"){
+        this.activeChartTab=5;
       }
     // if (this.RoleId == Roles.TAO) {
     //   this.activeChartTab = 1;

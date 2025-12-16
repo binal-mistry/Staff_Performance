@@ -178,7 +178,7 @@ form .k-grid tfoot tr td {
   border-radius: 30px;
   padding: 0 18px;
   height: 42px;
-  min-width: 50%;
+  min-width: 120px;
   font-weight: bold;
   font-size: 15px;
   cursor: pointer;
@@ -203,4 +203,24 @@ form .k-grid tfoot tr td {
   min-height: 32px; /* Optional: controls height directly */
   line-height: 1.2;
   text-align: center;
+}
+
+input.ng-invalid.ng-touched, 
+input.is-invalid {
+  background-color: rgba(255, 0, 0, 0.1) !important; /* Light Red BG */
+  border: 2px solid red !important; /* Red Border */
+}
+
+/* Close CR button styles */
+.disclose-cr-btn {
+  background:#198754;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 0 18px;
+  height: 42px;
+  min-width: 120px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
 }

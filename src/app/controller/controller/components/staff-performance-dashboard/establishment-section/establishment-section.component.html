@@ -46,13 +46,14 @@
         </div>
         <div class="ms-auto w-50 d-flex">
           <div class="d-flex align-items-center me-3" *ngIf="(roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka) && WorkDurationId != null && !isLessthenNinetyDays">
-            <label class="disclose-switch" *ngIf="isShowDisclose" [hidden]="isDisclose">
+            <!-- <label class="disclose-switch" *ngIf="isShowDisclose" [hidden]="isDisclose">
               <input type="checkbox" [(ngModel)]="isDisclose" class="disclose-checkbox"
                              [checked]="isDisclose" (change)="SaveDiscloseDetail($event)">
               <span class="disclose-label">Disclose</span>
-            </label>
-            <button type="button" *ngIf="isShowClosed && (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka)" 
-              
+            </label> -->
+            <button type="button" *ngIf="isShowDisclose" (click)="SaveDiscloseDetail()" class="disclose-cr-btn"
+            [hidden]="isDisclose"> Disclose</button>
+            <button type="button" *ngIf="isShowClosed && (roleid == Roles.Establishment && officeId == OfficeLevel.EstablishmentTaluka)"         
               (click)="SaveCloseDetail()"
               class="close-btn close-cr-btn ms-2"  [hidden]="isClosed">Close CR</button>
               <!-- <label class="close-switch close-cr-switch" style="margin-left: 16px;">
@@ -466,32 +467,32 @@
               <tr>
                 <td>1</td>
                 <td>महा DBT/पोकरा पोर्टलवर अपलोड झालेल्या कागदपत्रांची छाननी</td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocratarget" (keypress)="numberOnly($event)"></td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocraachieved" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocratarget" (keypress)="numberOnly($event)" (input)="onValueChange(1)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocraachieved" (keypress)="numberOnly($event)" (input)="onValueChange(1)"></td>
               </tr>
               <tr>
                 <td>2</td>
                 <td>महाकृषी ॲप वरील विस्तार मोहिमांची अंमलबजावणी</td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahakrushitarget" (keypress)="numberOnly($event)"></td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahakrushiachieved" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahakrushitarget" (keypress)="numberOnly($event)" (input)="onValueChange(2)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahakrushiachieved" (keypress)="numberOnly($event)" (input)="onValueChange(2)"></td>
               </tr>
               <tr>
                 <td>3</td>
                 <td>क्रॉप सॅप हॉर्ट सॅप निरीक्षणे नोंदविणे</td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="cropsaphortsaptarget" (keypress)="numberOnly($event)"></td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="cropsaphortsapachieved" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="cropsaphortsaptarget" (keypress)="numberOnly($event)" (input)="onValueChange(3)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="cropsaphortsapachieved" (keypress)="numberOnly($event)" (input)="onValueChange(3)"></td>
               </tr>
               <tr>
                 <td>4</td>
                 <td>फळबाग लागवड योजनेअंतर्गत केलेली लागवड</td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="fruitorchardtarget" (keypress)="numberOnly($event)"></td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="fruitorchardachieved" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="fruitorchardtarget" (keypress)="numberOnly($event)" (input)="onValueChange(4)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="fruitorchardachieved" (keypress)="numberOnly($event)" (input)="onValueChange(4)"></td>
               </tr>
               <tr>
                 <td>5</td>
                 <td>जमीन आरोग्य पत्रिका कार्यक्रमांतर्गत माती नमुने काढणे</td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthtarget" (keypress)="numberOnly($event)"></td>
-                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthachieved" (keypress)="numberOnly($event)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthtarget" (keypress)="numberOnly($event)" (input)="onValueChange(5)"></td>
+                <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthachieved" (keypress)="numberOnly($event)"(input)="onValueChange(5)"></td>
               </tr>
             </tbody>
           </table>

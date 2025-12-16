@@ -513,6 +513,7 @@ export class EstablishmentSectionComponent implements OnInit {
         }
         this.LeaveData = this.LeaveData;
       }
+      this.establishmentLeaveForm.reset();
     }
   }
 
@@ -748,9 +749,9 @@ export class EstablishmentSectionComponent implements OnInit {
     }
   }
 
-  async SaveDiscloseDetail(value: Event){
+  async SaveDiscloseDetail(){
 
-    const input = value.target as HTMLInputElement;
+   // const input = value.target as HTMLInputElement;
 
     const dialog: DialogRef = this.dialogService.open({
       title: 'Disclose Confirmation',
@@ -765,7 +766,7 @@ export class EstablishmentSectionComponent implements OnInit {
       if (result.text === 'Yes') {
 
         
-        this.isDisclose = input.checked;
+        this.isDisclose = true;
 
         let obj = {
           employeeid: this.EmployeeId,
@@ -1355,18 +1356,21 @@ export class EstablishmentSectionComponent implements OnInit {
           this.establishmentSectionForm.enable();
           this.establishmentTrainingForm.enable();
           this.establishmentLeaveForm.enable();
+          this.officePricingAAForm.enable();
         }
         else{
           this.isSubmitAndForwardVisible = false;
           this.establishmentSectionForm.disable();
           this.establishmentTrainingForm.disable();
           this.establishmentLeaveForm.disable();
+          this.officePricingAAForm.disable();
         }
       } else {
         this.isSubmitAndForwardVisible = false; // Hide button if no valid work duration is selected
         this.establishmentSectionForm.disable();
         this.establishmentTrainingForm.disable();
         this.establishmentLeaveForm.disable();
+        this.officePricingAAForm.disable();
       }
 
       this.workDurationChange.emit(id);
@@ -1655,6 +1659,34 @@ export class EstablishmentSectionComponent implements OnInit {
       return { futureDate: true }; // invalid
     }
     return null; // valid
+  }
+
+  onValueChange(number:any){
+    if(number == 1){
+      if(this.officePricingAAForm.get('mahadbtpocratarget')?.value < this.officePricingAAForm.get('mahadbtpocraachieved')?.value){
+        this.officePricingAAForm.get('mahadbtpocraachieved').markAsTouched();
+      }
+    }
+    if(number == 2){
+      if(this.officePricingAAForm.get('mahakrushitarget')?.value < this.officePricingAAForm.get('mahakrushiachieved')?.value){
+        this.officePricingAAForm.get('mahakrushiachieved').markAsTouched();
+      }
+    }
+    if(number == 3){
+      if(this.officePricingAAForm.get('cropsaphortsaptarget')?.value < this.officePricingAAForm.get('cropsaphortsapachieved')?.value){
+        this.officePricingAAForm.get('cropsaphortsapachieved').markAsTouched();
+      }
+    }
+    if(number == 4){
+      if(this.officePricingAAForm.get('fruitorchardtarget')?.value < this.officePricingAAForm.get('fruitorchardachieved')?.value){
+        this.officePricingAAForm.get('fruitorchardachieved').markAsTouched();
+      }
+    }
+    if(number == 5){
+      if(this.officePricingAAForm.get('soilhealthtarget')?.value < this.officePricingAAForm.get('soilhealthachieved')?.value){
+        this.officePricingAAForm.get('soilhealthachieved').markAsTouched();
+      }
+    }
   }
 
 }

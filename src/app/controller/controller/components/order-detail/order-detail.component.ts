@@ -88,9 +88,20 @@ export class OrderDetailComponent implements OnInit {
     localStorage.removeItem('myData');
     const encryptedId = this.encryptionService.encrypt(data.id.toString());
     localStorage.setItem('myData', JSON.stringify(data));
-    this.router.navigate([`/controller/staff-performance-dashboard/${encryptedId}`],{
-      state: { data: data }
-    });
+    //this.router.navigate([`/controller/staff-performance-dashboard/${encryptedId}`],{
+    //  state: { data: data }
+    //});
+
+    this.router.navigate(
+      [`/controller/staff-performance-dashboard/${encryptedId}`],
+      {
+        queryParams: {
+          fromtabname: this.ListType
+        },
+        state: { data: data }
+      }
+    );
+
     // this.router.navigate([`/controller/staff-performance-dashboard/${id}`]);
   }
 

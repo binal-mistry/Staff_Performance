@@ -216,7 +216,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
           var appraisalRepotDetail = JSON.parse(result.Data);
           this.reviewingOfficerForm.patchValue({
             id: appraisalRepotDetail[0].id,
-            isreprotingofficerworkdone: appraisalRepotDetail[0].isreprotingofficerworkdone === true ? "true" : "false",
+            isreprotingofficerworkdone: appraisalRepotDetail[0].isreprotingofficerworkdone != null ? (appraisalRepotDetail[0].isreprotingofficerworkdone === true ? 'true' : 'false') : null,
             opiniondetailsandreason: appraisalRepotDetail[0].opiniondetailsandreason != null ? appraisalRepotDetail[0].opiniondetailsandreason : null,
             overallassessment: appraisalRepotDetail[0].overallassessment != null ? appraisalRepotDetail[0].overallassessment.toString() : null,
             overallgradation: appraisalRepotDetail[0].overallgradation != null ? appraisalRepotDetail[0].overallgradation.toString() : null,
