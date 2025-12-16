@@ -513,6 +513,7 @@ export class EstablishmentSectionComponent implements OnInit {
         }
         this.LeaveData = this.LeaveData;
       }
+      this.establishmentLeaveForm.reset();
     }
   }
 
