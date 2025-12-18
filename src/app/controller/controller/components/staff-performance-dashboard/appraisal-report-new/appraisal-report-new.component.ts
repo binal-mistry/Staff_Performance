@@ -39,10 +39,10 @@ export class AppraisalReportNewComponent implements OnInit {
   isLessthenNinetyDays: boolean = false;
   FromDate:any;
   ToDate:any;
-  ReportingInnovativeAvg: any = 0;
-  ReviewingInnovativeAvg: any = 0;
-  ReportingQualityAvg: any = 0;
-  ReviewingQualityAvg: any = 0;
+  ReportingInnovativeAvg: number = 0;
+  ReviewingInnovativeAvg: number = 0;
+  ReportingQualityAvg: number = 0;
+  ReviewingQualityAvg: number = 0;
   TotalReportingGrade: number = 0;
   TotalReviewingGrade: number = 0;
   TotalReportingGrade_80: number = 0;
@@ -499,14 +499,14 @@ export class AppraisalReportNewComponent implements OnInit {
       
           });
 
-          this.ReportingInnovativeAvg = this.ReportingInnovativeAvg != null ? parseFloat(this.ReportingInnovativeAvg) : 0 ;
-          this.ReviewingInnovativeAvg = this.ReviewingInnovativeAvg != null ? parseFloat(this.ReviewingInnovativeAvg) : 0;
+          this.ReportingInnovativeAvg = this.ReportingInnovativeAvg != null ? Number(this.ReportingInnovativeAvg) : 0 ;
+          this.ReviewingInnovativeAvg = this.ReviewingInnovativeAvg != null ? Number(this.ReviewingInnovativeAvg) : 0;
       
-          this.ReportingQualityAvg = this.ReportingQualityAvg != null ? parseFloat(this.ReportingQualityAvg) : 0;
-          this.ReviewingQualityAvg = this.ReviewingQualityAvg != null ? parseFloat(this.ReviewingQualityAvg): 0;
+          this.ReportingQualityAvg = this.ReportingQualityAvg != null ? Number(this.ReportingQualityAvg) : 0;
+          this.ReviewingQualityAvg = this.ReviewingQualityAvg != null ? Number(this.ReviewingQualityAvg): 0;
       
-          this.TotalReportingGrade = parseFloat(parseFloat((totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg)).toFixed(2));
-          this.TotalReviewingGrade = parseFloat(parseFloat((totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg)).toFixed(2));
+          this.TotalReportingGrade = parseFloat(((totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg)).toFixed(2));
+          this.TotalReviewingGrade = parseFloat(((totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg)).toFixed(2));
         
           this.TotalReportingGrade_80 = parseFloat((totalReportingOfficerTotal).toFixed(2));
           this.TotalReviewingGrade_80 = parseFloat((totalReviewingOfficerTotal).toFixed(2));

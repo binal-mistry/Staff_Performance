@@ -54,6 +54,7 @@ export class ReportingOfficerSectionComponent implements OnInit {
   isExplanationSubmitted: boolean = false;
   CAOExplanationFileName: any;
   TargetAndAchievedDetails: TargetAndAchievedData;
+  dynamicPlaceholder: string = 'Enter Reason';  // Default value for placeholder
 
 
   caoRejectForm: FormGroup = new FormGroup({
@@ -696,7 +697,8 @@ export class ReportingOfficerSectionComponent implements OnInit {
     if(event.target.value == "false"){
       this.isrdbdisabled = false;      
        this.reportingOfficerForm.controls['opiniondetailsandreason'].setValidators([Validators.required]);
-       this.reportingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+       this.reportingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity(); 
+       this.dynamicPlaceholder = 'Enter Reason';  
     }
     else{
       this.reportingOfficerForm.patchValue({
@@ -704,7 +706,8 @@ export class ReportingOfficerSectionComponent implements OnInit {
       })
       this.isrdbdisabled = true;
       this.reportingOfficerForm.controls['opiniondetailsandreason'].clearValidators();
-      this.reportingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();   
+      this.reportingOfficerForm.controls['opiniondetailsandreason'].updateValueAndValidity();  
+      this.dynamicPlaceholder = 'If Agree then no need to enter reason'; 
     }
   }
   handleYesNoRadioChange(event){
