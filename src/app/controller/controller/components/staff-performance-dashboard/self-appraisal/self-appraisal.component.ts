@@ -158,7 +158,7 @@ export class SelfAppraisalComponent implements OnInit {
       taskallocateperiod: new FormControl(null, [Validators.required]),
       importantworkperiod: new FormControl(null, [Validators.required,,Validators.minLength(100)]),
       difficultiesfaced: new FormControl(null, [Validators.required]),
-      areaofrequiredtraining: new FormControl(null, [Validators.required]),
+      areaofrequiredtraining: new FormControl('लगतच्या सेवाकालावधीसाठी (for near future in service period):- \n\nदीर्घकालीन सेवाकालावधीसाठी (for long term service period):- ', [Validators.required]),
       assetsliabilitystatement: new FormControl(null, [Validators.required]),
       date: new FormControl(new Date(), [Validators.required]),
       place: new FormControl(null, [Validators.required]),

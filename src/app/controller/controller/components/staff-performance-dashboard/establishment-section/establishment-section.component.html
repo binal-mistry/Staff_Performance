@@ -453,7 +453,7 @@
       <!-- Office Pricing Determination - AA (role_id == 1) -->
       <div class="col-8 mb-4" *ngIf="AgriAssistanceSupervisorDetail?.role_id == Roles.Assistant">
         <form [formGroup]="officePricingAAForm" class=" p-2 ">
-          <div class=" mb-2 ">10. कार्यालयीन मुल्य निर्धारण - AA</div>
+          <div class=" mb-2 ">10. कार्यालयीन मुल्य निर्धारण</div>
           <table class="table table-bordered customtables mb-0">
             <thead class="table-success">
               <tr>
@@ -466,7 +466,7 @@
             <tbody>
               <tr>
                 <td>1</td>
-                <td>महा DBT/पोकरा पोर्टलवर अपलोड झालेल्या कागदपत्रांची छाननी</td>
+                <td>महाडीबीटी/नानाजी देशमुख कृषी संजीवनी योजना पोर्टलवर अपलोड झालेल्या कागदपत्रांची छाननी करणे</td>
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocratarget" (keypress)="numberOnly($event)" (input)="onValueChange(1)"></td>
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocraachieved" (keypress)="numberOnly($event)" (input)="onValueChange(1)"></td>
               </tr>
@@ -484,7 +484,7 @@
               </tr>
               <tr>
                 <td>4</td>
-                <td>फळबाग लागवड योजनेअंतर्गत केलेली लागवड</td>
+                <td>फळबाग लागवड योजनांतर्गत केलेली लागवड</td>
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="fruitorchardtarget" (keypress)="numberOnly($event)" (input)="onValueChange(4)"></td>
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="fruitorchardachieved" (keypress)="numberOnly($event)" (input)="onValueChange(4)"></td>
               </tr>
@@ -502,7 +502,7 @@
       <!-- Office Pricing Determination - AS (role_id == 2) -->
       <div class="col-8 mb-4" *ngIf="AgriAssistanceSupervisorDetail?.role_id == Roles.Superwiser">
         <form [formGroup]="officePricingASForm" class="p-2">
-          <div class="fw-bold mb-2">10. कार्यालयीन मुल्य निर्धारण - AS</div>
+          <div class="fw-bold mb-2">10. कार्यालयीन मुल्य निर्धारण</div>
           <table class="table table-bordered customtables mb-0">
             <thead class="table-primary">
               <tr>
@@ -515,7 +515,7 @@
             <tbody>
               <tr>
                 <td>1</td>
-                <td>महा DBT/पोकरा पोर्टलवर अपलोड झालेल्या कागदपत्रांची मोका तपासणी</td>
+                <td>महाडीबीटी/नानाजी देशमुख कृषी संजीवनी योजना पोर्टलवर अपलोड झालेल्या कागदपत्रांची मोका तपासणी करणे</td>
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocratarget" (keypress)="numberOnly($event)"></td>
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="mahadbtpocraachieved" (keypress)="numberOnly($event)"></td>
               </tr>
@@ -537,12 +537,12 @@
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="pondssoilconservationtarget" (keypress)="numberOnly($event)"></td>
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="pondssoilconservationachieved" (keypress)="numberOnly($event)"></td>
               </tr>
-              <tr>
+              <!-- <tr>
                 <td>5</td>
                 <td>जमीन आरोग्य पत्रिका कार्यक्रमांतर्गत माती नमुने काढणे</td>
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthtarget" (keypress)="numberOnly($event)"></td>
                 <td><input type="number" min="0" step="1" class="form-control centered-input" formControlName="soilhealthachieved" (keypress)="numberOnly($event)"></td>
-              </tr>
+              </tr> -->
             </tbody>
           </table>
         </form>

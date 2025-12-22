@@ -39,10 +39,10 @@ export class AppraisalReportNewComponent implements OnInit {
   isLessthenNinetyDays: boolean = false;
   FromDate:any;
   ToDate:any;
-  ReportingInnovativeAvg: any = 0;
-  ReviewingInnovativeAvg: any = 0;
-  ReportingQualityAvg: any = 0;
-  ReviewingQualityAvg: any = 0;
+  ReportingInnovativeAvg: number = 0;
+  ReviewingInnovativeAvg: number = 0;
+  ReportingQualityAvg: number = 0;
+  ReviewingQualityAvg: number = 0;
   TotalReportingGrade: number = 0;
   TotalReviewingGrade: number = 0;
   TotalReportingGrade_80: number = 0;
@@ -63,6 +63,8 @@ export class AppraisalReportNewComponent implements OnInit {
   ReportingOfficerData: any = [];
   ReviewingOfficerData: any = [];
   ReviewingOfficerObj: any = {};
+  Othertextarea:any;
+  isShowOtherTextarea:boolean = false;
 
   public showReportingOfficerGrade = true;
   public showReviewingOfficerGrade = true;
@@ -499,14 +501,14 @@ export class AppraisalReportNewComponent implements OnInit {
       
           });
 
-          this.ReportingInnovativeAvg = this.ReportingInnovativeAvg != null ? parseFloat(this.ReportingInnovativeAvg) : 0 ;
-          this.ReviewingInnovativeAvg = this.ReviewingInnovativeAvg != null ? parseFloat(this.ReviewingInnovativeAvg) : 0;
+          this.ReportingInnovativeAvg = this.ReportingInnovativeAvg != null ? Number(this.ReportingInnovativeAvg) : 0 ;
+          this.ReviewingInnovativeAvg = this.ReviewingInnovativeAvg != null ? Number(this.ReviewingInnovativeAvg) : 0;
       
-          this.ReportingQualityAvg = this.ReportingQualityAvg != null ? parseFloat(this.ReportingQualityAvg) : 0;
-          this.ReviewingQualityAvg = this.ReviewingQualityAvg != null ? parseFloat(this.ReviewingQualityAvg): 0;
+          this.ReportingQualityAvg = this.ReportingQualityAvg != null ? Number(this.ReportingQualityAvg) : 0;
+          this.ReviewingQualityAvg = this.ReviewingQualityAvg != null ? Number(this.ReviewingQualityAvg): 0;
       
-          this.TotalReportingGrade = parseFloat(parseFloat((totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg)).toFixed(2));
-          this.TotalReviewingGrade = parseFloat(parseFloat((totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg)).toFixed(2));
+          this.TotalReportingGrade = parseFloat(((totalReportingOfficerTotal + this.ReportingInnovativeAvg + this.ReportingQualityAvg)).toFixed(2));
+          this.TotalReviewingGrade = parseFloat(((totalReviewingOfficerTotal + this.ReviewingInnovativeAvg + this.ReviewingQualityAvg)).toFixed(2));
         
           this.TotalReportingGrade_80 = parseFloat((totalReportingOfficerTotal).toFixed(2));
           this.TotalReviewingGrade_80 = parseFloat((totalReviewingOfficerTotal).toFixed(2));
@@ -1257,7 +1259,7 @@ export class AppraisalReportNewComponent implements OnInit {
       for(let i=0;i<this.schemeList.length;i++){
         if(this.schemeList[i]?.selected == true){
           
-            if(sclectedSchemes == null){
+          if(sclectedSchemes == null){
               sclectedSchemes = this.schemeList[i].name;
               sclectedSchemesIds = String(this.schemeList[i].id);
           }
@@ -1265,7 +1267,10 @@ export class AppraisalReportNewComponent implements OnInit {
             sclectedSchemes = sclectedSchemes + ', ' + this.schemeList[i].name;
             sclectedSchemesIds = sclectedSchemesIds + ',' + String(this.schemeList[i].id);
           }
-        
+
+          if(this.schemeList[i].name == 'Other'){
+            sclectedSchemes = sclectedSchemes + ' - ' + this.Othertextarea;
+          }
       }
     }
     if(this.schemename == 'taskdetails'){
@@ -1297,10 +1302,20 @@ export class AppraisalReportNewComponent implements OnInit {
 
     closeSchemePopup(){
       this.showSchemePopup=false;
+      this.Othertextarea = '';
+      this.isShowOtherTextarea = false;
     }
 
     OnChangeCheckbox(item:any){
-
+      if(item.name == 'Other'){
+        if(item.selected == true && item.name == 'Other'){
+          this.isShowOtherTextarea = true;
+          this.Othertextarea = '';
+        }
+        else{
+          this.isShowOtherTextarea = false;
+        }
+      }
     }
 
     async GetSchemeList(){
@@ -1351,8 +1366,12 @@ export class AppraisalReportNewComponent implements OnInit {
             else{
               this.schemeList[i].selected = false;
             }
+            if(this.schemeList[i].name == 'Other' && this.schemeList[i].selected == true){
+              this.isShowOtherTextarea = true;
+              this.Othertextarea = this.getFormGroup(formGroupName).get('1_TaskDetails').value.split('Other -')[1].trim();
           }
         }
+      }
         if(this.schemename == schemeName && this.getFormGroup(formGroupName).get('1_SchemeId').value == null){
           for(let i=0;i<this.schemeList.length;i++){
               this.schemeList[i].selected = false;
