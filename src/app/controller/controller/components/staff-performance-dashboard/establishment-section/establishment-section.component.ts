@@ -956,14 +956,14 @@ export class EstablishmentSectionComponent implements OnInit {
       this.officePricingASForm.get('cropsaphortsapachieved')?.setValidators([Validators.required]);
       this.officePricingASForm.get('pondssoilconservationtarget')?.setValidators([Validators.required]);
       this.officePricingASForm.get('pondssoilconservationachieved')?.setValidators([Validators.required]);
-      this.officePricingASForm.get('soilhealthtarget')?.setValidators([Validators.required]);
-      this.officePricingASForm.get('soilhealthachieved')?.setValidators([Validators.required]);
+  //    this.officePricingASForm.get('soilhealthtarget')?.setValidators([Validators.required]);
+  //    this.officePricingASForm.get('soilhealthachieved')?.setValidators([Validators.required]);
       this.officePricingASForm.setValidators([
         this.achievedNotGreaterThanTarget('mahadbtpocratarget', 'mahadbtpocraachieved'),
         this.achievedNotGreaterThanTarget('mahakrushitarget', 'mahakrushiachieved'),
         this.achievedNotGreaterThanTarget('cropsaphortsaptarget', 'cropsaphortsapachieved'),
         this.achievedNotGreaterThanTarget('pondssoilconservationtarget', 'pondssoilconservationachieved'),
-        this.achievedNotGreaterThanTarget('soilhealthtarget', 'soilhealthachieved'),
+     //   this.achievedNotGreaterThanTarget('soilhealthtarget', 'soilhealthachieved'),
       ]);
       this.officePricingASForm.updateValueAndValidity();
     }

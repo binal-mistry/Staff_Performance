@@ -63,6 +63,8 @@ export class AppraisalReportNewComponent implements OnInit {
   ReportingOfficerData: any = [];
   ReviewingOfficerData: any = [];
   ReviewingOfficerObj: any = {};
+  Othertextarea:any;
+  isShowOtherTextarea:boolean = false;
 
   public showReportingOfficerGrade = true;
   public showReviewingOfficerGrade = true;
@@ -1257,7 +1259,7 @@ export class AppraisalReportNewComponent implements OnInit {
       for(let i=0;i<this.schemeList.length;i++){
         if(this.schemeList[i]?.selected == true){
           
-            if(sclectedSchemes == null){
+          if(sclectedSchemes == null){
               sclectedSchemes = this.schemeList[i].name;
               sclectedSchemesIds = String(this.schemeList[i].id);
           }
@@ -1265,7 +1267,10 @@ export class AppraisalReportNewComponent implements OnInit {
             sclectedSchemes = sclectedSchemes + ', ' + this.schemeList[i].name;
             sclectedSchemesIds = sclectedSchemesIds + ',' + String(this.schemeList[i].id);
           }
-        
+
+          if(this.schemeList[i].name == 'Other'){
+            sclectedSchemes = sclectedSchemes + ' - ' + this.Othertextarea;
+          }
       }
     }
     if(this.schemename == 'taskdetails'){
@@ -1297,10 +1302,20 @@ export class AppraisalReportNewComponent implements OnInit {
 
     closeSchemePopup(){
       this.showSchemePopup=false;
+      this.Othertextarea = '';
+      this.isShowOtherTextarea = false;
     }
 
     OnChangeCheckbox(item:any){
-
+      if(item.name == 'Other'){
+        if(item.selected == true && item.name == 'Other'){
+          this.isShowOtherTextarea = true;
+          this.Othertextarea = '';
+        }
+        else{
+          this.isShowOtherTextarea = false;
+        }
+      }
     }
 
     async GetSchemeList(){
@@ -1351,8 +1366,12 @@ export class AppraisalReportNewComponent implements OnInit {
             else{
               this.schemeList[i].selected = false;
             }
+            if(this.schemeList[i].name == 'Other' && this.schemeList[i].selected == true){
+              this.isShowOtherTextarea = true;
+              this.Othertextarea = this.getFormGroup(formGroupName).get('1_TaskDetails').value.split('Other -')[1].trim();
           }
         }
+      }
         if(this.schemename == schemeName && this.getFormGroup(formGroupName).get('1_SchemeId').value == null){
           for(let i=0;i<this.schemeList.length;i++){
               this.schemeList[i].selected = false;

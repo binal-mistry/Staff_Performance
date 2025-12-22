@@ -423,7 +423,7 @@
           </tr>
           <tr>
             <th>6</th>
-            <td>हाताखालील कर्मचाऱ्यांना प्रेरणा देणे आणि त्यांच्या विकासनाची क्षमता (Ability to motivate and develop subordinates/work in team)</td>
+            <td>शेतकऱ्यांना प्रेरणा देणे आणि त्यांच्या विकसनाची क्षमता (Ability to motivate and develop farmers /work in team)</td>
             <td><input name="teamworkabilityreviewingofficer" kendoTextBox (keypress)="numberOnly($event)"
                 formControlName="teamworkabilityreviewingofficer" class="form-control text-center hide-in-pdf"
                >
@@ -447,18 +447,18 @@
       </table>
     </div>
 
-
     <div id="restSections">
-      <div class="form-group w-100 d-flex">
+      <div class="form-group mt-4 w-100 d-flex align-items-center">
         <kendo-label class="d-block mt-2 product_labelinput">
           5. एकंदरीत गुणांकन (Overall Gradation) :-
           <sup class="text-danger">*</sup>
         </kendo-label>
-        <div class="d-flex flex-column me-2 ms-2 w-25">
-          <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control hide-in-pdf"  [readOnly]="true">
+        <div class="d-flex align-items-center ms-2">
+          <input name="overallgradation" kendoTextBox formControlName="overallgradation" class="form-control hide-in-pdf"  [readOnly]="true" style="width: 100px;">
           <div class="pdf-only p-2 bg-light w-100 rounded">
             {{ reviewingOfficerForm.get('overallgradation')?.value || 'N/A' }}
           </div>
+          <span class="ms-2">Out of 10</span>
         </div>
       </div>
       
