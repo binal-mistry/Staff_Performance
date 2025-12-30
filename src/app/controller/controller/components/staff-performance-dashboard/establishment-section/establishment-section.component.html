@@ -146,9 +146,26 @@
         </kendo-dropdownlist>
         <!-- <div class="pdf-only p-2 bg-light w-100 rounded">{{ establishmentSectionForm.get('agriculturedepartment')?.value || 'N/A' }}</div> -->
         <span class=" pdf-only p-2 bg-light w-100 rounded">{{ selectedDepartment }}</span>
-  
-  
-       <!-- <input id="administrativeoffice" name="administrativeoffice" kendoTextBox formControlName="administrativeoffice" class="form-control"> -->
+      </div>
+
+      <!-- Taluka, Village, Sajja row (improved UI, Bootstrap) -->
+       
+      <div class="row mx-0 mt-1">
+        <div class="col-7 p-0"></div>
+        <div class="col-5 d-flex location-info-row justify-content-between m-0">
+          <div class="col-auto d-flex align-items-center">
+            <span class="label-title">Taluka:</span>
+            <span class="label-value">{{ AgriAssistanceSupervisorDetail?.taluka_name || '-' }}</span>
+          </div>
+          <div class="col-auto d-flex align-items-center">
+            <span class="label-title">Village:</span>
+            <span class="label-value">{{ AgriAssistanceSupervisorDetail?.village_name || '-' }}</span>
+          </div>
+          <div class="col-auto d-flex align-items-center">
+            <span class="label-title">Sajja:</span>
+            <span class="label-value">{{ AgriAssistanceSupervisorDetail?.sajja_name || '-' }}</span>
+          </div>
+        </div>
       </div>
     </div>
 

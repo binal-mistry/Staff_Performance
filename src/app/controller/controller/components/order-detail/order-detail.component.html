@@ -40,7 +40,12 @@
                 (click)="onListTypeChange('closed')">
                 Closed CR
             </button>
-            <button type="button" class="order-pill-btn ms-auto"  *ngIf="(RoleId == Roles.Establishment && OfficeId == OfficeLevel.EstablishmentDivision)"
+            <button type="button" class="order-pill-btn ms-auto"  
+            *ngIf="(
+                (RoleId == Roles.Establishment && OfficeId == OfficeLevel.EstablishmentDivision )||
+                (RoleId == Roles.Establishment && OfficeId == OfficeLevel.EstablishmentTaluka)||
+                RoleId == Roles.CAO || RoleId == Roles.TAO
+            )"
                 [ngClass]="{'selected': ListType === 'closed'}" (click)="onApprovalReport()">
                 Agri Par Status Report
             </button>

@@ -19,7 +19,7 @@
                     (valueChange)="getStaffApprovalReport()">
                 </kendo-dropdownlist>
                 </div>
-                <div class="col-3 d-flex flex-row align-items-center">
+                <div class="col-3 d-flex flex-row align-items-center" *ngIf="RoleId == Roles.Establishment && officeId == OfficeLevel.EstablishmentDivision">
                     <kendo-label class="mb-0" text="Division">
                     </kendo-label>
                     <kendo-dropdownlist 
@@ -36,10 +36,10 @@
                     Total AA/AS : {{this.total["aa_as_count"]?.sum}}
                 </button>
                 <button type="button" class="order-pill-btn order-pill-btn-selected">
-                    Total no of AA/AS Cr closed : {{this.total["final_cr_completed_count"].sum}}
+                    Total no of AA/AS Cr closed : {{this.total["final_cr_completed_count"]?.sum}}
                 </button>
                 <button type="button" class="order-pill-btn order-pill-btn-selected">
-                    % Completed :{{((this.total["achieved_count"].average).toFixed(2))}}
+                    % Completed :{{((this.total["achieved_count"]?.average)?.toFixed(2))}}
                 </button>
                
             </div>

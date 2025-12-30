@@ -224,3 +224,24 @@ input.is-invalid {
   font-size: 15px;
   cursor: pointer;
 }
+
+/* Improved styling for Taluka, Village, Sajja row */
+.location-info-row {
+  background: #f8f9fa;
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+.location-info-row .label-title {
+  font-weight: 600;
+  color: #388e3c;
+  margin-right: 0.5rem;
+  font-size: 1rem;
+}
+.location-info-row .label-value {
+  color: #222;
+  font-size: 1rem;
+  min-width: 90px;
+  margin-right: 1.5rem;
+  display: inline-block;
+}

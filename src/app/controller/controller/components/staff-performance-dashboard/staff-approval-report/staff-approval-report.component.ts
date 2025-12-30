@@ -4,6 +4,7 @@ import { first, from } from 'rxjs';
 import { LoginService } from 'src/app/core/services/login.service';
 import { StaffPerformanceDashboardService } from '../staff-performace-dashboard.service';
 import { aggregateBy, AggregateDescriptor } from '@progress/kendo-data-query';
+import { OfficeLevel, Roles } from 'src/app/core/enums/enums';
 
 @Component({
   selector: 'app-staff-approval-report',
@@ -53,13 +54,21 @@ export class StaffApprovalReportComponent implements OnInit {
     { field: "achieved_count", aggregate: "average" },
   ];
 
-  public total: any;
-
+  public total: any = 0;
+  RoleId: any;
+  Roles: any;
+  officeId: any;
+  OfficeLevel: any;
   constructor( private router: Router,
      private loginService: LoginService,
      private staffPerformanceDashboardService: StaffPerformanceDashboardService,
   ) { 
     this.userid = this.loginService.currentUserSubject.value.id;
+    this.RoleId = this.loginService.currentUserSubject.value.role_id;
+    this.Roles = Roles;
+    this.officeId = this.loginService.currentUserSubject.value.office_id;
+    this.OfficeLevel = OfficeLevel;
+
   }
 
   ngOnInit(): void {
@@ -67,6 +76,11 @@ export class StaffApprovalReportComponent implements OnInit {
     this.getFinancialYearList();
     this.getDJDADetail();
     this.getDJDAList();
+
+    if(this.RoleId === Roles.CAO || this.RoleId === Roles.TAO){
+      this.getStaffApprovalReport();
+    }
+    this.getStaffApprovalReport();
   }
 
   getStaffApprovalReport(){
@@ -76,6 +90,9 @@ export class StaffApprovalReportComponent implements OnInit {
           financial_year: this.selectedFinancialYear,
           fromdate: this.financialYearList.find(x => x.id == this.selectedFinancialYear)?.fromdate,
           todate: this.financialYearList.find(x => x.id == this.selectedFinancialYear)?.todate,
+          role_id: this.loginService.currentUserValue().role_id || null,
+          office_id: this.loginService.currentUserValue().office_id || null,
+          location_id: this.loginService.currentUserValue().work_location[0]?.work_location_id || null,
         }
         this.staffPerformanceDashboardService.getStaffApprovalReport(obj).pipe(first()).subscribe((result: any) => {
           if (result) {
