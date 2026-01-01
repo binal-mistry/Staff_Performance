@@ -151,11 +151,12 @@ export class SelfAppraisalComponent implements OnInit {
     dateOfSubmissionControl?.updateValueAndValidity();
   }
   
+  public taskallocateperiodValue = 'भाग - 2 अ प्रमाणे - सहायक/उप कृषी अधिकारी यांनी द्यावयाचे तांत्रिक कार्यमूल्यमापन \nAs per भाग - 2 अ Technical performance evaluation to be provided by the Assistant / Deputy Agriculture Officer'
   buildSelfAppraisalForm() {
     this.selfAppraisalReportForm = new FormGroup({
       id: new FormControl(null),
       taskdescription: new FormControl(null, [Validators.required,Validators.minLength(50)]),
-      taskallocateperiod: new FormControl(null, [Validators.required]),
+      taskallocateperiod: new FormControl(this.taskallocateperiodValue),
       importantworkperiod: new FormControl(null, [Validators.required,,Validators.minLength(100)]),
       difficultiesfaced: new FormControl(null, [Validators.required]),
       areaofrequiredtraining: new FormControl('लगतच्या सेवाकालावधीसाठी (for near future in service period):- \n\nदीर्घकालीन सेवाकालावधीसाठी (for long term service period):- ', [Validators.required]),
@@ -286,7 +287,7 @@ export class SelfAppraisalComponent implements OnInit {
           this.selfAppraisalReportForm.patchValue({
             id: appraisalRptDetail[0].id,
             taskdescription: appraisalRptDetail[0].taskdescription,
-            taskallocateperiod: appraisalRptDetail[0].taskallocateperiod,
+            taskallocateperiod: this.taskallocateperiodValue,
             importantworkperiod: appraisalRptDetail[0].importantworkperiod,
             difficultiesfaced: appraisalRptDetail[0].difficultiesfaced,
             areaofrequiredtraining: appraisalRptDetail[0].areaofrequiredtraining,

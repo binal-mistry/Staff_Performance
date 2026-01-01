@@ -36,7 +36,7 @@
     <div class="text-end my-2 d-flex justify-content-end align-items-center" style="gap: 1rem;">
       <div class="" *ngIf="(roleid == Roles.Assistant || roleid == Roles.Superwiser) && isDisclose">
         <button class="btn btn-success ms-2" (click)="ApproveCRDetailByAAorAS()" [hidden]="isApproved || isRejected">Approve</button>
-        <button class="btn btn-danger ms-2" *ngIf="isRejectApplicable" (click)="showRejectDialog = true" [hidden]="isApproved || isRejected">Reject</button>
+        <button class="btn btn-danger ms-2" (click)="showRejectDialog = true" [hidden]="isApproved || isRejected">Reject</button>
       </div>
       <div class="download-btn-container hide-in-pdf">
         <button class="btn btn-success" (click)="onDownloadPDF()">
@@ -173,7 +173,7 @@
         <sup class="text-danger">*</sup>
         </kendo-label>
         <div class="d-flex flex-column me-2">
-          <textarea kendoTextArea class="w-100" formControlName="taskallocateperiod" rows="3"></textarea>
+          <textarea kendoTextArea class="w-100" readonly formControlName="taskallocateperiod" rows="3"></textarea>
         </div>
         
       </div>

@@ -128,22 +128,22 @@ export class ReviewingOfficerSectionComponent implements OnInit {
         qualityoutputreviewingofficer: new FormControl(null, [Validators.required]),
         exceptionalworkreviewingofficer: new FormControl(null, [Validators.required]),
         avggradationreviewingofficer: new FormControl(null, [Validators.required]),
-        workattrreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        reviewingofficerresponsibility: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        overallbearingreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        emontionalstabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        communicationskillreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        workcapacityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        workattrreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        reviewingofficerresponsibility: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        overallbearingreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        emontionalstabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        communicationskillreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        workcapacityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
         avgpersonalgradationreviewingofficer: new FormControl(null, [Validators.required]),
-        knowledgeofreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        stratergicplanningreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        decisionabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        initiativereviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        coordinationabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        professionalstandedreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
-        leadershipqualitiesreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)]),
+        knowledgeofreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        stratergicplanningreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        decisionabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        initiativereviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        coordinationabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        professionalstandedreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
+        leadershipqualitiesreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)]),
         efficiencyavggradationreviewingofficer: new FormControl(null, [Validators.required]),
-        teamworkabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(100)])
+        teamworkabilityreviewingofficer: new FormControl(null, [Validators.required, Validators.min(0), Validators.max(10)])
       });
     }
 
@@ -223,7 +223,8 @@ export class ReviewingOfficerSectionComponent implements OnInit {
             date: appraisalRepotDetail[0].date != null ? new Date(appraisalRepotDetail[0].date) : new Date(),
             place: appraisalRepotDetail[0].place,
             signature: appraisalRepotDetail[0].signature,
-            workaccomplishmentreviewingofficer: appraisalRepotDetail[0]?.remainingmarks != null ? appraisalRepotDetail[0]?.remainingmarks.toString() : null,
+            workaccomplishmentreviewingofficer: appraisalRepotDetail[0]?.remainingmarks != null ?
+                                                 (((appraisalRepotDetail[0]?.remainingmarks)*10)/80).toFixed(2).toString() : null,
             qualityoutputreviewingofficer: appraisalRepotDetail[0].reviewinginnovativeavg != null ? appraisalRepotDetail[0]?.reviewinginnovativeavg.toString() : null,
             exceptionalworkreviewingofficer: appraisalRepotDetail[0].reviewingqualityavg != null ? appraisalRepotDetail[0]?.reviewingqualityavg.toString() : null,
             avggradationreviewingofficer: appraisalRepotDetail[0].avggradationreviewingofficer != null ? appraisalRepotDetail[0].avggradationreviewingofficer.toString()  : null,
@@ -727,7 +728,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
     const workaccomplishval = parseFloat(this.reviewingOfficerForm.get('workaccomplishmentreviewingofficer').value) || 0; 
     const qualityoutputval = parseFloat(this.reviewingOfficerForm.get('qualityoutputreviewingofficer').value) || 0; 
     const exceptionalworkval = parseFloat(this.reviewingOfficerForm.get('exceptionalworkreviewingofficer').value) || 0; 
-    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue((workaccomplishval + qualityoutputval + exceptionalworkval).toFixed(2).toString(), { emitEvent: false });
+    this.reviewingOfficerForm.get('avggradationreviewingofficer').setValue(((workaccomplishval + qualityoutputval + exceptionalworkval)/3).toFixed(2).toString(), { emitEvent: false });
 
     const workattributeval = parseInt(this.reviewingOfficerForm.get('workattrreviewingofficer').value) || 0; 
     const responsibilityval = parseInt(this.reviewingOfficerForm.get('reviewingofficerresponsibility').value) || 0; 
@@ -751,7 +752,7 @@ export class ReviewingOfficerSectionComponent implements OnInit {
   
     const overallgradationval = (parseInt(this.reviewingOfficerForm.get('avggradationreviewingofficer').value) * 4 + 
                              parseInt(this.reviewingOfficerForm.get('avgpersonalgradationreviewingofficer').value) * 3 + 
-                             parseInt(this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').value) * 3) / 100 ; 
+                             parseInt(this.reviewingOfficerForm.get('efficiencyavggradationreviewingofficer').value) * 3) / 10 ; 
     this.reviewingOfficerForm.get('overallgradation').setValue(overallgradationval.toFixed(2).toString(), { emitEvent: false });
   }
   notallowsspace(event: any): boolean {
